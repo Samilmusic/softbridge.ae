@@ -99,4 +99,20 @@ export default {
      });
    }
  },
+
+ // Cloudflare Cron Trigger (see wrangler.jsonc): sends due appointment reminders.
+ async scheduled(_event: unknown, env: unknown, ctx: { waitUntil?: (p: Promise<unknown>) => void }) {
+   hydrateProcessEnvFromWorkerEnv(env);
+   const run = (async () => {
+     try {
+       const { sendDueReminders } = await import("./lib/consult.server");
+       const result = await sendDueReminders();
+       console.log("[reminders]", JSON.stringify(result));
+     } catch (error) {
+       console.error("[reminders] failed", error);
+     }
+   })();
+   if (ctx?.waitUntil) ctx.waitUntil(run);
+   await run;
+ },
 };

@@ -25,7 +25,10 @@ Worker, Settings, Build. The Git repository must be `Samilmusic/softbridge.ae`
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 
-A push to `main` then builds and deploys. To deploy by hand instead, run
+A push to `main` then builds and deploys. Connecting the repository does not start a
+build by itself; the first build runs on the next push. If the Build page says the
+project is disconnected from the Git account, use Manage to give the Cloudflare
+GitHub app access to the repository. To deploy by hand instead, run
 `npm ci && npm run build && npx wrangler deploy` on a machine logged in to
 Cloudflare.
 

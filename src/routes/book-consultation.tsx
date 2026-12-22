@@ -17,10 +17,14 @@ const LANGS: { id: Lang; label: string; native: string }[] = [
   { id: "ar", label: "Arabic", native: "العربية" },
   { id: "fa", label: "Persian", native: "فارسی" },
 ];
-const TOPICS = ["Not sure yet — I need guidance", ...SERVICE_CATEGORIES.map((c) => c.name), "Digital solutions & software", "Existing client — renewal or change"];
+const TOPICS = ["Not sure yet, I need guidance", ...SERVICE_CATEGORIES.map((c) => c.name), "Existing client: renewal or change"];
 
 export const Route = createFileRoute("/book-consultation")({
-  validateSearch: (s: Record<string, unknown>) => ({ topic: typeof s.topic === "string" ? s.topic.slice(0, 160) : undefined }),
+  validateSearch: (s: Record<string, unknown>) => ({
+    topic: typeof s.topic === "string" ? s.topic.slice(0, 160) : undefined,
+    mode: s.mode === "in_person" || s.mode === "online" ? (s.mode as Mode) : undefined,
+    details: typeof s.details === "string" ? s.details.slice(0, 900) : undefined,
+  }),
   head: () => seo({
     title: "Book a Consultation — Business Bay Office or Online | Soft Bridge",
     description: "Book a business setup consultation with Soft Bridge: in person at Office 1017, Park Lane Tower, Business Bay, Dubai, or online. Choose your language, consultant, date and time.",
@@ -43,7 +47,7 @@ function icsFor(b: Booked) {
 function Choice({ selected, onClick, children, disabled }: { selected: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
   return (
     <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}
-      className={`rounded-xl border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-border hover:border-foreground/40"}`}>
+      className={`rounded-[4px] border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-border hover:border-foreground/40"}`}>
       {children}
     </button>
   );
@@ -70,19 +74,24 @@ function Page() {
   const [opts, setOpts] = React.useState<Options | null>(null);
   const [optsError, setOptsError] = React.useState(false);
   const [topic, setTopic] = React.useState(search.topic && !TOPICS.includes(search.topic) ? search.topic : search.topic ?? TOPICS[0]);
-  const [mode, setMode] = React.useState<Mode>("online");
+  const [mode, setMode] = React.useState<Mode>(search.mode ?? "online");
   const [provider, setProvider] = React.useState<string>("");
   const [lang, setLang] = React.useState<Lang>("en");
   const [consultant, setConsultant] = React.useState<string>("");
   const [slot, setSlot] = React.useState<SlotOption | null>(null);
-  const [f, setF] = React.useState({ fullName: "", email: "", phone: "", requirements: "", website: "" });
+  const [f, setF] = React.useState({ fullName: "", email: "", phone: "", requirements: search.details ?? "", website: "" });
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [done, setDone] = React.useState<Booked | null>(null);
   const tz = React.useMemo(localZone, []);
 
   React.useEffect(() => {
-    loadOptions().then((o) => { setOpts(o); setProvider(o.onlineProviders[0]?.id ?? ""); }).catch(() => setOptsError(true));
+    loadOptions().then((o) => {
+      setOpts(o); setProvider(o.onlineProviders[0]?.id ?? "");
+      // If the meeting type asked for has no consultant yet, fall back to the one that does.
+      const has = (m: Mode) => o.consultants.some((c) => c.modes.includes(m));
+      setMode((m) => (has(m) ? m : has("online") ? "online" : has("in_person") ? "in_person" : m));
+    }).catch(() => setOptsError(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -150,18 +159,36 @@ function Page() {
 
   return (
     <PageShell>
-      <PageHero eyebrow="Consultation" crumbs={[{ label: "Book a consultation" }]} title="Book a consultation" lead="Meet a consultant at our Business Bay office or online. Bring your idea; leave with a recommended structure, a list of what it involves and an itemised quotation." />
+      <PageHero crumbs={[{ label: "Speak to a consultant" }]} title="Speak to a consultant" lead="Bring the idea. You leave with the route, the activity and a written, itemised quotation." />
+      {(search.topic || search.details) && (
+        <div className="sb-sand border-b border-foreground/10">
+          <div className="sb-container py-5">
+            <p className="text-[14px] text-muted-foreground">Carried over from your search</p>
+            {search.topic && <p className="mt-1 font-display text-[22px] leading-tight">{search.topic}</p>}
+            {search.details && <p className="mt-1.5 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">{search.details}</p>}
+          </div>
+        </div>
+      )}
       <Section>
         {optsError && <Notice title="Booking is temporarily unavailable">Please contact us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a> or at <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will arrange a time with you.</Notice>}
-        {!opts && !optsError && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />Loading the calendar…</p>}
+        {!opts && !optsError && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />Loading the calendar</p>}
 
         {noConsultants && (
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div>
-              <h2 className="sb-h2">Online booking opens shortly</h2>
-              <p className="sb-lead mt-3">Our consultants' calendars are not published yet. Leave your details and we will call you back to agree a time, usually within one working day.</p>
+              <h2 className="sb-h2">How would you like to meet?</h2>
+              <p className="sb-lead mt-4">Our online calendar is not open yet, so we arrange the time with you directly. Choose how you want to meet, leave a number or an email, and a consultant calls you back, usually within one working day.</p>
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[4px] border border-foreground/15 bg-foreground/15 sm:grid-cols-2" role="group" aria-label="Meeting type">
+                {([["in_person", "Meet us in Business Bay", OFFICE.line1 + (inPersonLater ? ". Opens 25 December 2026." : "")], ["online", "Meet us online", "A video call from wherever you are"]] as [Mode, string, string][]).map(([m, t, d]) => (
+                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`p-6 text-left transition-colors ${mode === m ? "bg-[var(--midnight)] text-white" : "bg-[var(--paper)] hover:bg-white"}`}>
+                    <span className="font-display text-[26px] leading-tight">{t}</span>
+                    <span className={`mt-2 block text-[15px] ${mode === m ? "text-white/70" : "text-muted-foreground"}`}>{d}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-6 text-[15px] text-muted-foreground">Prefer to talk now? Call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a> or message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>. {SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}, Dubai time.</p>
             </div>
-            <EnquiryForm kind="callback" interest={topic} title="Request a call back" submitLabel="Request call back" messageLabel="Preferred days or times (optional)" compact />
+            <EnquiryForm key={mode} kind="callback" interest={`${mode === "in_person" ? "Business Bay meeting" : "Online meeting"}: ${topic}`.slice(0, 200)} context={search.details} title="Ask for a call back" submitLabel="Ask for a call back" messageLabel="Good days or times to reach you (optional)" compact />
           </div>
         )}
 
@@ -180,13 +207,13 @@ function Page() {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Choice selected={mode === "in_person"} disabled={!hasMode("in_person")} onClick={() => { setMode("in_person"); setSlot(null); }}>
                     <Building2 className="h-5 w-5 text-primary" aria-hidden />
-                    <span className="mt-2 block font-semibold">In person</span>
+                    <span className="mt-2 block font-semibold">Meet us in Business Bay</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{OFFICE.short}</span>
                     {inPersonLater && <span className="mt-2 block text-[13px] font-medium text-brass">Office opens 25 December 2026; in-person times start from that date.</span>}
                   </Choice>
                   <Choice selected={mode === "online"} disabled={!hasMode("online")} onClick={() => { setMode("online"); setSlot(null); }}>
                     <Video className="h-5 w-5 text-primary" aria-hidden />
-                    <span className="mt-2 block font-semibold">Online</span>
+                    <span className="mt-2 block font-semibold">Meet us online</span>
                     <span className="mt-1 block text-sm text-muted-foreground">Video call from anywhere. {opts.autoMeetingLinks ? "Your meeting link arrives with the confirmation." : "Your consultant emails the meeting link before the call."}</span>
                   </Choice>
                 </div>

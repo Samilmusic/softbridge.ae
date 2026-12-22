@@ -61,22 +61,28 @@ export const NAV: NavGroup[] = [
       href: `/services#${c.slug}`,
       links: c.items.slice(0, 6).map((i) => ({ label: i.name, href: `/services/${i.slug}` })),
     })).slice(0, 6),
-    footer: [{ label: "All corporate services", href: "/services" }, { label: "Digital solutions", href: "/digital-solutions" }],
+    footer: [{ label: "All corporate services", href: "/services" }],
   },
 ];
 
-export const NAV_SIMPLE: NavLink[] = [
-  { label: "Digital Solutions", href: "/digital-solutions" },
+/** Public navigation: company formation only. */
+export const NAV_MAIN: NavLink[] = [
+  { label: "Business Atlas", href: "/atlas" },
+  { label: "Free zones", href: "/free-zones" },
+  { label: "Mainland", href: "/mainland" },
+  { label: "Industries", href: "/industries" },
+  { label: "Activities", href: "/activities" },
+  { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
 ];
-
-export const NAV_COMPANY: NavLink[] = [
+export const NAV_MORE: NavLink[] = [
   { label: "About Soft Bridge", href: "/about" },
   { label: "Dubai office", href: "/dubai-office" },
-  { label: "Knowledge centre", href: "/insights" },
-  { label: "FAQ", href: "/faq" },
-  { label: "AI structure advisor", href: "/advisor" },
+  { label: "Guides", href: "/insights" },
+  { label: "Questions", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
+export const NAV_SIMPLE: NavLink[] = [{ label: "Pricing", href: "/pricing" }];
+export const NAV_COMPANY: NavLink[] = NAV_MORE;
 
 export { EMIRATES };

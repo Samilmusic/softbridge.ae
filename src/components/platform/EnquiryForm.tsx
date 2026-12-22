@@ -32,10 +32,12 @@ interface Props {
   submitLabel?: string;
   messageLabel?: string;
   compact?: boolean;
+  /** Background sent with the enquiry (for example the visitor's setup finder answers). */
+  context?: string;
 }
 
 /** Short lead form: name + one contact method. Everything else is optional. */
-export function EnquiryForm({ interest, kind = "quote", title = "Request a quotation", submitLabel = "Send request", messageLabel = "What do you need? (optional)", compact }: Props) {
+export function EnquiryForm({ interest, kind = "quote", title = "Request a quotation", submitLabel = "Send request", messageLabel = "What do you need? (optional)", compact, context }: Props) {
   const send = useServerFn(submitEnquiry);
   const [state, setState] = React.useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = React.useState<string | null>(null);
@@ -48,7 +50,7 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
     if (!f.email.trim() && !f.phone.trim()) { setError("Please give an email address or a phone number so we can reply."); return; }
     setState("sending");
     try {
-      await send({ data: { ...f, interest: interest ?? "", kind, sourcePage: window.location.pathname, utm: readUtm() } });
+      await send({ data: { ...f, message: [f.message.trim(), context?.trim()].filter(Boolean).join("\n\n").slice(0, 4000), interest: interest ?? "", kind, sourcePage: window.location.pathname, utm: readUtm() } });
       track("generate_lead", { lead_source: kind, interest });
       setState("done");
     } catch (err) {
@@ -63,14 +65,14 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
       <div className="sb-card p-6" role="status">
         <CheckCircle2 className="h-6 w-6 text-primary" aria-hidden />
         <h3 className="sb-h3 mt-3">Request received</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A consultant will reply within one working day (Mon–Fri, Dubai time). For anything urgent, message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A consultant will reply within one working day (Monday to Friday, Dubai time). For anything urgent, message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
         <a href="/book-consultation" className="sb-btn-outline mt-5">Book a consultation now</a>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="sb-card p-6" noValidate>
+    <form onSubmit={onSubmit} className="sb-card p-6 md:p-7" noValidate>
       <h3 className="sb-h3">{title}</h3>
       {interest && <p className="mt-1 text-sm text-muted-foreground">Regarding: {interest}</p>}
       <div className={`mt-5 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
@@ -84,7 +86,7 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
         </div>
         <div>
           <label className="sb-label" htmlFor={`${id}-p`}>Phone / WhatsApp</label>
-          <input id={`${id}-p`} type="tel" className="sb-input" maxLength={40} autoComplete="tel" placeholder="+971 …" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+          <input id={`${id}-p`} type="tel" className="sb-input" maxLength={40} autoComplete="tel" placeholder="+971 50 000 0000" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
         </div>
         <div className={compact ? "" : "sm:col-span-2"}>
           <label className="sb-label" htmlFor={`${id}-m`}>{messageLabel}</label>

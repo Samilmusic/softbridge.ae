@@ -306,10 +306,10 @@ function ArticlePage() {
                   </div>
                 </div>
                 <Link
-                  to="/advisor"
+                  to="/calculator"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-violet-500 text-white text-sm font-medium shadow-md"
                 >
-                  Open AI Advisor <ArrowRight className="w-4 h-4" />
+                  Find my setup <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </article>
@@ -373,11 +373,11 @@ function ArticlePage() {
               </p>
               <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <Link
-                  to="/advisor"
+                  to="/calculator"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-violet-600 to-violet-500 text-white font-medium shadow-lg shadow-violet-500/30 hover:shadow-violet-500/50 transition"
                 >
                   <Sparkles className="w-4 h-4" />
-                  Talk to AI Advisor
+                  Find my setup
                 </Link>
                 <Link
                   to="/calculator"

@@ -394,67 +394,6 @@ function RemoteCompanySetup() {
         </div>
       </section>
 
-      {/* CLIENT PORTAL STAGES */}
-      <section className="relative py-20 md:py-28 border-t border-white/5 overflow-hidden">
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-25 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, oklch(0.66 0.22 285 / 0.4) 0%, transparent 70%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-6">
-          <div className="glass-card grad-border rounded-3xl p-8 md:p-12 reveal">
-            <div className="grid lg:grid-cols-[1fr_auto] gap-8 items-start">
-              <div>
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold mb-4">
-                  <LayoutDashboard className="w-3 h-3" /> Client Portal
-                </div>
-                <h3 className="text-2xl md:text-4xl font-semibold leading-[1.1]">
-                  Track every stage of your{" "}
-                  <span className="gradient-text">setup digitally</span>
-                </h3>
-                <p className="mt-4 text-muted-foreground leading-relaxed max-w-xl">
-                  Upload documents securely, receive updates instantly, and
-                  monitor every milestone — from initial approval to your
-                  corporate bank introduction.
-                </p>
-              </div>
-              <Link
-                to="/login"
-                className="inline-flex items-center gap-2 rounded-full glass-strong px-6 py-3 text-sm font-medium hover:border-gold/40 transition whitespace-nowrap self-start"
-              >
-                Access Portal
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {PORTAL_STAGES.map((s, i) => (
-                <li
-                  key={s.label}
-                  className="glass rounded-2xl p-4 flex items-center gap-3"
-                >
-                  <span className="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-[11px] font-bold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <div className="text-[13px] font-medium">{s.label}</div>
-                    <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
-                      <s.icon className="w-3 h-3 text-gold/70" />
-                      {i === PORTAL_STAGES.length - 1
-                        ? "Lifetime"
-                        : "Tracked live"}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
       {/* DISCLAIMER */}
       <section className="relative py-12 border-t border-white/5">
         <div className="mx-auto max-w-3xl px-6 reveal">

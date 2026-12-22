@@ -1,0 +1,75 @@
+// HTML markers drawn over the map. They are real buttons, so they work with keyboard and screen readers,
+// and the same layer serves the 3D and the 2D map.
+import * as React from "react";
+import { EMIRATES } from "@/data";
+import { MAINLAND_POINT, type AtlasPlace, type LngLat } from "@/data/geo";
+
+export type Projector = (p: LngLat) => [number, number, boolean];
+export interface MarkerLayerHandle { layout: (project: Projector, distance?: number) => void }
+
+interface Props {
+  places: AtlasPlace[];
+  emirate: string | null;
+  selectedKey: string | null;
+  highlight: string[];
+  onSelectEmirate: (e: string | null) => void;
+  onSelectPlace: (key: string) => void;
+}
+
+export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function MarkerLayer({ places, emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace }, ref) {
+  const els = React.useRef(new Map<string, HTMLElement>());
+  const shown = React.useMemo(() => (emirate ? places.filter((p) => p.emirate === emirate) : []), [places, emirate]);
+  const hl = React.useMemo(() => new Set(highlight), [highlight]);
+
+  React.useImperativeHandle(ref, () => ({
+    layout(project) {
+      const boxes: [number, number, number, number][] = [];
+      const order = [...els.current.entries()].sort(([a], [b]) => rank(b) - rank(a));
+      function rank(k: string) { return (k === selectedKey ? 8 : 0) + (hl.has(k) ? 4 : 0) + (k.startsWith("mainland-") || k.startsWith("e:") ? 2 : 0); }
+      for (const [key, el] of order) {
+        const pt = el.dataset.pt!.split(",").map(Number) as LngLat;
+        const [x, y, vis] = project(pt);
+        if (!vis) { el.style.display = "none"; continue; }
+        el.style.display = "";
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        const w = Number(el.dataset.w), pw = el.parentElement?.clientWidth ?? 0;
+        let side = x > pw - w - 30 ? -1 : 1;
+        const boxOf = (sd: number): [number, number, number, number] => (sd > 0 ? [x - 8, y - 15, x + 14 + w, y + 15] : [x - 14 - w, y - 15, x + 8, y + 15]);
+        const clash = (bx: [number, number, number, number]) => boxes.some((b) => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]);
+        if (clash(boxOf(side)) && !clash(boxOf(-side)) && x - w - 20 > 0 && x + w + 20 < pw) side = -side;
+        const box = boxOf(side);
+        const hit = clash(box);
+        const force = key === selectedKey;
+        el.dataset.label = hit && !force ? "off" : side > 0 ? "right" : "left";
+        boxes.push(hit && !force ? [x - 8, y - 8, x + 8, y + 8] : box);
+      }
+    },
+  }), [selectedKey, hl]);
+
+  const reg = (key: string) => (el: HTMLElement | null) => { if (el) els.current.set(key, el); else els.current.delete(key); };
+
+  return (
+    <div className="sb-markers pointer-events-none absolute inset-0 overflow-hidden">
+      {!emirate && EMIRATES.map((e) => {
+        const all = places.filter((p) => p.emirate === e && p.type !== "mainland");
+        const matches = places.filter((p) => p.emirate === e && hl.has(p.key)).length;
+        const sub = hl.size ? (matches ? `${matches} match${matches > 1 ? "es" : ""}` : "no match") : `${all.length} free zone${all.length === 1 ? "" : "s"}`;
+        return (
+          <button key={e} ref={reg(`e:${e}`)} type="button" data-pt={MAINLAND_POINT[e].join(",")} data-w={Math.max(e.length * 8.2, sub.length * 6.2) + 22}
+            data-kind="emirate" data-dim={hl.size > 0 && !matches ? "1" : undefined} className="sb-marker" onClick={() => onSelectEmirate(e)} aria-label={`${e}: ${sub}. Open ${e}.`}>
+            <span className="sb-marker-dot" aria-hidden />
+            <span className="sb-marker-label"><strong>{e}</strong><small>{sub}</small></span>
+          </button>
+        );
+      })}
+      {shown.map((p) => (
+        <button key={p.key} ref={reg(p.key)} type="button" data-pt={p.point.join(",")} data-w={p.short.length * 7.1 + 20}
+          data-kind={p.type} data-selected={p.key === selectedKey ? "1" : undefined} data-hl={hl.has(p.key) ? "1" : undefined} data-dim={hl.size > 0 && !hl.has(p.key) ? "1" : undefined}
+          className="sb-marker" onClick={() => onSelectPlace(p.key)} aria-label={`${p.name}, ${p.type === "mainland" ? "mainland licensing" : p.type === "offshore" ? "offshore registry" : "free zone"} in ${p.emirate}`} aria-pressed={p.key === selectedKey}>
+          <span className="sb-marker-dot" aria-hidden />
+          <span className="sb-marker-label"><strong>{p.short}</strong></span>
+        </button>
+      ))}
+    </div>
+  );
+});

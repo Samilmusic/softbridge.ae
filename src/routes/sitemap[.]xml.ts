@@ -16,15 +16,15 @@ interface SitemapEntry {
 const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
-  { path: "/advisor", changefreq: "monthly", priority: "0.8" },
   { path: "/book-consultation", changefreq: "monthly", priority: "0.9" },
   { path: "/calculator", changefreq: "monthly", priority: "0.9" },
+  { path: "/atlas", changefreq: "monthly", priority: "0.8" },
+  { path: "/activities", changefreq: "monthly", priority: "0.8" },
   { path: "/pricing", changefreq: "monthly", priority: "0.9" },
   { path: "/free-zones", changefreq: "weekly", priority: "0.9" },
   { path: "/mainland", changefreq: "monthly", priority: "0.9" },
   { path: "/industries", changefreq: "monthly", priority: "0.8" },
   { path: "/services", changefreq: "monthly", priority: "0.8" },
-  { path: "/digital-solutions", changefreq: "monthly", priority: "0.8" },
   { path: "/dubai-office", changefreq: "monthly", priority: "0.8" },
   { path: "/contact", changefreq: "yearly", priority: "0.7" },
   { path: "/faq", changefreq: "monthly", priority: "0.7" },
@@ -72,7 +72,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...dir(MAINLAND.map((m) => `/mainland/${m.slug}`), "0.8"),
           ...dir(INDUSTRIES.map((i) => `/industries/${i.slug}`), "0.7"),
           ...dir(ALL_SERVICES.map((c) => `/services/${c.slug}`), "0.7"),
-          ...dir(DIGITAL_SOLUTIONS.map((d) => `/digital-solutions/${d.slug}`), "0.6"),
         ].filter((e) => !existing.has(e.path));
 
         const entries = [...STATIC_ENTRIES, ...directoryEntries, ...articleEntries];

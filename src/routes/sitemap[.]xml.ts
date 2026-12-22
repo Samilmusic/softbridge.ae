@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { ARTICLES } from "@/lib/blog";
+import { FREE_ZONES, MAINLAND, INDUSTRIES } from "@/data";
+import { ALL_SERVICES, DIGITAL_SOLUTIONS } from "@/data/services";
 
 const BASE_URL = "https://softbridge.ae";
 
@@ -15,7 +17,17 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/advisor", changefreq: "monthly", priority: "0.8" },
-  { path: "/quote", changefreq: "monthly", priority: "0.9" },
+  { path: "/book-consultation", changefreq: "monthly", priority: "0.9" },
+  { path: "/calculator", changefreq: "monthly", priority: "0.9" },
+  { path: "/pricing", changefreq: "monthly", priority: "0.9" },
+  { path: "/free-zones", changefreq: "weekly", priority: "0.9" },
+  { path: "/mainland", changefreq: "monthly", priority: "0.9" },
+  { path: "/industries", changefreq: "monthly", priority: "0.8" },
+  { path: "/services", changefreq: "monthly", priority: "0.8" },
+  { path: "/digital-solutions", changefreq: "monthly", priority: "0.8" },
+  { path: "/dubai-office", changefreq: "monthly", priority: "0.8" },
+  { path: "/contact", changefreq: "yearly", priority: "0.7" },
+  { path: "/faq", changefreq: "monthly", priority: "0.7" },
   { path: "/start", changefreq: "weekly", priority: "0.9" },
   { path: "/remote-company-setup", changefreq: "monthly", priority: "0.8" },
   { path: "/resources", changefreq: "monthly", priority: "0.6" },
@@ -53,7 +65,17 @@ export const Route = createFileRoute("/sitemap.xml")({
           priority: "0.7",
         }));
 
-        const entries = [...STATIC_ENTRIES, ...articleEntries];
+        const dir = (paths: string[], priority: string): SitemapEntry[] => paths.map((path) => ({ path, changefreq: "monthly", priority }));
+        const existing = new Set(STATIC_ENTRIES.map((e) => e.path));
+        const directoryEntries = [
+          ...dir(FREE_ZONES.map((z) => `/free-zones/${z.slug}`), "0.8"),
+          ...dir(MAINLAND.map((m) => `/mainland/${m.slug}`), "0.8"),
+          ...dir(INDUSTRIES.map((i) => `/industries/${i.slug}`), "0.7"),
+          ...dir(ALL_SERVICES.map((c) => `/services/${c.slug}`), "0.7"),
+          ...dir(DIGITAL_SOLUTIONS.map((d) => `/digital-solutions/${d.slug}`), "0.6"),
+        ].filter((e) => !existing.has(e.path));
+
+        const entries = [...STATIC_ENTRIES, ...directoryEntries, ...articleEntries];
 
         const urls = entries.map((e) =>
           [

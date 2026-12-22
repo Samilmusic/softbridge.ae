@@ -6,7 +6,7 @@ import { useBooking } from "@/lib/booking-context";
 const VIOLET = "#7C3AED";
 const VIOLET_SOFT = "#EDE9FE";
 
-const PACKAGES = [
+export const PACKAGES = [
   {
     name: "Starter Setup",
     price: "From AED 4,999",
@@ -77,7 +77,7 @@ export function Packages() {
             </span>
           </h2>
           <p className="mt-5 text-slate-600 max-w-2xl leading-relaxed">
-            Transparent pricing. No hidden fees. Pick what fits — upgrade anytime.
+            Starting prices for our standard packages. Your written quotation itemises authority fees and our service charge before you pay anything.
           </p>
         </div>
 
@@ -166,10 +166,10 @@ export function Packages() {
 
         <div className="mt-10 flex justify-center reveal">
           <Link
-            to="/start"
+            to="/pricing"
             className="group inline-flex items-center gap-2 text-[14px] font-semibold text-violet-700 hover:text-violet-900 transition"
           >
-            See full package details
+            How our pricing works
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

@@ -229,7 +229,7 @@ function LocationsPage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
-                    to="/quote"
+                    to="/calculator"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-violet-200 text-foreground hover:border-violet-400 transition"
                   >
                     Get a quote

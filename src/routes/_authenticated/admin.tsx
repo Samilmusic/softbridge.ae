@@ -95,6 +95,11 @@ function AdminPage() {
               <StatCard icon={ClipboardList} label="Onboarding" value={s?.totalOnboarding ?? 0} sub="submissions" />
             </div>
 
+            <nav aria-label="Back office sections" className="flex flex-wrap gap-2 mb-5 text-sm">
+              {[["/admin/dashboard","Management dashboard"],["/admin/consultations","Consultation calendar"],["/admin/crm","Sales CRM"],["/admin/config","Pricing & configuration"]].map(([href,label]) => (
+                <a key={href} href={href} className="px-3.5 py-1.5 rounded-lg border border-white/15 hover:border-gold/50 transition">{label} →</a>
+              ))}
+            </nav>
             {/* Tabs */}
             <div className="flex flex-wrap gap-2 mb-5">
               {([

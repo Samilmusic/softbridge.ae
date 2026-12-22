@@ -1,0 +1,930 @@
+[
+ {
+  "zone": "meydan-free-zone",
+  "label": "Regular licence, 0 visa allocation",
+  "amountAED": 12500,
+  "includes": "Trade licence fee, flexi desk, lease agreement, up to three activity groups, no visa allocation",
+  "sourceUrl": "https://www.meydanfz.ae/business-setup/service-business",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "meydan-free-zone",
+  "label": "Visa allocation (per slot)",
+  "amountAED": 1850,
+  "includes": "One visa quota slot; visa processing costs are separate",
+  "sourceUrl": "https://www.meydanfz.ae/blog/meydan-free-zone-company-setup-cost-breakdown",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "meydan-free-zone",
+  "label": "Additional activity beyond three groups",
+  "amountAED": 1000,
+  "includes": "Each extra business activity",
+  "sourceUrl": "https://www.meydanfz.ae/blog/meydan-free-zone-company-setup-cost-breakdown",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Basic Biz package (1 year)",
+  "amountAED": 35484,
+  "includes": "Licence and registration bundle for individually owned companies with special flexi desk; one visa eligible but visa cost not included",
+  "sourceUrl": "https://dmcc.ae/business/business-setup-packages",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Jump Start package (1 year)",
+  "amountAED": 43780,
+  "includes": "Licence and registration with standard flexi desk; eligibility for up to three visas and one complimentary two-year residency visa",
+  "sourceUrl": "https://dmcc.ae/business/business-setup-packages",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Application fee (one-time)",
+  "amountAED": 1035,
+  "includes": "Standard schedule line item",
+  "sourceUrl": "https://dmcc.ae/members/support/schedule-charges",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Company registration fee (one-time)",
+  "amountAED": 9020,
+  "includes": "Standard schedule line item",
+  "sourceUrl": "https://dmcc.ae/members/support/schedule-charges",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Annual licence fee",
+  "amountAED": 20285,
+  "includes": "Standard schedule line item, per year",
+  "sourceUrl": "https://dmcc.ae/members/support/schedule-charges",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dmcc",
+  "label": "Establishment card (annual)",
+  "amountAED": 1825,
+  "includes": "Standard schedule line item, per year",
+  "sourceUrl": "https://dmcc.ae/members/support/schedule-charges",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-south",
+  "label": "Business centre unit, from (per year, plus VAT)",
+  "amountAED": 25000,
+  "includes": "Office space from 9 sqm in the Dubai South business centre; this is rent, not the licence fee",
+  "sourceUrl": "https://www.dubaisouth.ae/en/work/commercial-property/business-centre",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "jafza",
+  "label": "FZE or FZCO registration fee",
+  "amountAED": 5000,
+  "includes": "Company registration, one-time",
+  "sourceUrl": "https://www.jafza.ae/resource-centre/guides/new-company-formation/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "jafza",
+  "label": "Service licence",
+  "amountAED": 5000,
+  "includes": "Up to seven activities in one group; AED 500 per extra activity",
+  "sourceUrl": "https://www.jafza.ae/business-setup/business-license/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "jafza",
+  "label": "Industrial licence",
+  "amountAED": 5000,
+  "includes": "Single facility",
+  "sourceUrl": "https://www.jafza.ae/business-setup/business-license/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "jafza",
+  "label": "Logistics licence",
+  "amountAED": 15000,
+  "includes": "Storage, forwarding, clearing type activities",
+  "sourceUrl": "https://www.jafza.ae/business-setup/business-license/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "jafza",
+  "label": "Holding licence",
+  "amountAED": 30000,
+  "includes": "Holding company licence",
+  "sourceUrl": "https://www.jafza.ae/business-setup/business-license/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-internet-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-internet-city",
+  "label": "Freelancer permit (annual)",
+  "amountAED": 7500,
+  "includes": "Permit fee only; knowledge and innovation dirham charges and visa costs are extra",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-media-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-media-city",
+  "label": "Freelancer permit (annual)",
+  "amountAED": 7500,
+  "includes": "Permit fee only; knowledge and innovation dirham charges and visa costs are extra",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-knowledge-park",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-knowledge-park",
+  "label": "Freelancer permit (annual)",
+  "amountAED": 7500,
+  "includes": "Permit fee only; knowledge and innovation dirham charges and visa costs are extra",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-design-district",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-design-district",
+  "label": "Freelancer permit (annual)",
+  "amountAED": 7500,
+  "includes": "Permit fee only; knowledge and innovation dirham charges and visa costs are extra",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-science-park",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-science-park",
+  "label": "Freelancer permit (annual)",
+  "amountAED": 7500,
+  "includes": "Permit fee only; knowledge and innovation dirham charges and visa costs are extra",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-production-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-studio-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-international-academic-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-outsource-city",
+  "label": "Branch of foreign company: registration fee",
+  "amountAED": 3500,
+  "includes": "Registration only; licence fee is calculated by activity segment and charged separately",
+  "sourceUrl": "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-healthcare-city",
+  "label": "Essentials bundle: annual commercial licence fee",
+  "amountAED": 15000,
+  "includes": "Standard annual licence fee in the bundle (subsidised rates apply in year one only)",
+  "sourceUrl": "https://www.dhcc.ae/E-Services/DepartmentService/view/commercial-license-bundle",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-healthcare-city",
+  "label": "Essentials bundle: registration fee (one-time)",
+  "amountAED": 3500,
+  "includes": "Company registration",
+  "sourceUrl": "https://www.dhcc.ae/E-Services/DepartmentService/view/commercial-license-bundle",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-healthcare-city",
+  "label": "Essentials bundle: initial application fee (one-time)",
+  "amountAED": 1550,
+  "includes": "Application initiation",
+  "sourceUrl": "https://www.dhcc.ae/E-Services/DepartmentService/view/commercial-license-bundle",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-humanitarian",
+  "label": "NPO: business centre desk (annual)",
+  "amountAED": 11250,
+  "includes": "Annual membership/licence package with desk",
+  "sourceUrl": "https://dubaihumanitarian.ae/become-a-member/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-humanitarian",
+  "label": "NPO: standard office (annual)",
+  "amountAED": 18274,
+  "includes": "Registration and licence fees, maintenance, general services, utilities",
+  "sourceUrl": "https://dubaihumanitarian.ae/become-a-member/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-humanitarian",
+  "label": "Commercial: business centre desk (annual)",
+  "amountAED": 20800,
+  "includes": "Annual membership/licence package with desk",
+  "sourceUrl": "https://dubaihumanitarian.ae/become-a-member/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "dubai-humanitarian",
+  "label": "Commercial: standard office (annual)",
+  "amountAED": 32064,
+  "includes": "Registration and licence fees, maintenance, general services, utilities",
+  "sourceUrl": "https://dubaihumanitarian.ae/become-a-member/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "duqe",
+  "label": "Licence package, 0 visas",
+  "amountAED": 12500,
+  "includes": "Trade licence, three business activities, lease agreement",
+  "sourceUrl": "https://www.duqe.ae/pricing-packages/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "duqe",
+  "label": "Licence package, 1 visa allocation",
+  "amountAED": 14250,
+  "includes": "Trade licence, three business activities, lease agreement, one visa allocation (visa processing extra)",
+  "sourceUrl": "https://www.duqe.ae/pricing-packages/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "duqe",
+  "label": "Licence package, 6 visa allocations",
+  "amountAED": 23000,
+  "includes": "Trade licence, three business activities, lease agreement, six visa allocations (visa processing extra)",
+  "sourceUrl": "https://www.duqe.ae/pricing-packages/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "duqe",
+  "label": "Additional business activity",
+  "amountAED": 1000,
+  "includes": "Each activity beyond the three included",
+  "sourceUrl": "https://www.duqe.ae/pricing-packages/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "expo-city-dubai",
+  "label": "Business Hub Package 1 (per year)",
+  "amountAED": 12520,
+  "includes": "Entry package for solo founders",
+  "sourceUrl": "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/business-hub-packages/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "expo-city-dubai",
+  "label": "Standard Licence (per year)",
+  "amountAED": 18080,
+  "includes": "New company or branch standard licence",
+  "sourceUrl": "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/new-company-or-branch/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "expo-city-dubai",
+  "label": "Expo Multi (3 years)",
+  "amountAED": 38020,
+  "includes": "Three-year licence for companies leasing 250 sqm or more",
+  "sourceUrl": "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/expo-multi/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "kezad",
+  "label": "Free zone start-up package 1 (1 year, VAT inclusive)",
+  "amountAED": 9450,
+  "includes": "Lowest of four visa-tier office packages",
+  "sourceUrl": "https://www.kezadgroup.com/business-facilities/free-zone-business-setup-solutions/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "kezad",
+  "label": "Free zone start-up package 4 (1 year, VAT inclusive)",
+  "amountAED": 14550,
+  "includes": "Highest of four visa-tier office packages",
+  "sourceUrl": "https://www.kezadgroup.com/business-facilities/free-zone-business-setup-solutions/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "kezad",
+  "label": "Free zone start-up package 1 (3 years, VAT inclusive)",
+  "amountAED": 22575,
+  "includes": "Lowest tier, three-year term",
+  "sourceUrl": "https://www.kezadgroup.com/business-facilities/free-zone-business-setup-solutions/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "kezad",
+  "label": "Establishment card issue",
+  "amountAED": 1000,
+  "includes": "Tariff line item",
+  "sourceUrl": "https://www.kezadgroup.com/business-facilities/tariffs/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "masdar-city-free-zone",
+  "label": "Starter package, from (excl. VAT)",
+  "amountAED": 7000,
+  "includes": "Company incorporation, government fees, setup support; one visa eligibility per the landing page",
+  "sourceUrl": "https://ads.masdarcityfreezone.com/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "masdar-city-free-zone",
+  "label": "Second-tier package, from (excl. VAT)",
+  "amountAED": 12500,
+  "includes": "Two activities, dedicated smart desk, up to four visas",
+  "sourceUrl": "https://ads.masdarcityfreezone.com/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "twofour54",
+  "label": "Business licence (five activities)",
+  "amountAED": 15000,
+  "includes": "Standard annual licence fee; the CMA page states it is waived for new licences (waiver period should be confirmed)",
+  "sourceUrl": "https://www.cma.gov.ae/regulation-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "spc-free-zone",
+  "label": "E-commerce / publishing licence, zero visa (from)",
+  "amountAED": 5750,
+  "includes": "Licence with flexi-desk, no visa allocation; starting price",
+  "sourceUrl": "https://www.spcfz.ae/blogs/sharjah-free-zones-a-comprehensive-guide/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "spc-free-zone",
+  "label": "Standard licence, zero visa (from)",
+  "amountAED": 6875,
+  "includes": "Professional, commercial and general trading activities; no visa allocation; starting price",
+  "sourceUrl": "https://www.spcfz.ae/blogs/dubai-free-zone-license-cost/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "spc-free-zone",
+  "label": "E-Publishing licence (from)",
+  "amountAED": 4999,
+  "includes": "E-book / online publishing licence; starting price",
+  "sourceUrl": "https://www.spcfz.ae/blogs/spc-free-zone-announces-a-new-business-license-to-support-online-publishing/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "spc-free-zone",
+  "label": "Licence plus one investor visa promotion",
+  "amountAED": 14990,
+  "includes": "Promotional bundle of licence and one investor visa as advertised",
+  "sourceUrl": "https://www.spcfz.ae/investors-visa-promotion/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "spc-free-zone",
+  "label": "Visa allocation (per visa)",
+  "amountAED": 1600,
+  "includes": "Allocation fee per visa slot; visa processing costs are separate",
+  "sourceUrl": "https://www.spcfz.ae/pay-as-you-go/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "shams-sharjah-media-city",
+  "label": "Media Package (from)",
+  "amountAED": 5750,
+  "includes": "Media-only licence, no visa; starting price",
+  "sourceUrl": "https://startwith.shams.ae/cost-calculator/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "shams-sharjah-media-city",
+  "label": "Standard Package (from)",
+  "amountAED": 6875,
+  "includes": "Standard licence, no visa; starting price",
+  "sourceUrl": "https://startwith.shams.ae/cost-calculator/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "shams-sharjah-media-city",
+  "label": "Media Package with visas (from)",
+  "amountAED": 12810,
+  "includes": "Media licence with visa component; starting price",
+  "sourceUrl": "https://startwith.shams.ae/russian-landing-page/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "shams-sharjah-media-city",
+  "label": "Standard Package with visas (from)",
+  "amountAED": 13935,
+  "includes": "Standard licence with visa component; starting price",
+  "sourceUrl": "https://startwith.shams.ae/russian-landing-page/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "shams-sharjah-media-city",
+  "label": "Venture Studio licence",
+  "amountAED": 11500,
+  "includes": "Venture studio licence; venture companies listed separately at AED 4,000 per year",
+  "sourceUrl": "https://www.shams.ae/introducing-venture-studio-license",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "saif-zone",
+  "label": "Warehouse package 125 sqm (promotion page)",
+  "amountAED": 48000,
+  "includes": "Promotional warehouse package; page undated, instalment plan of up to five payments advertised",
+  "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "saif-zone",
+  "label": "Warehouse package 250 sqm (promotion page)",
+  "amountAED": 88000,
+  "includes": "As above",
+  "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "saif-zone",
+  "label": "Warehouse package 400 sqm (promotion page)",
+  "amountAED": 128000,
+  "includes": "As above",
+  "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "saif-zone",
+  "label": "Warehouse package 600 sqm (promotion page)",
+  "amountAED": 164000,
+  "includes": "As above",
+  "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "hamriyah-free-zone",
+  "label": "Basic licence cost (FAQ)",
+  "amountAED": 11000,
+  "includes": "Stated in the FAQ as the basic licence cost (also given as USD 3,000); scope not itemised",
+  "sourceUrl": "https://hfza.ae/faq/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "hamriyah-free-zone",
+  "label": "Licence fee (indicative)",
+  "amountAED": 3500,
+  "includes": "Indicative licence fee; visa costs excluded",
+  "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "hamriyah-free-zone",
+  "label": "Service fee (indicative)",
+  "amountAED": 5000,
+  "includes": "Indicative service fee",
+  "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "hamriyah-free-zone",
+  "label": "Refundable deposit (indicative)",
+  "amountAED": 5000,
+  "includes": "Refundable deposit",
+  "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "hamriyah-free-zone",
+  "label": "Incorporation fee (indicative)",
+  "amountAED": 9000,
+  "includes": "Incorporation fee for FZE/FZC",
+  "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "srtip",
+  "label": "Zero Visa package",
+  "amountAED": 5500,
+  "includes": "Licence with up to five activities, no visa",
+  "sourceUrl": "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "srtip",
+  "label": "Two Visa package",
+  "amountAED": 17795,
+  "includes": "Licence with two-visa tier as listed",
+  "sourceUrl": "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "srtip",
+  "label": "SPARK all-inclusive setup (from)",
+  "amountAED": 3999,
+  "includes": "Promotional starting price on the SPARK landing page",
+  "sourceUrl": "https://lp.srtip.ae/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "usa-regional-trade-center",
+  "label": "Packages (from)",
+  "amountAED": 11500,
+  "includes": "Starting package price stated on the centre's homepage; inclusions not itemised",
+  "sourceUrl": "https://www.usartc.com/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-free-zone",
+  "label": "Kick Starter package",
+  "amountAED": 4444,
+  "includes": "Trade licence, zero visa, up to 10 activities and up to 10 shareholders",
+  "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-free-zone",
+  "label": "Starter package",
+  "amountAED": 10505,
+  "includes": "Discounted price as shown; inclusions per zone page",
+  "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-free-zone",
+  "label": "Freedom package",
+  "amountAED": 12121,
+  "includes": "One visa package and one business activity",
+  "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-free-zone",
+  "label": "E-commerce package (from)",
+  "amountAED": 5555,
+  "includes": "Dedicated e-commerce licence package; starting price",
+  "sourceUrl": "https://afz.gov.ae/en/resources/blogs/2025/the-future-of-e-commerce-in-the-uae-why-entrepreneurs-choose-ajman-free-zone.html",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-media-city-free-zone",
+  "label": "Business Club Package",
+  "amountAED": 4999,
+  "includes": "Licence package with 0 visas",
+  "sourceUrl": "https://amcfz.ae/en/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-media-city-free-zone",
+  "label": "Visionary Package",
+  "amountAED": 12999,
+  "includes": "Licence package with 1 visa",
+  "sourceUrl": "https://amcfz.ae/en/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-media-city-free-zone",
+  "label": "Pioneer Package",
+  "amountAED": 17999,
+  "includes": "Licence package with 2 visas",
+  "sourceUrl": "https://amcfz.ae/en/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-media-city-free-zone",
+  "label": "Innovator Package",
+  "amountAED": 22999,
+  "includes": "Licence package with 3 visas",
+  "sourceUrl": "https://amcfz.ae/en/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-media-city-free-zone",
+  "label": "Resident visa stamping",
+  "amountAED": 1500,
+  "includes": "Per-visa service fee from the services page",
+  "sourceUrl": "https://amcfz.ae/en/services/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "Zero-visa package, 1 year",
+  "amountAED": 4888,
+  "includes": "Licence without visa, one year",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "1-visa package, 1 year",
+  "amountAED": 10800,
+  "includes": "Full advance payment price, 10% upfront discount already applied per the zone",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "2-visa package, 1 year",
+  "amountAED": 16200,
+  "includes": "As above",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "3-visa package, 1 year",
+  "amountAED": 20700,
+  "includes": "As above",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "5-visa package, 1 year",
+  "amountAED": 29700,
+  "includes": "As above",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "ajman-nuventures-centre-free-zone",
+  "label": "10-visa package, 1 year",
+  "amountAED": 52200,
+  "includes": "As above",
+  "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rakez",
+  "label": "Lite package",
+  "amountAED": 6000,
+  "includes": "Entry set-up price advertised on the trade licence promotion page",
+  "sourceUrl": "https://rakez.com/en/promotions/instant-licence",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rakez",
+  "label": "All-inclusive package",
+  "amountAED": 12000,
+  "includes": "All-inclusive option shown alongside the Lite package",
+  "sourceUrl": "https://rakez.com/en/promotions/instant-licence",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rakez",
+  "label": "SME all-inclusive business set-up package (per year)",
+  "amountAED": 14000,
+  "includes": "Business licence and one UAE residence visa as advertised",
+  "sourceUrl": "https://rakez.com/en/promotions/sme-business-setup",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rakez",
+  "label": "Designated zone package (from, per year)",
+  "amountAED": 16550,
+  "includes": "Designated-zone set-up including one UAE residence visa; starting price",
+  "sourceUrl": "https://rakez.com/en/promotions/rakez-designated-zone",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rakez",
+  "label": "Social media influencer permit (per year)",
+  "amountAED": 3550,
+  "includes": "Permit only; not a trade licence and no visa eligibility",
+  "sourceUrl": "https://rakez.com/en/join-us/getting-started/licence-types/influencer-permit",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC incorporation, 1 year",
+  "amountAED": 3250,
+  "includes": "Registry incorporation fee (agent fees separate)",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC incorporation, 2 years",
+  "amountAED": 6700,
+  "includes": "Registry fee",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC incorporation, 3 years",
+  "amountAED": 9600,
+  "includes": "Registry fee",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC renewal, 1 year",
+  "amountAED": 3950,
+  "includes": "Registry renewal fee",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC renewal, 2 years",
+  "amountAED": 7250,
+  "includes": "Registry renewal fee",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "IBC renewal, 3 years",
+  "amountAED": 10650,
+  "includes": "Registry renewal fee",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "rak-icc",
+  "label": "Urgent processing",
+  "amountAED": 1250,
+  "includes": "Optional urgent service; not available for new incorporations or renewals",
+  "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "innovation-city-rak",
+  "label": "Idea package (from, per year)",
+  "amountAED": 6600,
+  "includes": "Licence, lease and shared desk; 0 visas",
+  "sourceUrl": "https://innovationcity.com/packages",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "innovation-city-rak",
+  "label": "Seed package (per year)",
+  "amountAED": 13200,
+  "includes": "1 visa included (capped at 1)",
+  "sourceUrl": "https://innovationcity.com/packages",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "innovation-city-rak",
+  "label": "Startup package (from, per year)",
+  "amountAED": 15400,
+  "includes": "1 visa included; shared workspace",
+  "sourceUrl": "https://innovationcity.com/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "innovation-city-rak",
+  "label": "Growth package (per year)",
+  "amountAED": 22550,
+  "includes": "1 visa included; dedicated desk (homepage shows AED 22,850)",
+  "sourceUrl": "https://innovationcity.com/packages",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "innovation-city-rak",
+  "label": "Additional visa",
+  "amountAED": 4400,
+  "includes": "Per visa incl. entry permit, medical, biometrics and stamping",
+  "sourceUrl": "https://innovationcity.com/faq",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "uaq-free-trade-zone",
+  "label": "UAQ LYTE package",
+  "amountAED": 5500,
+  "includes": "Licence, co-working lease and bank account assistance; no visa",
+  "sourceUrl": "https://uaqftz.com/campaign/BusinessLYTE/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "uaq-free-trade-zone",
+  "label": "UAQ Start package",
+  "amountAED": 12500,
+  "includes": "Licence, one investor visa, Emirates ID, medical test, basic medical insurance, co-working space and bank account assistance",
+  "sourceUrl": "https://promotion.uaqftz.com/uaq-start/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "uaq-free-trade-zone",
+  "label": "UAQ Start instalment (per month)",
+  "amountAED": 2266,
+  "includes": "Monthly instalment version of the UAQ Start bundle; confirm total payable",
+  "sourceUrl": "https://promotion.uaqftz.com/uaq-start-emi/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "fujairah-free-zone",
+  "label": "Flexi-Desk licence (minimum, annual)",
+  "amountAED": 18000,
+  "includes": "Annual minimum for the flexi-desk licence",
+  "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "fujairah-free-zone",
+  "label": "One-time fee for FZE/FZC",
+  "amountAED": 5300,
+  "includes": "One-time charge applicable to FZE and FZC only",
+  "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "fujairah-free-zone",
+  "label": "Free zone utilities (one-time)",
+  "amountAED": 1600,
+  "includes": "One-time utilities charge",
+  "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "fujairah-free-zone",
+  "label": "Refundable security deposit (minimum)",
+  "amountAED": 10000,
+  "includes": "Refundable deposit",
+  "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "fujairah-free-zone",
+  "label": "Employment visa",
+  "amountAED": 3450,
+  "includes": "Per visa as listed on the visa services page",
+  "sourceUrl": "https://www.fujairahfreezone.com/our-services/visas/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "creative-city-fujairah",
+  "label": "Media package",
+  "amountAED": 3500,
+  "includes": "Up to 10 shareholders, 10 activities, 24/7 flexi desk; no visa",
+  "sourceUrl": "https://www.creativecity.ae/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "creative-city-fujairah",
+  "label": "Elite package",
+  "amountAED": 9000,
+  "includes": "Media package features plus 1 visa, establishment card and e-channel registration",
+  "sourceUrl": "https://www.creativecity.ae/",
+  "accessed": "2026-12-22"
+ },
+ {
+  "zone": "creative-city-fujairah",
+  "label": "Elite+ package",
+  "amountAED": 16500,
+  "includes": "As Elite with 2 visas, extendable up to 15 visas",
+  "sourceUrl": "https://www.creativecity.ae/",
+  "accessed": "2026-12-22"
+ }
+]

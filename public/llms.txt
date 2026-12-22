@@ -2,14 +2,25 @@
 
 > UAE business infrastructure firm — company formation, banking preparation, residency, AML compliance, and digital growth for international founders.
 
-Soft Bridge helps founders establish compliant, scalable businesses in the UAE across Mainland and 40+ Free Zones, with long-term operational support and a cinematic client portal.
+Soft Bridge helps founders establish compliant, scalable businesses in the UAE across Mainland and 40+ Free Zones, with long-term operational support.
+
+Office: Office 1017, Park Lane Tower, Business Bay, Dubai, United Arab Emirates (opens 25 December 2026). Soft Bridge is an independent consultancy and is not a government authority.
 
 ## Pages
 
 - [Home](/): Overview of services, packages, and the UAE setup process.
 - [About](/about): Company background, team, and approach.
 - [AI Structure Advisor](/advisor): AI-driven recommendation for the right UAE business structure.
-- [Get a Quote](/quote): Personalized pricing for company formation.
+- [Book a Consultation](/book-consultation): In person at the Business Bay office or online; English, Arabic or Persian.
+- [Setup Calculator](/calculator): Recommended jurisdiction shortlist and itemised estimate.
+- [Pricing](/pricing): Packages, fee categories and payment terms.
+- [Free Zone Directory](/free-zones): Profiles of UAE free zones and RAK ICC offshore.
+- [Mainland Setup](/mainland): Mainland licensing in each of the seven emirates.
+- [Industries](/industries): Licensing guides for 40 business activities.
+- [Services](/services): Corporate services portfolio.
+- [Digital Solutions](/digital-solutions): Websites, CRM, booking and automation.
+- [Dubai Office](/dubai-office): Address, map and directions.
+- [Contact](/contact) · [FAQ](/faq)
 - [Start Setup](/start): Begin the guided UAE company setup flow.
 - [Remote Company Setup](/remote-company-setup): How to open a UAE company without visiting Dubai.
 - [Insights](/insights): Articles and guides on UAE company formation, tax, and banking.

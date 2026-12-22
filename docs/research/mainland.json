@@ -1,0 +1,458 @@
+[
+  {
+    "slug": "dubai",
+    "emirate": "Dubai",
+    "licensingAuthority": "Dubai Department of Economy and Tourism (DET), acting through its Dubai Business Registration and Licensing Corporation (DBLC)",
+    "authorityUrl": "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      },
+      {
+        "name": "Tourism (DET tourism activities)",
+        "description": "Travel agent, inbound/outbound tour operator, hotels and holiday homes; these are commercial licences that additionally need a DET tourism-sector permit. Listed as a separate licence family by secondary guides only - confirm with DET."
+      },
+      {
+        "name": "Instant Licence",
+        "description": "Fast-track issue for eligible low-risk activities and legal forms; reported to defer the Ejari tenancy (and use an electronic MOA) for the first year. Eligibility list must be checked with DET."
+      },
+      {
+        "name": "eTrader / DED Trader",
+        "description": "Reported licence for home-based or online/social-media selling; scope and owner-eligibility conditions not verified on an official page."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. Dubai publishes its own list of activities open to full foreign ownership through DET. Whether a sole establishment / civil company held by an expatriate still needs a local service agent in Dubai could not be verified on an official page on the access date - confirm with DET before stating it.",
+    "premisesNote": "A physical address with a tenancy contract registered in Ejari (Dubai Land Department/RERA) is the normal requirement for issue and for every renewal. Secondary sources report that the Instant Licence defers Ejari for the first 12 months (DET assigns a virtual site) but Ejari is required at first renewal. Since October 2025 eligible free zone companies holding a Dubai Unified Licence can obtain a Free Zone Mainland Operating Permit via Invest in Dubai instead of a separate mainland licence.",
+    "approvalsNote": "Depending on activity: Dubai Municipality (food safety, health & safety, environment, building/contractor registration), Dubai Health Authority (DHA), Knowledge and Human Development Authority (KHDA), Dubai Land Department / RERA, Roads and Transport Authority (RTA), Dubai Civil Defence, Security Industry Regulatory Agency (SIRA), Dubai Police, Dubai Customs, DET tourism sector, Dubai Civil Aviation Authority; federal bodies such as TDRA, the national media regulator, MOHAP, MoIAT, Central Bank, SCA and Ministry of Energy & Infrastructure.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (Invest in Dubai portal, investindubai.gov.ae, with UAE PASS).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (Ejari).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Licences are renewed annually through Invest in Dubai; a valid Ejari and any still-valid external approvals are required, and the renewal voucher is calculated per licence (activities, legal form, tenancy). Secondary guides say outstanding fines block renewal.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. Third-party guides quote AED 620 for trade-name reservation and AED 120 for initial approval, and market-fee percentages of rent, but none of these was confirmed on a DET page - do not publish as official. DBLC is the current name of DET's registration and licensing arm (formerly the Business Registration & Licensing sector). The Dubai Unified Licence (DUL) gives each business one digital identity across mainland and free zones.",
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://dubaidet.gov.ae/en/licences-and-permits",
+      "https://www.dubaidet.gov.ae/en/newsroom/press-releases/new-growth-for-investors",
+      "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit",
+      "https://mediaoffice.ae/en/news/2025/november/12-11/dubai-unified-licence",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download",
+      "https://www.khaleejtimes.com/life-and-living/dubai-trade-licence"
+    ]
+  },
+  {
+    "slug": "abu-dhabi",
+    "emirate": "Abu Dhabi",
+    "licensingAuthority": "Abu Dhabi Registration and Licensing Authority (ADRA), part of the Abu Dhabi Department of Economic Development (ADDED)",
+    "authorityUrl": "https://www.added.gov.ae/en/set-up/establish-your-business",
+    "licenseTypes": [
+      {
+        "name": "Standard economic licence",
+        "description": "ADDED's standard licence for practising a business in the emirate; accommodates all legal forms and is issued by activity class (commercial, professional/occupational, industrial, tourism, agricultural etc.)."
+      },
+      {
+        "name": "Tajer Abu Dhabi",
+        "description": "Lease-free licence: ADDED states no lease contract is needed for the first three years; available for a growing list of activities (ADDED reports more than 1,200)."
+      },
+      {
+        "name": "Dual licence",
+        "description": "Lets establishments registered in Abu Dhabi free zones carry out activities and manage their business outside the free zone area."
+      },
+      {
+        "name": "Freelancer licence",
+        "description": "Individual licence for approved professional activities; ADRA reported strong growth in these during 2026."
+      },
+      {
+        "name": "Industrial licence",
+        "description": "Manufacturing activities; larger projects may need the federal MoIAT Industrial Production Licence."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. ADDED maintains its own strategic-impact activity list (a decision listing 85 such activities was reported) and otherwise allows 100% foreign ownership of mainland companies.",
+    "premisesNote": "A standard licence needs premises with a tenancy contract registered in Tawtheeq (Abu Dhabi municipalities system, accessed through TAMM). Tajer Abu Dhabi removes the lease requirement for the first three years. ADDED has also allowed firms licensed in other emirates to open in Abu Dhabi without physical premises for a first year (media office announcement - confirm current status).",
+    "approvalsNote": "Depending on activity: Abu Dhabi Agriculture and Food Safety Authority (ADAFSA), Department of Health - Abu Dhabi (DoH), Department of Education and Knowledge (ADEK), Department of Culture and Tourism (DCT), Department of Municipalities and Transport (DMT) and the city municipalities, Integrated Transport Centre (Abu Dhabi Mobility), Abu Dhabi Civil Defence Authority, Environment Agency - Abu Dhabi, Abu Dhabi Customs, plus federal regulators.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (TAMM platform, tamm.abudhabi, with UAE PASS).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (Tawtheeq; not needed in years 1-3 on a Tajer Abu Dhabi licence).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Annual renewal through TAMM with a valid Tawtheeq (where a lease is required) and valid external approvals. ADRA ran a three-month late-renewal fine waiver ending 15 August 2026 that 7,823 establishments used - late renewal fines normally apply.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. An undated ADDED announcement quotes AED 790 to issue and AED 890 to renew an economic licence inclusive of local-authority fees, while a property portal quotes AED 1,175; because the figures conflict and the ADDED page could not be opened, neither is listed as a published fee. ADRA was launched by ADDED in January 2025 as the single registrar for the mainland and non-financial free zones (ADGM is separate). Press releases use both 'Abu Dhabi Registration Authority' and 'Abu Dhabi Registration and Licensing Authority'.",
+    "sources": [
+      "https://www.added.gov.ae/en/set-up/establish-your-business/licensing-requirements",
+      "https://www.added.gov.ae/en/news-and-highlights/media-announcement/ADDED-launches-Abu-Dhabi-Registration-and-Licensing-Authority",
+      "https://www.mediaoffice.abudhabi/en/economy/abu-dhabi-department-of-economic-development-launches-abu-dhabi-registration-and-licensing-adra-to-develop-and-regulate-business-sector-in-the-emirate/",
+      "https://added.gov.ae/Media-Center/Business-News/ADDED-reduced-economic-activities-licensing-fees-for-Abu-Dhabi-local-and-municipal-authorities",
+      "https://www.wam.ae/en/article/c256i6n-adra-enables-7823-establishments-benefit-from-late",
+      "https://u.ae/en/information-and-services/business/ecommerce/tajer-abu-dhabi",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download",
+      "https://connectedworld.clydeco.com/post/102h1i2/uae-foreign-ownership-updates-1-strategic-impact-activities-confirmed-2-abu"
+    ]
+  },
+  {
+    "slug": "sharjah",
+    "emirate": "Sharjah",
+    "licensingAuthority": "Sharjah Economic Development Department (SEDD)",
+    "authorityUrl": "https://sedd.ae",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      },
+      {
+        "name": "Other SEDD licence products",
+        "description": "SEDD has marketed additional products (e.g. e-commerce / home-based 'Eitimad' and instant licences); these could not be confirmed on sedd.ae on the access date - verify names and conditions with SEDD."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. SEDD is the sole licensing body for economic establishments on the Sharjah mainland; any emirate-specific restricted-activity list should be confirmed with SEDD.",
+    "premisesNote": "A lease for commercial premises attested by Sharjah Municipality (tenancy contract attestation) is the normal requirement for issue and renewal. Any lease-free or instant licence option must be confirmed with SEDD.",
+    "approvalsNote": "SEDD notes that some activities are subject to other local and federal authorities. Typical bodies: Sharjah Municipality (food control, public health, engineering), Sharjah City Municipality districts (Khorfakkan, Kalba, Dibba Al Hisn, Al Dhaid have their own municipalities), Sharjah Private Education Authority (SPEA), Sharjah Health Authority and MOHAP for health facilities (federal licensing applies in the Northern Emirates), Sharjah Roads and Transport Authority (SRTA), Sharjah Civil Defence, Sharjah Commerce and Tourism Development Authority (SCTDA), Sharjah Police, Sharjah Customs.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (SEDD e-services or service centres).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (Sharjah Municipality lease attestation).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Licences are valid one year; renewal needs an attested current lease and clearance of outstanding fines (secondary sources state fines block renewal). Licence status can be checked on SEDD e-services.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. A consultancy source says one SEDD licence can cover up to 10 activities - unverified. Health facilities outside Dubai and Abu Dhabi are licensed federally by MOHAP.",
+    "sources": [
+      "https://sedd.ae/en/faq",
+      "https://sedd.ae/web/sedd/doing-business-in-sharjah",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download",
+      "https://www.moet.gov.ae/en/establishing-companies"
+    ]
+  },
+  {
+    "slug": "ajman",
+    "emirate": "Ajman",
+    "licensingAuthority": "Department of Economic Development - Ajman (Ajman DED)",
+    "authorityUrl": "https://www.ajmanded.ae",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. Confirm any Ajman-specific activity restrictions with Ajman DED.",
+    "premisesNote": "The lease must be authenticated by Ajman Municipality and Planning Department (lease regulation / 'Tasdeeq' system) - Ejari does not apply in Ajman. Ajman DED's 'Go Business' digital journey (announced December 2025) issues a licence in five online steps starting with UAE PASS login and trade-name reservation; whether it relaxes the lease requirement was not verified.",
+    "approvalsNote": "Ajman DED states that some activities need approvals from other government bodies. Typical: Ajman Municipality and Planning Department (public health, food, environment, building), Ajman Civil Defence, Ajman Transport Authority, Ajman Department of Tourism Development, Ajman Police, MOHAP (health facilities), Ministry of Education (private schools), federal sector regulators.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (Ajman DED website/app or the Go Business service, with UAE PASS).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (Ajman Municipality lease authentication).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Annual renewal needs a certified lease, any external approvals and fee payment. A search excerpt of Ajman DED's 'Renew Trade License' service page shows AED 600 as the economic licence renewal fee, but the page could not be opened to confirm what other charges are added.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. Candidate figures to verify on ajmanded.ae before use: AED 600 licence renewal fee (official page excerpt) and AED 600 issue + AED 50 application service fee (Khaleej Times guide, 2024). Reported lease-authentication fee formulas conflict between sources.",
+    "sources": [
+      "https://www.ajmanded.ae/en/services/services-directory/future-investor/issue-trade-license",
+      "https://www.ajmanded.ae/en/services/services-directory/existing-investor/renew-trade-license",
+      "https://www.ajmanded.ae/en/media-center/news/ajman-ded-unveils-go-business-service-for-fast-five-step-digital-commercial-license-issuance",
+      "https://www.ajman.ae/en/servicecatalog/services/2908",
+      "https://egov.ajman.ae/en/servicecatalog/services/3501",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download"
+    ]
+  },
+  {
+    "slug": "ras-al-khaimah",
+    "emirate": "Ras Al Khaimah",
+    "licensingAuthority": "Ras Al Khaimah Department of Economic Development (RAK DED)",
+    "authorityUrl": "https://ded.rak.ae",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. Confirm any RAK-specific restrictions with RAK DED.",
+    "premisesNote": "A tenancy contract attested by Ras Al Khaimah Municipality is the normal requirement; a renewed lease is required at licence renewal. No official RAK DED page describing a lease-free or virtual mainland licence was found (RAKEZ 'instant licence' is a free-zone product, not RAK DED).",
+    "approvalsNote": "Typical: RAK Municipality (public health, food, environment, building), RAK Civil Defence, RAK Transport Authority (RAKTA), RAK Tourism Development Authority (RAKTDA), Environment Protection and Development Authority (EPDA-RAK), RAK Police, MOHAP (health facilities), Ministry of Education, federal sector regulators.",
+    "processSteps": [
+      "Choose the activity (the RAK government portal lists five key steps to start a business).",
+      "Determine the legal category of the establishment (e.g. sole establishment, LLC, branch of a local company).",
+      "Reserve the trade name with the licensing authority (RAK DED e-services / rak.ae portal).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (RAK Municipality tenancy attestation).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "RAK DED renews all licence types annually; a renewed lease is required and amendments (trade name, partners, activities) are separate services.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. RAK DED contact per the rak.ae portal: info.ded@economic.rak.ae, hotline 800 7333. An official fee schedule is linked from the RAK portal but could not be opened.",
+    "sources": [
+      "https://rak.ae/wps/portal/rak/home/business/starting-business-rak-economic",
+      "https://rak.ae/wps/portal/rak/home/business/doing-business-in-rak",
+      "https://rak.ae/wps/portal/rak/home/business/doing-business-in-rak/license-renewal",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download"
+    ]
+  },
+  {
+    "slug": "umm-al-quwain",
+    "emirate": "Umm Al Quwain",
+    "licensingAuthority": "Umm Al Quwain Department of Economic Development (UAQ DED)",
+    "authorityUrl": "https://ded.uaq.ae",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. Confirm any UAQ-specific restrictions with UAQ DED.",
+    "premisesNote": "A lease for business premises attested by Umm Al Quwain Municipality is the expected requirement (federal guidance lists an attested lease copy among standard documents); the UAQ-specific attestation step and any lease-free option were not confirmed on an official page.",
+    "approvalsNote": "Typical: Umm Al Quwain Municipality (public health, food, building), UAQ Civil Defence, UAQ Tourism and Archaeology Department, UAQ Police, MOHAP (health facilities), Ministry of Education, federal sector regulators.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (UAQ DED services, uaq.ae / ded.uaq.ae).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (UAQ Municipality lease attestation).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Annual renewal with a valid attested lease and valid external approvals; fee schedule not found on an official page.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. UAQ's portal sets trade-name rules (name must not duplicate an existing one and must suit the activity and legal form) and describes branch legal forms. Official material retrieved for UAQ was fragmentary - treat this entry as the least verified of the seven.",
+    "sources": [
+      "https://www.uaq.ae/en/business/start-a-business/conditions-of-practising-economic-activity-in-umm-al-quwain.html",
+      "https://uaq.ae/en/business/start-a-business/commercial-name.html",
+      "https://ded.uaq.ae/en/media-center/news/business-license-issued.html",
+      "https://www.moet.gov.ae/en/establishing-companies",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download"
+    ]
+  },
+  {
+    "slug": "fujairah",
+    "emirate": "Fujairah",
+    "licensingAuthority": "Fujairah Municipality (named as Fujairah's licensing department on the Ministry of Economy and Tourism site); the Department of Industry and Economy - Fujairah (DIE) is also cited for economic licensing - current split of roles NOT verified",
+    "authorityUrl": "https://www.fujairah.ae/en/Pages/settingupbusinessinfujairah.aspx",
+    "licenseTypes": [
+      {
+        "name": "Commercial",
+        "description": "Trading and most service businesses run on a commercial basis (retail, general trading, restaurants, contracting, logistics, real estate brokerage, etc.)."
+      },
+      {
+        "name": "Professional",
+        "description": "Services that rely on the skills or qualifications of the owner/partners (consultancy, design, IT services, training, crafts)."
+      },
+      {
+        "name": "Industrial",
+        "description": "Manufacturing, processing, assembly and packaging; normally needs industrial premises and may also need a federal Industrial Production Licence from MoIAT."
+      }
+    ],
+    "legalForms": [
+      "Sole Establishment",
+      "Civil Company",
+      "Limited Liability Company (LLC)",
+      "Single-Owner LLC (One Person Company)",
+      "Partnership (General / Limited)",
+      "Private Joint Stock Company",
+      "Public Joint Stock Company",
+      "Branch of a local (UAE) company",
+      "Branch of a GCC company",
+      "Branch of a foreign company",
+      "Branch of a free zone company",
+      "Representative office"
+    ],
+    "ownershipNote": "Under the Commercial Companies Law (Federal Decree-Law 32 of 2021, as amended by Federal Decree-Law 20 of 2025) foreign investors may own up to 100% of a mainland company for most commercial and industrial activities; no Emirati shareholder is required. Exceptions are the 'strategic impact' activities listed in Cabinet Resolution 55 of 2021 (e.g. security/defence/military, banks, exchange houses, finance and insurance, telecommunications, and fisheries-related services), where the sector regulator sets the ownership and board conditions. The former requirement for a branch or representative office of a foreign company to appoint a UAE-national service agent was repealed at federal level. Confirm any Fujairah-specific restrictions with the licensing authority.",
+    "premisesNote": "A tenancy contract for business premises registered/attested with Fujairah Municipality is the expected requirement; no official lease-free or instant mainland licence was identified.",
+    "approvalsNote": "Typical: Fujairah Municipality (public health, food, environment, building; Dibba Al Fujairah has its own municipality), Fujairah Civil Defence, Fujairah Tourism and Antiquities Department, Fujairah Environment Authority, Fujairah Police, MOHAP (health facilities), Ministry of Education, federal sector regulators.",
+    "processSteps": [
+      "Choose the business activity/activities and the legal form (this determines licence type and any external approvals).",
+      "Reserve the trade name with the licensing authority (the licensing authority's service centre / fujairah.ae).",
+      "Obtain initial approval (the authority's no-objection to the activity, owners and legal form).",
+      "Obtain any external approvals from the sector regulators that the chosen activity requires.",
+      "Draft and sign the Memorandum of Association (companies) or local service agent / civil company agreement where the legal form requires one; notarise or e-sign as the authority directs.",
+      "Secure premises and register the tenancy (Fujairah Municipality tenancy registration).",
+      "Submit final documents, pay the fee voucher and collect the trade licence (and commercial register entry).",
+      "Open the immigration Establishment Card (ICP, or GDRFA in Dubai) and the MOHRE establishment (labour) file.",
+      "Apply for investor/partner and employee visas: entry permit or status change, medical fitness test, Emirates ID biometrics, residence issue; register employees in WPS.",
+      "Complete post-licence compliance: real beneficiary (UBO) filing with the licensing authority, corporate tax registration with the FTA, VAT registration if thresholds are met, chamber of commerce membership where applicable, corporate bank account."
+    ],
+    "publishedFees": [],
+    "renewalNote": "Annual renewal with a valid tenancy and valid external approvals; fee schedule not found on an official page.",
+    "notes": "Research limitation: on 2026-12-22 the session's network blocked direct page fetches to government hosts, so facts were taken from search-engine excerpts of the cited pages and from recognised secondary sources. publishedFees is left empty because no official fee page could be opened and read directly; confirm all fees on the authority's own calculator/voucher before publishing any figure. Sources conflict on who issues Fujairah mainland licences: federal ministry pages name Fujairah Municipality as regulator of economic activities; consultancy pages name a 'Fujairah DED' or the Department of Industry and Economy (ied.fujairah.ae). Do not name a single authority on the website until confirmed by phone/official page. The official fujairah.ae page says requirements vary by business category.",
+    "sources": [
+      "https://www.fujairah.ae/en/Pages/settingupbusinessinfujairah.aspx",
+      "https://ied.fujairah.ae/en",
+      "https://www.moet.gov.ae/en/establishing-companies",
+      "https://www.moet.gov.ae/en/establishing-business-in-the-uae",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://u.ae/en/information-and-services/business/doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies",
+      "https://uaelegislation.gov.ae/en/legislations/1520/download"
+    ]
+  }
+]

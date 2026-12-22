@@ -19,10 +19,16 @@ import { Route as RemoteCompanySetupRouteImport } from './routes/remote-company-
 import { Route as RakCompanyFormationRouteImport } from './routes/rak-company-formation'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as FujairahCompanyFormationRouteImport } from './routes/fujairah-company-formation'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as DubaiOfficeRouteImport } from './routes/dubai-office'
 import { Route as DubaiCompanyFormationRouteImport } from './routes/dubai-company-formation'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as BookConsultationRouteImport } from './routes/book-consultation'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AjmanCompanyFormationRouteImport } from './routes/ajman-company-formation'
 import { Route as AdvisorRouteImport } from './routes/advisor'
@@ -30,7 +36,12 @@ import { Route as AbuDhabiCompanyFormationRouteImport } from './routes/abu-dhabi
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as MainlandIndexRouteImport } from './routes/mainland.index'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as IndustriesIndexRouteImport } from './routes/industries.index'
+import { Route as FreeZonesIndexRouteImport } from './routes/free-zones.index'
+import { Route as DigitalSolutionsIndexRouteImport } from './routes/digital-solutions.index'
 import { Route as ServicesWebAdvertisingRouteImport } from './routes/services.web-advertising'
 import { Route as ServicesUaeCompanyFormationLocationsRouteImport } from './routes/services.uae-company-formation-locations'
 import { Route as ServicesResidencyRelocationRouteImport } from './routes/services.residency-relocation'
@@ -38,10 +49,21 @@ import { Route as ServicesOperationalSupportRouteImport } from './routes/service
 import { Route as ServicesBusinessFormationRouteImport } from './routes/services.business-formation'
 import { Route as ServicesBankingPreparationRouteImport } from './routes/services.banking-preparation'
 import { Route as ServicesAmlComplianceRouteImport } from './routes/services.aml-compliance'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as MainlandSlugRouteImport } from './routes/mainland.$slug'
 import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
+import { Route as IndustriesSlugRouteImport } from './routes/industries.$slug'
+import { Route as FreeZonesSlugRouteImport } from './routes/free-zones.$slug'
+import { Route as DigitalSolutionsSlugRouteImport } from './routes/digital-solutions.$slug'
+import { Route as BookingManageRouteImport } from './routes/booking.manage'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiCronRemindersRouteImport } from './routes/api/cron.reminders'
 import { Route as ApiAdvisorChatRouteImport } from './routes/api/advisor.chat'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin_.dashboard'
+import { Route as AuthenticatedAdminCrmRouteImport } from './routes/_authenticated/admin_.crm'
+import { Route as AuthenticatedAdminConsultationsRouteImport } from './routes/_authenticated/admin_.consultations'
+import { Route as AuthenticatedAdminConfigRouteImport } from './routes/_authenticated/admin_.config'
 
 const UaqCompanyFormationRoute = UaqCompanyFormationRouteImport.update({
   id: '/uaq-company-formation',
@@ -93,6 +115,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -109,9 +136,34 @@ const FujairahCompanyFormationRoute =
     path: '/fujairah-company-formation',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DubaiOfficeRoute = DubaiOfficeRouteImport.update({
+  id: '/dubai-office',
+  path: '/dubai-office',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DubaiCompanyFormationRoute = DubaiCompanyFormationRouteImport.update({
   id: '/dubai-company-formation',
   path: '/dubai-company-formation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculatorRoute = CalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookConsultationRoute = BookConsultationRouteImport.update({
+  id: '/book-consultation',
+  path: '/book-consultation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogRoute = BlogRouteImport.update({
@@ -149,10 +201,35 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MainlandIndexRoute = MainlandIndexRouteImport.update({
+  id: '/mainland/',
+  path: '/mainland/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsIndexRoute = InsightsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => InsightsRoute,
+} as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeZonesIndexRoute = FreeZonesIndexRouteImport.update({
+  id: '/free-zones/',
+  path: '/free-zones/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigitalSolutionsIndexRoute = DigitalSolutionsIndexRouteImport.update({
+  id: '/digital-solutions/',
+  path: '/digital-solutions/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesWebAdvertisingRoute = ServicesWebAdvertisingRouteImport.update({
   id: '/services/web-advertising',
@@ -194,10 +271,40 @@ const ServicesAmlComplianceRoute = ServicesAmlComplianceRouteImport.update({
   path: '/services/aml-compliance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MainlandSlugRoute = MainlandSlugRouteImport.update({
+  id: '/mainland/$slug',
+  path: '/mainland/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsSlugRoute = InsightsSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => InsightsRoute,
+} as any)
+const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
+  id: '/industries/$slug',
+  path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeZonesSlugRoute = FreeZonesSlugRouteImport.update({
+  id: '/free-zones/$slug',
+  path: '/free-zones/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DigitalSolutionsSlugRoute = DigitalSolutionsSlugRouteImport.update({
+  id: '/digital-solutions/$slug',
+  path: '/digital-solutions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingManageRoute = BookingManageRouteImport.update({
+  id: '/booking/manage',
+  path: '/booking/manage',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
   id: '/portal',
@@ -209,11 +316,39 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const ApiCronRemindersRoute = ApiCronRemindersRouteImport.update({
+  id: '/api/cron/reminders',
+  path: '/api/cron/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdvisorChatRoute = ApiAdvisorChatRouteImport.update({
   id: '/api/advisor/chat',
   path: '/api/advisor/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/admin_/dashboard',
+    path: '/admin/dashboard',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminCrmRoute = AuthenticatedAdminCrmRouteImport.update({
+  id: '/admin_/crm',
+  path: '/admin/crm',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAdminConsultationsRoute =
+  AuthenticatedAdminConsultationsRouteImport.update({
+    id: '/admin_/consultations',
+    path: '/admin/consultations',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminConfigRoute =
+  AuthenticatedAdminConfigRouteImport.update({
+    id: '/admin_/config',
+    path: '/admin/config',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -222,10 +357,16 @@ export interface FileRoutesByFullPath {
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
   '/blog': typeof BlogRoute
+  '/book-consultation': typeof BookConsultationRoute
+  '/calculator': typeof CalculatorRoute
+  '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
+  '/dubai-office': typeof DubaiOfficeRoute
+  '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/insights': typeof InsightsRouteWithChildren
   '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
   '/rak-company-formation': typeof RakCompanyFormationRoute
@@ -238,7 +379,13 @@ export interface FileRoutesByFullPath {
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/portal': typeof AuthenticatedPortalRoute
+  '/booking/manage': typeof BookingManageRoute
+  '/digital-solutions/$slug': typeof DigitalSolutionsSlugRoute
+  '/free-zones/$slug': typeof FreeZonesSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/mainland/$slug': typeof MainlandSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/services/aml-compliance': typeof ServicesAmlComplianceRoute
   '/services/banking-preparation': typeof ServicesBankingPreparationRoute
   '/services/business-formation': typeof ServicesBusinessFormationRoute
@@ -246,8 +393,18 @@ export interface FileRoutesByFullPath {
   '/services/residency-relocation': typeof ServicesResidencyRelocationRoute
   '/services/uae-company-formation-locations': typeof ServicesUaeCompanyFormationLocationsRoute
   '/services/web-advertising': typeof ServicesWebAdvertisingRoute
+  '/digital-solutions/': typeof DigitalSolutionsIndexRoute
+  '/free-zones/': typeof FreeZonesIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/mainland/': typeof MainlandIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/admin/config': typeof AuthenticatedAdminConfigRoute
+  '/admin/consultations': typeof AuthenticatedAdminConsultationsRoute
+  '/admin/crm': typeof AuthenticatedAdminCrmRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
+  '/api/cron/reminders': typeof ApiCronRemindersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -256,9 +413,15 @@ export interface FileRoutesByTo {
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
   '/blog': typeof BlogRoute
+  '/book-consultation': typeof BookConsultationRoute
+  '/calculator': typeof CalculatorRoute
+  '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
+  '/dubai-office': typeof DubaiOfficeRoute
+  '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
   '/rak-company-formation': typeof RakCompanyFormationRoute
@@ -271,7 +434,13 @@ export interface FileRoutesByTo {
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/portal': typeof AuthenticatedPortalRoute
+  '/booking/manage': typeof BookingManageRoute
+  '/digital-solutions/$slug': typeof DigitalSolutionsSlugRoute
+  '/free-zones/$slug': typeof FreeZonesSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/mainland/$slug': typeof MainlandSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/services/aml-compliance': typeof ServicesAmlComplianceRoute
   '/services/banking-preparation': typeof ServicesBankingPreparationRoute
   '/services/business-formation': typeof ServicesBusinessFormationRoute
@@ -279,8 +448,18 @@ export interface FileRoutesByTo {
   '/services/residency-relocation': typeof ServicesResidencyRelocationRoute
   '/services/uae-company-formation-locations': typeof ServicesUaeCompanyFormationLocationsRoute
   '/services/web-advertising': typeof ServicesWebAdvertisingRoute
+  '/digital-solutions': typeof DigitalSolutionsIndexRoute
+  '/free-zones': typeof FreeZonesIndexRoute
+  '/industries': typeof IndustriesIndexRoute
   '/insights': typeof InsightsIndexRoute
+  '/mainland': typeof MainlandIndexRoute
+  '/services': typeof ServicesIndexRoute
+  '/admin/config': typeof AuthenticatedAdminConfigRoute
+  '/admin/consultations': typeof AuthenticatedAdminConsultationsRoute
+  '/admin/crm': typeof AuthenticatedAdminCrmRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
+  '/api/cron/reminders': typeof ApiCronRemindersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -291,10 +470,16 @@ export interface FileRoutesById {
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
   '/blog': typeof BlogRoute
+  '/book-consultation': typeof BookConsultationRoute
+  '/calculator': typeof CalculatorRoute
+  '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
+  '/dubai-office': typeof DubaiOfficeRoute
+  '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/insights': typeof InsightsRouteWithChildren
   '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
   '/rak-company-formation': typeof RakCompanyFormationRoute
@@ -307,7 +492,13 @@ export interface FileRoutesById {
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
+  '/booking/manage': typeof BookingManageRoute
+  '/digital-solutions/$slug': typeof DigitalSolutionsSlugRoute
+  '/free-zones/$slug': typeof FreeZonesSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
+  '/mainland/$slug': typeof MainlandSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
   '/services/aml-compliance': typeof ServicesAmlComplianceRoute
   '/services/banking-preparation': typeof ServicesBankingPreparationRoute
   '/services/business-formation': typeof ServicesBusinessFormationRoute
@@ -315,8 +506,18 @@ export interface FileRoutesById {
   '/services/residency-relocation': typeof ServicesResidencyRelocationRoute
   '/services/uae-company-formation-locations': typeof ServicesUaeCompanyFormationLocationsRoute
   '/services/web-advertising': typeof ServicesWebAdvertisingRoute
+  '/digital-solutions/': typeof DigitalSolutionsIndexRoute
+  '/free-zones/': typeof FreeZonesIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
   '/insights/': typeof InsightsIndexRoute
+  '/mainland/': typeof MainlandIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/_authenticated/admin_/config': typeof AuthenticatedAdminConfigRoute
+  '/_authenticated/admin_/consultations': typeof AuthenticatedAdminConsultationsRoute
+  '/_authenticated/admin_/crm': typeof AuthenticatedAdminCrmRoute
+  '/_authenticated/admin_/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
+  '/api/cron/reminders': typeof ApiCronRemindersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -327,10 +528,16 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/ajman-company-formation'
     | '/blog'
+    | '/book-consultation'
+    | '/calculator'
+    | '/contact'
     | '/dubai-company-formation'
+    | '/dubai-office'
+    | '/faq'
     | '/fujairah-company-formation'
     | '/insights'
     | '/login'
+    | '/pricing'
     | '/privacy-policy'
     | '/quote'
     | '/rak-company-formation'
@@ -343,7 +550,13 @@ export interface FileRouteTypes {
     | '/uaq-company-formation'
     | '/admin'
     | '/portal'
+    | '/booking/manage'
+    | '/digital-solutions/$slug'
+    | '/free-zones/$slug'
+    | '/industries/$slug'
     | '/insights/$slug'
+    | '/mainland/$slug'
+    | '/services/$slug'
     | '/services/aml-compliance'
     | '/services/banking-preparation'
     | '/services/business-formation'
@@ -351,8 +564,18 @@ export interface FileRouteTypes {
     | '/services/residency-relocation'
     | '/services/uae-company-formation-locations'
     | '/services/web-advertising'
+    | '/digital-solutions/'
+    | '/free-zones/'
+    | '/industries/'
     | '/insights/'
+    | '/mainland/'
+    | '/services/'
+    | '/admin/config'
+    | '/admin/consultations'
+    | '/admin/crm'
+    | '/admin/dashboard'
     | '/api/advisor/chat'
+    | '/api/cron/reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -361,9 +584,15 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/ajman-company-formation'
     | '/blog'
+    | '/book-consultation'
+    | '/calculator'
+    | '/contact'
     | '/dubai-company-formation'
+    | '/dubai-office'
+    | '/faq'
     | '/fujairah-company-formation'
     | '/login'
+    | '/pricing'
     | '/privacy-policy'
     | '/quote'
     | '/rak-company-formation'
@@ -376,7 +605,13 @@ export interface FileRouteTypes {
     | '/uaq-company-formation'
     | '/admin'
     | '/portal'
+    | '/booking/manage'
+    | '/digital-solutions/$slug'
+    | '/free-zones/$slug'
+    | '/industries/$slug'
     | '/insights/$slug'
+    | '/mainland/$slug'
+    | '/services/$slug'
     | '/services/aml-compliance'
     | '/services/banking-preparation'
     | '/services/business-formation'
@@ -384,8 +619,18 @@ export interface FileRouteTypes {
     | '/services/residency-relocation'
     | '/services/uae-company-formation-locations'
     | '/services/web-advertising'
+    | '/digital-solutions'
+    | '/free-zones'
+    | '/industries'
     | '/insights'
+    | '/mainland'
+    | '/services'
+    | '/admin/config'
+    | '/admin/consultations'
+    | '/admin/crm'
+    | '/admin/dashboard'
     | '/api/advisor/chat'
+    | '/api/cron/reminders'
   id:
     | '__root__'
     | '/'
@@ -395,10 +640,16 @@ export interface FileRouteTypes {
     | '/advisor'
     | '/ajman-company-formation'
     | '/blog'
+    | '/book-consultation'
+    | '/calculator'
+    | '/contact'
     | '/dubai-company-formation'
+    | '/dubai-office'
+    | '/faq'
     | '/fujairah-company-formation'
     | '/insights'
     | '/login'
+    | '/pricing'
     | '/privacy-policy'
     | '/quote'
     | '/rak-company-formation'
@@ -411,7 +662,13 @@ export interface FileRouteTypes {
     | '/uaq-company-formation'
     | '/_authenticated/admin'
     | '/_authenticated/portal'
+    | '/booking/manage'
+    | '/digital-solutions/$slug'
+    | '/free-zones/$slug'
+    | '/industries/$slug'
     | '/insights/$slug'
+    | '/mainland/$slug'
+    | '/services/$slug'
     | '/services/aml-compliance'
     | '/services/banking-preparation'
     | '/services/business-formation'
@@ -419,8 +676,18 @@ export interface FileRouteTypes {
     | '/services/residency-relocation'
     | '/services/uae-company-formation-locations'
     | '/services/web-advertising'
+    | '/digital-solutions/'
+    | '/free-zones/'
+    | '/industries/'
     | '/insights/'
+    | '/mainland/'
+    | '/services/'
+    | '/_authenticated/admin_/config'
+    | '/_authenticated/admin_/consultations'
+    | '/_authenticated/admin_/crm'
+    | '/_authenticated/admin_/dashboard'
     | '/api/advisor/chat'
+    | '/api/cron/reminders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -431,10 +698,16 @@ export interface RootRouteChildren {
   AdvisorRoute: typeof AdvisorRoute
   AjmanCompanyFormationRoute: typeof AjmanCompanyFormationRoute
   BlogRoute: typeof BlogRoute
+  BookConsultationRoute: typeof BookConsultationRoute
+  CalculatorRoute: typeof CalculatorRoute
+  ContactRoute: typeof ContactRoute
   DubaiCompanyFormationRoute: typeof DubaiCompanyFormationRoute
+  DubaiOfficeRoute: typeof DubaiOfficeRoute
+  FaqRoute: typeof FaqRoute
   FujairahCompanyFormationRoute: typeof FujairahCompanyFormationRoute
   InsightsRoute: typeof InsightsRouteWithChildren
   LoginRoute: typeof LoginRoute
+  PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   QuoteRoute: typeof QuoteRoute
   RakCompanyFormationRoute: typeof RakCompanyFormationRoute
@@ -445,6 +718,12 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
   UaqCompanyFormationRoute: typeof UaqCompanyFormationRoute
+  BookingManageRoute: typeof BookingManageRoute
+  DigitalSolutionsSlugRoute: typeof DigitalSolutionsSlugRoute
+  FreeZonesSlugRoute: typeof FreeZonesSlugRoute
+  IndustriesSlugRoute: typeof IndustriesSlugRoute
+  MainlandSlugRoute: typeof MainlandSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
   ServicesAmlComplianceRoute: typeof ServicesAmlComplianceRoute
   ServicesBankingPreparationRoute: typeof ServicesBankingPreparationRoute
   ServicesBusinessFormationRoute: typeof ServicesBusinessFormationRoute
@@ -452,7 +731,13 @@ export interface RootRouteChildren {
   ServicesResidencyRelocationRoute: typeof ServicesResidencyRelocationRoute
   ServicesUaeCompanyFormationLocationsRoute: typeof ServicesUaeCompanyFormationLocationsRoute
   ServicesWebAdvertisingRoute: typeof ServicesWebAdvertisingRoute
+  DigitalSolutionsIndexRoute: typeof DigitalSolutionsIndexRoute
+  FreeZonesIndexRoute: typeof FreeZonesIndexRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
+  MainlandIndexRoute: typeof MainlandIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ApiAdvisorChatRoute: typeof ApiAdvisorChatRoute
+  ApiCronRemindersRoute: typeof ApiCronRemindersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -527,6 +812,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -548,11 +840,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FujairahCompanyFormationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dubai-office': {
+      id: '/dubai-office'
+      path: '/dubai-office'
+      fullPath: '/dubai-office'
+      preLoaderRoute: typeof DubaiOfficeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dubai-company-formation': {
       id: '/dubai-company-formation'
       path: '/dubai-company-formation'
       fullPath: '/dubai-company-formation'
       preLoaderRoute: typeof DubaiCompanyFormationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculator': {
+      id: '/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-consultation': {
+      id: '/book-consultation'
+      path: '/book-consultation'
+      fullPath: '/book-consultation'
+      preLoaderRoute: typeof BookConsultationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -604,12 +931,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mainland/': {
+      id: '/mainland/'
+      path: '/mainland'
+      fullPath: '/mainland/'
+      preLoaderRoute: typeof MainlandIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/': {
       id: '/insights/'
       path: '/'
       fullPath: '/insights/'
       preLoaderRoute: typeof InsightsIndexRouteImport
       parentRoute: typeof InsightsRoute
+    }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-zones/': {
+      id: '/free-zones/'
+      path: '/free-zones'
+      fullPath: '/free-zones/'
+      preLoaderRoute: typeof FreeZonesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-solutions/': {
+      id: '/digital-solutions/'
+      path: '/digital-solutions'
+      fullPath: '/digital-solutions/'
+      preLoaderRoute: typeof DigitalSolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/services/web-advertising': {
       id: '/services/web-advertising'
@@ -660,12 +1022,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAmlComplianceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mainland/$slug': {
+      id: '/mainland/$slug'
+      path: '/mainland/$slug'
+      fullPath: '/mainland/$slug'
+      preLoaderRoute: typeof MainlandSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights/$slug': {
       id: '/insights/$slug'
       path: '/$slug'
       fullPath: '/insights/$slug'
       preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof InsightsRoute
+    }
+    '/industries/$slug': {
+      id: '/industries/$slug'
+      path: '/industries/$slug'
+      fullPath: '/industries/$slug'
+      preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-zones/$slug': {
+      id: '/free-zones/$slug'
+      path: '/free-zones/$slug'
+      fullPath: '/free-zones/$slug'
+      preLoaderRoute: typeof FreeZonesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/digital-solutions/$slug': {
+      id: '/digital-solutions/$slug'
+      path: '/digital-solutions/$slug'
+      fullPath: '/digital-solutions/$slug'
+      preLoaderRoute: typeof DigitalSolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking/manage': {
+      id: '/booking/manage'
+      path: '/booking/manage'
+      fullPath: '/booking/manage'
+      preLoaderRoute: typeof BookingManageRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/portal': {
       id: '/_authenticated/portal'
@@ -681,6 +1085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/cron/reminders': {
+      id: '/api/cron/reminders'
+      path: '/api/cron/reminders'
+      fullPath: '/api/cron/reminders'
+      preLoaderRoute: typeof ApiCronRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/advisor/chat': {
       id: '/api/advisor/chat'
       path: '/api/advisor/chat'
@@ -688,17 +1099,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdvisorChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin_/dashboard': {
+      id: '/_authenticated/admin_/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin_/crm': {
+      id: '/_authenticated/admin_/crm'
+      path: '/admin/crm'
+      fullPath: '/admin/crm'
+      preLoaderRoute: typeof AuthenticatedAdminCrmRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin_/consultations': {
+      id: '/_authenticated/admin_/consultations'
+      path: '/admin/consultations'
+      fullPath: '/admin/consultations'
+      preLoaderRoute: typeof AuthenticatedAdminConsultationsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin_/config': {
+      id: '/_authenticated/admin_/config'
+      path: '/admin/config'
+      fullPath: '/admin/config'
+      preLoaderRoute: typeof AuthenticatedAdminConfigRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedAdminConfigRoute: typeof AuthenticatedAdminConfigRoute
+  AuthenticatedAdminConsultationsRoute: typeof AuthenticatedAdminConsultationsRoute
+  AuthenticatedAdminCrmRoute: typeof AuthenticatedAdminCrmRoute
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+  AuthenticatedAdminConfigRoute: AuthenticatedAdminConfigRoute,
+  AuthenticatedAdminConsultationsRoute: AuthenticatedAdminConsultationsRoute,
+  AuthenticatedAdminCrmRoute: AuthenticatedAdminCrmRoute,
+  AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -727,10 +1174,16 @@ const rootRouteChildren: RootRouteChildren = {
   AdvisorRoute: AdvisorRoute,
   AjmanCompanyFormationRoute: AjmanCompanyFormationRoute,
   BlogRoute: BlogRoute,
+  BookConsultationRoute: BookConsultationRoute,
+  CalculatorRoute: CalculatorRoute,
+  ContactRoute: ContactRoute,
   DubaiCompanyFormationRoute: DubaiCompanyFormationRoute,
+  DubaiOfficeRoute: DubaiOfficeRoute,
+  FaqRoute: FaqRoute,
   FujairahCompanyFormationRoute: FujairahCompanyFormationRoute,
   InsightsRoute: InsightsRouteWithChildren,
   LoginRoute: LoginRoute,
+  PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   QuoteRoute: QuoteRoute,
   RakCompanyFormationRoute: RakCompanyFormationRoute,
@@ -741,6 +1194,12 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,
   UaqCompanyFormationRoute: UaqCompanyFormationRoute,
+  BookingManageRoute: BookingManageRoute,
+  DigitalSolutionsSlugRoute: DigitalSolutionsSlugRoute,
+  FreeZonesSlugRoute: FreeZonesSlugRoute,
+  IndustriesSlugRoute: IndustriesSlugRoute,
+  MainlandSlugRoute: MainlandSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
   ServicesAmlComplianceRoute: ServicesAmlComplianceRoute,
   ServicesBankingPreparationRoute: ServicesBankingPreparationRoute,
   ServicesBusinessFormationRoute: ServicesBusinessFormationRoute,
@@ -749,8 +1208,24 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesUaeCompanyFormationLocationsRoute:
     ServicesUaeCompanyFormationLocationsRoute,
   ServicesWebAdvertisingRoute: ServicesWebAdvertisingRoute,
+  DigitalSolutionsIndexRoute: DigitalSolutionsIndexRoute,
+  FreeZonesIndexRoute: FreeZonesIndexRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
+  MainlandIndexRoute: MainlandIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ApiAdvisorChatRoute: ApiAdvisorChatRoute,
+  ApiCronRemindersRoute: ApiCronRemindersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

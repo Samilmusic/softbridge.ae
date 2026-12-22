@@ -58,7 +58,7 @@ export function RemoteSetupTeaser() {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to="/quote"
+                  to="/calculator"
                   className="inline-flex items-center gap-2 rounded-full glass-strong px-6 py-3 text-sm font-medium hover:border-gold/40 transition"
                 >
                   Get a Quote

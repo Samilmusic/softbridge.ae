@@ -1,0 +1,1403 @@
+[
+  {
+    "slug": "spc-free-zone",
+    "name": "Sharjah Publishing City Free Zone",
+    "shortName": "SPC Free Zone",
+    "emirate": "Sharjah",
+    "authority": "Sharjah Publishing City Free Zone Authority (subsidiary of the Sharjah Book Authority)",
+    "officialUrl": "https://www.spcfz.ae/",
+    "location": "Al Zahia area, Sharjah (near Sharjah International Airport / University City)",
+    "established": "2017",
+    "sectors": [
+      "Publishing and e-publishing",
+      "E-commerce",
+      "Media",
+      "Consulting and professional services",
+      "General trading",
+      "Technology"
+    ],
+    "licenseTypes": [
+      "E-Publishing",
+      "E-commerce",
+      "Standard (professional, commercial, general trading)",
+      "Entrepreneur packages (Starter, Premium, Premium Pro, Elite)"
+    ],
+    "activitiesNote": "The zone says it licenses more than 2,000 activities, far beyond publishing; several activities (commonly up to five) can be combined on one licence, with lower caps on some packages.",
+    "officeOptions": [
+      "flexi desk",
+      "dedicated office",
+      "shell-and-core unit",
+      "retail unit",
+      "warehouse"
+    ],
+    "visaNotes": "Marketed as pay-as-you-go: visas are allocated and paid for individually rather than bundled. The zone's own pages quote different ceilings for a flexi-desk licence (20, 25 or 'unlimited'), so the applicable cap must be confirmed in writing.",
+    "shareholderNotes": "FZE (single shareholder), FZC (two or more shareholders) and branch. Pages cite up to 100 shareholders per licence on standard packages and up to 5 on the e-publishing package; an older page says 7.",
+    "processingTime": "Zone pages cite an instant licence on eligible packages / licensing in under 24 hours; residency quoted at 3-5 working days.",
+    "publishedPricing": [
+      {
+        "label": "E-commerce / publishing licence, zero visa (from)",
+        "amountAED": 5750,
+        "includes": "Licence with flexi-desk, no visa allocation; starting price",
+        "sourceUrl": "https://www.spcfz.ae/blogs/sharjah-free-zones-a-comprehensive-guide/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Standard licence, zero visa (from)",
+        "amountAED": 6875,
+        "includes": "Professional, commercial and general trading activities; no visa allocation; starting price",
+        "sourceUrl": "https://www.spcfz.ae/blogs/dubai-free-zone-license-cost/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "E-Publishing licence (from)",
+        "amountAED": 4999,
+        "includes": "E-book / online publishing licence; starting price",
+        "sourceUrl": "https://www.spcfz.ae/blogs/spc-free-zone-announces-a-new-business-license-to-support-online-publishing/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Licence plus one investor visa promotion",
+        "amountAED": 14990,
+        "includes": "Promotional bundle of licence and one investor visa as advertised",
+        "sourceUrl": "https://www.spcfz.ae/investors-visa-promotion/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Visa allocation (per visa)",
+        "amountAED": 1600,
+        "includes": "Allocation fee per visa slot; visa processing costs are separate",
+        "sourceUrl": "https://www.spcfz.ae/pay-as-you-go/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Low published entry price for zero-visa licences",
+      "Pay-as-you-go visa model avoids paying for unused quota",
+      "Very wide activity list that can be mixed on one licence",
+      "High shareholder ceiling on standard packages"
+    ],
+    "limitations": [
+      "The zone's own pages disagree on one-visa package prices, visa caps and shareholder limits",
+      "Physical office, retail and warehouse space cost extra",
+      "Free zone licence does not by itself permit trading on the UAE mainland"
+    ],
+    "dualLicenseOrMainlandNote": "SPC states it is authorised to issue a dual licence pairing the free zone licence with a Sharjah mainland licence; its FAQ limits this to Sharjah mainland, so it should not be presented as Dubai mainland access.",
+    "sources": [
+      "https://www.spcfz.ae/",
+      "https://www.spcfz.ae/blogs/why-spc-free-zone/",
+      "https://www.spcfz.ae/pay-as-you-go/",
+      "https://www.spcfz.ae/blogs/sharjah-free-zones-a-comprehensive-guide/",
+      "https://www.spcfz.ae/blogs/dubai-free-zone-license-cost/",
+      "https://www.spcfz.ae/investors-visa-promotion/",
+      "https://www.spcfz.ae/terms-conditions/",
+      "https://spcfz.ae/faqs"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "shams-sharjah-media-city",
+    "name": "Sharjah Media City Free Zone",
+    "shortName": "Shams",
+    "emirate": "Sharjah",
+    "authority": "Sharjah Media City Free Zone Authority",
+    "officialUrl": "https://www.shams.ae/",
+    "location": "Al Messaned, Al Bataeh, Sharjah",
+    "established": "2017",
+    "sectors": [
+      "Media and creative industries",
+      "E-commerce and trading",
+      "Services and consultancy",
+      "Gaming",
+      "Venture studios / startups"
+    ],
+    "licenseTypes": [
+      "Media Package",
+      "Standard Package",
+      "Venture Studio licence",
+      "Service licence",
+      "Trading licence",
+      "Industrial licence"
+    ],
+    "activitiesNote": "Shams groups its activities into media, wholesale and retail, and services and consultancy; media-only packages are priced below the standard package that covers trading and services.",
+    "officeOptions": [
+      "shared desk / flexi desk",
+      "office"
+    ],
+    "visaNotes": "Current Shams pages advertise licences with up to 50 visas and no NOC requirement; older Shams pages quote 6 or 12 visas on a shared desk. The quota depends on package and facility and should be confirmed.",
+    "shareholderNotes": "100% foreign ownership; Shams states shareholders need not be in the UAE to incorporate. Structures referenced by the zone include LLC-type free zone companies and branches of foreign companies.",
+    "processingTime": "Zone marketing: fully online setup with a licence in 60 minutes.",
+    "publishedPricing": [
+      {
+        "label": "Media Package (from)",
+        "amountAED": 5750,
+        "includes": "Media-only licence, no visa; starting price",
+        "sourceUrl": "https://startwith.shams.ae/cost-calculator/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Standard Package (from)",
+        "amountAED": 6875,
+        "includes": "Standard licence, no visa; starting price",
+        "sourceUrl": "https://startwith.shams.ae/cost-calculator/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Media Package with visas (from)",
+        "amountAED": 12810,
+        "includes": "Media licence with visa component; starting price",
+        "sourceUrl": "https://startwith.shams.ae/russian-landing-page/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Standard Package with visas (from)",
+        "amountAED": 13935,
+        "includes": "Standard licence with visa component; starting price",
+        "sourceUrl": "https://startwith.shams.ae/russian-landing-page/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Venture Studio licence",
+        "amountAED": 11500,
+        "includes": "Venture studio licence; venture companies listed separately at AED 4,000 per year",
+        "sourceUrl": "https://www.shams.ae/introducing-venture-studio-license",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Low published starting prices",
+      "Fast online incorporation claimed by the zone",
+      "Remote incorporation without shareholder presence",
+      "Published brand guidelines and partner programme"
+    ],
+    "limitations": [
+      "Location in Al Bataeh is distant from central Sharjah and Dubai",
+      "Published visa quotas differ between current and older zone pages",
+      "Main landing page quotes AED 5,760 while the calculator quotes AED 5,750"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.shams.ae/en/about-shams",
+      "https://startwith.shams.ae/",
+      "https://startwith.shams.ae/cost-calculator/",
+      "https://startwith.shams.ae/russian-landing-page/",
+      "https://www.shams.ae/introducing-venture-studio-license",
+      "https://www.shams.ae/business-setup/licensing",
+      "https://www.shams.ae/hubfs/Shams%20Brand%20Guidelines-2.pdf?hsLang=en",
+      "https://startwith.shams.ae/partner-with-shams/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "saif-zone",
+    "name": "Sharjah Airport International Free Zone",
+    "shortName": "SAIF Zone",
+    "emirate": "Sharjah",
+    "authority": "Sharjah Airport International Free Zone Authority",
+    "officialUrl": "https://www.saif-zone.com/",
+    "location": "Adjacent to Sharjah International Airport",
+    "established": "1995",
+    "sectors": [
+      "Trading and distribution",
+      "Logistics and air cargo",
+      "Light industry",
+      "Food sector",
+      "Services"
+    ],
+    "licenseTypes": [
+      "Trade (Commercial) licence",
+      "Service licence",
+      "Industrial licence"
+    ],
+    "activitiesNote": "A trade licence covers import, export, storage and warehousing, with the zone's business setup page limiting it to a small number of similar product lines; service and industrial licences cover the activities named on the licence.",
+    "officeOptions": [
+      "office",
+      "warehouse (125, 250, 400, 600 sqm)",
+      "storage area / container parking",
+      "land",
+      "labour accommodation"
+    ],
+    "visaNotes": "The zone states it provides sponsorship and visas for a company's own staff; no quota table was found on the pages reviewed.",
+    "shareholderNotes": "FZE (single owner), FZC (multiple shareholders) and branch of a local or foreign company. 100% foreign ownership.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Warehouse package 125 sqm (promotion page)",
+        "amountAED": 48000,
+        "includes": "Promotional warehouse package; page undated, instalment plan of up to five payments advertised",
+        "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Warehouse package 250 sqm (promotion page)",
+        "amountAED": 88000,
+        "includes": "As above",
+        "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Warehouse package 400 sqm (promotion page)",
+        "amountAED": 128000,
+        "includes": "As above",
+        "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Warehouse package 600 sqm (promotion page)",
+        "amountAED": 164000,
+        "includes": "As above",
+        "sourceUrl": "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Airport-side location with access to Sharjah's Gulf and east-coast ports",
+      "Long-established zone (1995) with a large tenant base",
+      "Range of ready warehouses that can be combined",
+      "Suited to physical trading and light industrial operations"
+    ],
+    "limitations": [
+      "No current consolidated licence fee schedule found on the official site",
+      "Oriented to physical premises rather than low-cost desk packages",
+      "Fee figures in downloadable forms date from 2018-2019"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.saif-zone.com/en/about-us/",
+      "https://www.saif-zone.com/en/business-set-up/",
+      "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+      "https://www.saif-zone.com/en/landing-page/overview-of-the-sharjah-airport-international-free-zone/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "hamriyah-free-zone",
+    "name": "Hamriyah Free Zone",
+    "shortName": "HFZA",
+    "emirate": "Sharjah",
+    "authority": "Hamriyah Free Zone Authority (Government of Sharjah)",
+    "officialUrl": "https://hfza.ae/",
+    "location": "Al Hamriyah, Sharjah, on the Arabian Gulf coast with a 14 m deep-water port and 7 m inner harbour",
+    "established": "1995",
+    "sectors": [
+      "Heavy and light industry",
+      "Petrochemicals and oil and gas",
+      "Maritime and steel",
+      "Food processing (Food Park)",
+      "Trading and logistics"
+    ],
+    "licenseTypes": [
+      "Commercial licence",
+      "Service licence",
+      "Industrial licence",
+      "E-commerce activity"
+    ],
+    "activitiesNote": "Commercial licences allow import, export, distribution and storage of the items named on the licence; industrial licences allow import of raw materials for manufacturing, processing or assembly and export of finished goods.",
+    "officeOptions": [
+      "office",
+      "warehouse (200, 400, 600 sqm)",
+      "industrial and commercial land incl. sea-facing plots",
+      "labour accommodation"
+    ],
+    "visaNotes": "No visa quota information was found on the pages reviewed; the published indicative fees state that visa costs are excluded.",
+    "shareholderNotes": "FZE (single owner) and FZC (more than one shareholder; package pages describe 1-5 shareholders), plus branch options. Facilities are leased, not sold.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Basic licence cost (FAQ)",
+        "amountAED": 11000,
+        "includes": "Stated in the FAQ as the basic licence cost (also given as USD 3,000); scope not itemised",
+        "sourceUrl": "https://hfza.ae/faq/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Licence fee (indicative)",
+        "amountAED": 3500,
+        "includes": "Indicative licence fee; visa costs excluded",
+        "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Service fee (indicative)",
+        "amountAED": 5000,
+        "includes": "Indicative service fee",
+        "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Refundable deposit (indicative)",
+        "amountAED": 5000,
+        "includes": "Refundable deposit",
+        "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Incorporation fee (indicative)",
+        "amountAED": 9000,
+        "includes": "Incorporation fee for FZE/FZC",
+        "sourceUrl": "https://hfza.ae/infrastructure-facilities/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Deep-water port inside the zone",
+      "Very large land bank for industrial projects",
+      "Sea-facing plots and rent holiday during construction advertised",
+      "Established 1995 by Emiri decree"
+    ],
+    "limitations": [
+      "Official fee figures are indicative and inconsistent between pages",
+      "Industrial projects involve environmental, health and safety approvals",
+      "Premises can only be leased"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://hfza.ae/",
+      "https://hfza.ae/about/",
+      "https://hfza.ae/faq/",
+      "https://hfza.ae/infrastructure-facilities/",
+      "https://hfza.ae/setup-a-business-2/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "srtip",
+    "name": "Sharjah Research, Technology and Innovation Park",
+    "shortName": "SRTIP (SRTI Park)",
+    "emirate": "Sharjah",
+    "authority": "Sharjah Research, Technology and Innovation Park Free Zone Authority",
+    "officialUrl": "https://srtip.ae/",
+    "location": "University City, Sharjah (next to the American University of Sharjah)",
+    "established": "2016",
+    "sectors": [
+      "Technology and AI",
+      "Research and development",
+      "Digitalisation",
+      "Consultancy and services",
+      "E-commerce and trading"
+    ],
+    "licenseTypes": [
+      "Commercial",
+      "Trading",
+      "Services",
+      "E-Commerce",
+      "Consultancy",
+      "Industrial",
+      "R&D / innovation permits"
+    ],
+    "activitiesNote": "Up to five activities, mixing trading, consultancy and services, can sit on one licence according to the park's pages.",
+    "officeOptions": [
+      "flexi desk / co-working (lease agreement included in packages)",
+      "office",
+      "lab / R&D space"
+    ],
+    "visaNotes": "Sold as visa-tier packages (zero visa upward). A park guide lists per-visa government and processing costs in addition to the package price.",
+    "shareholderNotes": "FZE (one shareholder), FZC (at least two; a park form caps FZC at five shareholders), and branches of UAE or foreign companies. 100% foreign ownership; no mandated paid-up capital for most licences per park policy.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Zero Visa package",
+        "amountAED": 5500,
+        "includes": "Licence with up to five activities, no visa",
+        "sourceUrl": "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Two Visa package",
+        "amountAED": 17795,
+        "includes": "Licence with two-visa tier as listed",
+        "sourceUrl": "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "SPARK all-inclusive setup (from)",
+        "amountAED": 3999,
+        "includes": "Promotional starting price on the SPARK landing page",
+        "sourceUrl": "https://lp.srtip.ae/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Technology and research positioning beside a university campus",
+      "Low published zero-visa price",
+      "No paid-up capital requirement for most licences (park policy)",
+      "Dedicated AI company packages"
+    ],
+    "limitations": [
+      "Several price points are launch or limited-time offers on pages over a year old",
+      "FZC shareholder cap of five on park forms",
+      "5% VAT and a small Sharjah knowledge fee are added to package prices"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://srtip.ae/freezone-business-setup/",
+      "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+      "https://lp.srtip.ae/",
+      "https://ai.srtip.ae/",
+      "https://srtip.ae/rules-regulations/establishing-companies-institutions/",
+      "https://srtip.ae/ai-company-uae-free-zone-setup-guide/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "sharjah-healthcare-city",
+    "name": "Sharjah Healthcare City",
+    "shortName": "SHCC",
+    "emirate": "Sharjah",
+    "authority": "Sharjah Healthcare City Authority, regulated by the Sharjah Health Authority",
+    "officialUrl": "https://shcc.shj.ae/",
+    "location": "Sharjah (near University City and Sharjah International Airport)",
+    "established": null,
+    "sectors": [
+      "Hospitals and clinics",
+      "Medical and dental centres",
+      "Pharmaceutical and medical trading",
+      "Healthcare support services"
+    ],
+    "licenseTypes": [
+      "Commercial licence",
+      "Facility licence",
+      "Professional licence"
+    ],
+    "activitiesNote": "A healthcare-only free zone: commercial licences cover trading in the items specified, facility licences cover clinical operations, and practitioners are licensed individually.",
+    "officeOptions": [
+      "clinic / medical unit",
+      "office",
+      "land plot"
+    ],
+    "visaNotes": "No published quota found on the pages reviewed.",
+    "shareholderNotes": "100% ownership of the entity; facility listings use the FZ-LLC suffix. Corporate shareholders must provide licence, constitutional documents, board resolution and UBO list.",
+    "processingTime": null,
+    "publishedPricing": [],
+    "renewalNote": null,
+    "advantages": [
+      "Single-window licensing for commercial, facility and professional licences",
+      "Sector cluster for healthcare operators",
+      "100% ownership and duty exemptions as stated by the zone"
+    ],
+    "limitations": [
+      "Restricted to healthcare-related activities",
+      "Clinical activities require a business plan and Sharjah Health Authority professional licensing",
+      "No company licence fees published online"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://shcc.shj.ae/",
+      "https://shcc.shj.ae/about",
+      "https://shcc.shj.ae/setup-business",
+      "https://sha.shj.ae/Sharjah-Healthcare-City"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "usa-regional-trade-center",
+    "name": "U.S.A. Regional Trade Center",
+    "shortName": "USARTC",
+    "emirate": "Sharjah",
+    "authority": null,
+    "officialUrl": "https://www.usartc.com/",
+    "location": "Sharjah (launched at the Sharjah Chamber of Commerce's Expo Centre complex)",
+    "established": "2012",
+    "sectors": [
+      "Trading",
+      "Services",
+      "SME business centre"
+    ],
+    "licenseTypes": [],
+    "activitiesNote": "Operates as a business centre that states it provides office space and issues free zone licences; the issuing free zone authority is not named on the pages reviewed and must be confirmed before listing it as a standalone zone.",
+    "officeOptions": [
+      "business centre office"
+    ],
+    "visaNotes": null,
+    "shareholderNotes": null,
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Packages (from)",
+        "amountAED": 11500,
+        "includes": "Starting package price stated on the centre's homepage; inclusions not itemised",
+        "sourceUrl": "https://www.usartc.com/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Business-centre format with office space",
+      "Published starting price"
+    ],
+    "limitations": [
+      "Licensing authority not verified - it may operate under another Sharjah free zone authority rather than as an independent zone",
+      "Very little official detail available",
+      "Originated as a public-private partnership rather than a decree-based free zone authority"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.usartc.com/",
+      "https://www.zawya.com/en/business/us-regional-trade-center-launched-in-sharjah-1361436",
+      "https://uae-embassy.org/news/sharjah-chamber-commerce-launches-usa-regional-trade-center-usartc"
+    ],
+    "confidence": "low"
+  },
+  {
+    "slug": "ajman-free-zone",
+    "name": "Ajman Free Zone",
+    "shortName": "AFZ",
+    "emirate": "Ajman",
+    "authority": "Free Zones Authority of Ajman (Ajman Free Zone Authority, Emiri Decree No. 8 of 2021)",
+    "officialUrl": "https://afz.gov.ae/",
+    "location": "Ajman city, adjacent to Ajman Port",
+    "established": "1988",
+    "sectors": [
+      "Trading",
+      "E-commerce",
+      "Services",
+      "Industrial / manufacturing",
+      "Freelancers"
+    ],
+    "licenseTypes": [
+      "Trading",
+      "Services",
+      "E-commerce",
+      "Industrial / Manufacturing",
+      "Freelancer",
+      "Pioneers",
+      "Offshore company"
+    ],
+    "activitiesNote": "The zone lists over 3,500 activities; entry packages allow up to ten activities on one licence. It also registers offshore companies, which are a separate non-resident product.",
+    "officeOptions": [
+      "co-working / freelancer hub",
+      "office",
+      "warehouse",
+      "land"
+    ],
+    "visaNotes": "Visa allocation is not fixed by legal form; it depends on package, premises and immigration approval. Additional quota can be requested, subject to immigration approval.",
+    "shareholderNotes": "FZE (one owner), FZC (more than one owner; up to 10 shareholders depending on package), branch of a foreign or local company. Freelancer and Pioneers licences are single-holder. 100% foreign ownership.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Kick Starter package",
+        "amountAED": 4444,
+        "includes": "Trade licence, zero visa, up to 10 activities and up to 10 shareholders",
+        "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Starter package",
+        "amountAED": 10505,
+        "includes": "Discounted price as shown; inclusions per zone page",
+        "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Freedom package",
+        "amountAED": 12121,
+        "includes": "One visa package and one business activity",
+        "sourceUrl": "https://afz.gov.ae/business-setup-in-the-uae",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "E-commerce package (from)",
+        "amountAED": 5555,
+        "includes": "Dedicated e-commerce licence package; starting price",
+        "sourceUrl": "https://afz.gov.ae/en/resources/blogs/2025/the-future-of-e-commerce-in-the-uae-why-entrepreneurs-choose-ajman-free-zone.html",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Licence renewal is offered as an online service; the zone states that the approved fees in force on the application date apply.",
+    "advantages": [
+      "One of the lowest published entry prices in the UAE",
+      "Operating since 1988 with port access",
+      "Wide range from freelancer permits to industrial facilities",
+      "Quarterly payment plans advertised on Pioneers licences"
+    ],
+    "limitations": [
+      "Visa quota tied to package and premises",
+      "Final fee varies by activity, legal form and package",
+      "Shareholder cap of 10 on standard FZC packages"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://afz.gov.ae/",
+      "https://afz.gov.ae/business-setup-in-the-uae",
+      "https://afz.gov.ae/en/start-your-business/type-of-business.html",
+      "https://afz.gov.ae/en/help-and-support/faqs.html",
+      "https://afz.gov.ae/services/service/license-renewal",
+      "https://afz.ae/media/AFZ/Files/HUB/AFZ-Brochure-Final-Eng.pdf",
+      "https://www.gulftoday.ae/Business/2021/09/06/Ajman-Ruler-issues-new-decree-to--establish-Ajman-Free-Zone-Authority"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "ajman-media-city-free-zone",
+    "name": "Ajman Media City Free Zone",
+    "shortName": "AMCFZ",
+    "emirate": "Ajman",
+    "authority": "Ajman Media City Free Zone Authority, under the oversight of the Ajman Free Zone Authority (Emiri Decree No. 8 of 2021)",
+    "officialUrl": "https://amcfz.ae/en/",
+    "location": "Ajman city",
+    "established": "2018",
+    "sectors": [
+      "Media and digital content",
+      "E-commerce and trading",
+      "Technology",
+      "Consultancy and services"
+    ],
+    "licenseTypes": [
+      "Multi-category business licence",
+      "Freelancer permit",
+      "One-person company"
+    ],
+    "activitiesNote": "Despite the media name, the zone lists trading, services, e-commerce, tech, consultancy, logistics, healthcare and fintech-related activities alongside media.",
+    "officeOptions": [
+      "flexi desk",
+      "co-working space",
+      "executive office"
+    ],
+    "visaNotes": "Packages are sold by visa count (0 to 3 visas in the English package list). Visa processing fees are published separately by validity period.",
+    "shareholderNotes": null,
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Business Club Package",
+        "amountAED": 4999,
+        "includes": "Licence package with 0 visas",
+        "sourceUrl": "https://amcfz.ae/en/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Visionary Package",
+        "amountAED": 12999,
+        "includes": "Licence package with 1 visa",
+        "sourceUrl": "https://amcfz.ae/en/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Pioneer Package",
+        "amountAED": 17999,
+        "includes": "Licence package with 2 visas",
+        "sourceUrl": "https://amcfz.ae/en/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Innovator Package",
+        "amountAED": 22999,
+        "includes": "Licence package with 3 visas",
+        "sourceUrl": "https://amcfz.ae/en/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Resident visa stamping",
+        "amountAED": 1500,
+        "includes": "Per-visa service fee from the services page",
+        "sourceUrl": "https://amcfz.ae/en/services/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Renewals, visa management and payments are handled through the zone's online member portal; no renewal fee found.",
+    "advantages": [
+      "Clear visa-tier package pricing published on the official site",
+      "Broad activity scope beyond media",
+      "Digital lease agreements and online member portal",
+      "Itemised visa service fees published"
+    ],
+    "limitations": [
+      "An Arabic 'Silver Premium' package at AED 21,500 does not match the English package list",
+      "Shareholder rules not published on the pages reviewed",
+      "VAT and name-approval fees are additional on at least some packages"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://amcfz.ae/en/",
+      "https://amcfz.ae/en/services/",
+      "https://lps.amcfz.ae/",
+      "https://www.gulftoday.ae/Business/2021/09/06/Ajman-Ruler-issues-new-decree-to--establish-Ajman-Free-Zone-Authority"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "ajman-nuventures-centre-free-zone",
+    "name": "Ajman NuVentures Centre Free Zone",
+    "shortName": "ANCFZ",
+    "emirate": "Ajman",
+    "authority": "Ajman NuVentures Centre Free Zone (established by Ajman Emiri Decree No. 15 of 2023 as the 'Ajman Centre for New Projects' free zone)",
+    "officialUrl": "https://ancfz.ae/",
+    "location": "Ajman (head office), with a representative office in Dubai",
+    "established": "2024",
+    "sectors": [
+      "IT and software",
+      "E-commerce",
+      "Digital marketing",
+      "Consultancy",
+      "Trading"
+    ],
+    "licenseTypes": [
+      "FZE licence",
+      "FZC licence",
+      "Branch"
+    ],
+    "activitiesNote": "The zone advertises over 3,500 activities with up to ten on one licence; regulated sectors such as finance, healthcare and education need prior approval from the relevant regulator.",
+    "officeOptions": [
+      "flexi desk",
+      "shared office",
+      "private office"
+    ],
+    "visaNotes": "Packages are priced by visa count (0, 1, 2, 3, 5, 10). Health insurance is mandatory during visa processing and is not included in package prices.",
+    "shareholderNotes": "FZE (one shareholder), FZC (up to 50 shareholders on the company-types page, while package pages say 'unlimited shareholders'), and branches of foreign companies.",
+    "processingTime": "Zone marketing: remote company setup in 2 hours.",
+    "publishedPricing": [
+      {
+        "label": "Zero-visa package, 1 year",
+        "amountAED": 4888,
+        "includes": "Licence without visa, one year",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "1-visa package, 1 year",
+        "amountAED": 10800,
+        "includes": "Full advance payment price, 10% upfront discount already applied per the zone",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "2-visa package, 1 year",
+        "amountAED": 16200,
+        "includes": "As above",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "3-visa package, 1 year",
+        "amountAED": 20700,
+        "includes": "As above",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "5-visa package, 1 year",
+        "amountAED": 29700,
+        "includes": "As above",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "10-visa package, 1 year",
+        "amountAED": 52200,
+        "includes": "As above",
+        "sourceUrl": "https://ancfz.ae/packages-and-offers/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Licences are renewed annually and renewal can usually be completed online, per the zone's FAQ.",
+    "advantages": [
+      "Full visa-tier price list published",
+      "Low zero-visa entry price",
+      "Multi-year terms and instalment options advertised",
+      "Fast remote setup claimed"
+    ],
+    "limitations": [
+      "New zone with a short track record",
+      "Shareholder limit stated inconsistently (50 vs unlimited)",
+      "Health insurance and visa-related extras are outside package prices"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://ancfz.ae/",
+      "https://ancfz.ae/packages-and-offers/",
+      "https://ancfz.ae/ancfz-license-cost/",
+      "https://ancfz.ae/faq/",
+      "https://ancfz.ae/types-of-companies/",
+      "https://www.wam.ae/en/article/13pqdr6-ajman-ruler-establishes-free-zone-dubbed-ajman"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "rakez",
+    "name": "Ras Al Khaimah Economic Zone",
+    "shortName": "RAKEZ",
+    "emirate": "Ras Al Khaimah",
+    "authority": "Ras Al Khaimah Economic Zone Authority (Government of Ras Al Khaimah)",
+    "officialUrl": "https://rakez.com/en/",
+    "location": "Multiple zones across Ras Al Khaimah: business zone in the city plus industrial zones (e.g. Al Hamra, Al Ghail, Al Hulaila) and an academic zone",
+    "established": "2017",
+    "sectors": [
+      "Trading and general trading",
+      "Manufacturing and industry",
+      "Services and consultancy",
+      "E-commerce",
+      "Media",
+      "Education"
+    ],
+    "licenseTypes": [
+      "Commercial",
+      "General Trading",
+      "Service",
+      "Industrial",
+      "E-commerce",
+      "Media",
+      "Educational",
+      "Individual / Professional",
+      "Influencer permit",
+      "Non-free zone: Commercial, Professional, Industrial"
+    ],
+    "activitiesNote": "RAKEZ licenses both free zone and non-free zone (mainland-type) businesses, from desk-based service firms to heavy industry; selected zones are VAT designated zones.",
+    "officeOptions": [
+      "flexi desk",
+      "shared workstation",
+      "dedicated workstation",
+      "executive office",
+      "warehouse",
+      "land",
+      "labour accommodation"
+    ],
+    "visaNotes": "Quota follows the facility: the FAQ states a flexi desk is limited to one visa, and a product overview lists 2, 4 and 6 visas for shared workstation, dedicated workstation and executive office. Single-shareholder companies get an investor visa, multi-shareholder companies a partner visa.",
+    "shareholderNotes": "Free zone: FZ-LLC (1-50 shareholders, minimum share capital AED 10,000 per the FAQ) and branches of UAE or foreign companies. Non-free zone: individual establishment, single-person LLC, LLC and branches.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Lite package",
+        "amountAED": 6000,
+        "includes": "Entry set-up price advertised on the trade licence promotion page",
+        "sourceUrl": "https://rakez.com/en/promotions/instant-licence",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "All-inclusive package",
+        "amountAED": 12000,
+        "includes": "All-inclusive option shown alongside the Lite package",
+        "sourceUrl": "https://rakez.com/en/promotions/instant-licence",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "SME all-inclusive business set-up package (per year)",
+        "amountAED": 14000,
+        "includes": "Business licence and one UAE residence visa as advertised",
+        "sourceUrl": "https://rakez.com/en/promotions/sme-business-setup",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Designated zone package (from, per year)",
+        "amountAED": 16550,
+        "includes": "Designated-zone set-up including one UAE residence visa; starting price",
+        "sourceUrl": "https://rakez.com/en/promotions/rakez-designated-zone",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Social media influencer permit (per year)",
+        "amountAED": 3550,
+        "includes": "Permit only; not a trade licence and no visa eligibility",
+        "sourceUrl": "https://rakez.com/en/join-us/getting-started/licence-types/influencer-permit",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Licences are generally valid one year; certain free zone licence types can be issued and renewed for three years at discounted rates (RAKEZ FAQ).",
+    "advantages": [
+      "Free zone and non-free zone licences under one authority",
+      "Full range from flexi desks to industrial land",
+      "Designated-zone options for goods businesses",
+      "Multi-year licence option"
+    ],
+    "limitations": [
+      "Flexi desk limited to one visa",
+      "Distance from Dubai and Abu Dhabi for client-facing businesses",
+      "Several promotional prices coexist; the applicable one depends on campaign and activity"
+    ],
+    "dualLicenseOrMainlandNote": "RAKEZ itself issues non-free zone licences (commercial, professional, industrial) for businesses that need to operate in the local market, alongside its free zone licences.",
+    "sources": [
+      "https://rakez.com/en/",
+      "https://rakez.com/en/faqs",
+      "https://rakez.com/en/start-a-business/legal-entities",
+      "https://rakez.com/en/promotions/instant-licence",
+      "https://rakez.com/en/promotions/sme-business-setup",
+      "https://rakez.com/en/promotions/rakez-designated-zone",
+      "https://rakez.com/en/join-us/getting-started/licence-types/influencer-permit"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "rak-icc",
+    "name": "Ras Al Khaimah International Corporate Centre",
+    "shortName": "RAK ICC",
+    "emirate": "Ras Al Khaimah",
+    "authority": "RAK International Corporate Centre (Government of Ras Al Khaimah)",
+    "officialUrl": "https://www.rakicc.com/",
+    "location": "Ras Al Khaimah (corporate registry; companies are formed through registered agents)",
+    "established": null,
+    "sectors": [
+      "Offshore",
+      "Holding and asset protection",
+      "Wealth and succession planning",
+      "International trading structures"
+    ],
+    "licenseTypes": [
+      "International Business Company (IBC) - limited by shares",
+      "IBC - limited by guarantee",
+      "IBC - unlimited company",
+      "Restricted purpose company",
+      "Segregated portfolio company",
+      "Foundation",
+      "Premium Product (IBC with RAKEZ free zone subsidiary)"
+    ],
+    "activitiesNote": "OFFSHORE / international company registry, not a free zone: entities are registered, not licensed to trade onshore, and do not carry a visa or office entitlement. Type: offshore.",
+    "officeOptions": [
+      "registered office via registered agent (no physical office product)"
+    ],
+    "visaNotes": "Not applicable - an IBC or foundation does not provide UAE residence visa eligibility.",
+    "shareholderNotes": "IBCs and foundations must be incorporated through a RAK ICC registered agent. Foundations require a registered agent and UAE registered office with initial capital of USD 100 or equivalent. Fees rise for more than three shareholders or directors.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "IBC incorporation, 1 year",
+        "amountAED": 3250,
+        "includes": "Registry incorporation fee (agent fees separate)",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "IBC incorporation, 2 years",
+        "amountAED": 6700,
+        "includes": "Registry fee",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "IBC incorporation, 3 years",
+        "amountAED": 9600,
+        "includes": "Registry fee",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "IBC renewal, 1 year",
+        "amountAED": 3950,
+        "includes": "Registry renewal fee",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "IBC renewal, 2 years",
+        "amountAED": 7250,
+        "includes": "Registry renewal fee",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "IBC renewal, 3 years",
+        "amountAED": 10650,
+        "includes": "Registry renewal fee",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Urgent processing",
+        "amountAED": 1250,
+        "includes": "Optional urgent service; not available for new incorporations or renewals",
+        "sourceUrl": "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Fee schedule effective 1 January 2026: one-month grace period after expiry, then surcharges of 10%, 15%, 25% and 50% of the renewal fee by month; restoration of a struck-off entity costs AED 550 plus arrears.",
+    "advantages": [
+      "Official fee schedule published as a dated PDF",
+      "Multi-year incorporation and renewal options",
+      "Foundations regime for succession planning",
+      "Premium Product links an IBC to a RAKEZ free zone company"
+    ],
+    "limitations": [
+      "Offshore entity: no UAE residence visas and no onshore trading licence",
+      "Must be set up through a registered agent, whose fees are additional",
+      "Fees are subject to change without notice per the schedule"
+    ],
+    "dualLicenseOrMainlandNote": "The Premium Product, run with RAKEZ, pairs an offshore IBC with a RAKEZ free zone subsidiary for those needing an operating presence.",
+    "sources": [
+      "https://www.rakicc.com/",
+      "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+      "https://www.rakicc.com/services/rak-icc-foundation/",
+      "https://www.rakicc.com/faqs/renewals/",
+      "https://www.rakicc.com/faqs/rak-icc-foundations/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "slug": "innovation-city-rak",
+    "name": "Innovation City (formerly RAK Digital Assets Oasis)",
+    "shortName": "Innovation City / RAK DAO",
+    "emirate": "Ras Al Khaimah",
+    "authority": "Innovation City Authority (Government of Ras Al Khaimah)",
+    "officialUrl": "https://innovationcity.com/",
+    "location": "Ras Al Khaimah",
+    "established": "2023",
+    "sectors": [
+      "AI",
+      "Web3, blockchain and digital assets",
+      "Gaming",
+      "Robotics",
+      "Healthtech",
+      "SaaS and software"
+    ],
+    "licenseTypes": [
+      "Idea package",
+      "Seed package",
+      "Startup package",
+      "Growth package"
+    ],
+    "activitiesNote": "A technology-focused free zone that began in 2023 as RAK Digital Assets Oasis and relaunched as Innovation City; it cites over 1,500 approved activities. Regulated virtual-asset activities need separate regulatory approval.",
+    "officeOptions": [
+      "shared desk",
+      "dedicated desk",
+      "premium office"
+    ],
+    "visaNotes": "Per the zone FAQ: Idea 0 visas; Seed 1 (capped at 1); Startup and Growth 1 included each with a higher cap (FAQ says 4; the homepage shows 8 for Growth). Extra visas are sold individually.",
+    "shareholderNotes": "Shareholder allowance varies by package (the Seed tier is shown with a low shareholder allowance; Idea allows multiple shareholders).",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Idea package (from, per year)",
+        "amountAED": 6600,
+        "includes": "Licence, lease and shared desk; 0 visas",
+        "sourceUrl": "https://innovationcity.com/packages",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Seed package (per year)",
+        "amountAED": 13200,
+        "includes": "1 visa included (capped at 1)",
+        "sourceUrl": "https://innovationcity.com/packages",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Startup package (from, per year)",
+        "amountAED": 15400,
+        "includes": "1 visa included; shared workspace",
+        "sourceUrl": "https://innovationcity.com/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Growth package (per year)",
+        "amountAED": 22550,
+        "includes": "1 visa included; dedicated desk (homepage shows AED 22,850)",
+        "sourceUrl": "https://innovationcity.com/packages",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Additional visa",
+        "amountAED": 4400,
+        "includes": "Per visa incl. entry permit, medical, biometrics and stamping",
+        "sourceUrl": "https://innovationcity.com/faq",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Dedicated regime for Web3, AI and gaming founders",
+      "Package price includes licence, lease and workspace per the zone",
+      "Published per-visa add-on price",
+      "Government authority with a tech-specific mandate"
+    ],
+    "limitations": [
+      "Rebrand means older RAK DAO pages and prices still circulate",
+      "Low visa caps on entry tiers",
+      "Growth price and visa cap differ between the zone's own pages"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://innovationcity.com/",
+      "https://innovationcity.com/packages",
+      "https://innovationcity.com/faq",
+      "https://www.rakmediaoffice.ae/en/media-center/press-releases/rak-digital-assets-oasis-relaunches-as-innovation-city/",
+      "https://www.rak.ae/wps/portal/rak/government-entities/innovation-city-auth/Innovation+City+Authority",
+      "https://www.rakdao.com/cost-calculator/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "rak-maritime-city",
+    "name": "RAK Maritime City Free Zone",
+    "shortName": "RMC",
+    "emirate": "Ras Al Khaimah",
+    "authority": "RAK Maritime City Free Zone Authority (Emiri Decree No. 16 of 2023; part of the RAK Ports group)",
+    "officialUrl": "https://www.rakports.ae/services/free-zone-and-land-lease/",
+    "location": "Adjacent to Saqr Port, Ras Al Khaimah, with its own harbour and quay wall",
+    "established": "2009",
+    "sectors": [
+      "Maritime and shipbuilding",
+      "Heavy industry",
+      "Bulk handling and logistics",
+      "Oil and gas support"
+    ],
+    "licenseTypes": [],
+    "activitiesNote": "A port-side industrial free zone for land-intensive maritime, industrial and logistics projects; the authority licenses, renews and de-registers companies under its own rules. Licence categories are not published on the pages reviewed.",
+    "officeOptions": [
+      "waterfront and industrial land plots",
+      "warehouse",
+      "office"
+    ],
+    "visaNotes": null,
+    "shareholderNotes": null,
+    "processingTime": null,
+    "publishedPricing": [],
+    "renewalNote": null,
+    "advantages": [
+      "Waterfront plots with private jetties and common-user berths",
+      "Long land leases and customisable plot sizes",
+      "Integration with Saqr Port and the Saqr 2.0 expansion"
+    ],
+    "limitations": [
+      "No licence or land fees published; quotes are case by case",
+      "Not suited to desk-based or low-cost setups",
+      "Official information is spread across RAK Ports pages rather than a dedicated licensing site"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.rakports.ae/services/free-zone-and-land-lease/",
+      "https://www.rakports.ae/saqr2/",
+      "https://www.rakports.ae/wp-content/uploads/2025/10/RAK-Ports-Capability-Statement.pdf",
+      "https://www.rak.ae/wps/portal/rak/legislative-committee/legislation-search/"
+    ],
+    "confidence": "low"
+  },
+  {
+    "slug": "uaq-free-trade-zone",
+    "name": "Umm Al Quwain Free Trade Zone",
+    "shortName": "UAQ FTZ",
+    "emirate": "Umm Al Quwain",
+    "authority": "Umm Al Quwain Free Trade Zone Authority (Government of Umm Al Quwain)",
+    "officialUrl": "https://uaqftz.com/",
+    "location": "Umm Al Quwain, on Sheikh Mohammed Bin Zayed Road (E311), adjoining Ahmed Bin Rashid Port; about 45 km from Dubai",
+    "established": "1987",
+    "sectors": [
+      "Trading and general trading",
+      "Consultancy and services",
+      "Light industry",
+      "E-commerce",
+      "Freelancers"
+    ],
+    "licenseTypes": [
+      "Commercial",
+      "General Trading",
+      "Consultancy",
+      "Service",
+      "Industrial",
+      "Freelance Permit"
+    ],
+    "activitiesNote": "Commercial licences cover import, export, distribution and storage of specified items; the Freelance Permit lets an individual work under their own name in selected media, tech and creative roles.",
+    "officeOptions": [
+      "co-working / flexi desk",
+      "office",
+      "warehouse",
+      "industrial and commercial land (leases up to 25 years)",
+      "staff accommodation"
+    ],
+    "visaNotes": "No quota table found. Bundled packages include one investor visa; the zone states visas have two-year validity and that timelines depend on UAE authorities.",
+    "shareholderNotes": "FZE (single shareholder), FZC (2-50 shareholders) or branch of an existing company. 100% foreign ownership for eligible businesses.",
+    "processingTime": "Licence typically issued within 1 working day of complete documents and payment (zone promotion page).",
+    "publishedPricing": [
+      {
+        "label": "UAQ LYTE package",
+        "amountAED": 5500,
+        "includes": "Licence, co-working lease and bank account assistance; no visa",
+        "sourceUrl": "https://uaqftz.com/campaign/BusinessLYTE/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "UAQ Start package",
+        "amountAED": 12500,
+        "includes": "Licence, one investor visa, Emirates ID, medical test, basic medical insurance, co-working space and bank account assistance",
+        "sourceUrl": "https://promotion.uaqftz.com/uaq-start/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "UAQ Start instalment (per month)",
+        "amountAED": 2266,
+        "includes": "Monthly instalment version of the UAQ Start bundle; confirm total payable",
+        "sourceUrl": "https://promotion.uaqftz.com/uaq-start-emi/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Bundled visa-inclusive package with itemised inclusions",
+      "Long land leases beside a port",
+      "Freelance permit available",
+      "Listed by the zone as a designated free zone under Cabinet Decision No. 54 of 2023"
+    ],
+    "limitations": [
+      "Smaller ecosystem and further from Dubai's commercial centre",
+      "No published visa quota table",
+      "Value-added services are quoted case by case"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://uaqftz.com/uaqftz",
+      "https://promotion.uaqftz.com/uaq-start/",
+      "https://promotion.uaqftz.com/uaq-start-emi/",
+      "https://uaqftz.com/campaign/BusinessLYTE/",
+      "https://promotion.uaqftz.com/industrial-land-uae/",
+      "https://uaqftz.com/aboutLeadership.php"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "fujairah-free-zone",
+    "name": "Fujairah Free Zone",
+    "shortName": "FFZA",
+    "emirate": "Fujairah",
+    "authority": "Fujairah Free Zone Authority (Government of Fujairah)",
+    "officialUrl": "https://www.fujairahfreezone.com/",
+    "location": "Adjacent to the Port of Fujairah on the UAE east coast (Gulf of Oman)",
+    "established": "1987",
+    "sectors": [
+      "Trading",
+      "Manufacturing and assembly",
+      "Distribution and logistics",
+      "Services"
+    ],
+    "licenseTypes": [
+      "Flexi-Desk licence",
+      "Trading",
+      "Manufacturing / industrial",
+      "Service"
+    ],
+    "activitiesNote": "The authority accommodates trading, manufacturing, assembly and distribution businesses in trading offices, warehouses or on land, plus a flexi-desk licence for smaller setups.",
+    "officeOptions": [
+      "flexi desk",
+      "trading office",
+      "warehouse / pre-built unit",
+      "land"
+    ],
+    "visaNotes": "Visa fees are published per visa; fees differ for office and warehouse tenants. No quota table found on the pages reviewed.",
+    "shareholderNotes": "FZE (single owner, natural or legal person), FZC (more than one shareholder), or branch of a foreign or local entity.",
+    "processingTime": "Authority states the licence is issued within one hour of final agreement and payment of first-year commitments (elsewhere: within one working day).",
+    "publishedPricing": [
+      {
+        "label": "Flexi-Desk licence (minimum, annual)",
+        "amountAED": 18000,
+        "includes": "Annual minimum for the flexi-desk licence",
+        "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "One-time fee for FZE/FZC",
+        "amountAED": 5300,
+        "includes": "One-time charge applicable to FZE and FZC only",
+        "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Free zone utilities (one-time)",
+        "amountAED": 1600,
+        "includes": "One-time utilities charge",
+        "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Refundable security deposit (minimum)",
+        "amountAED": 10000,
+        "includes": "Refundable deposit",
+        "sourceUrl": "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Employment visa",
+        "amountAED": 3450,
+        "includes": "Per visa as listed on the visa services page",
+        "sourceUrl": "https://www.fujairahfreezone.com/our-services/visas/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": "Trade licence renewal is processed online through the authority's portal (fujairahfreetradezone.com/login); no renewal fee found.",
+    "advantages": [
+      "East-coast port location outside the Strait of Hormuz",
+      "Very fast licence issuance claimed",
+      "Itemised flexi-desk and visa fees on the official site",
+      "Offices, warehouses and land under one authority"
+    ],
+    "limitations": [
+      "Higher published flexi-desk minimum than northern-emirate competitors",
+      "Distance from Dubai and Abu Dhabi",
+      "Fee tables on the site are sparsely labelled and should be reconfirmed"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.fujairahfreezone.com/",
+      "https://www.fujairahfreezone.com/about-us/about-ffza/",
+      "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+      "https://www.fujairahfreezone.com/our-services/visas/",
+      "https://www.fujairahfreezone.com/contact-us/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "slug": "creative-city-fujairah",
+    "name": "Creative City Free Zone (Fujairah Creative City)",
+    "shortName": "Creative City",
+    "emirate": "Fujairah",
+    "authority": "Creative City Free Zone Authority (Government of Fujairah)",
+    "officialUrl": "https://www.creativecity.ae/",
+    "location": "Fujairah",
+    "established": null,
+    "sectors": [
+      "Media and creative industries",
+      "Consultancy",
+      "Marketing and events",
+      "Freelancers",
+      "E-commerce and services"
+    ],
+    "licenseTypes": [
+      "Media package",
+      "Elite package",
+      "Elite+ package",
+      "Freelancer"
+    ],
+    "activitiesNote": "A media-origin free zone that licenses media, creative, consultancy and related service activities, with up to ten activities on one licence.",
+    "officeOptions": [
+      "flexi desk (24/7)"
+    ],
+    "visaNotes": "Media package has no visa; Elite includes 1 visa; Elite+ includes 2 visas and can extend up to 15 visas, per the authority's homepage.",
+    "shareholderNotes": "Up to 10 shareholders per licence on the published packages.",
+    "processingTime": null,
+    "publishedPricing": [
+      {
+        "label": "Media package",
+        "amountAED": 3500,
+        "includes": "Up to 10 shareholders, 10 activities, 24/7 flexi desk; no visa",
+        "sourceUrl": "https://www.creativecity.ae/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Elite package",
+        "amountAED": 9000,
+        "includes": "Media package features plus 1 visa, establishment card and e-channel registration",
+        "sourceUrl": "https://www.creativecity.ae/",
+        "accessed": "2026-12-22"
+      },
+      {
+        "label": "Elite+ package",
+        "amountAED": 16500,
+        "includes": "As Elite with 2 visas, extendable up to 15 visas",
+        "sourceUrl": "https://www.creativecity.ae/",
+        "accessed": "2026-12-22"
+      }
+    ],
+    "renewalNote": null,
+    "advantages": [
+      "Very low published entry price",
+      "Ten activities and ten shareholders on entry packages",
+      "Establishment card and e-channel bundled in visa packages"
+    ],
+    "limitations": [
+      "Indexed copy of the official price page may be up to three years old - reconfirm before publishing",
+      "Flexi-desk only; not for physical trading or industrial use",
+      "Third-party agents quote much higher all-in prices than the authority's headline figures"
+    ],
+    "dualLicenseOrMainlandNote": null,
+    "sources": [
+      "https://www.creativecity.ae/"
+    ],
+    "confidence": "medium"
+  }
+]

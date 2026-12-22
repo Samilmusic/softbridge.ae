@@ -22,7 +22,7 @@ const methodLabels: Record<string, string> = {
   whatsapp: "WhatsApp call",
   zoom: "Zoom meeting",
   google_meet: "Google Meet",
-  in_person: "In-person at our Ajman office",
+  in_person: "In-person at our Business Bay office, Dubai",
   phone: "Phone call",
 };
 

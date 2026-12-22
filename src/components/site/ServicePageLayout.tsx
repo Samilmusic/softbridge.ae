@@ -432,7 +432,7 @@ export function ServicePageLayout({ config }: { config: ServicePageConfig }) {
               Book Free Consultation <ArrowRight className="w-4 h-4" />
             </button>
             <Link
-              to="/quote"
+              to="/calculator"
               className="inline-flex items-center gap-2 rounded-full glass-strong px-7 py-3.5 text-sm font-medium hover:border-gold/40 transition"
             >
               Get a Quote

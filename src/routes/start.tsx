@@ -142,7 +142,7 @@ function LandingPage() {
           <WhatsIncluded />
           <Stats />
           <Pricing />
-          <Testimonials />
+          {/* Testimonials removed from render until each quote is backed by a documented, consented client reference. */}
           <WhySoftBridge />
           <Process />
           <FreeWebsite />
@@ -181,7 +181,7 @@ function AnnouncementBar() {
         <p className="text-[12.5px] sm:text-[13px] leading-snug">
           <span className="mr-1">🇪🇺</span>
           <span className="font-semibold text-amber-300">European founders:</span>{" "}
-          Save up to 24% in corporate tax by relocating your business to UAE —{" "}
+          UAE corporate tax is 0% on profits up to AED 375,000 and 9% above —{" "}
           <button
             type="button"
             onClick={openBooking}
@@ -323,9 +323,8 @@ function Hero() {
         <div className="lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-violet-700 shadow-sm">
-              <Sparkles className="w-3.5 h-3.5" /> Limited offer — Setup from AED 4,999
+              <Sparkles className="w-3.5 h-3.5" /> Setup from AED 4,999
             </div>
-            <CountdownBadge />
           </div>
 
           <h1 className="mt-6 text-[2.4rem] sm:text-5xl md:text-[3.75rem] lg:text-[4.25rem] leading-[1.02] font-semibold tracking-tight">
@@ -339,13 +338,13 @@ function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-[17px] md:text-lg leading-relaxed text-slate-600">
-            Trusted by European founders relocating to the UAE — company setup, residency, and tax
-            optimization from AED 4,999.
+            For European founders relocating to the UAE — company setup, residency and tax
+            registration from AED 4,999.
           </p>
 
           <ul className="mt-7 grid sm:grid-cols-2 gap-x-6 gap-y-3 max-w-xl">
             {[
-              "0% Corporate Tax (vs up to 33% in Europe)",
+              "9% corporate tax, 0% on profits up to AED 375,000",
               "Remote Setup — No UAE Visit Required",
               "Free Professional Website Included",
               "Banking Preparation & Support",

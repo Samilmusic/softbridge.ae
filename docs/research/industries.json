@@ -1,0 +1,1013 @@
+[
+  {
+    "slug": "retail-shop",
+    "name": "Retail shop",
+    "regulated": false,
+    "approvalBodies": [
+      "DET (trade licence)",
+      "Dubai Municipality (signage and, for some goods, product registration)",
+      "Dubai Civil Defence (premises)"
+    ],
+    "approvalsNote": "General retail needs no sector regulator beyond the licensing authority, but specific product lines trigger approvals (food: Dubai Municipality; cosmetics/health supplements: Dubai Municipality product registration; pharmaceuticals/medical devices: MOHAP/DHA; tobacco, telecom equipment (TDRA), security equipment (SIRA)). Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Physical shop with Ejari-registered tenancy; shopfront signage permit; landlord/mall fit-out approval and Civil Defence compliance.",
+    "keyRequirements": [
+      "Licence activities must match the goods actually sold; each product group is a separate activity.",
+      "Regulated goods need their own approvals before being added to the licence.",
+      "Ejari tenancy is required for issue and renewal of a Dubai mainland licence.",
+      "VAT registration is mandatory once taxable supplies exceed AED 375,000 in 12 months.",
+      "Foreign investors can own 100% of a retail trading LLC."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland",
+      "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+    ]
+  },
+  {
+    "slug": "grocery-store",
+    "name": "Grocery store",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. Groceries are assessed against the municipality's requirements for the specific food activities carried out (pre-packed only vs. open/chilled food). In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Shop premises meeting Dubai Municipality food-establishment requirements (layout, storage, pest control, hand-washing); Ejari.",
+    "keyRequirements": [
+      "Dubai Municipality layout approval and food permit in addition to the trade licence.",
+      "Food handlers need occupational health cards and food-safety training.",
+      "Imported food items and labels must be registered with the municipality before sale.",
+      "Tobacco sales need a separate municipal permit - confirm current conditions."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "supermarket",
+    "name": "Supermarket",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section",
+      "Dubai Municipality (Health & Safety / consumer products)"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. Supermarkets with butchery, fishmonger, bakery or deli counters need each section approved; non-food lines such as cosmetics and detergents need municipal product registration. In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Larger retail unit; municipality-approved layout covering every food section, cold chain and storage; Civil Defence approval; Ejari.",
+    "keyRequirements": [
+      "Each in-store food activity (butchery, bakery, fresh fish, ready-to-eat) is assessed separately by the municipality.",
+      "A trained food-safety Person in Charge per shift is a Dubai Municipality expectation - confirm current rule.",
+      "Product registration and label approval for imported food and consumer goods.",
+      "Pork/non-halal sections need a specific permit."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "restaurant",
+    "name": "Restaurant",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section",
+      "DET (permits for entertainment, shisha or alcohol where applicable)"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. Layout approval is what activates food activities on the licence; restaurants are inspected and graded before the permit is issued. Outdoor seating, shisha, live entertainment and alcohol each need separate permits. In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland for street-facing or mall restaurants serving the public. A free zone licence only works for outlets physically inside that zone.",
+    "premisesNote": "Premises must be suitable for food service (kitchen extraction, grease trap, gas system approved by Civil Defence, minimum areas by activity); Ejari.",
+    "keyRequirements": [
+      "DET licence with the correct restaurant activity plus Dubai Municipality food permit.",
+      "Kitchen layout approved before fit-out; final inspection after.",
+      "Food handlers need health cards and food-safety training; a HACCP-based system is expected for full restaurants.",
+      "Pork preparation is restricted under the Dubai Food Code to specific venue types and needs a permit.",
+      "Civil Defence fire-safety approval for the kitchen and gas installation."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "cafe",
+    "name": "Cafe",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. A cafe/cafeteria has lighter kitchen requirements than a full restaurant but still needs layout approval and a food permit. In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland for street-facing or mall cafes; free zone only for units inside the zone.",
+    "premisesNote": "Smaller unit acceptable; municipality layout approval, hand-wash and storage requirements; Ejari.",
+    "keyRequirements": [
+      "Choose the correct activity (coffee shop, cafeteria, restaurant) - menu scope and minimum area differ.",
+      "Dubai Municipality layout approval, inspection and food permit.",
+      "Staff health cards and food-safety training.",
+      "Outdoor seating needs a separate permit."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "bakery",
+    "name": "Bakery",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. A retail bakery is licensed commercially; a production bakery supplying other outlets is treated as food manufacturing and may be placed under an industrial licence in an industrial area. In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "varies",
+    "mainlandOrFreeZone": "Mainland for a retail bakery; production bakeries can sit in mainland industrial areas or a food-focused free zone if selling through distributors.",
+    "premisesNote": "Retail unit or industrial unit with municipality-approved production layout, ventilation and Civil Defence approval for ovens/gas.",
+    "keyRequirements": [
+      "Decide between retail bakery (commercial) and bakery production (industrial) activities.",
+      "Municipality layout approval and food permit.",
+      "Labelling and product registration for packaged baked goods.",
+      "Delivery vehicles carrying food need municipal approval."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "cloud-kitchen",
+    "name": "Cloud kitchen",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Food Safety Department)",
+      "Dubai Civil Defence",
+      "Abu Dhabi equivalent: ADAFSA",
+      "Other emirates: the local municipality's food control section"
+    ],
+    "approvalsNote": "Any business that stores, prepares or sells food needs, on top of the DET trade licence, Dubai Municipality food-safety approval: layout/design approval before fit-out, then inspection and a food permit before trading. Delivery-only kitchens need the same food permit as a restaurant kitchen; operators renting a station inside a licensed shared-kitchen facility still need their own trade licence and food-safety approval. In Abu Dhabi the equivalent regulator is ADAFSA; in the Northern Emirates it is the local municipality.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland in practice, because orders are delivered to customers across the city; some shared-kitchen facilities offer packaged licensing - confirm the licensing authority behind any such package.",
+    "premisesNote": "Dedicated kitchen or a unit inside an approved shared kitchen; no dine-in area needed; Ejari or the facility's equivalent lease.",
+    "keyRequirements": [
+      "Trade licence with a food-preparation/catering style activity plus Dubai Municipality food permit.",
+      "Layout approval even when renting a pre-built kitchen pod.",
+      "Food handler health cards and training.",
+      "Delivery vehicles/boxes must meet municipal food-transport rules.",
+      "Agreements with delivery platforms normally require the food permit and a tax registration number."
+    ],
+    "sources": [
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/06/FoodSafety_E_Food-Establishment-Requirements-Based-on-Activity-April-2020.pdf",
+      "https://stgportalnew.dm.gov.ae/wp-content/uploads/2020/07/Food-Related-Permits-and-Approvals-Services.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "barber-shop",
+    "name": "Barber shop (gents salon)",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Health and Safety Department)",
+      "Dubai Civil Defence"
+    ],
+    "approvalsNote": "Dubai Municipality's Health and Safety Department regulates salons, barbershops and beauty centres through published technical guidelines (men's, women's and children's establishments) and inspects the premises before operation. Male staff may not work in a ladies' salon and vice versa, except in four- and five-star hotels. Abu Dhabi and the Northern Emirates apply equivalent municipal public-health rules.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Street or mall unit fitted to the municipality's salon guidelines (sterilisation area, wash basins, ventilation); Ejari.",
+    "keyRequirements": [
+      "Activity 'gents haircutting and hairdressing salon' (or similar) on a DET licence.",
+      "Dubai Municipality health and safety approval/inspection before opening.",
+      "Staff need occupational health cards.",
+      "Tools sterilisation and single-use blade rules under the municipal guidelines.",
+      "Home/mobile service is allowed only under the municipality's home salon service guidelines."
+    ],
+    "sources": [
+      "https://www.dm.gov.ae/wp-content/uploads/2025/01/DM-HSD-GU77-SBBCG2_Technical-Guidelines-for-Compliance-of-Salons-Barbershops-and-Beauty-Centers_V4.pdf",
+      "https://www.dm.gov.ae/wp-content/uploads/2024/07/DM-HSD-SP06-NOPHSA2_Technical-Requirements-for-No-Objection-for-Practicing-Health-and-Safety-Activities_V3.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "beauty-salon",
+    "name": "Beauty salon",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Health and Safety Department)",
+      "Dubai Health Authority (only for medical/aesthetic procedures)",
+      "Dubai Civil Defence"
+    ],
+    "approvalsNote": "Dubai Municipality's Health and Safety Department regulates salons, barbershops and beauty centres through published technical guidelines (men's, women's and children's establishments) and inspects the premises before operation. Male staff may not work in a ladies' salon and vice versa, except in four- and five-star hotels. Abu Dhabi and the Northern Emirates apply equivalent municipal public-health rules. Treatments that are medical in nature (laser hair removal, injectables, similar procedures) fall under DHA facility and professional licensing, not a salon licence.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Unit fitted to municipal salon guidelines with privacy screening for ladies' salons; Ejari.",
+    "keyRequirements": [
+      "Ladies' salon activity on a DET licence; add-on activities (nails, henna, makeup) listed separately.",
+      "Dubai Municipality approval/inspection before opening.",
+      "Female-only staff in a ladies' salon outside 4/5-star hotels.",
+      "Cosmetic products used or sold must be registered with Dubai Municipality.",
+      "No medical or laser procedures without DHA licensing."
+    ],
+    "sources": [
+      "https://www.dm.gov.ae/wp-content/uploads/2025/01/DM-HSD-GU77-SBBCG2_Technical-Guidelines-for-Compliance-of-Salons-Barbershops-and-Beauty-Centers_V4.pdf",
+      "https://www.dm.gov.ae/wp-content/uploads/2024/07/DM-HSD-SP06-NOPHSA2_Technical-Requirements-for-No-Objection-for-Practicing-Health-and-Safety-Activities_V3.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "spa",
+    "name": "Spa",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Health and Safety Department)",
+      "Dubai Health Authority (where medical or therapeutic services are offered)",
+      "Dubai Civil Defence"
+    ],
+    "approvalsNote": "Spas and massage/relaxation centres are approved by Dubai Municipality's Health and Safety Department. Sources disagree on how far DHA is involved: it is clearly required for medical, physiotherapy or laser services, while non-medical massage centres are primarily a municipal matter - confirm the exact activity classification with DET and DM before fit-out.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland for a public-facing spa; hotel spas operate under the hotel's own licensing and approvals.",
+    "premisesNote": "Treatment rooms, showers and hygiene facilities to municipal specification; gender-segregation rules apply outside 4/5-star hotels; Ejari.",
+    "keyRequirements": [
+      "DET licence with the specific spa/massage activity.",
+      "Dubai Municipality health and safety approval and inspection.",
+      "Therapists need occupational health cards; qualifications may be checked.",
+      "DHA facility licence and licensed professionals for any medical treatment."
+    ],
+    "sources": [
+      "https://www.dm.gov.ae/wp-content/uploads/2025/01/DM-HSD-GU77-SBBCG2_Technical-Guidelines-for-Compliance-of-Salons-Barbershops-and-Beauty-Centers_V4.pdf",
+      "https://www.dm.gov.ae/wp-content/uploads/2024/07/DM-HSD-SP06-NOPHSA2_Technical-Requirements-for-No-Objection-for-Practicing-Health-and-Safety-Activities_V3.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "car-wash",
+    "name": "Car wash",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (Environment / drainage and waste)",
+      "Roads and Transport Authority (RTA) for sites at fuel stations/parking",
+      "Dubai Civil Defence"
+    ],
+    "approvalsNote": "Car washing is licensed by DET with municipal environmental controls on water use, drainage and waste. Mobile and parking-area car wash services need the property owner's consent and the relevant permits. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland is the practical choice: selling to walk-in customers from a shop outside a free zone needs a DET (or other emirate DED) licence. A free zone licence only covers premises inside that zone, unless a Dubai free zone company obtains the Free Zone Mainland Operating Permit introduced in October 2025 for eligible activities.",
+    "premisesNote": "Workshop/yard unit in a permitted zone with approved drainage and oil/water separation; mobile operators still need a licensed address.",
+    "keyRequirements": [
+      "Correct DET activity (automatic car wash, manual car wash, mobile car wash).",
+      "Municipal approval of drainage/waste-water arrangements.",
+      "Civil Defence compliance for the premises.",
+      "Land-use zoning must allow automotive services."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland"
+    ]
+  },
+  {
+    "slug": "auto-repair-workshop",
+    "name": "Auto repair workshop",
+    "regulated": true,
+    "approvalBodies": [
+      "Roads and Transport Authority (RTA) - where vehicle-related approvals apply",
+      "Dubai Municipality (Environment, waste oil)",
+      "Dubai Civil Defence",
+      "MoIAT (conformity schemes for workshops, where applicable)"
+    ],
+    "approvalsNote": "Garages are licensed by DET by repair speciality (mechanical, electrical, body work, tyres, etc.) and must be in areas zoned for workshops; municipal environmental approval covers waste oil, paint booths and emissions. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication. The exact approving bodies for workshops could not be verified from an official page.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland; workshops serving the public are located in designated industrial areas (e.g. Al Quoz, Ras Al Khor).",
+    "premisesNote": "Industrial-area workshop unit with Ejari, approved ventilation/paint booth and hazardous-waste contract.",
+    "keyRequirements": [
+      "Each repair speciality is a separate licensed activity.",
+      "Zoning: only in areas approved for workshops.",
+      "Hazardous waste (oil, batteries, tyres) disposal through approved contractors.",
+      "Civil Defence approval for flammable materials storage."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland"
+    ]
+  },
+  {
+    "slug": "car-rental",
+    "name": "Car rental",
+    "regulated": true,
+    "approvalBodies": [
+      "Roads and Transport Authority (RTA)",
+      "DET (trade licence)"
+    ],
+    "approvalsNote": "Car rental in Dubai needs RTA approval alongside the DET licence, and rental operations run through RTA's online transportation-activities rental system; each vehicle is registered to the company as a rental vehicle and insured accordingly. Minimum fleet size is quoted inconsistently (5 to 10 vehicles) by secondary sources and was not verified with RTA. Abu Dhabi equivalent: Integrated Transport Centre.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland for renting to the public in Dubai; RTA approval is tied to the Dubai licence and fleet.",
+    "premisesNote": "Office with Ejari plus parking adequate for the fleet as RTA requires.",
+    "keyRequirements": [
+      "DET commercial licence with the vehicle-rental activity plus RTA approval.",
+      "Vehicles registered in the company's name as rental vehicles with rental-class insurance.",
+      "Rental contracts issued through RTA's system.",
+      "RTA rules prohibit retaining the renter's passport or ID.",
+      "Chauffeur-driven/luxury transport is a separate RTA-regulated activity."
+    ],
+    "sources": [
+      "https://mediaoffice.ae/en/news/2021/october/30-10/rta-launches-online-transportation-activities-rental-system",
+      "https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/introducing-takamul-permit-to-enhance-integration-between-luxury-transport-and-car-rental-sectors",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "general-trading",
+    "name": "General trading",
+    "regulated": false,
+    "approvalBodies": [
+      "DET (trade licence)",
+      "Dubai Customs (importer code)",
+      "Product regulators only for controlled goods"
+    ],
+    "approvalsNote": "A general trading licence allows trading in a broad range of goods without listing each one, but excludes goods that need a special approval (e.g. medicines, alcohol, tobacco, weapons, some chemicals, telecom/security equipment), which must be added with the regulator's consent. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zone suits re-export and international trade with customs-suspended stock; mainland suits selling directly into the UAE market without a distributor.",
+    "premisesNote": "Office (and warehouse if stock is held) with Ejari on the mainland, or a free zone office/warehouse.",
+    "keyRequirements": [
+      "Customs registration is needed before importing or exporting.",
+      "Controlled products still require product-specific approvals.",
+      "VAT registration once taxable supplies/imports exceed AED 375,000.",
+      "100% foreign ownership available on the mainland.",
+      "Qualifying Free Zone Person status for 0% corporate tax depends on the type of trading income - take tax advice."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/DubaiCustomsServicesGuide2025_V09.pdf",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland"
+    ]
+  },
+  {
+    "slug": "import-export",
+    "name": "Import-export",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "Dubai Customs (business registration / importer-exporter code)",
+      "Product regulators for restricted goods (e.g. MOCCAE, MOHAP, TDRA, MoIAT conformity)"
+    ],
+    "approvalsNote": "No sector regulator for the activity itself, but every importer/exporter must register with customs and each shipment of restricted goods needs the competent authority's permit. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zone for re-export hubs and duty-suspended storage; mainland for local distribution. Free zone goods entering the mainland are imported through a mainland-licensed importer and pay customs duty.",
+    "premisesNote": "Office; warehouse if holding stock.",
+    "keyRequirements": [
+      "Customs registration via Dubai Trade after the licence is issued.",
+      "Standard GCC customs duty and 5% import VAT apply on mainland imports (duty rate to be confirmed per HS code).",
+      "Restricted goods need import permits before shipping.",
+      "Keep UBO and AML records; dealers in precious metals/stones are DNFBPs with goAML duties."
+    ],
+    "sources": [
+      "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/DubaiCustomsServicesGuide2025_V09.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "logistics-freight",
+    "name": "Logistics / freight forwarding",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Customs (customs broker registration, where clearance is offered)",
+      "Federal Authority for Identity, Citizenship, Customs and Port Security (federal customs)",
+      "Ministry of Energy and Infrastructure (land/sea transport)",
+      "Dubai Civil Aviation Authority / GCAA (air cargo)",
+      "RTA (commercial transport vehicles)"
+    ],
+    "approvalsNote": "Freight forwarding and customs clearance are separate activities: clearing goods requires customs broker approval from Dubai Customs in addition to the trade licence. Land, sea and air transport activities each have their own federal or local regulator. The precise approval list per activity was not verified on official pages.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zones at ports/airports (JAFZA, Dubai South, DAFZA) suit forwarding and 3PL; mainland for domestic distribution and trucking.",
+    "premisesNote": "Office; warehouse or yard for 3PL/trucking with Civil Defence approval.",
+    "keyRequirements": [
+      "Pick activities carefully: sea/air/land cargo, customs broker, cargo transport by trucks are distinct.",
+      "Customs broker approval is separate from the trade licence.",
+      "Commercial vehicles need RTA registration/permits.",
+      "Dangerous-goods handling needs additional approvals."
+    ],
+    "sources": [
+      "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/DubaiCustomsServicesGuide2025_V09.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "warehouse",
+    "name": "Warehouse / storage",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Civil Defence",
+      "Dubai Municipality (for food, chemicals, hazardous goods)",
+      "Dubai Customs (only for bonded/customs warehouses)"
+    ],
+    "approvalsNote": "Storing your own goods is covered by your trading licence with a registered warehouse lease; offering storage to others is a licensed warehousing activity. Customs (bonded) warehouses need a Dubai Customs warehouse licence. Food, pharma and chemical storage need the relevant regulator's approval. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zone warehouses hold goods duty-suspended; mainland warehouses suit local distribution.",
+    "premisesNote": "Warehouse with Ejari, Civil Defence certificate, racking and fire systems to code.",
+    "keyRequirements": [
+      "Civil Defence approval is mandatory for warehouse occupancy.",
+      "Bonded storage needs a customs warehouse licence.",
+      "Temperature-controlled food storage needs municipal food approval.",
+      "Hazardous materials need environmental and Civil Defence permits."
+    ],
+    "sources": [
+      "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/DubaiCustomsServicesGuide2025_V09.pdf",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "construction-contracting",
+    "name": "Construction / contracting",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Municipality (contractor registry and classification)",
+      "DET (trade licence)",
+      "Trakhees / Dubai Development Authority in their zones",
+      "Abu Dhabi equivalent: Department of Municipalities and Transport"
+    ],
+    "approvalsNote": "Dubai Law No. 7 of 2025 regulating contracting activities (issued July 2025, effective January 2026 with a one-year transition) requires contractors to be registered and classified in a central Dubai Municipality registry linked to Invest in Dubai; it applies across the emirate including free zones and special development zones, excluding airport-related works.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland for onshore projects. The 2025 law covers free zones too, so a free zone address does not avoid registration.",
+    "premisesNote": "Office with Ejari; classification assesses financial, technical and administrative capacity.",
+    "keyRequirements": [
+      "Registration and classification with Dubai Municipality; annual renewal.",
+      "Qualified engineers/technical staff on the licence as classification requires.",
+      "Existing contractors had one year from January 2026 to regularise - check status now.",
+      "Reported fines of AED 1,000-100,000 under the law, doubled for repeat violations.",
+      "Emiratisation, WPS and labour accommodation rules bite hard in this sector."
+    ],
+    "sources": [
+      "https://www.mediaoffice.ae/en/news/2025/july/12-07/mohammed-bin-rashid-contracting-activities-law",
+      "https://www.mayerbrown.com/en/insights/publications/2025/08/dubai-overhauls-construction-sector-with-new-law-to-regulate-contracting-activities-what-contractors-need-to-know-part-1",
+      "https://www.dlapiper.com/en/insights/publications/2025/07/dubai-tightens-the-bolts"
+    ]
+  },
+  {
+    "slug": "interior-design",
+    "name": "Interior design",
+    "regulated": true,
+    "approvalBodies": [
+      "DET (trade licence)",
+      "Dubai Municipality (if fit-out/decoration works are executed - contractor registration)",
+      "Dubai Civil Defence (fit-out approvals per project)"
+    ],
+    "approvalsNote": "Pure design consultancy is a professional activity; executing fit-out or decoration works is a contracting activity that falls under Dubai Municipality's contractor regime (Law No. 7 of 2025). Engineering consultancy titles need qualified engineers and municipal registration. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "varies",
+    "mainlandOrFreeZone": "Free zone works for design-only studios; mainland is needed to execute fit-out works on mainland sites.",
+    "premisesNote": "Office/studio with Ejari; no special premises for design-only.",
+    "keyRequirements": [
+      "Decide between design consultancy (professional) and fit-out contracting (commercial).",
+      "Fit-out contracting triggers contractor registration/classification.",
+      "Project-level approvals: landlord, Civil Defence, municipality or zone authority.",
+      "Professional qualifications may be requested for design activities."
+    ],
+    "sources": [
+      "https://www.mediaoffice.ae/en/news/2025/july/12-07/mohammed-bin-rashid-contracting-activities-law",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "exhibition-stand-design",
+    "name": "Exhibition stand design",
+    "regulated": false,
+    "approvalBodies": [
+      "DET (trade licence)",
+      "Venue operators (e.g. Dubai World Trade Centre contractor accreditation)",
+      "Dubai Civil Defence (stand safety, per event)"
+    ],
+    "approvalsNote": "Stand design and fabrication is licensed as a commercial/industrial-type activity (carpentry workshop if stands are built in-house). Venues require approved-contractor registration and per-event structural/safety sign-off. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Either; mainland industrial-area workshops are common for fabrication, free zones for design-only firms.",
+    "premisesNote": "Workshop in an industrial area if fabricating; Civil Defence approval for workshop.",
+    "keyRequirements": [
+      "Separate activities for design, fabrication (carpentry) and installation.",
+      "Venue contractor accreditation and insurance.",
+      "Workshop environmental and Civil Defence compliance."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "event-management",
+    "name": "Event management",
+    "regulated": true,
+    "approvalBodies": [
+      "DET (event permits / e-permit system)",
+      "Dubai Police and Civil Defence (large events)",
+      "Dubai Municipality (temporary structures, food)"
+    ],
+    "approvalsNote": "The company licence is issued by DET; each public event additionally needs a DET event permit (and ticketing through the approved system for ticketed events), with police/civil defence involvement for large gatherings. Abu Dhabi equivalent: Department of Culture and Tourism. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch.",
+    "premisesNote": "Office; no special premises.",
+    "keyRequirements": [
+      "Company licence plus per-event permits.",
+      "Ticketed events must use the authorised e-ticketing/permit process.",
+      "Entertainment and performers need permits.",
+      "Public liability insurance is commonly required by venues."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "real-estate-brokerage",
+    "name": "Real estate brokerage",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Land Department (DLD) / Real Estate Regulatory Agency (RERA)",
+      "DET (trade licence)",
+      "Abu Dhabi equivalent: Abu Dhabi Real Estate Centre (ADREC)"
+    ],
+    "approvalsNote": "A trade licence alone does not permit brokerage: the firm is registered in DLD's Trakheesi system and every broker must complete the certified training (Dubai Real Estate Institute), pass the RERA exam and hold a broker card tied to the firm's licence. Advertising a property needs a Trakheesi permit. Real estate brokers are DNFBPs under the AML law (goAML registration, CDD, reporting).",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland Dubai (DET) licence registered with DLD/RERA; brokers' residence visas must be on the same licence.",
+    "premisesNote": "Physical office with Ejari; RERA registers the office.",
+    "keyRequirements": [
+      "DET licence plus RERA/DLD registration (Trakheesi).",
+      "Broker card per agent: certified training + exam; card renewed annually and tied to licence validity.",
+      "An owner may not hold more than one brokerage licence (per DLD-based guidance).",
+      "AML: goAML registration and reporting for qualifying transactions.",
+      "Listings need Trakheesi advertising permits."
+    ],
+    "sources": [
+      "https://dubailand.gov.ae/media/i31iv1n0/real_estate_brokerage_practice_guide_2024.pdf",
+      "https://dubailand.gov.ae/en/eservices/real-estate-licensing-application/",
+      "https://cms.law/en/are/legal-updates/operationalising-the-new-uae-aml-law-a-deep-dive-into-the-new-2025-executive-regulations"
+    ]
+  },
+  {
+    "slug": "tourism-company",
+    "name": "Tourism company (tour operator)",
+    "regulated": true,
+    "approvalBodies": [
+      "DET (tourism sector)",
+      "RTA (tourist transport vehicles)",
+      "Dubai Municipality / Dubai Police (desert camps, marine or adventure activities)"
+    ],
+    "approvalsNote": "Tourism activities are regulated by DET's tourism sector: inbound tour operator, outbound tour operator, travel agent and airline general sales agent are separate permits, and one does not cover the others. Whether a bank guarantee is currently required is unresolved: Dubai announced a waiver and refunds of guarantees, yet some 2026 guides still list AED 100,000-200,000 - confirm with DET before quoting. Abu Dhabi equivalent: DCT; other emirates have their own tourism authorities.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland DET licence is the norm for operating tours in Dubai.",
+    "premisesNote": "Office with Ejari.",
+    "keyRequirements": [
+      "Choose inbound and/or outbound operator permits.",
+      "Manager credentials and good-conduct certificates are reported requirements.",
+      "Tour guides must hold DET guide licences.",
+      "Safari/desert, marine and adventure activities need additional permits and insurance.",
+      "Bank guarantee status must be confirmed with DET."
+    ],
+    "sources": [
+      "https://gulfnews.com/business/tourism/dubai-waives-bank-guarantee-requirement-for-tourism-firms-to-issue-dh250-million-in-refunds-1.1546943092341",
+      "https://www.businessdubai.ae/blogs/travel-agency-company-setup-dubai",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "travel-agency",
+    "name": "Travel agency",
+    "regulated": true,
+    "approvalBodies": [
+      "DET (tourism sector)",
+      "General Civil Aviation Authority / IATA accreditation for ticketing (commercial requirement)"
+    ],
+    "approvalsNote": "Tourism activities are regulated by DET's tourism sector: inbound tour operator, outbound tour operator, travel agent and airline general sales agent are separate permits, and one does not cover the others. Whether a bank guarantee is currently required is unresolved: Dubai announced a waiver and refunds of guarantees, yet some 2026 guides still list AED 100,000-200,000 - confirm with DET before quoting. Abu Dhabi equivalent: DCT; other emirates have their own tourism authorities.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland DET licence for selling to the public; some free zones license travel agencies for online/B2B models - confirm DET permit needs.",
+    "premisesNote": "Office with Ejari.",
+    "keyRequirements": [
+      "Travel agent permit is distinct from tour operator permits.",
+      "IATA accreditation is needed to issue airline tickets directly (otherwise use a consolidator).",
+      "Umrah/Hajj services need separate approval from the Islamic affairs authority.",
+      "Bank guarantee status must be confirmed with DET."
+    ],
+    "sources": [
+      "https://gulfnews.com/business/tourism/dubai-waives-bank-guarantee-requirement-for-tourism-firms-to-issue-dh250-million-in-refunds-1.1546943092341",
+      "https://www.businessdubai.ae/blogs/travel-agency-company-setup-dubai",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "hotel-hospitality",
+    "name": "Hotel / hospitality",
+    "regulated": true,
+    "approvalBodies": [
+      "DET (hotel classification and tourism permit)",
+      "Dubai Municipality (building, food safety, pools)",
+      "Dubai Civil Defence",
+      "Dubai Police / SIRA (CCTV and security systems)"
+    ],
+    "approvalsNote": "Hotels, hotel apartments, guest houses and holiday homes are classified and permitted by DET; holiday-home operators register each unit with DET. Food outlets, pools and spas inside need their own municipal approvals; alcohol service needs a separate licence. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland/DET for properties in Dubai (hotels inside free zones still follow DET classification).",
+    "premisesNote": "Purpose-built or converted property with classification inspection, Civil Defence and SIRA-compliant security.",
+    "keyRequirements": [
+      "DET classification inspection before opening.",
+      "Tourism Dirham and municipality fees are collected from guests.",
+      "Guest registration/reporting systems required.",
+      "Holiday-home operators need a DET permit per unit."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "software-development",
+    "name": "Software development",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "TDRA only where telecom/regulated digital services are provided",
+      "Dubai Electronic Security Center / data-protection rules as applicable"
+    ],
+    "approvalsNote": "Software design and development is an unregulated professional activity; approvals arise only from what the software does (payments: Central Bank; health data: DHA/DoH; telecom: TDRA). Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch. Tech-focused free zones (e.g. Dubai Internet City, DIFC Innovation Hub, ADGM, Hub71 partners) add ecosystem benefits.",
+    "premisesNote": "Flexi-desk or office; no special premises.",
+    "keyRequirements": [
+      "100% foreign ownership on mainland or in a free zone.",
+      "Comply with the federal Personal Data Protection Law (Federal Decree-Law 45 of 2021).",
+      "Fintech, health-tech or crypto functionality brings sector licensing.",
+      "Free zone 0% corporate tax applies only to qualifying income of a Qualifying Free Zone Person."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://www.nortonrosefulbright.com/en/insights/publications/2025/12/key-amendments-to-the-uae-commercial-companies-law-and-their-practical-impact"
+    ]
+  },
+  {
+    "slug": "artificial-intelligence-company",
+    "name": "Artificial intelligence company",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "TDRA only where telecom/regulated digital services are provided",
+      "Dubai Electronic Security Center / data-protection rules as applicable"
+    ],
+    "approvalsNote": "AI development/consulting is licensed like other technology activities; there is no general AI operating licence at federal level. Dubai has offered a dedicated AI & Web3 licence through the DIFC Innovation Hub/Dubai AI Campus - confirm current terms. Regulated use-cases (health, finance, autonomous vehicles, biometrics) need the sector regulator's approval. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch. Tech-focused free zones (e.g. Dubai Internet City, DIFC Innovation Hub, ADGM, Hub71 partners) add ecosystem benefits.",
+    "premisesNote": "Flexi-desk or office; no special premises.",
+    "keyRequirements": [
+      "Use an AI/technology activity code offered by the chosen authority.",
+      "Data protection (PDPL) and any sector data-localisation rules apply.",
+      "Sector approvals for regulated use-cases.",
+      "Golden Visa routes exist for specialised talent - criteria to be checked with ICP."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://www.nortonrosefulbright.com/en/insights/publications/2025/12/key-amendments-to-the-uae-commercial-companies-law-and-their-practical-impact"
+    ]
+  },
+  {
+    "slug": "it-consulting",
+    "name": "IT consulting",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "TDRA only where telecom/regulated digital services are provided",
+      "Dubai Electronic Security Center / data-protection rules as applicable"
+    ],
+    "approvalsNote": "IT consultancy, infrastructure and network services are professional activities with no sector regulator; cyber-security services for government entities and selling telecom equipment bring extra approvals (e.g. TDRA type approval, SIRA for security systems). Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch. Tech-focused free zones (e.g. Dubai Internet City, DIFC Innovation Hub, ADGM, Hub71 partners) add ecosystem benefits.",
+    "premisesNote": "Flexi-desk or office; no special premises.",
+    "keyRequirements": [
+      "Professional licence; qualifications may be requested for some consultancy activities.",
+      "Installing CCTV/security systems needs SIRA approval.",
+      "Importing telecom/radio equipment needs TDRA registration/type approval."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://www.nortonrosefulbright.com/en/insights/publications/2025/12/key-amendments-to-the-uae-commercial-companies-law-and-their-practical-impact"
+    ]
+  },
+  {
+    "slug": "cloud-service-provider",
+    "name": "Cloud service provider",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "TDRA only where telecom/regulated digital services are provided",
+      "Dubai Electronic Security Center / data-protection rules as applicable"
+    ],
+    "approvalsNote": "Hosting/cloud services are licensed as IT activities; providing public telecommunications or internet access services is reserved to TDRA-licensed operators. Serving government or regulated sectors brings security and data-residency requirements - confirm with TDRA and the customer's regulator. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch. Tech-focused free zones (e.g. Dubai Internet City, DIFC Innovation Hub, ADGM, Hub71 partners) add ecosystem benefits.",
+    "premisesNote": "Flexi-desk or office; no special premises.",
+    "keyRequirements": [
+      "Data-hosting activity on the licence.",
+      "Check whether any service is a regulated telecom service under TDRA rules.",
+      "Data-residency expectations for government, health and financial data.",
+      "Data-centre premises need Civil Defence and utility approvals."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://www.nortonrosefulbright.com/en/insights/publications/2025/12/key-amendments-to-the-uae-commercial-companies-law-and-their-practical-impact"
+    ]
+  },
+  {
+    "slug": "e-commerce",
+    "name": "E-commerce",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "Product regulators for regulated goods",
+      "Central Bank-licensed payment providers (payment acceptance)",
+      "Dubai Customs (cross-border goods)"
+    ],
+    "approvalsNote": "Online selling needs a licence with an e-commerce/online trading activity; the goods sold decide which approvals apply. Federal consumer-protection and modern-technology trade rules (Federal Decree-Law 14 of 2023 - not re-verified on the access date) apply to online sellers. Abu Dhabi's Tajer Abu Dhabi licence is a lease-free route.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zone works for cross-border or marketplace selling; a mainland licence is simpler for selling directly to UAE consumers and for local delivery/COD arrangements.",
+    "premisesNote": "No shop needed; registered address (flexi-desk) and, if stock is held, a compliant warehouse or 3PL.",
+    "keyRequirements": [
+      "Licence activity must cover online trading and the product categories.",
+      "VAT registration at AED 375,000 of taxable supplies; non-resident sellers have no threshold.",
+      "Consumer-protection rules on returns, pricing and Arabic disclosure.",
+      "Payment gateway onboarding requires licence, UBO details and bank account.",
+      "Regulated goods (food, cosmetics, supplements, electronics) need product registration."
+    ],
+    "sources": [
+      "https://u.ae/en/information-and-services/business/ecommerce/tajer-abu-dhabi",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://tax.gov.ae/en/taxes/Vat/Vat.Topics/registration.for.vat.aspx"
+    ]
+  },
+  {
+    "slug": "marketing-agency",
+    "name": "Marketing agency",
+    "regulated": true,
+    "approvalBodies": [
+      "National media regulator (UAE Media Council / National Media Authority)",
+      "DET or free zone authority (licence)",
+      "Dubai Municipality / RTA (outdoor advertising permits)"
+    ],
+    "approvalsNote": "Media and advertising are regulated federally under Federal Decree-Law 55 of 2023 on Media Regulation. Reports state the national media regulator was restructured in December 2025 (the 'National Media Authority' taking over from the UAE Media Council) - verify the current name before publishing. Since 1 February 2026 anyone publishing advertising content on social media needs an Advertiser Permit, and businesses must check that creators they hire hold one; visiting creators apply through a licensed agency.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch. Media free zones (Dubai Media City, twofour54/Yas Creative Hub, Sharjah Media City) are common.",
+    "premisesNote": "Office or flexi-desk.",
+    "keyRequirements": [
+      "Marketing/advertising activity on the licence; media-law content standards apply.",
+      "Influencer campaigns: only use creators with a valid Advertiser Permit (reported fines up to AED 1 million).",
+      "Agencies representing visiting creators must be licensed and accredited by the regulator.",
+      "Outdoor advertising needs municipality/RTA permits.",
+      "Telemarketing is restricted by Cabinet rules (2024) - confirm before offering call campaigns."
+    ],
+    "sources": [
+      "https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938",
+      "https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms",
+      "https://www.tamimi.com/law-update/technology-edition/articles/uae-introduces-mandatory-advertiser-permit-for-content-creators/"
+    ]
+  },
+  {
+    "slug": "media-production",
+    "name": "Media production",
+    "regulated": true,
+    "approvalBodies": [
+      "National media regulator (UAE Media Council / National Media Authority)",
+      "Dubai Film and TV Commission (filming permits in Dubai)",
+      "DET or free zone authority (licence)",
+      "GCAA / Dubai Civil Aviation Authority (drone filming)"
+    ],
+    "approvalsNote": "Media and advertising are regulated federally under Federal Decree-Law 55 of 2023 on Media Regulation. Reports state the national media regulator was restructured in December 2025 (the 'National Media Authority' taking over from the UAE Media Council) - verify the current name before publishing. Since 1 February 2026 anyone publishing advertising content on social media needs an Advertiser Permit, and businesses must check that creators they hire hold one; visiting creators apply through a licensed agency. Production, publishing, broadcasting and film activities require a media licence/approval; location shoots need filming permits.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Media free zones are purpose-built for this; a mainland licence also works with the media regulator's approval.",
+    "premisesNote": "Studio/office; no public premises needed.",
+    "keyRequirements": [
+      "Media activity approval in addition to the trade licence.",
+      "Filming permits per shoot; drone operations need aviation approval.",
+      "Content standards under the Media Regulation law.",
+      "Advertiser Permit for staff/creators publishing promotional content."
+    ],
+    "sources": [
+      "https://gulfnews.com/uae/new-uae-law-advertiser-permit-now-mandatory-for-influencers-and-creators-for-social-media-1.500427938",
+      "https://www.pinsentmasons.com/out-law/news/uae-influencer-licence-deadline-looms"
+    ]
+  },
+  {
+    "slug": "educational-institution",
+    "name": "Educational institution / school",
+    "regulated": true,
+    "approvalBodies": [
+      "Knowledge and Human Development Authority (KHDA) - Dubai",
+      "Dubai Civil Defence",
+      "Dubai Municipality (site approval)",
+      "Dubai Health Authority (school clinic)",
+      "Abu Dhabi: ADEK; Sharjah: SPEA; other emirates: Ministry of Education"
+    ],
+    "approvalsNote": "In Dubai a private school needs a KHDA Educational Services Permit in addition to the commercial licence; KHDA requires, among other things, a Civil Defence certificate of conformity, and a 2026 KHDA administrative resolution approved a premises-requirements guide for early childhood centres and private schools. Early childhood centres follow Executive Council Resolution 35 of 2020 (initial approval, approved centre manager, compliance visit, then permit).",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Mainland or an education free zone (Dubai Knowledge Park, Dubai International Academic City); KHDA regulates private education across Dubai.",
+    "premisesNote": "Purpose-built or approved educational premises; site approval, Civil Defence, DHA-licensed clinic.",
+    "keyRequirements": [
+      "KHDA initial approval, then Educational Services Permit before operating.",
+      "Approved principal/centre manager with required qualifications.",
+      "Curriculum and fee framework approved by KHDA; inspections apply.",
+      "Outside Dubai/Abu Dhabi/Sharjah, licensing is by the Ministry of Education.",
+      "Higher-education institutions need federal accreditation (CAA) or free-zone-specific approval."
+    ],
+    "sources": [
+      "https://web.khda.gov.ae/en/Services/School-Permit-Services/Issuing-an-Educational-Services-Permit-for-a-new-P",
+      "https://web.khda.gov.ae/en/About-Us/Legislation",
+      "https://dlp.dubai.gov.ae/Legislation%20Reference/2020/Executive%20Council%20Resolution%20No.%20(35)%20of%202020.pdf"
+    ]
+  },
+  {
+    "slug": "training-centre",
+    "name": "Training centre",
+    "regulated": true,
+    "approvalBodies": [
+      "KHDA - Dubai (training institute permit)",
+      "DET or free zone authority (licence)",
+      "Abu Dhabi: ACTVET / ADEK"
+    ],
+    "approvalsNote": "Training institutes in Dubai need KHDA initial approval and an Educational Services Permit for the specific training fields; KHDA also approves the manager and premises. Corporate consulting without course delivery does not need this. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland or education free zones; KHDA permit is needed either way in Dubai.",
+    "premisesNote": "Classroom premises meeting KHDA requirements; Ejari.",
+    "keyRequirements": [
+      "KHDA initial approval before the licence, permit before operating.",
+      "Each training field is approved separately.",
+      "Qualified trainers and an approved institute manager.",
+      "Professional/vocational qualifications may need National Qualifications Centre recognition."
+    ],
+    "sources": [
+      "https://web.khda.gov.ae/en/Services/Early-Childhood-Services/Training-Institutes-Initial-Approval",
+      "https://web.khda.gov.ae/en/Services/School-Permit-Services/Issuing-an-Educational-Services-Permit-for-a-new-P"
+    ]
+  },
+  {
+    "slug": "music-art-academy",
+    "name": "Music and art academy",
+    "regulated": true,
+    "approvalBodies": [
+      "KHDA - Dubai (training/arts institute permit)",
+      "Dubai Culture and Arts Authority (cultural activities, where applicable)",
+      "DET (licence)"
+    ],
+    "approvalsNote": "Music, art and dance institutes teaching students are treated as training institutes and need KHDA approval in Dubai; the exact split between KHDA and Dubai Culture for arts activities was not verified. Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland is typical for walk-in students; education/creative free zones are possible.",
+    "premisesNote": "Classroom/studio premises with sound insulation and KHDA-compliant facilities; Ejari.",
+    "keyRequirements": [
+      "KHDA approval and permit for the arts/music training fields.",
+      "Child-safeguarding and instructor qualification requirements.",
+      "Public performances need event permits."
+    ],
+    "sources": [
+      "https://web.khda.gov.ae/en/Services/Early-Childhood-Services/Training-Institutes-Initial-Approval",
+      "https://web.khda.gov.ae/en/About-Us/Legislation"
+    ]
+  },
+  {
+    "slug": "medical-clinic",
+    "name": "Medical clinic",
+    "regulated": true,
+    "approvalBodies": [
+      "Dubai Health Authority (DHA) - Health Regulation Sector",
+      "Dubai Municipality (medical waste, building)",
+      "Dubai Civil Defence",
+      "Abu Dhabi: Department of Health (DoH)",
+      "Northern Emirates: MOHAP",
+      "Dubai Healthcare City Authority inside DHCC"
+    ],
+    "approvalsNote": "DHA licensing is a two-stage process handled on the Sheryan system: a New Facility Licence (design/initial stage) and then activation after a valid trade licence, appointment of a medical director, minimum DHA-licensed professionals and a final inspection; the process lapses if not completed within one year. Each healthcare professional is licensed individually. MOHAP licenses facilities in Sharjah and the Northern Emirates; DoH in Abu Dhabi.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Mainland (DHA) or Dubai Healthcare City (DHCA). Non-physician investors can own clinics, but a licensed medical director is mandatory.",
+    "premisesNote": "Premises designed to DHA Health Facility Guidelines; plans approved before fit-out.",
+    "keyRequirements": [
+      "DHA new facility licence, then activation after final inspection.",
+      "Medical director and minimum licensed staff before activation.",
+      "Complete within one year or re-apply.",
+      "Medical malpractice insurance and medical-waste contract.",
+      "Medical advertising needs health-authority approval."
+    ],
+    "sources": [
+      "https://dha.gov.ae/uploads/122024/Manual%20for%20Licesning%20Health%20Facility-202420241233143.pdf",
+      "https://services.dha.gov.ae/tahpi-app/HealthFacilityGuidelines/Guidelines/FileContent/Preview/DHAHFG/DHA_part_a_complete",
+      "https://mohap.gov.ae/w/initial-approval-for-licensing-re-licensing-health-facility"
+    ]
+  },
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing",
+    "regulated": true,
+    "approvalBodies": [
+      "Ministry of Industry and Advanced Technology (MoIAT) - Industrial Production Licence",
+      "DET / emirate DED or free zone (industrial licence)",
+      "Dubai Municipality (environment)",
+      "Dubai Civil Defence",
+      "Product regulators (food, pharma, chemicals)"
+    ],
+    "approvalsNote": "The emirate issues the industrial licence; MoIAT's federal Industrial Production Licence sits on top and unlocks customs exemptions and industrial incentives. Secondary sources report MoIAT conditions of at least 10 workers, AED 250,000 capital and an existing local industrial licence - verify on MoIAT's service page.",
+    "licenseType": "Industrial",
+    "mainlandOrFreeZone": "Mainland industrial areas for selling freely in the UAE/GCC with origin benefits; industrial free zones (JAFZA, KEZAD, RAKEZ, Hamriyah) for export-led plants. Manufacturing income can be qualifying income for free zone corporate tax - take advice.",
+    "premisesNote": "Industrial land or warehouse with power, environmental permit, Civil Defence and (where relevant) worker accommodation.",
+    "keyRequirements": [
+      "Local industrial licence first, then MoIAT registration/licence.",
+      "Environmental permit and impact assessment for higher-risk processes.",
+      "Product conformity (MoIAT/ECAS, Emirates Quality Mark) for regulated goods.",
+      "Emiratisation, WPS and occupational-safety obligations scale with headcount."
+    ],
+    "sources": [
+      "https://moiat.gov.ae/en/services/issue-industrial-production-license",
+      "https://moiat.gov.ae/en/make-it-in-the-emirates/industrial-licensing-journey",
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing"
+    ]
+  },
+  {
+    "slug": "freelancer",
+    "name": "Freelancer",
+    "regulated": false,
+    "approvalBodies": [
+      "MOHRE (freelance / self-employment work permit)",
+      "Free zone authorities (freelance permits, e.g. Dubai Development Authority zones)",
+      "ADDED/ADRA (Abu Dhabi freelancer licence)",
+      "ICP / GDRFA (residence)"
+    ],
+    "approvalsNote": "A freelancer needs either a freelance permit/licence from a free zone or emirate authority, or a MOHRE freelance work permit, plus a residence (self-sponsored Green Visa or the permit issuer's visa). The Green Visa for freelancers requires a MOHRE permit, a bachelor's degree or specialised diploma, and reported income of at least AED 360,000 over the previous two years or proof of financial solvency. Permit prices vary by issuer and were not verified.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Free zone freelance permits are the usual route and cover listed professions; Abu Dhabi offers a mainland freelancer licence; a MOHRE permit is not tied to a free zone.",
+    "premisesNote": "No office required; flexi-desk or home basis depending on issuer.",
+    "keyRequirements": [
+      "Permit covers only the listed profession(s); no employees can be sponsored.",
+      "VAT registration is still mandatory above AED 375,000 turnover.",
+      "Natural persons are subject to corporate tax only when business turnover exceeds AED 1 million in a calendar year (Cabinet Decision 49 of 2023 - not re-verified on the access date).",
+      "Promotional content on social media needs an Advertiser Permit."
+    ],
+    "sources": [
+      "https://www.added.gov.ae/en/live/long-term-residency/abu-dhabi-green-visa/for-freelancers",
+      "https://icp.gov.ae/en/green-residency/",
+      "https://www.khaleejtimes.com/life-and-living/visa-and-immigration-in-uae/freelance-visa-in-uae-explained-types-cost-eligibility"
+    ]
+  },
+  {
+    "slug": "consultancy",
+    "name": "Consultancy",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone authority (licence)",
+      "Sector regulators for reserved professions: Ministry of Justice / Dubai Legal Affairs Department (legal), Ministry of Economy (auditing), Dubai Municipality (engineering), SCA/Central Bank (financial advice), health authorities (medical)"
+    ],
+    "approvalsNote": "Management, business, marketing and HR consultancy need no external regulator, though authorities may ask for the manager's qualifications. Legal, audit/accounting, engineering, financial-advisory, tax-agent and medical consultancy are reserved professions with their own licensing. Accountants, auditors, lawyers and company service providers are DNFBPs under the AML law.",
+    "licenseType": "Professional",
+    "mainlandOrFreeZone": "Either works. A free zone suits clients abroad or B2B work with low overheads; choose mainland when bidding for government/onshore contracts, needing unrestricted onshore trading or more visa capacity. Since Federal Decree-Law 20 of 2025 a free zone company doing business on the mainland is subject to the Commercial Companies Law for that activity and still needs the relevant mainland permit/branch.",
+    "premisesNote": "Office or flexi-desk; Ejari on the mainland.",
+    "keyRequirements": [
+      "Pick the precise consultancy activity; regulated professions cannot be covered by a generic title.",
+      "Degree/experience evidence may be required for the manager.",
+      "Tax agents must be registered with the FTA.",
+      "Company-formation and accounting services trigger AML/goAML obligations."
+    ],
+    "sources": [
+      "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing",
+      "https://cms.law/en/are/legal-updates/operationalising-the-new-uae-aml-law-a-deep-dive-into-the-new-2025-executive-regulations",
+      "https://u.ae/en/information-and-services/business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland"
+    ]
+  },
+  {
+    "slug": "holding-company",
+    "name": "Holding company",
+    "regulated": false,
+    "approvalBodies": [
+      "DET or free zone / financial free zone registrar (DIFC, ADGM)",
+      "Securities and Commodities Authority or Central Bank only if regulated financial activities are carried on"
+    ],
+    "approvalsNote": "A holding company owns shares/assets in other companies and does not trade itself; no sector approval is needed unless it manages third-party money. The Commercial Companies Law provides for holding companies (LLC or joint stock form) with 'Holding Company' in the name. DIFC and ADGM offer common-law holding vehicles (prescribed companies/SPVs). Items in this entry not backed by a listed source reflect standard practice and must be confirmed against the DET activity list before publication.",
+    "licenseType": "Commercial",
+    "mainlandOrFreeZone": "Free zone/financial free zone structures are common for international holdings and succession planning; a mainland holding LLC suits ownership of mainland subsidiaries. Since Federal Decree-Law 20 of 2025 companies can re-domicile between registrars while keeping legal personality.",
+    "premisesNote": "Registered office; minimal physical space.",
+    "keyRequirements": [
+      "Activity limited to holding shares, IP and property and financing subsidiaries.",
+      "UBO register and filings apply at every level.",
+      "Dividends and capital gains from qualifying participations can be exempt from corporate tax if participation-exemption conditions are met - take advice.",
+      "Audited accounts: QFZPs and companies with revenue above AED 50 million must be audited for corporate tax; the Commercial Companies Law is also reported to require LLCs to appoint an auditor (confirm against the statute).",
+      "Economic substance filings no longer apply for financial years ending after 31 December 2022."
+    ],
+    "sources": [
+      "https://www.nortonrosefulbright.com/en/insights/publications/2025/12/key-amendments-to-the-uae-commercial-companies-law-and-their-practical-impact",
+      "https://www.pwc.com/m1/en/services/tax/me-tax-legal-news/2025/uae-corporate-tax-md-84-of-2025-on-audited-financial-statements.html",
+      "https://www.clydeco.com/en/insights/2024/10/uae-economic-substance-regulations-discontinued"
+    ]
+  }
+]

@@ -12,8 +12,6 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@lovable.dev/cloud-auth-js": "^1.1.2",
     "@lovable.dev/vite-tanstack-config": "^2.1.1",

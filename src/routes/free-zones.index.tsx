@@ -83,9 +83,9 @@ function Page() {
                 <h2 className="sb-h3">{e}</h2>
                 <span className="text-sm tabular-nums text-muted-foreground">{list.length}</span>
               </div>
-              <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((z) => (
-                  <li key={z.slug} className="bg-card">
+                  <li key={z.slug} className="sb-tile">
                     <a href={`/free-zones/${z.slug}`} className="group flex h-full gap-4 p-5 transition-colors hover:bg-muted/50">
                       <Monogram text={z.shortName || z.name} />
                       <span className="min-w-0">

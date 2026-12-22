@@ -30,7 +30,7 @@ export function Header() {
 
   return (
     <div ref={ref} className="fixed inset-x-0 top-0 z-50">
-      <header className={`border-b bg-[rgb(252_250_244/0.92)] backdrop-blur-md transition-[border-color,box-shadow] ${scrolled ? "border-border shadow-[0_10px_30px_-24px_rgb(10_18_38/0.5)]" : "border-transparent"}`}>
+      <header className={`border-b bg-[linear-gradient(180deg,oklch(1_0_0/0.97),oklch(0.98_0.014_290/0.95))] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_oklch(1_0_0/0.9)] transition-[border-color,box-shadow] ${scrolled ? "border-border shadow-[0_10px_30px_-24px_oklch(0.44_0.19_287/0.45)]" : "border-transparent"}`}>
         <div className="sb-container flex h-[64px] items-center gap-4 lg:h-[72px] xl:gap-6">
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">
             <Logo size={36} />
@@ -39,24 +39,24 @@ export function Header() {
 
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-0.5 lg:flex">
             {NAV_MAIN.map((l) => (
-              <a key={l.href} href={l.href} className="whitespace-nowrap rounded-[3px] px-1.5 py-2 text-[14px] text-foreground/80 transition-colors hover:text-foreground xl:px-2 xl:text-[14.5px] min-[1360px]:px-3">{l.label}</a>
+              <a key={l.href} href={l.href} className="whitespace-nowrap rounded-xl px-1.5 py-2 text-[14px] text-foreground/80 transition-colors hover:text-foreground xl:px-2 xl:text-[14.5px] min-[1360px]:px-3">{l.label}</a>
             ))}
             <div className="relative">
-              <button type="button" aria-expanded={more} aria-haspopup="true" onClick={() => setMore((v) => !v)} className="inline-flex items-center gap-1 rounded-[3px] px-3 py-2 text-[14.5px] text-foreground/80 hover:text-foreground">
+              <button type="button" aria-expanded={more} aria-haspopup="true" onClick={() => setMore((v) => !v)} className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[14.5px] text-foreground/80 hover:text-foreground">
                 About <ChevronDown className={`h-3.5 w-3.5 transition-transform ${more ? "rotate-180" : ""}`} aria-hidden />
               </button>
               {more && (
                 <ul className="sb-glass absolute right-0 top-full mt-2 w-56 p-2">
-                  {NAV_MORE.map((l) => <li key={l.href}><a href={l.href} className="block rounded-[3px] px-3 py-2 text-[14.5px] text-foreground/85 hover:bg-foreground/5">{l.label}</a></li>)}
+                  {NAV_MORE.map((l) => <li key={l.href}><a href={l.href} className="block rounded-xl px-3 py-2 text-[14.5px] text-foreground/85 hover:bg-foreground/5">{l.label}</a></li>)}
                 </ul>
               )}
             </div>
           </nav>
 
           <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
-            <a href="/book-consultation" className="hidden rounded-[3px] px-3 py-2 text-[14.5px] text-foreground/80 hover:text-foreground md:inline-flex lg:hidden min-[1360px]:inline-flex">Speak to a consultant</a>
+            <a href="/book-consultation" className="hidden rounded-xl px-3 py-2 text-[14.5px] text-foreground/80 hover:text-foreground md:inline-flex lg:hidden min-[1360px]:inline-flex">Speak to a consultant</a>
             <a href="/calculator" className="sb-btn hidden !min-h-[42px] !px-4 sm:inline-flex">Find my setup</a>
-            <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-foreground lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
+            <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-foreground lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
               <Menu className="h-6 w-6" />
             </button>
           </div>
@@ -65,8 +65,8 @@ export function Header() {
 
       {mobile && (
         <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="absolute inset-0 bg-[rgb(10_18_38/0.5)]" onClick={() => setMobile(false)} />
-          <aside className="absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col bg-[var(--paper)] shadow-2xl">
+          <div className="absolute inset-0 bg-[oklch(0.44_0.19_287/0.45)]" onClick={() => setMobile(false)} />
+          <aside className="absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col bg-[var(--card)] shadow-2xl">
             <div className="flex h-[64px] items-center justify-between border-b border-border px-5">
               <span className="font-display text-[21px]">Soft Bridge</span>
               <button type="button" onClick={() => setMobile(false)} aria-label="Close menu" className="inline-flex h-11 w-11 items-center justify-center"><X className="h-6 w-6" /></button>

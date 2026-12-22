@@ -56,7 +56,7 @@ export function ActivityExplorer({ sources, jurisdictionName, initialQuery = "",
             return (
               <li key={k}>
                 <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : k)} className="flex w-full items-baseline gap-4 px-1 py-3 text-left hover:bg-foreground/[0.03]">
-                  <span className="w-[92px] shrink-0 text-[13.5px] tabular-nums text-[var(--champagne-deep)]">{r.c ?? ""}</span>
+                  <span className="w-[92px] shrink-0 text-[13.5px] tabular-nums text-[var(--primary)]">{r.c ?? ""}</span>
                   <span className="min-w-0 flex-1 text-[16px] leading-snug">{r.n}</span>
                   {r.l && <span className="hidden shrink-0 text-[13.5px] text-muted-foreground sm:block">{r.l}</span>}
                 </button>

@@ -11,7 +11,7 @@ import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-[3px] focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">
         Skip to content
       </a>
       <Header />
@@ -97,7 +97,7 @@ export function CheckList({ items, tone = "check" }: { items: string[]; tone?: "
     <ul className="space-y-2.5">
       {items.map((t) => (
         <li key={t} className="flex gap-3 text-[16px] leading-relaxed">
-          {tone === "check" ? <Check className="mt-1.5 h-4 w-4 shrink-0 text-[var(--champagne-deep)]" aria-hidden /> : <span className="mt-[13px] h-px w-3 shrink-0 bg-foreground/40" aria-hidden />}
+          {tone === "check" ? <Check className="mt-1.5 h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden /> : <span className="mt-[13px] h-px w-3 shrink-0 bg-foreground/40" aria-hidden />}
           <span>{t}</span>
         </li>
       ))}
@@ -110,7 +110,7 @@ export function Steps({ items }: { items: string[] }) {
     <ol className="max-w-3xl border-t border-foreground/12">
       {items.map((t, i) => (
         <li key={i} className="flex gap-5 border-b border-foreground/12 py-4">
-          <span className="sb-num w-7 shrink-0 text-[22px] leading-tight text-[var(--champagne-deep)]">{i + 1}</span>
+          <span className="sb-num w-7 shrink-0 text-[22px] leading-tight text-[var(--primary)]">{i + 1}</span>
           <span className="text-[16px] leading-relaxed">{t}</span>
         </li>
       ))}
@@ -120,7 +120,7 @@ export function Steps({ items }: { items: string[] }) {
 
 export function Notice({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
-    <aside className="border-l-2 border-[var(--champagne)] pl-4 text-[14.5px] leading-relaxed text-muted-foreground">
+    <aside className="border-l-2 border-[var(--accent)] pl-4 text-[14.5px] leading-relaxed text-muted-foreground">
       {title && <strong className="mb-0.5 block font-semibold text-foreground">{title}</strong>}{children}
     </aside>
   );
@@ -230,7 +230,7 @@ export function CtaBand({ title, lead, context }: { title?: string; lead?: strin
 
 export function ArrowLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <a href={to} className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-foreground underline decoration-[var(--champagne)] decoration-1 underline-offset-[6px]">
+    <a href={to} className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-foreground underline decoration-[var(--accent)] decoration-1 underline-offset-[6px]">
       {children}
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </a>

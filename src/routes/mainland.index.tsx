@@ -24,9 +24,9 @@ export const Route = createFileRoute("/mainland/")({
         <a href="/calculator" className="sb-btn-outline">Mainland or free zone?</a>
       </PageHero>
       <Section eyebrow="By emirate" title="Choose an emirate">
-        <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
+        <ul className="grid gap-3 md:grid-cols-2">
           {MAINLAND.map((m) => (
-            <li key={m.slug} className="bg-card">
+            <li key={m.slug} className="sb-tile">
               <a href={`/mainland/${m.slug}`} className="group block h-full p-6 hover:bg-muted/50">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="sb-h3 group-hover:text-primary">{m.emirate} Mainland</h3>

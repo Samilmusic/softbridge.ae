@@ -35,7 +35,7 @@ function Page() {
         </div>
         <ActivityExplorer key={key} sources={[source]} jurisdictionName={source.authority} quoteHref={(a) => `/book-consultation?topic=${encodeURIComponent(`${a}, ${source.authority}`.slice(0, 150))}`} />
       </Section>
-      <Section className="sb-sand border-t border-foreground/10" title="Lists we do not hold yet" lead="We only publish records we could read from the authority's own file. For the jurisdictions below there is no such file in this catalogue, so their pages show no activity codes. A consultant confirms the activity with the authority instead.">
+      <Section className="sb-tint border-t border-foreground/10" title="Lists we do not hold yet" lead="We only publish records we could read from the authority's own file. For the jurisdictions below there is no such file in this catalogue, so their pages show no activity codes. A consultant confirms the activity with the authority instead.">
         <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
             <h3 className="sb-h3">Mainland</h3>

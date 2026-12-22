@@ -25,7 +25,9 @@ export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function M
     layout(project) {
       const boxes: [number, number, number, number][] = [];
       const order = [...els.current.entries()].sort(([a], [b]) => rank(b) - rank(a));
-      function rank(k: string) { return (k === selectedKey ? 8 : 0) + (hl.has(k) ? 4 : 0) + (k.startsWith("mainland-") || k.startsWith("e:") ? 2 : 0); }
+      function rank(k: string) { return (k === selectedKey ? 8 : 0) + (hl.has(k) ? 4 : 0) + (k.startsWith("mainland-") || k.startsWith("e:") ? 2 : 0) + (k === "e:Dubai" ? 1 : 0); }
+      // Every dot is an obstacle, so a label never sits on top of a neighbouring location.
+      const dots = order.flatMap(([key, el]) => { const [x, y, vis] = project(el.dataset.pt!.split(",").map(Number) as LngLat); return vis ? [{ key, x, y }] : []; });
       for (const [key, el] of order) {
         const pt = el.dataset.pt!.split(",").map(Number) as LngLat;
         const [x, y, vis] = project(pt);
@@ -35,7 +37,8 @@ export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function M
         const w = Number(el.dataset.w), pw = el.parentElement?.clientWidth ?? 0;
         let side = x > pw - w - 30 ? -1 : 1;
         const boxOf = (sd: number): [number, number, number, number] => (sd > 0 ? [x - 8, y - 15, x + 14 + w, y + 15] : [x - 14 - w, y - 15, x + 8, y + 15]);
-        const clash = (bx: [number, number, number, number]) => boxes.some((b) => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]);
+        const clash = (bx: [number, number, number, number]) => boxes.some((b) => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1])
+          || dots.some((d) => d.key !== key && Math.hypot(d.x - x, d.y - y) > 6 && d.x + 9 > (bx[0] === x - 8 ? x + 12 : bx[0]) && d.x - 9 < (bx[2] === x + 8 ? x - 12 : bx[2]) && d.y + 9 > bx[1] && d.y - 9 < bx[3]);
         if (clash(boxOf(side)) && !clash(boxOf(-side)) && x - w - 20 > 0 && x + w + 20 < pw) side = -side;
         const box = boxOf(side);
         const hit = clash(box);

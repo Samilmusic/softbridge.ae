@@ -25,11 +25,11 @@ export function CompareBar() {
   const { keys: ks, clear } = useCompare();
   if (ks.length < 1) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[var(--midnight)] text-white shadow-[0_-10px_30px_rgb(0_0_0/0.25)]">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[var(--navy)] text-white shadow-[0_-10px_30px_rgb(0_0_0/0.25)]">
       <div className="sb-container flex items-center gap-3 py-2.5">
         <p className="min-w-0 flex-1 truncate text-[13.5px]">{ks.length} in your comparison{ks.length < 2 ? ". Add one more to compare side by side." : ""}</p>
         <button type="button" onClick={clear} className="text-[13px] text-white/60 underline-offset-4 hover:text-white hover:underline">Clear</button>
-        <a href={`/compare?items=${ks.join(",")}`} aria-disabled={ks.length < 2} className={`sb-btn-champagne !min-h-[40px] !px-4 ${ks.length < 2 ? "pointer-events-none opacity-50" : ""}`}>Compare</a>
+        <a href={`/compare?items=${ks.join(",")}`} aria-disabled={ks.length < 2} className={`sb-btn-glow !min-h-[40px] !px-4 ${ks.length < 2 ? "pointer-events-none opacity-50" : ""}`}>Compare</a>
       </div>
     </div>
   );

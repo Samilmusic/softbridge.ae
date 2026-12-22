@@ -74,15 +74,19 @@ export const MAINLAND_POINT: Record<string, LngLat> = {
 
 /** Camera scenes: centre point and how much ground (in degrees of longitude) is in view. */
 export const SCENES: Record<string, { center: LngLat; span: number; tilt: number; bearing: number }> = {
-  UAE: { center: [54.2, 24.45], span: 8.6, tilt: 52, bearing: 0 },
-  Dubai: { center: [55.24, 25.09], span: 0.82, tilt: 40, bearing: -32 },
-  "Abu Dhabi": { center: [54.52, 24.56], span: 0.95, tilt: 40, bearing: 18 },
-  Sharjah: { center: [55.49, 25.35], span: 0.5, tilt: 40, bearing: -20 },
-  Ajman: { center: [55.45, 25.41], span: 0.22, tilt: 40, bearing: -12 },
-  "Umm Al Quwain": { center: [55.58, 25.56], span: 0.42, tilt: 40, bearing: 0 },
-  "Ras Al Khaimah": { center: [55.9, 25.72], span: 0.75, tilt: 38, bearing: 26 },
-  Fujairah: { center: [56.3, 25.16], span: 0.6, tilt: 38, bearing: 60 },
-  Northern: { center: [55.72, 25.4], span: 1.9, tilt: 54, bearing: 14 },
+  UAE: { center: [54.15, 24.25], span: 7, tilt: 38, bearing: -10 },
+  Dubai: { center: [55.225, 25.15], span: 0.36, tilt: 24, bearing: -46 },
+  "Abu Dhabi": { center: [54.4, 24.465], span: 0.36, tilt: 24, bearing: 38 },
+  Sharjah: { center: [55.405, 25.335], span: 0.24, tilt: 24, bearing: -40 },
+  Ajman: { center: [55.455, 25.4], span: 0.18, tilt: 25, bearing: -30 },
+  "Umm Al Quwain": { center: [55.59, 25.555], span: 0.3, tilt: 26, bearing: 0 },
+  "Ras Al Khaimah": { center: [55.98, 25.78], span: 0.5, tilt: 22, bearing: -60 },
+  Fujairah: { center: [56.3, 25.17], span: 0.42, tilt: 22, bearing: 80 },
+  // Low approaches used by the scroll-driven flight, where the skylines are the subject.
+  "Dubai skyline": { center: [55.271, 25.196], span: 0.068, tilt: 15, bearing: -62 },
+  "Abu Dhabi skyline": { center: [54.338, 24.47], span: 0.085, tilt: 16, bearing: -28 },
+  "Sharjah skyline": { center: [55.385, 25.325], span: 0.13, tilt: 19, bearing: -48 },
+  Northern: { center: [55.72, 25.4], span: 1.9, tilt: 44, bearing: 14 },
 };
 
 export interface AtlasPlace {
@@ -107,39 +111,3 @@ export const PLACES: AtlasPlace[] = [
 ];
 
 export const placeByKey = (key: string) => PLACES.find((p) => p.key === key);
-
-/** Landmark towers, drawn as architectural miniatures at their real positions. Height in metres. */
-export const LANDMARKS: { name: string; point: LngLat; height: number; kind: "spire" | "tower" | "sail" | "twin" | "wheel" }[] = [
-  { name: "Burj Khalifa", point: [55.2744, 25.1972], height: 828, kind: "spire" },
-  { name: "Business Bay", point: [55.2652, 25.1852], height: 330, kind: "tower" },
-  { name: "DIFC Gate District", point: [55.2822, 25.2132], height: 300, kind: "tower" },
-  { name: "Emirates Towers", point: [55.2832, 25.2172], height: 355, kind: "twin" },
-  { name: "Burj Al Arab", point: [55.1853, 25.1412], height: 321, kind: "sail" },
-  { name: "Dubai Marina", point: [55.1402, 25.0852], height: 414, kind: "tower" },
-  { name: "Jumeirah Lakes Towers", point: [55.1442, 25.0722], height: 360, kind: "tower" },
-  { name: "Ain Dubai", point: [55.1202, 25.0802], height: 250, kind: "wheel" },
-  { name: "Etihad Towers", point: [54.3222, 24.4582], height: 305, kind: "twin" },
-  { name: "Al Maryah Island", point: [54.3912, 24.5022], height: 280, kind: "tower" },
-  { name: "Burj Mohammed Bin Rashid", point: [54.3572, 24.4882], height: 381, kind: "tower" },
-  { name: "Sharjah Corniche", point: [55.3832, 25.3412], height: 190, kind: "tower" },
-  { name: "Ajman Corniche", point: [55.4352, 25.4122], height: 150, kind: "tower" },
-  { name: "Ras Al Khaimah City", point: [55.9422, 25.7862], height: 120, kind: "tower" },
-  { name: "Fujairah City", point: [56.3382, 25.1242], height: 130, kind: "tower" },
-];
-
-/** Urban footprints (centre, radius in km, density) used to scatter low building blocks. */
-export const URBAN: { point: LngLat; radiusKm: number; count: number; max: number }[] = [
-  { point: [55.2752, 25.2002], radiusKm: 3.2, count: 60, max: 300 },
-  { point: [55.1432, 25.0802], radiusKm: 2.6, count: 46, max: 300 },
-  { point: [55.3102, 25.2602], radiusKm: 4.2, count: 44, max: 120 },
-  { point: [55.2002, 25.1202], radiusKm: 5.5, count: 36, max: 90 },
-  { point: [55.38, 25.12], radiusKm: 2.4, count: 16, max: 70 },
-  { point: [54.3702, 24.4802], radiusKm: 4.4, count: 60, max: 260 },
-  { point: [54.6102, 24.4502], radiusKm: 3.4, count: 18, max: 70 },
-  { point: [55.3952, 25.3402], radiusKm: 3.4, count: 40, max: 170 },
-  { point: [55.4452, 25.4052], radiusKm: 2.2, count: 22, max: 130 },
-  { point: [55.5602, 25.5602], radiusKm: 1.8, count: 10, max: 60 },
-  { point: [55.9452, 25.7852], radiusKm: 2.6, count: 18, max: 100 },
-  { point: [56.3362, 25.1262], radiusKm: 2.2, count: 16, max: 110 },
-  { point: [55.7602, 24.2102], radiusKm: 4.2, count: 14, max: 50 }, // Al Ain
-];

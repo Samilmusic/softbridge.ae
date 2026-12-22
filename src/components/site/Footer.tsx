@@ -50,7 +50,7 @@ export function Footer() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
           {COLS.map((c) => (
             <div key={c.title}>
-              <div className="font-display text-[17px] italic text-[var(--champagne-light)]">{c.title}</div>
+              <div className="font-display text-[17px] italic text-[var(--gold-soft)]">{c.title}</div>
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => <li key={l.h}><a href={l.h} className="text-white/75 transition-colors hover:text-white">{l.l}</a></li>)}
               </ul>
@@ -59,7 +59,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <div className="sb-hairline-gold opacity-40" />
+      <div className="sb-hairline opacity-40" />
       <div className="sb-container space-y-2 py-6 text-[12.5px] leading-relaxed text-white/50">
         <p>
           © {new Date().getFullYear()} {SITE.name}. Registration No. <span className="tabular-nums">{SITE.registrationNumber}</span>. Registered address: {SITE.registeredAddress}.
@@ -69,7 +69,7 @@ export function Footer() {
           Licences, visas and bank accounts are granted at the sole discretion of the relevant authority or bank.
         </p>
         <p>
-          Map data: Natural Earth; terrain from Mapzen Terrain Tiles. Activity records come from each authority's published list, linked on the page where they appear.
+          Map data: Natural Earth; terrain from Mapzen Terrain Tiles; buildings, roads and coastline © OpenStreetMap contributors, Overture Maps Foundation. Activity records come from each authority's published list, linked on the page where they appear.
           {" "}<a href="/privacy-policy" className="underline underline-offset-2 hover:text-white">Privacy</a>{" · "}<a href="/terms" className="underline underline-offset-2 hover:text-white">Terms</a>{" · "}<a href="/login" className="underline underline-offset-2 hover:text-white">Existing client sign-in</a>
         </p>
       </div>

@@ -1,55 +1,49 @@
 # Deploying softbridge.ae on Cloudflare Workers
 
 The site builds to a Cloudflare Worker (`dist/server`) plus static files
-(`dist/client`). `wrangler.jsonc` describes the deployment. The domain
-`softbridge.ae` is already in the owner's Cloudflare account.
+(`dist/client`). `wrangler.jsonc` describes the deployment. 
 
 Checked locally in Cloudflare's runtime (`wrangler dev`): public pages, static
 files, sitemap, the admin shell, database-backed endpoints and the scheduled
 reminder job all respond correctly. Not checked: a real deployment, real email
 delivery, Google sign-in.
 
-## 1. Connect the repository (once)
+## 1. The Worker
 
-Cloudflare dashboard, Workers & Pages, Create, Import a repository:
+The live site is the existing Worker **`bridge-to-success-web`** in the owner's
+Cloudflare account. `softbridge.ae` is attached to it as a custom domain, and it
+already holds these secrets: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`. They point at
+the Supabase project "Soft Bridge" and are kept across deploys. No DNS change is
+needed.
 
-- Repository: `Samilmusic/softbridge.ae`, branch `main`
-- Project name: `softbridge` (must match `name` in `wrangler.jsonc`)
+## 2. Build settings
+
+Worker, Settings, Build. The Git repository must be `Samilmusic/softbridge.ae`
+(formerly `bridge-to-success-web`), branch `main`:
+
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy`
 
-Every push to `main` then builds and deploys automatically.
+A push to `main` then builds and deploys. To deploy by hand instead, run
+`npm ci && npm run build && npx wrangler deploy` on a machine logged in to
+Cloudflare.
 
-## 2. Add the secrets (once)
+## 3. Secrets still to add
 
-Worker `softbridge`, Settings, Variables and Secrets. Add each as type **Secret**:
+Worker, Settings, Variables and Secrets, type **Secret**:
 
-| Name | Where it comes from | Needed for |
-| --- | --- | --- |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard, project "Soft Bridge", Project Settings, API keys | Everything that reads or writes the database: booking, CRM, calculator saves, login |
-| `RESEND_API_KEY` | resend.com, API keys | All email, including the login code. Without it nobody can sign in by email |
-| `RESEND_FROM_EMAIL` | A sender on a domain verified in Resend | Sender address |
-| `SOFTBRIDGE_NOTIFY_EMAIL` | The inbox that should receive new-lead and booking notices | Staff notifications |
+- `SOFTBRIDGE_NOTIFY_EMAIL`: the inbox for new-lead and booking notices.
+- Optional: Google Meet credentials for automatic meeting links.
 
-Optional: Google Meet credentials for automatic meeting links. `LOVABLE_API_KEY`
-powered the AI advisor in the client portal; without a Lovable account that one
-feature answers "AI gateway not configured" until it is moved to another provider.
+`LOVABLE_API_KEY` powered the AI advisor in the client portal; without a Lovable
+account that one feature answers "AI gateway not configured" until it is moved to
+another provider.
 
-`SUPABASE_URL` and the public key are already in `wrangler.jsonc`.
+## 4. After the deploy
 
-## 3. Check the test address
-
-After the first deploy the site is at `https://softbridge.<account>.workers.dev`.
-Open `/`, `/pricing`, `/book-consultation`, `/calculator`, `/login`.
-
-## 4. Point the domain at the new site
-
-1. Cloudflare, `softbridge.ae`, DNS: delete the records for `softbridge.ae` and
-   `www` that point to the old host. Leave mail records (MX, TXT) alone.
-2. Worker `softbridge`, Settings, Domains & Routes, Add, Custom domain:
-   `softbridge.ae`, then again for `www.softbridge.ae`.
-
-The old version disappears at this point.
+Open `/`, `/pricing`, `/book-consultation`, `/calculator`, `/login` on
+`https://softbridge.ae`.
 
 ## 5. Supabase sign-in settings
 

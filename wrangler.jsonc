@@ -1,9 +1,10 @@
 // Cloudflare Workers deployment for softbridge.ae.
 // `npm run build` writes the worker to dist/server and static files to dist/client.
-// Secrets are NOT stored here: set them with `wrangler secret put` or in the
-// Cloudflare dashboard (see docs/DEPLOY.md).
+// Deploys to the existing Worker "bridge-to-success-web", which serves softbridge.ae.
+// Supabase and Resend settings are stored as secrets on that Worker, not here
+// (see docs/DEPLOY.md).
 {
-  "name": "softbridge",
+  "name": "bridge-to-success-web",
   "main": "dist/server/server.js",
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -11,8 +12,6 @@
   "observability": { "enabled": true },
   // Appointment reminders (24h and 2h before a consultation).
   "triggers": { "crons": ["*/15 * * * *"] },
-  "vars": {
-    "SUPABASE_URL": "https://ygctdxnczexgaptkpedq.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlnY3RkeG5jemV4Z2FwdGtwZWRxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNDM1MDEsImV4cCI6MjA5NTcxOTUwMX0.g5OfqMAf43McWxgcl8NGDP9YkYbf3f23ZepP6HDpZxY"
-  }
+  // softbridge.ae is already attached to this Worker; declared here so a deploy keeps it.
+  "routes": [{ "pattern": "softbridge.ae", "custom_domain": true }]
 }

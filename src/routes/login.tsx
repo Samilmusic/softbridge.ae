@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import * as React from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { useServerFn } from "@tanstack/react-start";
 import { startLogin, verifyLoginOtp } from "@/lib/login.functions";
 import { Input } from "@/components/ui/input";
@@ -65,9 +64,13 @@ function LoginPage() {
 
   const google = async () => {
     setLoading(true);
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/portal` });
-    if (result.error) toast.error(result.error.message);
-    if (!result.redirected && !result.error) navigate({ to: "/portal", replace: true });
+    // Google sign-in goes through this site's own Supabase project. On success the
+    // browser leaves for Google, so there is nothing more to do here.
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/portal` },
+    });
+    if (error) toast.error(error.message);
     setLoading(false);
   };
 

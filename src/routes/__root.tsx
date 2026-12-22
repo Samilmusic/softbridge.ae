@@ -10,7 +10,7 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 import { BookingProvider } from "@/lib/booking-context";
-import { ThemeProvider, themeInitScript } from "@/lib/theme";
+import { ThemeProvider } from "@/lib/theme";
 
 import appCss from "../styles.css?url";
 
@@ -65,25 +65,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Soft Bridge FZE LLC — UAE Business Consulting" },
-      { name: "description", content: "Soft Bridge FZE LLC helps founders establish compliant, scalable businesses in the UAE — company setup, residency, banking, AML compliance, and digital growth." },
+      { title: "Soft Bridge | Start your business in the UAE" },
+      { name: "description", content: "Find the right UAE jurisdiction, official activity and licence for your business. Explore all seven emirates and 43 free zones on the Business Atlas, then meet us in Business Bay, Dubai." },
       { name: "author", content: "Soft Bridge FZE LLC" },
-      { property: "og:title", content: "Soft Bridge FZE LLC — Bridge to Your Success | UAE Business Consulting" },
-      { property: "og:description", content: "Soft Bridge FZE LLC helps founders establish compliant, scalable businesses in the UAE — company setup, residency, banking, AML compliance, and digital growth." },
+      { property: "og:title", content: "Soft Bridge | Start your business in the UAE" },
+      { property: "og:description", content: "Find the right UAE jurisdiction, official activity and licence for your business. Explore all seven emirates and 43 free zones on the Business Atlas, then meet us in Business Bay, Dubai." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Soft Bridge FZE LLC — Bridge to Your Success | UAE Business Consulting" },
-      { name: "twitter:description", content: "Soft Bridge FZE LLC helps founders establish compliant, scalable businesses in the UAE — company setup, residency, banking, AML compliance, and digital growth." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d540b65a-aad5-4958-9080-e0917fa98e98/id-preview-4ecd8614--5bfad7ed-286a-4a2e-956d-2cff83e3af7f.lovable.app-1779981894540.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d540b65a-aad5-4958-9080-e0917fa98e98/id-preview-4ecd8614--5bfad7ed-286a-4a2e-956d-2cff83e3af7f.lovable.app-1779981894540.png" },
+      { name: "twitter:title", content: "Soft Bridge | Start your business in the UAE" },
+      { name: "twitter:description", content: "Find the right UAE jurisdiction, official activity and licence for your business. Explore all seven emirates and 43 free zones on the Business Atlas, then meet us in Business Bay, Dubai." },
+      { property: "og:image", content: "https://softbridge.ae/og.jpg" },
+      { name: "twitter:image", content: "https://softbridge.ae/og.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/logo-sb.png" },
       { rel: "apple-touch-icon", href: "/logo-sb.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" },
     ],
     scripts: [
   { src: "https://www.googletagmanager.com/gtag/js?id=AW-17068071714", async: true },
@@ -104,8 +101,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <HeadContent />
+                <HeadContent />
       </head>
       <body>
         {children}

@@ -1,228 +1,193 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, MapPin, CalendarDays, Calculator } from "lucide-react";
-import { PageShell, Section, Monogram, ArrowLink, CheckList, FaqList, CtaBand, Notice, seo, faqJsonLd } from "@/components/platform/ui";
-import { EnquiryForm } from "@/components/platform/EnquiryForm";
-import { FAQS } from "@/components/site/FAQ";
-import { PACKAGES } from "@/components/site/Packages";
-import { EMIRATES, FREE_ZONES, MAINLAND, INDUSTRIES, INDUSTRY_GROUPS, industryBySlug, zonesIn } from "@/data";
-import { SERVICE_CATEGORIES, DIGITAL_SOLUTIONS, ALL_SERVICES } from "@/data/services";
-import { ARTICLES, formatDate } from "@/lib/blog";
+import * as React from "react";
+import { ArrowRight } from "lucide-react";
+import { PageShell, seo } from "@/components/platform/ui";
+import { Atlas } from "@/components/atlas/Atlas";
+import { EXAMPLES } from "@/components/finder/Finder";
+import { FREE_ZONES, INDUSTRIES, zonesIn } from "@/data";
+import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
 import { OFFICE, SITE, officeIsOpen } from "@/lib/site";
-import ifzaPhoto from "@/assets/ifza-recognition.jpg";
-
-const organization = {
-  type: "application/ld+json",
-  children: JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": ["Organization", "ProfessionalService"],
-    "@id": `${SITE.website}/#organization`,
-    name: SITE.name, alternateName: SITE.shortName, url: SITE.website, email: SITE.email, telephone: `+${SITE.phoneRaw}`,
-    logo: `${SITE.website}/logo-sb.png`,
-    description: "Independent UAE business setup consultancy: mainland and free zone company formation, visas, banking preparation, compliance and digital solutions.",
-    areaServed: { "@type": "Country", name: "United Arab Emirates" },
-    knowsLanguage: ["en", "ar", "fa"],
-    address: { "@type": "PostalAddress", streetAddress: OFFICE.line1, addressLocality: `${OFFICE.area}, ${OFFICE.city}`, addressRegion: "Dubai", addressCountry: "AE" },
-    contactPoint: { "@type": "ContactPoint", telephone: `+${SITE.phoneRaw}`, contactType: "customer service", availableLanguage: ["English", "Arabic", "Persian"] },
-  }),
-};
-const website = { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.website}/#website`, url: SITE.website, name: SITE.shortName, publisher: { "@id": `${SITE.website}/#organization` } }) };
+import { PHOTOS, Photo } from "@/components/platform/Photo";
 
 export const Route = createFileRoute("/")({
   head: () => seo({
-    title: "Soft Bridge — UAE Company Formation & Business Solutions, Dubai",
-    description: "Set up and run a business in the UAE with one team: mainland and free zone company formation, visas, banking preparation, tax and compliance, and digital solutions. Business Bay, Dubai.",
+    title: "Soft Bridge | Start your business in the UAE",
+    description: `Tell us your idea and see where it can legally operate: seven mainland authorities, ${FREE_ZONES.length} free zones, official activity lists and verified costs. Meet us in Business Bay, Dubai, or online.`,
     path: "/",
-    extraScripts: [organization, website, faqJsonLd(FAQS)],
+    extraScripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "ProfessionalService", name: SITE.name, url: SITE.website, telephone: SITE.phone, email: SITE.email,
+        address: { "@type": "PostalAddress", streetAddress: OFFICE.line1, addressLocality: `${OFFICE.area}, ${OFFICE.city}`, addressCountry: "AE" },
+        areaServed: "AE",
+      }),
+    }],
   }),
-  component: Index,
+  component: Home,
 });
 
-const ROUTES = [
-  { title: "Mainland", href: "/mainland", body: "Licensed by an emirate's economic department. Trade with anyone in the UAE, open shops and outlets, bid for government work.", meta: `${MAINLAND.length} emirates` },
-  { title: "Free zone", href: "/free-zones", body: "Licensed by a zone authority. Full foreign ownership, packaged licences and sector communities for international and online business.", meta: `${FREE_ZONES.filter((z) => z.kind !== "offshore").length} zones profiled` },
-  { title: "Offshore", href: "/free-zones/rak-icc", body: "An international company for holding assets and shares or contracting outside the UAE. No trade licence, no visas.", meta: "RAK ICC" },
+const n = (e: string) => zonesIn(e).length;
+const TOUR: { emirate: string | null; title: string; body: string }[] = [
+  { emirate: "Dubai", title: "Dubai", body: `Mainland licences are issued by the Department of Economy and Tourism. Around the city sit ${n("Dubai")} free zones, from the port at Jebel Ali to the financial centre at DIFC.` },
+  { emirate: "Abu Dhabi", title: "Abu Dhabi", body: `The capital licenses mainland companies through its Department of Economic Development. Its ${n("Abu Dhabi")} free zones include the ADGM financial centre on Al Maryah Island and the KEZAD industrial zones.` },
+  { emirate: "Ras Al Khaimah", title: "The northern and eastern emirates", body: `Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah hold ${n("Sharjah") + n("Ajman") + n("Umm Al Quwain") + n("Ras Al Khaimah") + n("Fujairah")} more free zones between the Hajar mountains and two coasts, often at lower cost than the two big cities.` },
 ];
 
-const HOW = [
-  "Tell us about the business in a consultation or through the calculator.",
-  "Receive a recommended structure and a written quotation with every fee itemised.",
-  "We prepare and submit the application; you sign, in person or remotely where allowed.",
-  "Licence issued. We continue with visas, bank application, tax registration and renewals.",
-];
-
-function Index() {
+function Home() {
+  const [emirate, setEmirate] = React.useState<string | null>(null);
+  const [sel, setSel] = React.useState<string | null>(null);
+  const steps = React.useRef<(HTMLElement | null)[]>([]);
+  React.useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { const i = Number((e.target as HTMLElement).dataset.i); setSel(null); setEmirate(i === 0 ? null : TOUR[i - 1].emirate); }
+    }, { rootMargin: "-48% 0px -48% 0px" });
+    steps.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  const [idea, setIdea] = React.useState("");
+  // Keep the map clear of the text laid over it: to the right on wide screens, in the upper part on phones.
+  const [focus, setFocus] = React.useState<{ x: number; y: number } | undefined>(undefined);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const set = () => setFocus(mq.matches ? { x: 0.73, y: 0.5 } : { x: 0.5, y: 0.3 });
+    set(); mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
   const open = officeIsOpen();
-  const posts = [...ARTICLES].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
+
   return (
     <PageShell>
-      {/* Hero */}
-      <section className="border-b border-border">
-        <div className="sb-container grid gap-12 py-14 md:py-20 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          <div>
-            <div className="sb-eyebrow">UAE business setup · Dubai</div>
-            <h1 className="mt-5 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-tight md:text-[3.6rem]" style={{ textWrap: "balance" }}>Set up your UAE company, and everything it needs to run.</h1>
-            <p className="sb-lead mt-6 max-w-xl">Licence, visas, bank application, tax registration and the systems behind the business, handled by one accountable team. You see every fee before you pay it.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/book-consultation" className="sb-btn"><CalendarDays className="h-4 w-4" aria-hidden />Book a consultation</a>
-              <a href="/calculator" className="sb-btn-outline"><Calculator className="h-4 w-4" aria-hidden />Calculate setup cost</a>
+      {/* The atlas stays in place while the story scrolls over it. The page scrolls normally throughout. */}
+      <section className="sb-dark relative" aria-label="The UAE, emirate by emirate">
+        <Atlas className="!sticky top-[64px] h-[calc(100svh-64px)] min-h-[560px] lg:top-[72px] lg:h-[calc(100svh-72px)]" emirate={emirate} onEmirate={setEmirate} selectedKey={sel} onSelect={setSel} showList={false} focus={focus} />
+        <div className={`pointer-events-none relative z-10 -mt-[max(560px,calc(100svh-64px))] transition-opacity duration-300 lg:-mt-[max(560px,calc(100svh-72px))] ${sel ? "opacity-0" : ""}`}>
+          <div ref={(el) => { steps.current[0] = el; }} data-i={0} className="flex min-h-[max(560px,calc(100svh-64px))] items-end lg:min-h-[max(560px,calc(100svh-72px))] lg:items-center">
+            <div className="sb-hero-scrim w-full">
+              <div className="sb-container pb-7 pt-24 lg:py-0">
+                <div className={`max-w-[640px] ${sel ? "" : "pointer-events-auto"}`}>
+                  <h1 className="sb-display text-white">Start your business in the UAE.</h1>
+                  <p className="mt-5 max-w-[27em] text-[17px] leading-relaxed text-white/80 md:text-[19px]">Seven emirates, seven mainland authorities and {FREE_ZONES.length} free zones. Tell us the idea and we show you where it can legally operate, and what it takes.</p>
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                    <a href="/calculator" className="sb-btn-champagne">Find the right setup for me <ArrowRight className="h-4 w-4" aria-hidden /></a>
+                    <a href="/book-consultation" className="inline-flex min-h-[48px] items-center justify-center rounded-[3px] border border-white/35 px-5 text-[15px] font-semibold text-white hover:bg-white/10">Speak to a consultant</a>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span>{OFFICE.short}{!open && <> · <a className="sb-link" href="/dubai-office">opening 25 December 2026</a></>}</span></p>
           </div>
-          <div className="lg:pl-6"><EnquiryForm kind="quote" title="Get an itemised quotation" submitLabel="Request quotation" messageLabel="What are you planning? (optional)" compact /></div>
-        </div>
-        <div className="border-t border-border">
-          <dl className="sb-container grid grid-cols-2 divide-border py-5 text-sm md:grid-cols-4 md:divide-x">
-            {[[String(FREE_ZONES.length), "free zone and offshore jurisdictions profiled"], [String(MAINLAND.length), "emirates covered for mainland licences"], [String(INDUSTRIES.length), "industry licensing guides"], [String(ALL_SERVICES.length), "corporate services, each labelled by who delivers it"]].map(([n, l]) => (
-              <div key={l} className="flex items-baseline gap-3 py-2 md:px-6 md:first:pl-0"><dt className="order-2 leading-snug text-muted-foreground">{l}</dt><dd className="order-1 font-display text-2xl font-semibold tabular-nums">{n}</dd></div>
-            ))}
-          </dl>
+          {TOUR.map((t, i) => (
+            <div key={t.title} ref={(el) => { steps.current[i + 1] = el; }} data-i={i + 1} className="flex min-h-[100svh] items-end pb-20 lg:min-h-[80svh] lg:items-center lg:pb-0">
+              <div className="sb-container w-full">
+                <div className={`sb-glass-dark max-w-[430px] p-5 lg:p-7 ${sel ? "" : "pointer-events-auto"}`}>
+                  <h2 className="font-display text-[30px] leading-[1.05] lg:text-[38px]">{t.title}</h2>
+                  <p className="mt-3 text-[15.5px] leading-relaxed text-white/80 lg:text-[16.5px]">{t.body}</p>
+                  <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14.5px]">
+                    <a className="sb-link" href={`/calculator?emirate=${encodeURIComponent(t.emirate!)}`}>Find my setup in {t.emirate}</a>
+                    <a className="sb-link" href="/free-zones">Browse the free zones</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Routes */}
-      <Section eyebrow="Start here" title="Three ways to incorporate" lead="The right structure follows from who you sell to and what premises you need. Not sure? The calculator gives a reasoned answer in ten questions.">
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
-          {ROUTES.map((r) => (
-            <a key={r.title} href={r.href} className="group flex flex-col bg-card p-6 transition-colors hover:bg-muted/50">
-              <span className="text-[12px] font-semibold uppercase tracking-wider text-brass">{r.meta}</span>
-              <h3 className="mt-2 font-display text-2xl font-semibold">{r.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{r.body}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
-            </a>
-          ))}
-        </div>
-      </Section>
-
-      {/* Jurisdictions */}
-      <Section className="border-t border-border bg-muted/40" eyebrow="Jurisdiction directory" title="Every emirate, mainland and free zone">
-        <div className="divide-y divide-border border-y border-border">
-          {EMIRATES.map((e) => {
-            const m = MAINLAND.find((x) => x.emirate === e);
-            const zs = zonesIn(e);
-            return (
-              <div key={e} className="grid gap-3 py-5 md:grid-cols-[200px_1fr] md:gap-8">
-                <div>
-                  <h3 className="font-display text-lg font-semibold">{e}</h3>
-                  {m && <a href={`/mainland/${m.slug}`} className="sb-link text-sm">{e} mainland</a>}
-                </div>
-                <ul className="flex flex-wrap gap-2">
-                  {zs.slice(0, 9).map((z) => (
-                    <li key={z.slug}><a href={`/free-zones/${z.slug}`} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card py-1.5 pl-1.5 pr-3 text-sm transition-colors hover:border-foreground/40"><Monogram text={z.shortName || z.name} size={28} />{z.shortName || z.name}</a></li>
-                  ))}
-                  {zs.length > 9 && <li><a href={`/free-zones#${e.toLowerCase().replace(/\s+/g, "-")}`} className="inline-flex h-full items-center rounded-lg px-3 text-sm font-semibold text-primary">+{zs.length - 9} more</a></li>}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <ArrowLink to="/free-zones">Compare all {FREE_ZONES.length} jurisdictions</ArrowLink>
-          <p className="max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">Soft Bridge is an independent consultancy. Jurisdiction names identify the authorities we can prepare applications for and do not imply endorsement.</p>
-        </div>
-      </Section>
-
-      {/* Industries */}
-      <Section eyebrow="By industry" title="What does your activity need?" lead="Licence type, premises and external approvals differ by activity. Each guide says which authority regulates it and what to prepare.">
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {INDUSTRY_GROUPS.map((g) => (
-            <div key={g.title}>
-              <h3 className="border-b border-border pb-2 text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">{g.title}</h3>
-              <ul className="mt-3 space-y-1.5">
-                {g.slugs.map((s) => { const i = industryBySlug(s); return i ? <li key={s}><a href={`/industries/${s}`} className="text-[15px] hover:text-primary">{i.name}{i.regulated && <span className="ml-1.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-brass" title="Needs approval from a sector regulator">regulated</span>}</a></li> : null; })}
-              </ul>
+      {/* The idea: the one question that starts everything */}
+      <section className="py-16 lg:py-28">
+        <div className="sb-container grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-20">
+          <div>
+            <p className="sb-eyebrow">Start with the idea</p>
+            <h2 className="sb-h1 mt-3"><label htmlFor="home-idea">What kind of business do you want to start?</label></h2>
+            <form className="mt-8 flex flex-col gap-3 sm:flex-row" action="/calculator" method="get" onSubmit={(e) => { if (idea.trim().length < 2) { e.preventDefault(); window.location.href = "/calculator"; } }}>
+              <input id="home-idea" name="q" className="sb-input !h-[58px] flex-1 !text-[19px]" maxLength={200} autoComplete="off" placeholder="A barbershop in Dubai" value={idea} onChange={(e) => setIdea(e.target.value)} />
+              <button type="submit" className="sb-btn !h-[58px] !px-7">Show me <ArrowRight className="h-4 w-4" aria-hidden /></button>
+            </form>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {EXAMPLES.map((x) => <a key={x} className="sb-chip" href={`/calculator?q=${encodeURIComponent(x)}`}>{x}</a>)}
             </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Services */}
-      <Section className="border-t border-border" eyebrow="After the licence" title="One team for the whole company lifecycle" lead="Each service is labelled: handled by our team, coordinated with a licensed partner, or subject to a regulator's approval.">
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
-          {SERVICE_CATEGORIES.map((c) => (
-            <a key={c.slug} href={`/services#${c.slug}`} className="group flex flex-col bg-card p-6 transition-colors hover:bg-muted/50">
-              <h3 className="sb-h3">{c.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.short}</p>
-              <p className="mt-4 text-[13px] text-muted-foreground">{c.items.slice(0, 4).map((i) => i.name).join(" · ")}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary">{c.items.length} services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
-            </a>
-          ))}
-        </div>
-      </Section>
-
-      {/* How it works + packages */}
-      <Section className="border-t border-border bg-muted/40" eyebrow="How it works" title="From first call to operating company">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <ol className="space-y-6">
-            {HOW.map((t, i) => (
-              <li key={i} className="flex gap-5"><span className="font-display text-3xl font-semibold tabular-nums text-foreground/25">{i + 1}</span><p className="pt-1.5 text-[15px] leading-relaxed">{t}</p></li>
+          </div>
+          <ol className="border-t border-foreground/15">
+            {[
+              ["Your idea", "In your own words. No form to fill in first."],
+              ["Your ideal location", "Mainland or free zone, and which one, with the reasons."],
+              ["Your licence", "The matching activity from the authority's published list, with its code where one exists."],
+              ["Your setup cost", "Only fees we have verified. Otherwise a written quotation."],
+              ["Your next step", "A meeting in Business Bay or online, with your answers already on the table."],
+            ].map(([t, d], i) => (
+              <li key={t} className="flex gap-5 border-b border-foreground/15 py-4">
+                <span className="sb-num w-6 shrink-0 text-[22px] leading-none text-[var(--champagne-deep)]">{i + 1}</span>
+                <span><span className="block font-display text-[22px] leading-tight">{t}</span><span className="mt-1 block text-[15px] text-muted-foreground">{d}</span></span>
+              </li>
             ))}
           </ol>
-          <div className="sb-card divide-y divide-border">
-            {PACKAGES.map((p) => (
-              <a key={p.name} href="/pricing" className="flex items-baseline justify-between gap-6 p-5 transition-colors hover:bg-muted/50">
-                <span><span className="block text-[15px] font-semibold">{p.name}</span><span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{p.desc}</span></span>
-                <span className="shrink-0 font-display text-lg font-semibold tabular-nums">{p.price.replace("From ", "")}<span className="block text-right text-[11px] font-normal uppercase tracking-wide text-muted-foreground">starting from</span></span>
-              </a>
-            ))}
-            <div className="flex items-center justify-between gap-4 p-5"><p className="text-[13px] leading-relaxed text-muted-foreground">Final cost depends on jurisdiction, activity and visas.</p><ArrowLink to="/pricing">How pricing works</ArrowLink></div>
-          </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Digital */}
-      <section className="sb-dark">
-        <div className="sb-container grid gap-10 py-14 md:py-20 lg:grid-cols-[1fr_1.2fr]">
+      {/* Official data, stated plainly */}
+      <section className="sb-sand border-y border-foreground/10 py-16 lg:py-24">
+        <div className="sb-container grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div>
-            <div className="sb-eyebrow">Digital solutions</div>
-            <h2 className="sb-h2 mt-3">The systems behind the licence</h2>
-            <p className="sb-lead mt-4">Website, CRM, booking, client portal and automation, built by the same team that set up the company. This site's own booking system, calculator and client portal are examples you can try.</p>
-            <a href="/digital-solutions" className="sb-btn-light mt-7">See digital solutions <ArrowRight className="h-4 w-4" aria-hidden /></a>
+            <p className="sb-eyebrow">The licence is an activity, not a company type</p>
+            <h2 className="sb-h2 mt-3">{TOTAL_ACTIVITIES.toLocaleString("en")} official activities, searchable</h2>
+            <p className="sb-lead mt-4">Every UAE licence names one or more activities from the authority's own list. We read those lists directly from {ACTIVITY_SOURCES.length} published sources, kept each code and name as written, and linked every record back to its file.</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">Where an authority does not publish a list we could load, we say so and confirm the activity with the authority for you. Dubai's mainland list is one of those today.</p>
+            <a className="sb-btn mt-7" href="/activities">Search the activity lists</a>
           </div>
-          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-            {DIGITAL_SOLUTIONS.slice(0, 12).map((d) => (
-              <li key={d.slug}><a href={`/digital-solutions/${d.slug}`} className="flex items-baseline justify-between gap-3 border-b border-white/15 pb-3 text-[15px] text-white/90 hover:text-white">{d.name}<span className="shrink-0 text-[11px] uppercase tracking-wide text-white/50">{d.status === "live" ? "in production" : d.status === "service" ? "service" : "built to order"}</span></a></li>
+          <ul className="divide-y divide-foreground/15 border-y border-foreground/15 self-start">
+            {ACTIVITY_SOURCES.map((s) => (
+              <li key={s.key} className="flex items-baseline justify-between gap-6 py-3.5">
+                <a className="text-[16px] hover:underline" href={`/activities?list=${s.key}`}>{s.authority}</a>
+                <span className="sb-num shrink-0 text-[20px] tabular-nums">{s.count.toLocaleString("en")}</span>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* Office + recognition */}
-      <Section eyebrow="Meet us" title="Business Bay, Dubai">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <p className="text-[15px] leading-relaxed text-muted-foreground">{open ? "Our Dubai office is open for consultations, onboarding and document signing." : "Our new Dubai office opens on 25 December 2026. Book an in-person consultation for any date from opening day, or meet us online today."}</p>
-            <address className="mt-6 border-l-2 border-brass pl-5 not-italic"><strong className="block font-display text-xl">{OFFICE.line1}</strong><span className="text-[15px] text-muted-foreground">{OFFICE.area}, {OFFICE.city}, {OFFICE.country}</span></address>
-            <div className="mt-6"><CheckList items={["Consultations in English, Arabic and Persian", "In person or by video call", "Monday to Friday, 9:00am – 7:00pm Dubai time"]} /></div>
-            <div className="mt-7 flex flex-wrap gap-3"><a href="/book-consultation" className="sb-btn">Book a visit</a><a href="/dubai-office" className="sb-btn-outline">Office and directions</a></div>
+      {/* The office */}
+      <section className="py-16 lg:py-28">
+        <div className="sb-container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
+          {PHOTOS.businessBay ? <Photo photo={PHOTOS.businessBay} className="aspect-[4/5] w-full lg:aspect-[5/6]" sizes="(min-width:1024px) 50vw, 100vw" /> : null}
+          <div className={PHOTOS.businessBay ? "" : "lg:col-span-2 lg:max-w-3xl"}>
+            <p className="sb-eyebrow">{open ? "Our office" : "Opening 25 December 2026"}</p>
+            <h2 className="sb-h1 mt-3">Talk it through in Business Bay</h2>
+            <p className="sb-lead mt-5">{OFFICE.line1}, a few minutes from Downtown Dubai. Bring the idea, leave with the route, the activity and a written, itemised quotation: authority fees and our charge shown separately.</p>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-[4px] border border-foreground/15 bg-foreground/15 sm:grid-cols-2">
+              <a href="/book-consultation?mode=in_person" className="group bg-[var(--paper)] p-6 transition-colors hover:bg-white">
+                <span className="font-display text-[26px] leading-tight">Meet us in Business Bay</span>
+                <span className="mt-2 block text-[15px] text-muted-foreground">{OFFICE.line1}</span>
+              </a>
+              <a href="/book-consultation?mode=online" className="group bg-[var(--paper)] p-6 transition-colors hover:bg-white">
+                <span className="font-display text-[26px] leading-tight">Meet us online</span>
+                <span className="mt-2 block text-[15px] text-muted-foreground">A video call in English, Arabic or Persian</span>
+              </a>
+            </div>
+            <p className="mt-5 text-[15px] text-muted-foreground">Or call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>. {SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}.</p>
           </div>
-          <figure>
-            <img src={ifzaPhoto} alt="Soft Bridge team receiving a recognition from IFZA" loading="lazy" className="aspect-[16/10] w-full rounded-xl border border-border object-cover" />
-            <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">Soft Bridge recognised by IFZA as a Top Performing Partner of the Month.</figcaption>
-          </figure>
         </div>
-      </Section>
+      </section>
 
-      {/* Insights */}
-      <Section className="border-t border-border" eyebrow="Knowledge centre" title="Recent guides">
-        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3">
-          {posts.map((a) => (
-            <a key={a.slug} href={`/insights/${a.slug}`} className="flex flex-col bg-card p-6 transition-colors hover:bg-muted/50">
-              <span className="text-[12px] uppercase tracking-wider text-muted-foreground">{a.category} · {formatDate(a.publishedAt)}</span>
-              <h3 className="mt-3 text-[17px] font-semibold leading-snug">{a.title}</h3>
-              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{a.excerpt}</p>
-            </a>
-          ))}
+      {/* Directories live on their own pages */}
+      <section className="sb-dark py-16 lg:py-24">
+        <div className="sb-container">
+          <h2 className="sb-h2 max-w-2xl">Prefer to browse?</h2>
+          <div className="mt-10 grid gap-x-12 gap-y-0 border-t border-white/15 md:grid-cols-2">
+            {[
+              ["/free-zones", `${FREE_ZONES.length} free zones`, "Profiles of every zone and offshore registry, by emirate"],
+              ["/mainland", "Seven mainland authorities", "Who licenses what in each emirate, and the steps"],
+              ["/industries", `${INDUSTRIES.length} industry guides`, "Approvals, premises and licence type by kind of business"],
+              ["/compare", "Compare jurisdictions", "Up to four, side by side"],
+              ["/services", "After the licence", "Visas, banking preparation, accounting, tax registration, renewals"],
+              ["/pricing", "Pricing and payment terms", "What is verified, what is quoted, and how you pay"],
+            ].map(([h, t, d]) => (
+              <a key={h} href={h} className="group flex items-baseline justify-between gap-6 border-b border-white/15 py-5">
+                <span><span className="block font-display text-[26px] leading-tight text-white">{t}</span><span className="mt-1 block text-[15px] text-white/60">{d}</span></span>
+                <ArrowRight className="h-5 w-5 shrink-0 translate-y-1 text-white/40 transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden />
+              </a>
+            ))}
+          </div>
         </div>
-        <div className="mt-6"><ArrowLink to="/insights">All guides</ArrowLink></div>
-      </Section>
-
-      {/* FAQ */}
-      <Section className="border-t border-border bg-muted/40" eyebrow="Questions" title="Before you start">
-        <FaqList items={FAQS} />
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><ArrowLink to="/faq">More questions answered</ArrowLink></div>
-        <div className="mt-8"><Notice>Licences, visas and bank accounts are granted by the relevant authority or bank. We prepare and manage applications; we do not guarantee their outcome.</Notice></div>
-      </Section>
-      <CtaBand />
+      </section>
     </PageShell>
   );
 }

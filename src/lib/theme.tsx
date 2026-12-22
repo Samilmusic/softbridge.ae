@@ -7,12 +7,8 @@ const STORAGE_KEY = "sb-theme";
 type Ctx = { theme: Theme; setTheme: (t: Theme) => void; toggleTheme: () => void };
 const ThemeContext = React.createContext<Ctx | null>(null);
 
+// The public site has one (light) theme; a stored preference from the old design is ignored.
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {}
   return "light";
 }
 

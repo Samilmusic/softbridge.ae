@@ -27,11 +27,14 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DubaiOfficeRouteImport } from './routes/dubai-office'
 import { Route as DubaiCompanyFormationRouteImport } from './routes/dubai-company-formation'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as BookConsultationRouteImport } from './routes/book-consultation'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as AjmanCompanyFormationRouteImport } from './routes/ajman-company-formation'
 import { Route as AdvisorRouteImport } from './routes/advisor'
+import { Route as ActivitiesRouteImport } from './routes/activities'
 import { Route as AbuDhabiCompanyFormationRouteImport } from './routes/abu-dhabi-company-formation'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
@@ -156,6 +159,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CalculatorRoute = CalculatorRouteImport.update({
   id: '/calculator',
   path: '/calculator',
@@ -171,6 +179,11 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtlasRoute = AtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AjmanCompanyFormationRoute = AjmanCompanyFormationRouteImport.update({
   id: '/ajman-company-formation',
   path: '/ajman-company-formation',
@@ -179,6 +192,11 @@ const AjmanCompanyFormationRoute = AjmanCompanyFormationRouteImport.update({
 const AdvisorRoute = AdvisorRouteImport.update({
   id: '/advisor',
   path: '/advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivitiesRoute = ActivitiesRouteImport.update({
+  id: '/activities',
+  path: '/activities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AbuDhabiCompanyFormationRoute =
@@ -354,11 +372,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/abu-dhabi-company-formation': typeof AbuDhabiCompanyFormationRoute
+  '/activities': typeof ActivitiesRoute
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
+  '/atlas': typeof AtlasRoute
   '/blog': typeof BlogRoute
   '/book-consultation': typeof BookConsultationRoute
   '/calculator': typeof CalculatorRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
   '/dubai-office': typeof DubaiOfficeRoute
@@ -410,11 +431,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/abu-dhabi-company-formation': typeof AbuDhabiCompanyFormationRoute
+  '/activities': typeof ActivitiesRoute
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
+  '/atlas': typeof AtlasRoute
   '/blog': typeof BlogRoute
   '/book-consultation': typeof BookConsultationRoute
   '/calculator': typeof CalculatorRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
   '/dubai-office': typeof DubaiOfficeRoute
@@ -467,11 +491,14 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/about': typeof AboutRoute
   '/abu-dhabi-company-formation': typeof AbuDhabiCompanyFormationRoute
+  '/activities': typeof ActivitiesRoute
   '/advisor': typeof AdvisorRoute
   '/ajman-company-formation': typeof AjmanCompanyFormationRoute
+  '/atlas': typeof AtlasRoute
   '/blog': typeof BlogRoute
   '/book-consultation': typeof BookConsultationRoute
   '/calculator': typeof CalculatorRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dubai-company-formation': typeof DubaiCompanyFormationRoute
   '/dubai-office': typeof DubaiOfficeRoute
@@ -525,11 +552,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/abu-dhabi-company-formation'
+    | '/activities'
     | '/advisor'
     | '/ajman-company-formation'
+    | '/atlas'
     | '/blog'
     | '/book-consultation'
     | '/calculator'
+    | '/compare'
     | '/contact'
     | '/dubai-company-formation'
     | '/dubai-office'
@@ -581,11 +611,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/abu-dhabi-company-formation'
+    | '/activities'
     | '/advisor'
     | '/ajman-company-formation'
+    | '/atlas'
     | '/blog'
     | '/book-consultation'
     | '/calculator'
+    | '/compare'
     | '/contact'
     | '/dubai-company-formation'
     | '/dubai-office'
@@ -637,11 +670,14 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/abu-dhabi-company-formation'
+    | '/activities'
     | '/advisor'
     | '/ajman-company-formation'
+    | '/atlas'
     | '/blog'
     | '/book-consultation'
     | '/calculator'
+    | '/compare'
     | '/contact'
     | '/dubai-company-formation'
     | '/dubai-office'
@@ -695,11 +731,14 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AboutRoute: typeof AboutRoute
   AbuDhabiCompanyFormationRoute: typeof AbuDhabiCompanyFormationRoute
+  ActivitiesRoute: typeof ActivitiesRoute
   AdvisorRoute: typeof AdvisorRoute
   AjmanCompanyFormationRoute: typeof AjmanCompanyFormationRoute
+  AtlasRoute: typeof AtlasRoute
   BlogRoute: typeof BlogRoute
   BookConsultationRoute: typeof BookConsultationRoute
   CalculatorRoute: typeof CalculatorRoute
+  CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DubaiCompanyFormationRoute: typeof DubaiCompanyFormationRoute
   DubaiOfficeRoute: typeof DubaiOfficeRoute
@@ -868,6 +907,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calculator': {
       id: '/calculator'
       path: '/calculator'
@@ -889,6 +935,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atlas': {
+      id: '/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AtlasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ajman-company-formation': {
       id: '/ajman-company-formation'
       path: '/ajman-company-formation'
@@ -901,6 +954,13 @@ declare module '@tanstack/react-router' {
       path: '/advisor'
       fullPath: '/advisor'
       preLoaderRoute: typeof AdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activities': {
+      id: '/activities'
+      path: '/activities'
+      fullPath: '/activities'
+      preLoaderRoute: typeof ActivitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/abu-dhabi-company-formation': {
@@ -1171,11 +1231,14 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AboutRoute: AboutRoute,
   AbuDhabiCompanyFormationRoute: AbuDhabiCompanyFormationRoute,
+  ActivitiesRoute: ActivitiesRoute,
   AdvisorRoute: AdvisorRoute,
   AjmanCompanyFormationRoute: AjmanCompanyFormationRoute,
+  AtlasRoute: AtlasRoute,
   BlogRoute: BlogRoute,
   BookConsultationRoute: BookConsultationRoute,
   CalculatorRoute: CalculatorRoute,
+  CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DubaiCompanyFormationRoute: DubaiCompanyFormationRoute,
   DubaiOfficeRoute: DubaiOfficeRoute,

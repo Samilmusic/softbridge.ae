@@ -109,11 +109,11 @@ export function WhereWeSetUp() {
             Explore all jurisdictions <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            to="/advisor"
+            to="/calculator"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-violet-500/20 to-amber-400/10 border border-white/10 hover:border-gold/50 transition text-sm"
           >
             <Sparkles className="w-4 h-4 text-gold" />
-            Not sure where to set up? Ask the AI Advisor
+            Not sure where to set up? Find my setup
           </Link>
         </div>
       </div>

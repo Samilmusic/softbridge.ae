@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
+import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
 import { freeZoneBySlug, zonesIn, EMIRATE_GUIDE, type FreeZone } from "@/data";
 
 function faqs(z: FreeZone) {
@@ -47,78 +48,81 @@ export const Route = createFileRoute("/free-zones/$slug")({
 function Page() {
   const { zone: z } = Route.useLoaderData();
   const n = z.shortName || z.name;
-  const others = zonesIn(z.emirate).filter((x) => x.slug !== z.slug).slice(0, 6);
+  const others = zonesIn(z.emirate).filter((x) => x.slug !== z.slug);
   const offshore = z.kind === "offshore";
+  const topic = encodeURIComponent(`${n} company formation`);
 
   return (
     <PageShell>
       <PageHero
-        eyebrow={`${offshore ? "Offshore registry" : "Free zone"} · ${z.emirate}`}
+        eyebrow={`${offshore ? "Offshore registry" : "Free zone"} in ${z.emirate}`}
         crumbs={[{ label: "Free zones", to: "/free-zones" }, { label: n }]}
-        title={<>{n} company formation</>}
+        title={n}
         lead={z.activitiesNote ?? undefined}
-        aside={
-          <div className="sb-card flex items-start gap-4 p-5">
-            <Monogram text={n} size={56} />
-            <div className="min-w-0 text-sm">
-              <div className="font-semibold">{z.name}</div>
-              {z.location && <div className="mt-1 text-muted-foreground">{z.location}</div>}
-              {z.officialUrl && (
-                <a href={z.officialUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
-                  Official website <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                </a>
-              )}
-            </div>
-          </div>
-        }
+        aside={<LocatorMap placeKey={z.slug} emirate={z.emirate} name={n} />}
       >
-        <a href="#quote" className="sb-btn">Request a quotation</a>
-        <a href={`/book-consultation?topic=${encodeURIComponent(`${n} company formation`)}`} className="sb-btn-outline">Book a consultation</a>
+        <a href={`/calculator?emirate=${encodeURIComponent(z.emirate)}`} className="sb-btn">Check if it fits my business</a>
+        <a href={`/book-consultation?topic=${topic}`} className="sb-btn-outline">Speak to a consultant</a>
+        <CompareButton placeKey={z.slug} />
       </PageHero>
 
-      <Section eyebrow="At a glance" title={`${n} in brief`}>
-        <FactList rows={[
-          { label: "Official name", value: z.name },
-          { label: "Authority", value: z.authority },
-          { label: "Location", value: z.location ? `${z.location}, ${z.emirate}` : z.emirate },
-          { label: "Established", value: z.established },
-          { label: "Sector focus", value: z.sectors.join(" · ") },
-          { label: "Licence categories", value: z.licenseTypes.join(" · ") },
-          { label: "Business activities", value: z.activitiesNote },
-          { label: offshore ? "Registered office" : "Office requirements", value: z.officeOptions.join(" · ") },
-          { label: "Visa eligibility", value: z.visaNotes },
-          { label: "Shareholders & legal forms", value: z.shareholderNotes },
-          { label: "Processing time", value: z.processingTime ?? "Depends on activity and approvals; confirmed with your quotation." },
-          { label: "Setup cost", value: <>Quoted in writing for your exact activities, visas and workspace, with the authority's fees and our service charge on separate lines. <a className="sb-link" href="#quote">Request a quotation</a> or use the <a className="sb-link" href="/calculator">setup calculator</a>.</> },
-          { label: "Renewal", value: z.renewalNote },
-          { label: "Mainland business", value: z.dualLicenseOrMainlandNote },
-        ]} />
-      </Section>
-
-      <Section className="border-t border-border bg-muted/40" eyebrow="Suitability" title="Advantages and limitations">
-        <div className="grid gap-10 md:grid-cols-2">
+      <section className="py-14 md:py-20">
+        <div className="sb-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="flex items-center gap-4"><Monogram text={n} size={64} /><p className="font-display text-[24px] leading-tight">{z.name}</p></div>
+            <dl className="mt-6 space-y-4 text-[15.5px]">
+              {z.authority && <div><dt className="text-[14px] text-muted-foreground">Authority</dt><dd className="mt-0.5">{z.authority}</dd></div>}
+              <div><dt className="text-[14px] text-muted-foreground">Location</dt><dd className="mt-0.5">{z.location ? `${z.location}, ${z.emirate}` : z.emirate}</dd></div>
+              {z.established && <div><dt className="text-[14px] text-muted-foreground">Established</dt><dd className="mt-0.5">{z.established}</dd></div>}
+              {z.officialUrl && <div><dt className="text-[14px] text-muted-foreground">Official website</dt><dd className="mt-0.5"><a href={z.officialUrl} target="_blank" rel="noopener noreferrer nofollow" className="sb-link inline-flex items-center gap-1">{new URL(z.officialUrl).hostname.replace(/^www\./, "")}<ExternalLink className="h-3.5 w-3.5" aria-hidden /></a></dd></div>}
+            </dl>
+            <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">We show a monogram, not the authority's logo: Soft Bridge is independent and uses authority names for identification only.</p>
+          </div>
           <div>
-            <h3 className="sb-h3 mb-4">Where {n} is strong</h3>
+            <h2 className="sb-h2">{n} in brief</h2>
+            <div className="mt-7">
+              <FactList rows={[
+                { label: "Best suited to", value: z.sectors.join(", ") },
+                { label: "Licence categories", value: z.licenseTypes.join(", ") },
+                { label: offshore ? "Registered office" : "Workspace", value: z.officeOptions.join(", ") },
+                { label: "Visas", value: z.visaNotes },
+                { label: "Shareholders and legal forms", value: z.shareholderNotes },
+                { label: "Processing time", value: z.processingTime ?? "Depends on activity and approvals; confirmed with your quotation." },
+                { label: "Setup cost", value: <>We publish only fees we have verified against the authority's schedule. For your exact activities, visas and workspace, <a className="sb-link" href="#quote">ask for a confirmed quotation</a>: authority fees and our charge on separate lines.</> },
+                { label: "Renewal", value: z.renewalNote },
+                { label: "Mainland business", value: z.dualLicenseOrMainlandNote },
+              ]} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ActivitiesSection placeKey={z.slug} name={n} authority={z.authority} />
+
+      <Section title="Strengths and trade-offs">
+        <div className="grid gap-12 md:grid-cols-2 md:gap-20">
+          <div>
+            <h3 className="sb-eyebrow mb-4">Where {n} is strong</h3>
             <CheckList items={z.advantages} />
           </div>
           <div>
-            <h3 className="sb-h3 mb-4">What to weigh up</h3>
+            <h3 className="sb-eyebrow mb-4">What to weigh up</h3>
             <CheckList items={z.limitations.length ? z.limitations : ["Regulated activities need approval from the relevant external authority before the licence is issued."]} tone="dash" />
           </div>
         </div>
       </Section>
 
       {!offshore && (
-        <Section eyebrow="Process" title="Setup process" lead="The sequence is similar across free zones. The steps that vary for your activity are confirmed in consultation.">
+        <Section className="border-t border-foreground/10" title="How setup runs" lead="The sequence is similar across free zones. The steps that vary for your activity are confirmed in consultation.">
           <Steps items={STEPS_FZ} />
         </Section>
       )}
 
-      <Section className="border-t border-border" eyebrow="Documents" title="What you will need">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <Section className="border-t border-foreground/10" title="What you will need">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
             <CheckList items={offshore ? ["Passport copy and proof of address for each shareholder and director", "Bank or professional reference letter", "Description of the intended use of the company", "Source of funds information for compliance checks"] : DOCS_FZ} />
-            <p className="mt-5 text-sm text-muted-foreground">Authorities may ask for more depending on nationality, activity and shareholder structure.</p>
+            <p className="mt-5 text-[14.5px] text-muted-foreground">Authorities may ask for more depending on nationality, activity and shareholder structure.</p>
           </div>
           <div id="quote" className="scroll-mt-28">
             <EnquiryForm interest={`${n} company formation`} kind="quote" compact />
@@ -126,20 +130,19 @@ function Page() {
         </div>
       </Section>
 
-      <Section className="border-t border-border" eyebrow="Questions" title={`${n}: frequently asked questions`}>
+      <Section className="border-t border-foreground/10" title={`Questions about ${n}`}>
         <FaqList items={faqs(z)} />
-        <div className="mt-8"><GuidanceNotice authority={z.authority} authorityUrl={z.officialUrl} /></div>
+        <div className="mt-8 max-w-3xl"><GuidanceNotice authority={z.authority} authorityUrl={z.officialUrl} /></div>
       </Section>
 
-      <Section className="border-t border-border" eyebrow="Compare" title={`Other options in ${z.emirate}`}>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((o) => (
-            <li key={o.slug}><a href={`/free-zones/${o.slug}`} className="sb-card flex items-center gap-3 p-4 hover:border-foreground/30"><Monogram text={o.shortName || o.name} size={36} /><span className="text-sm font-medium">{o.shortName || o.name}</span></a></li>
-          ))}
+      <Section className="border-t border-foreground/10" title={`Also in ${z.emirate}`}>
+        <ul className="columns-2 gap-10 text-[16px] md:columns-3 lg:columns-4">
+          <li className="mb-2 break-inside-avoid"><a className="hover:underline" href={`/mainland/${z.emirate.toLowerCase().replace(/\s+/g, "-")}`}>{z.emirate} Mainland</a></li>
+          {others.map((o) => <li key={o.slug} className="mb-2 break-inside-avoid"><a className="hover:underline" href={`/free-zones/${o.slug}`}>{o.shortName || o.name}</a></li>)}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           <ArrowLink to="/free-zones">All free zones</ArrowLink>
-          <ArrowLink to={`/mainland/${z.emirate.toLowerCase().replace(/\s+/g, "-")}`}>{z.emirate} mainland</ArrowLink>
+          <ArrowLink to={`/atlas?emirate=${encodeURIComponent(z.emirate)}`}>See {z.emirate} on the Atlas</ArrowLink>
           {EMIRATE_GUIDE[z.emirate] && <ArrowLink to={EMIRATE_GUIDE[z.emirate]}>{z.emirate} setup guide</ArrowLink>}
         </div>
       </Section>

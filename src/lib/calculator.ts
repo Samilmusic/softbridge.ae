@@ -1,6 +1,7 @@
 // Business setup calculator: deterministic recommendation rules + pricing from
 // staff-verified fee items only. Pure (no I/O) so the same code runs on server and in tests.
 import { z } from "zod";
+import matchesJson from "@/data/activity-matches.json";
 import { FREE_ZONES, MAINLAND, EMIRATES, industryBySlug, isMainlandFirst, zoneTags, sectorMatches, INDUSTRY_TAGS, type FreeZone, type Tag } from "@/data";
 
 export const calcInputZ = z.object({
@@ -59,6 +60,10 @@ export interface PricedShortlistItem extends ShortlistItem {
   withinBudget: boolean | null;
 }
 
+/** Official records per jurisdiction and kind of business, pre-computed from the authorities' published lists. */
+const OFFICIAL = matchesJson as Record<string, Record<string, { c?: string; n: string }[]>>;
+export const officialMatches = (jurisdictionKey: string, activity: string) => OFFICIAL[jurisdictionKey]?.[activity] ?? null;
+
 const hasOffice = (z: FreeZone, re: RegExp) => z.officeOptions.some((o) => re.test(o));
 
 function scoreZone(zone: FreeZone, input: CalcInput, tags: string[]): { score: number; reasons: string[] } {
@@ -73,6 +78,14 @@ function scoreZone(zone: FreeZone, input: CalcInput, tags: string[]): { score: n
     score += 3 + Math.max(0, 5 - best) + Math.min(2, new Set(matches.map((m) => m.sector)).size - 1);
     const named = [...new Set(matches.sort((a, b) => a.index - b.index).map((m) => m.sector))].slice(0, 2);
     reasons.push(`Licenses your type of activity (${named.join("; ")})`);
+  }
+  // Strongest evidence: the authority's own published list names this activity.
+  const official = officialMatches(zone.slug, input.activity);
+  if (official?.length) {
+    score += 6;
+    reasons.unshift(`On its official activity list: ${official[0].c ? official[0].c + " " : ""}${official[0].n}`);
+  } else if (official && OFFICIAL[zone.slug] && input.activity !== "other") {
+    score -= 5; // we hold this authority's list and the activity is not on it
   }
   if (input.emirate !== "any" && zone.emirate === input.emirate) {
     score += 4;
@@ -105,8 +118,8 @@ export function recommend(input: CalcInput): Recommendation {
   let routeReason: string;
   if (mainlandFirst || publicFacing) {
     route = "mainland";
-    routeReason = mainlandFirst && industry
-      ? `${industry.name} businesses normally need a mainland licence: ${industry.mainlandOrFreeZone}`
+    routeReason = mainlandFirst && industry?.mainlandOrFreeZone
+      ? industry.mainlandOrFreeZone.replace(/^Mainland is the practical choice: s/, "S").replace(/^Mainland is the practical choice: /, "")
       : "Selling directly to the public from premises in the UAE normally requires a mainland licence issued by the emirate's economic department.";
     if (input.structure === "free_zone") {
       notes.push("You selected Free Zone. A free zone licence generally allows business inside that zone and internationally; it does not by itself permit a shop or outlet serving the public on the mainland. We will confirm the options for your exact activity in consultation.");
@@ -141,11 +154,13 @@ export function recommend(input: CalcInput): Recommendation {
     }
   };
   const zonePick = (n: number) => {
-    const ranked = FREE_ZONES.filter((z) => z.kind === "free_zone")
+    const all = FREE_ZONES.filter((z) => z.kind === "free_zone")
       .map((z) => ({ z, ...scoreZone(z, input, tags) }))
       .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score || a.z.name.localeCompare(b.z.name))
-      .slice(0, n);
+      .sort((a, b) => b.score - a.score || a.z.name.localeCompare(b.z.name));
+    // Keep only options that are genuinely close to the best one, rather than always filling n places.
+    const best = all[0]?.score ?? 0;
+    const ranked = all.filter((r) => r.score >= best * 0.6).slice(0, n);
     for (const r of ranked) {
       shortlist.push({ key: r.z.slug, type: "free_zone", name: r.z.shortName || r.z.name, emirate: r.z.emirate, href: `/free-zones/${r.z.slug}`, reasons: r.reasons.length ? r.reasons : ["Accepts a broad range of service and trading activities"] });
     }

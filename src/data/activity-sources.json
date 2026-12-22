@@ -1,0 +1,130 @@
+[
+ {
+  "key": "dmcc",
+  "authority": "Dubai Multi Commodities Centre (DMCC)",
+  "jurisdictions": [
+   "dmcc"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://dmcc.ae/hubfs/website%20support%20documents/DMCC%20Business%20Activities%202026.xlsx",
+  "document": "DMCC Business Activities 2026 (sheet July26)",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 1002,
+  "hasCodes": true,
+  "note": null,
+  "sha256": "ba9ed3fec4fb91b021136c679889b0156957660deae93476ccd1f7a1da7934e4"
+ },
+ {
+  "key": "adgm",
+  "authority": "Abu Dhabi Global Market (ADGM) Registration Authority",
+  "jurisdictions": [
+   "adgm"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://www.adgm.com/setting-up/permitted-activities",
+  "document": "Permitted Activities List (Excel export)",
+  "documentDate": "19-12-2026",
+  "retrieved": "2026-12-22",
+  "count": 352,
+  "hasCodes": true,
+  "note": null,
+  "sha256": "551d57d74df357a98011e92242ee3f1eff0f403666d9cabec878b0f40a2c41a1"
+ },
+ {
+  "key": "rakez-free-zone",
+  "authority": "Ras Al Khaimah Economic Zone (RAKEZ), Free Zone",
+  "jurisdictions": [
+   "rakez"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://rakez.com/Portals/30/Download/Form-Docs/Licencing-Renewals/RAKEZ-List-Business-Activity-List-Free-Zone-(English).pdf",
+  "document": "RAKEZ Business Activity List, Free Zone",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 1275,
+  "hasCodes": true,
+  "note": null,
+  "sha256": "9401bb11e3ef6abf1a8765a6f9f9fe82a14a69dab4f54cb206da093287345ecc"
+ },
+ {
+  "key": "rakez-non-free-zone",
+  "authority": "Ras Al Khaimah Economic Zone (RAKEZ), Non-Free Zone",
+  "jurisdictions": [
+   "rakez"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://rakez.com/portals/30/download/form-docs/licencing-renewals/rakez-list-business-activity-list-non-free-zone-(english).pdf",
+  "document": "RAKEZ Business Activity List, Non-Free Zone",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 2985,
+  "hasCodes": true,
+  "note": null,
+  "sha256": "9518c5a38d2bb9597eb4072a125799bdbf4e30f9bcc471f3e1dfac02d70f671d"
+ },
+ {
+  "key": "jafza",
+  "authority": "Jebel Ali Free Zone (JAFZA)",
+  "jurisdictions": [
+   "jafza"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://www.jafza.ae/wp-content/uploads/dlm_uploads/2022/11/Activity-List.pdf",
+  "document": "Activity List (published November 2022)",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 1432,
+  "hasCodes": true,
+  "note": "Published in 2022; confirm the current code with JAFZA.",
+  "sha256": "58c1017fe077c4b366d71cf27c1c9f43060a91faa22a94978b1cb7ab74a2a5db"
+ },
+ {
+  "key": "dafz",
+  "authority": "Dubai Airport Free Zone (DAFZ)",
+  "jurisdictions": [
+   "dafz"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://www.dafz.ae/wp-content/uploads/2020/01/ISIC_Activity-Lists_2019_New_1.pdf",
+  "document": "ISIC Activity List 2019",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 1944,
+  "hasCodes": true,
+  "note": "Published in 2019 and marked by DAFZ as not final; confirm the current code with DAFZ.",
+  "sha256": "f9d2a44ffc4328b56d4baa8cde4bc9ce29e1e6ab8ec00b3d1c81636814bed427"
+ },
+ {
+  "key": "dso-dtec",
+  "authority": "Dubai Silicon Oasis (Dtec)",
+  "jurisdictions": [
+   "dubai-silicon-oasis"
+  ],
+  "kind": "free_zone",
+  "sourceUrl": "https://dso.ae/documents/d/dubai-silicon-oasis/dtec-list-of-approved-activities_2023-pdf?download=true",
+  "document": "Dtec List of Approved Activities 2023",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 36,
+  "hasCodes": true,
+  "note": "Covers activities approved for Dtec (the DSO technology entrepreneur campus), not every DSO activity.",
+  "sha256": "0558d816a0347c12f2cf2fafee37e65ba219cd4e343b7e51b2fe9a1034f1ea46"
+ },
+ {
+  "key": "ajman-ded",
+  "authority": "Ajman Department of Economic Development",
+  "jurisdictions": [
+   "mainland-ajman"
+  ],
+  "kind": "mainland",
+  "sourceUrl": "https://data.ajman.ae/explore/dataset/available-activities/information/",
+  "document": "Available activities (Ajman Data, CC BY 4.0)",
+  "documentDate": null,
+  "retrieved": "2026-12-22",
+  "count": 3539,
+  "hasCodes": false,
+  "note": "The open dataset gives official activity names without codes.",
+  "sha256": "a81840ea4e8af7c6d6ae402e1f71adca6ac8e588bd7ce050b5059176e5e2470f"
+ }
+]

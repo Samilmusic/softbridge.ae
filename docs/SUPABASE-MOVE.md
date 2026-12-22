@@ -61,7 +61,7 @@ The site will not work on the new project until steps 1 and 2 are done.
 4. **Publish** the site, then sign in with the admin account and add at least one
    consultant with working hours at `/admin/consultations`. Booking shows no slots
    until then.
-5. **Schedule** `POST /api/cron/reminders` with the `CRON_SECRET` header for
+5. Appointment reminders are scheduled by the Cloudflare cron trigger in `wrangler.jsonc`. See `docs/DEPLOY.md` for hosting, which replaces the Lovable steps above.
    appointment reminders.
 
 ## Not moved

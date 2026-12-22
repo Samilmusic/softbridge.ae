@@ -22,7 +22,7 @@ import { Footer } from "@/components/site/Footer";
 import { Particles } from "@/components/site/Particles";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { useReveal } from "@/hooks/use-reveal";
-import { SITE, WA_LINK } from "@/lib/site";
+import { SITE, WA_LINK, OFFICE } from "@/lib/site";
 import aliImg from "@/assets/team/ali.webp";
 import samilImg from "@/assets/team/samil.webp";
 import chaiImg from "@/assets/team/chai.webp";
@@ -160,7 +160,7 @@ function AboutPage() {
               className="mt-10 flex flex-wrap items-center justify-center gap-3"
             >
               <Link
-                to="/quote"
+                to="/calculator"
                 className="group inline-flex items-center gap-2 rounded-full gold-gradient px-6 py-3.5 text-sm font-semibold text-[oklch(0.15_0.02_260)] hover:opacity-95 transition shadow-[0_20px_60px_-15px_oklch(0.84_0.10_82/0.5)]"
               >
                 Start Your Setup
@@ -521,8 +521,8 @@ function AboutPage() {
             <div className="lg:col-span-7 reveal">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[420px] rounded-3xl overflow-hidden glass-card grad-border">
                 <iframe
-                  title="Soft Bridge HQ — Ajman, UAE"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`}
+                  title="Soft Bridge office — Park Lane Tower, Business Bay, Dubai"
+                  src={OFFICE.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="absolute inset-0 w-full h-full border-0 grayscale-[15%] contrast-[1.05]"
@@ -532,10 +532,10 @@ function AboutPage() {
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between glass-strong rounded-xl px-4 py-3 backdrop-blur-md">
                   <div className="min-w-0">
                     <div className="text-[10px] uppercase tracking-[0.22em] text-gold">United Arab Emirates</div>
-                    <div className="text-sm font-medium truncate">Ajman — Soft Bridge HQ</div>
+                    <div className="text-sm font-medium truncate">Business Bay, Dubai — Office 1017, Park Lane Tower</div>
                   </div>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.address)}`}
+                    href={OFFICE.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full gold-gradient px-4 py-2 text-xs font-semibold text-[oklch(0.15_0.02_260)] flex-shrink-0"

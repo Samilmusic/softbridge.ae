@@ -1,0 +1,2270 @@
+[
+ {
+  "slug": "ifza",
+  "name": "International Free Zone Authority",
+  "shortName": "IFZA",
+  "emirate": "Dubai",
+  "authority": "International Free Zone Authority (IFZA), operating its Dubai zone within Dubai Silicon Oasis",
+  "officialUrl": "https://ifza.com/en/",
+  "location": "IFZA Business Park / Dubai Digital Park, Dubai Silicon Oasis",
+  "established": "2018",
+  "sectors": [
+   "Consultancy and professional services",
+   "General and specialised trading",
+   "E-commerce",
+   "Holding structures",
+   "Light service businesses"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "Professional",
+   "Consultancy / Service",
+   "General Trading",
+   "Holding",
+   "Industrial"
+  ],
+  "activitiesNote": "Broad multi-sector activity list covering trading, professional and consultancy work; several activities can be combined on one licence. Regulated activities need external approvals.",
+  "officeOptions": [
+   "No physical office required on entry packages",
+   "Desk rental on demand",
+   "Offices in IFZA Business Park"
+  ],
+  "visaNotes": "An establishment card is required before any visa application and is renewed yearly.",
+  "shareholderNotes": "Free zone company (FZCO) and branch structures. The zone states no paid-up capital is required; its application form shows a minimum proposed share capital of AED 10,000.",
+  "processingTime": null,
+  "renewalNote": "Licence and establishment card renew annually; multi-year licence packages have been promoted.",
+  "advantages": [
+   "Zero-visa entry package with later upgrade path",
+   "No paid-up capital requirement stated by the zone",
+   "Remote incorporation supported",
+   "Dubai-issued licence in a tech-oriented district"
+  ],
+  "limitations": [
+   "Visa capacity limited without leasing an office",
+   "Regulated activities need third-party approvals"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://ifza.com/en/about/",
+   "https://ifza.com/en/how-to-get-your-free-zone-license-with-ifza/",
+   "https://ifza.com/en/remote-business-setup-dubai/",
+   "https://ifza.com/en/support-for-startups/",
+   "https://cdn.ifza.com/docs/02_renewals/licappform_240821.pdf",
+   "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "meydan-free-zone",
+  "name": "Meydan Free Zone",
+  "shortName": "Meydan FZ",
+  "emirate": "Dubai",
+  "authority": "Meydan Free Zone Authority",
+  "officialUrl": "https://www.meydanfz.ae/",
+  "location": "Meydan Hotel / Meydan Racecourse, Nad Al Sheba",
+  "established": "2009",
+  "sectors": [
+   "Consultancy and services",
+   "Trading and e-commerce",
+   "Media and technology",
+   "Holding companies",
+   "Selected light manufacturing"
+  ],
+  "licenseTypes": [
+   "Regular licence",
+   "Fawri (fast-track) licence",
+   "Manufacturing licence"
+  ],
+  "activitiesNote": "The zone advertises more than 2,500 activities on its regular licence and about 1,800 on the Fawri instant licence, with up to three activity groups bundled into the base fee.",
+  "officeOptions": [
+   "Flexi desk",
+   "Dedicated desk / private office",
+   "Business centre facilities"
+  ],
+  "visaNotes": "Visa allocations are bought per slot on top of the licence; the zone's pages describe up to six allocations per licence, with visa processing, medical and Emirates ID charged separately.",
+  "shareholderNotes": "Free Zone Company (FZCO); corporate and individual shareholders permitted. Branch options: confirm with the zone.",
+  "processingTime": "Fawri licence marketed as near-instant",
+  "renewalNote": null,
+  "advantages": [
+   "Published entry price",
+   "Central Dubai address near Downtown",
+   "Large activity list",
+   "Fully digital application with add-on services marketplace"
+  ],
+  "limitations": [
+   "Flexi-desk packages cap visa allocations",
+   "Visas, establishment card and banking are priced separately",
+   "Physical warehousing not the zone's focus"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.meydanfz.ae/",
+   "https://www.meydanfz.ae/blog/meydan-free-zone-company-setup-cost-breakdown",
+   "https://www.meydanfz.ae/business-setup/service-business",
+   "https://www.meydanfz.ae/blog/meydan-free-zone-licence-package",
+   "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dwtc-free-zone",
+  "name": "Dubai World Trade Centre Free Zone",
+  "shortName": "DWTC Free Zone",
+  "emirate": "Dubai",
+  "authority": "Dubai World Trade Centre Authority (DWTCA)",
+  "officialUrl": "https://www.dwtc.com/en/free-zone/",
+  "location": "Dubai World Trade Centre complex and One Central, Sheikh Zayed Road; home-business packages tied to Expo Village",
+  "established": "2015",
+  "sectors": [
+   "Professional services",
+   "Events and exhibitions",
+   "Trading",
+   "Family offices",
+   "Virtual assets (regulated by VARA)",
+   "Technology"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "General Trading",
+   "Professional / Service",
+   "Event Management",
+   "Single family office"
+  ],
+  "activitiesNote": "Wide commercial and professional activity scope aimed at corporates, SMEs and family offices; virtual asset activities require separate VARA approval.",
+  "officeOptions": [
+   "Co-working / flexi desk",
+   "Plug-and-play office",
+   "Executive office",
+   "Business centre partners",
+   "Expo Village home-business address"
+  ],
+  "visaNotes": "Start-up packages are tiered by visa eligibility (tiers for 1, 2, 3 or 6 visas are described; home-business tiers from 1 to 7). Investor/partner visas carry a per-shareholder investment condition in the zone's visa document.",
+  "shareholderNotes": "FZCO / FZE style free zone companies and branches of UAE or foreign companies; see DWTC Authority Rules and Regulations.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Prime Sheikh Zayed Road location",
+   "Home-business licensing option",
+   "Strong events ecosystem",
+   "Dubai employment growth reported for the zone in 2026"
+  ],
+  "limitations": [
+   "Office costs reflect a premium district",
+   "Visa numbers depend on package tier"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor. DWTC has historically offered dual (free zone plus DET) licensing arrangements; confirm current availability with the authority.",
+  "sources": [
+   "https://www.dwtc.com/en/free-zone/set-up-your-business/",
+   "https://www.dwtc.com/en/free-zone/our-solutions/on-demand-licensing/",
+   "https://www.dwtc.com/en/free-zone/our-solutions/home-business/",
+   "https://www.dwtc.com/en/free-zone/desk/dwtc-packages/",
+   "https://media.dwtc.com/Free-Zone-Rules-and-Regulations-V15.pdf",
+   "https://mediaoffice.ae/en/news/2026/may/18-05/dwtc-free-zone"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dmcc",
+  "name": "Dubai Multi Commodities Centre",
+  "shortName": "DMCC",
+  "emirate": "Dubai",
+  "authority": "Dubai Multi Commodities Centre Authority (DMCCA)",
+  "officialUrl": "https://www.dmcc.ae/",
+  "location": "Jumeirah Lakes Towers (JLT) and Uptown Dubai",
+  "established": "2002",
+  "sectors": [
+   "Commodities (gold, diamonds, tea, coffee, energy)",
+   "Trading",
+   "Crypto and Web3",
+   "Gaming and AI",
+   "Professional and financial-adjacent services"
+  ],
+  "licenseTypes": [
+   "Trading",
+   "Service",
+   "Industrial",
+   "General Trading"
+  ],
+  "activitiesNote": "Very broad activity list with a commodities heritage; some activities (for example precious metals, crypto) carry extra conditions or capital requirements.",
+  "officeOptions": [
+   "Flexi desk (business centre)",
+   "Serviced office",
+   "Leased or owned office in JLT / Uptown towers",
+   "Retail unit"
+  ],
+  "visaNotes": "Visa eligibility is tied to the workspace: the setup packages describe one visa eligibility on the Basic Biz flexi desk and up to three on a standard flexi desk; larger quotas scale with office size.",
+  "shareholderNotes": "DMCC company (limited liability, single or multiple shareholders), subsidiary of a corporate parent, or branch of a UAE or foreign company.",
+  "processingTime": null,
+  "renewalNote": "Schedule of charges lists the licence at AED 20,285 per year and the establishment card at AED 1,825 per year; workspace rent is additional.",
+  "advantages": [
+   "Detailed public schedule of charges",
+   "Large established business community in JLT",
+   "Recognised brand for banks and counterparties",
+   "Sector ecosystems (crypto, gaming, AI, commodities)"
+  ],
+  "limitations": [
+   "Higher entry cost than budget zones",
+   "Workspace is mandatory and priced on top of standard fees",
+   "Package prices vary between official pages and promotions"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dmcc.ae/members/support/schedule-charges",
+   "https://dmcc.ae/business/business-setup-packages",
+   "https://dmcc.ae/blog/which-dmcc-business-setup-package-is-right-for-your-business",
+   "https://dmcc.ae/blog/dubai-freezone-company-setup-cost",
+   "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-south",
+  "name": "Dubai South Free Zone",
+  "shortName": "Dubai South (DWC)",
+  "emirate": "Dubai",
+  "authority": "Dubai Aviation City Corporation / Dubai South",
+  "officialUrl": "https://www.dubaisouth.ae/en/work/freezone",
+  "location": "Dubai South, around Al Maktoum International Airport (Dubai World Central), incl. Business Park, Logistics District and EZDubai",
+  "established": "2006",
+  "sectors": [
+   "Aviation and aerospace",
+   "Logistics and e-commerce (EZDubai)",
+   "Trading",
+   "Services and SMEs",
+   "Light industry"
+  ],
+  "licenseTypes": [
+   "Business / Service",
+   "Trading",
+   "General Trading",
+   "Logistics",
+   "Industrial",
+   "Freelancer"
+  ],
+  "activitiesNote": "Covers logistics, aviation, trading and service activities; the digital Dubai South Business Hub (DSBH) platform targets start-ups with online, same-day licensing claims.",
+  "officeOptions": [
+   "Flexi desk (DSBH)",
+   "Business centre unit",
+   "Fitted office",
+   "Warehouse",
+   "Land plot"
+  ],
+  "visaNotes": "For leased offices the zone states one visa per 8 sqm of space; flexi-desk packages carry their own allocations.",
+  "shareholderNotes": "DWC-LLC company or branch of a UAE/foreign company; freelancer permit also offered. 100% foreign ownership.",
+  "processingTime": "Zone states a trade licence can be issued within one business day after name check",
+  "renewalNote": null,
+  "advantages": [
+   "Adjacent to Al Maktoum International Airport and close to Jebel Ali Port",
+   "Dedicated e-commerce and logistics districts",
+   "Free zone plus DET dual licensing advertised in the Business Park",
+   "Online cost calculator"
+  ],
+  "limitations": [
+   "Distance from central Dubai",
+   "Visa quota tied to leased area for offices"
+  ],
+  "dualLicenseOrMainlandNote": "The Business Park advertises dual licensing (free zone and DET) with Ejari-registered leases. Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.dubaisouth.ae/en/work/freezone",
+   "https://www.dubaisouth.ae/en/business-setup",
+   "https://www.dubaisouth.ae/en/work/commercial-property/business-centre",
+   "https://www.dubaisouth.ae/en/newsroom/dubai-south-launches-dsbh-a-digital-first-freezone-platform-for-the-next-generation-of-entrepreneurs"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dafz",
+  "name": "Dubai Airport Freezone",
+  "shortName": "DAFZ",
+  "emirate": "Dubai",
+  "authority": "Dubai Integrated Economic Zones Authority (DIEZ)",
+  "officialUrl": "https://www.dafz.ae/en",
+  "location": "Next to Dubai International Airport (DXB), Al Twar / Al Qusais",
+  "established": "1996",
+  "sectors": [
+   "Aviation and air freight",
+   "Electronics and IT",
+   "Pharma and medical devices",
+   "Luxury goods",
+   "Trading and services"
+  ],
+  "licenseTypes": [
+   "Trade",
+   "Service",
+   "Industrial",
+   "General Trading",
+   "E-commerce"
+  ],
+  "activitiesNote": "Geared to high-value, time-sensitive goods and regional headquarters functions close to the airport cargo terminals.",
+  "officeOptions": [
+   "Smart desk / flexi desk",
+   "Office",
+   "Light industrial unit",
+   "Warehouse"
+  ],
+  "visaNotes": "Visa numbers relate to the facility leased; the zone's material lists per-person visa and work-permit charges separately from setup fees.",
+  "shareholderNotes": "FZCO with 1 to 50 shareholders (individual or corporate) or branch of an existing company with no share capital.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Direct access to DXB cargo facilities",
+   "Established multinational tenant base",
+   "Low stated minimum share capital",
+   "Part of DIEZ alongside DSO and Dubai CommerCity"
+  ],
+  "limitations": [
+   "Premium rents relative to budget zones",
+   "Inconsistent share-capital figures across official pages"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.dafz.ae/en/start-your-business-in-dubai",
+   "https://www.dafz.ae/en/business-setup/process",
+   "https://www.dafz.ae/en/business-space/rental-office-space",
+   "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-silicon-oasis",
+  "name": "Dubai Silicon Oasis",
+  "shortName": "DSO",
+  "emirate": "Dubai",
+  "authority": "Dubai Integrated Economic Zones Authority (DIEZ)",
+  "officialUrl": "https://www.dso.ae/",
+  "location": "Dubai Silicon Oasis, off Sheikh Mohammed Bin Zayed Road / Dubai-Al Ain Road",
+  "established": "2004",
+  "sectors": [
+   "Technology and electronics",
+   "Software and AI",
+   "Start-ups (Dtec)",
+   "R&D",
+   "Light industry"
+  ],
+  "licenseTypes": [
+   "Trade",
+   "Service",
+   "Industrial"
+  ],
+  "activitiesNote": "Technology-park zone with an integrated residential community; the Dtec campus hosts start-ups on co-working licences.",
+  "officeOptions": [
+   "Flexi desk / co-working (Dtec)",
+   "Workstation",
+   "Office",
+   "Light industrial unit",
+   "Land"
+  ],
+  "visaNotes": "Dtec describes two visas on its flexi-desk option, with a minimum desk-usage rule; office-based quotas scale with space.",
+  "shareholderNotes": "FZCO and FZE companies and branches. DSO's setup page cites AED 100,000 minimum capital for FZE and FZCO shares in multiples of AED 10,000; older Dtec material shows lower figures, so confirm.",
+  "processingTime": null,
+  "renewalNote": "Plans are priced annually per the zone's workspace pages.",
+  "advantages": [
+   "Integrated live-work community",
+   "Dtec start-up ecosystem",
+   "Technology-focused positioning",
+   "Part of DIEZ group"
+  ],
+  "limitations": [
+   "No current official price table located",
+   "Conflicting capital figures between DSO and Dtec pages",
+   "IFZA also operates inside DSO, which can confuse naming"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.dso.ae/business-setup-process",
+   "https://www.dso.ae/co-working-workstations",
+   "https://dtec.ae/coworking/",
+   "https://dtec.ae/faqs/",
+   "https://mediaoffice.ae/en/news/2025/october/08-10/dubai-launches-free-zone-mainland-operating-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-commercity",
+  "name": "Dubai CommerCity",
+  "shortName": "DCC",
+  "emirate": "Dubai",
+  "authority": "Dubai Integrated Economic Zones Authority (DIEZ)",
+  "officialUrl": "https://www.dubaicommercity.ae/",
+  "location": "Umm Ramool, near Dubai International Airport",
+  "established": "2017",
+  "sectors": [
+   "E-commerce",
+   "Digital commerce logistics and fulfilment",
+   "Technology",
+   "AI"
+  ],
+  "licenseTypes": [
+   "Trade",
+   "Service",
+   "Industrial",
+   "AI licence"
+  ],
+  "activitiesNote": "Purpose-built for e-commerce: licences cover online trading, import/export, storage and distribution, plus services and a dedicated AI licence.",
+  "officeOptions": [
+   "Office (business cluster)",
+   "Fulfilment / logistics unit (logistics cluster)",
+   "Co-working"
+  ],
+  "visaNotes": "Visas are handled through the zone's setup service; no quota formula was found published.",
+  "shareholderNotes": "Free Zone Company with 1 to 50 shareholders or a branch (no share capital). Official pages give different minimum capital figures (AED 1 and AED 1,000).",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Dedicated e-commerce infrastructure and fulfilment",
+   "Close to DXB",
+   "AI licence option",
+   "Part of DIEZ group"
+  ],
+  "limitations": [
+   "No package prices published",
+   "Narrower sector focus",
+   "Conflicting capital figures on official pages"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.dubaicommercity.ae/set-up-a-business",
+   "https://www.dubaicommercity.ae/license-types",
+   "https://www.dubaicommercity.ae/faq",
+   "https://dubaicommercity.ae/logistic-cluster"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "jafza",
+  "name": "Jebel Ali Free Zone",
+  "shortName": "Jafza",
+  "emirate": "Dubai",
+  "authority": "Jebel Ali Free Zone Authority (JAFZA), a DP World company under the Ports, Customs and Free Zone Corporation framework",
+  "officialUrl": "https://www.jafza.ae/",
+  "location": "Jebel Ali, adjoining Jebel Ali Port (North and South zones)",
+  "established": "1985",
+  "sectors": [
+   "Logistics and distribution",
+   "Manufacturing",
+   "Trading",
+   "Automotive",
+   "Petrochemicals",
+   "Food and FMCG"
+  ],
+  "licenseTypes": [
+   "Trading",
+   "General Trading",
+   "Service",
+   "Industrial",
+   "Logistics",
+   "Holding",
+   "E-commerce"
+  ],
+  "activitiesNote": "Trading licences are tiered by number of activity groups; industrial licences require the production facility inside the zone. Jafza also licenses companies at Dubai Gold & Diamond Park.",
+  "officeOptions": [
+   "Office",
+   "Warehouse",
+   "Light industrial unit",
+   "Land plot",
+   "Showroom / retail"
+  ],
+  "visaNotes": "Visa quota depends on the leased facility; no fixed public formula was confirmed.",
+  "shareholderNotes": "FZE, FZCO, public listed company, branch and offshore company. Jafza says it sets no fixed minimum capital but capital must be adequate for the activity.",
+  "processingTime": null,
+  "renewalNote": "verify current figures with Jafza.",
+  "advantages": [
+   "Direct port access and customs integration",
+   "Largest industrial and logistics free zone in Dubai",
+   "Low published licence fees relative to facility-led zones",
+   "Offshore company option"
+  ],
+  "limitations": [
+   "Published fee pages are dated and not fully consistent",
+   "Distance from central Dubai"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.jafza.ae/business-setup/business-license/",
+   "https://www.jafza.ae/resource-centre/guides/new-company-formation/",
+   "https://www.jafza.ae/resource-centre/guides/renew-license/",
+   "https://www.jafza.ae/resource-centre/media/news/jafza-signs-agreement-with-emaar-malls-to-extend-its-expertise-beyond-jebel-ali/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-internet-city",
+  "name": "Dubai Internet City",
+  "shortName": "DIC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dic.ae/",
+  "location": "Al Sufouh, off Sheikh Zayed Road",
+  "established": "1999",
+  "sectors": [
+   "Software and cloud",
+   "Internet and multimedia",
+   "Telecoms",
+   "AI and fintech technology",
+   "Regional HQs of technology firms"
+  ],
+  "licenseTypes": [
+   "Commercial (technology segments)",
+   "Freelancer permit"
+  ],
+  "activitiesNote": "Activities are limited to technology-related segments defined by DDA, such as software, internet and multimedia, and IT services.",
+  "officeOptions": [
+   "Co-working / business centre",
+   "Office",
+   "Build-to-suit campus"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company; freelancer permit available.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Cluster of global technology companies",
+   "Established start-up programmes",
+   "Central coastal location"
+  ],
+  "limitations": [
+   "Activities restricted to the technology cluster",
+   "Physical office normally required",
+   "Licence fees vary by segment and are not shown as packages"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dic.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-media-city",
+  "name": "Dubai Media City",
+  "shortName": "DMC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dmc.ae/",
+  "location": "Al Sufouh, next to Dubai Internet City",
+  "established": "2001",
+  "sectors": [
+   "Media and broadcasting",
+   "Advertising and communications",
+   "Publishing",
+   "PR and marketing",
+   "Content creation"
+  ],
+  "licenseTypes": [
+   "Commercial (media segments)",
+   "Freelancer permit"
+  ],
+  "activitiesNote": "Licences cover media segments set by DDA, for example advertising and communication, publishing, broadcasting and new media.",
+  "officeOptions": [
+   "Co-working / business centre",
+   "Office",
+   "Studio space"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company; freelancer permit available.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Regional hub for media brands and agencies",
+   "Freelance permit route for media professionals",
+   "Central coastal location"
+  ],
+  "limitations": [
+   "Activities restricted to media segments",
+   "Physical office normally required",
+   "Segment licence fees not shown as packages"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dmc.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+   "https://digitaldevdsp.tecomgroup.ae/offerings/gofreelance"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-knowledge-park",
+  "name": "Dubai Knowledge Park",
+  "shortName": "DKP",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dkp.ae/",
+  "location": "Al Sufouh, near Dubai Media City",
+  "established": "2003",
+  "sectors": [
+   "Training and professional development",
+   "HR consultancy",
+   "Education services",
+   "E-learning"
+  ],
+  "licenseTypes": [
+   "Commercial (education and HR segments)",
+   "Freelancer permit"
+  ],
+  "activitiesNote": "Focused on vocational training, HR and learning providers; academic programmes also need approval from Dubai's education regulator (KHDA).",
+  "officeOptions": [
+   "Business centre",
+   "Office",
+   "Training rooms"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company; freelancer permit available.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Recognised training and HR cluster",
+   "Freelance permit for education professionals",
+   "Near DIC and DMC"
+  ],
+  "limitations": [
+   "Narrow sector scope",
+   "KHDA approvals add time for training activities",
+   "Physical premises normally required"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dkp.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-design-district",
+  "name": "Dubai Design District",
+  "shortName": "d3",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dubaidesigndistrict.com/",
+  "location": "Ras Al Khor Road, beside Business Bay and Dubai Creek",
+  "established": "2013",
+  "sectors": [
+   "Fashion",
+   "Interior and product design",
+   "Architecture",
+   "Art and culture",
+   "Design retail"
+  ],
+  "licenseTypes": [
+   "Commercial (design segments)",
+   "Freelancer permit"
+  ],
+  "activitiesNote": "Licences are for design, fashion, art and related creative businesses, including showrooms and retail within the district.",
+  "officeOptions": [
+   "Co-working",
+   "Office",
+   "Showroom / retail",
+   "Studio"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company; freelancer permit available.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Purpose-built creative district",
+   "Showroom and retail options",
+   "Freelance permit for designers"
+  ],
+  "limitations": [
+   "Design-sector activities only",
+   "Premium rents",
+   "Physical space normally required"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dubaidesigndistrict.com/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+   "https://dubaidesigndistrict.com/offerings/gofreelance"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-science-park",
+  "name": "Dubai Science Park",
+  "shortName": "DSP",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dsp.ae/",
+  "location": "Al Barsha South",
+  "established": "2005",
+  "sectors": [
+   "Life sciences and pharma",
+   "Biotech",
+   "Medical devices",
+   "Energy and environment",
+   "Laboratories"
+  ],
+  "licenseTypes": [
+   "Commercial (science segments)",
+   "Freelancer permit"
+  ],
+  "activitiesNote": "Serves life-science, energy and environmental companies, with laboratory and storage facilities; formed from the former DuBiotech and Enpark.",
+  "officeOptions": [
+   "Office",
+   "Laboratory",
+   "Warehouse / storage",
+   "Business centre"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company; freelancer permit available.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Laboratory infrastructure",
+   "Sector-specific community",
+   "Storage and logistics units on site"
+  ],
+  "limitations": [
+   "Science-sector activities only",
+   "Health-product activities need MOHAP/DHA approvals",
+   "Specialised premises raise costs"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dsp.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/freelancer/freelancer-license-registration-sole-professional-license",
+   "https://digitaldevdsp.tecomgroup.ae/offerings/gofreelance"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-production-city",
+  "name": "Dubai Production City",
+  "shortName": "DPC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dpc.ae/",
+  "location": "Sheikh Mohammed Bin Zayed Road, near Jumeirah Village / Sports City",
+  "established": "2003",
+  "sectors": [
+   "Printing and packaging",
+   "Publishing",
+   "Media production",
+   "Graphic arts"
+  ],
+  "licenseTypes": [
+   "Commercial (media production segments)"
+  ],
+  "activitiesNote": "Formerly the International Media Production Zone; caters to printing, publishing and packaging operations with industrial-style premises.",
+  "officeOptions": [
+   "Office",
+   "Warehouse / production unit",
+   "Land"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Industrial space for print and packaging",
+   "Lower rents than coastal TECOM districts",
+   "Mixed-use community"
+  ],
+  "limitations": [
+   "Niche sector scope",
+   "Less central than Al Sufouh districts",
+   "No package pricing published"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dpc.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-studio-city",
+  "name": "Dubai Studio City",
+  "shortName": "DSC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://dubaistudiocity.ae/",
+  "location": "Al Hebiah, near Arabian Ranches / Motor City",
+  "established": "2005",
+  "sectors": [
+   "Film and TV production",
+   "Broadcasting",
+   "Music and entertainment",
+   "Events"
+  ],
+  "licenseTypes": [
+   "Commercial (broadcast and production segments)"
+  ],
+  "activitiesNote": "Built around sound stages, backlots and production support services for film, TV and music businesses.",
+  "officeOptions": [
+   "Office",
+   "Sound stage / studio",
+   "Workshop",
+   "Boutique studio"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Purpose-built studios and backlots",
+   "Production services ecosystem",
+   "Event venue capability"
+  ],
+  "limitations": [
+   "Production-sector activities only",
+   "Filming also needs Dubai Film and TV Commission permits",
+   "No package pricing published"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://dubaistudiocity.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-international-academic-city",
+  "name": "Dubai International Academic City",
+  "shortName": "DIAC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://diacedu.ae/",
+  "location": "Dubai-Al Ain Road, near Dubai Silicon Oasis",
+  "established": "2007",
+  "sectors": [
+   "Higher education",
+   "University branch campuses",
+   "Research",
+   "Student services"
+  ],
+  "licenseTypes": [
+   "Commercial (education segments)"
+  ],
+  "activitiesNote": "Hosts universities and higher-education providers; academic licensing runs in parallel with KHDA and, where relevant, federal accreditation.",
+  "officeOptions": [
+   "Campus building",
+   "Office",
+   "Student accommodation",
+   "Land"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Dedicated higher-education cluster",
+   "Large student community",
+   "Campus-scale plots"
+  ],
+  "limitations": [
+   "Education institutions only in practice",
+   "Academic approvals are lengthy",
+   "Not suited to general trading or services"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://diacedu.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-outsource-city",
+  "name": "Dubai Outsource City",
+  "shortName": "DOC",
+  "emirate": "Dubai",
+  "authority": "Dubai Development Authority (DDA) as regulator; TECOM Group as operator",
+  "officialUrl": "https://doc.ae/",
+  "location": "Dubai-Al Ain Road, near Dubai Silicon Oasis and Academic City",
+  "established": "2007",
+  "sectors": [
+   "Business process outsourcing",
+   "Contact centres",
+   "Shared services",
+   "HR and IT outsourcing"
+  ],
+  "licenseTypes": [
+   "Commercial (outsourcing segments)"
+  ],
+  "activitiesNote": "Designed for BPO, shared-service and back-office operations needing large floor plates and resilient connectivity.",
+  "officeOptions": [
+   "Office (large floor plates)",
+   "Business centre"
+  ],
+  "visaNotes": "Visa allocation is linked to leased space under DDA rules; no per-zone quota formula was confirmed from official pages.",
+  "shareholderNotes": "FZ-LLC (individual or corporate shareholders) or branch of a UAE/foreign company.",
+  "processingTime": "DDA lists about 10 working days for provisional approval plus 2 working days for registration (FZ-LLC with corporate shareholder)",
+  "renewalNote": "DDA licence fees are annual and set per activity segment (Licensing Categories Decision No. 1 of 2021).",
+  "advantages": [
+   "Infrastructure built for BPO operations",
+   "Lower occupancy cost than coastal districts",
+   "On-site staff amenities"
+  ],
+  "limitations": [
+   "Outsourcing-focused activity scope",
+   "Location away from central Dubai",
+   "No package pricing published"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://doc.ae/",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/free-zone-limited-liability-company/registration-fz-llc-with-natural-person",
+   "https://dda.gov.ae/registration-licensing/setting-up-a-business/branch-of-a-foreign-uae-company/registration-branch-of-foreign-company",
+   "https://dda.gov.ae/-/media/Project/TECOM/Media/DDA/General/DDA_PDF/RL_PDF/02-Amendments/Licensing-Categories-Decision-No-1-of-2021.pdf"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "difc",
+  "name": "Dubai International Financial Centre",
+  "shortName": "DIFC",
+  "emirate": "Dubai",
+  "authority": "DIFC Authority; financial services regulated by the Dubai Financial Services Authority (DFSA); disputes heard by DIFC Courts",
+  "officialUrl": "https://www.difc.com/",
+  "location": "Between Sheikh Zayed Road and Al Khail Road, near Downtown Dubai (incl. Gate District, Innovation Hub)",
+  "established": "2004",
+  "sectors": [
+   "Banking and capital markets",
+   "Wealth and asset management",
+   "Insurance",
+   "FinTech and innovation",
+   "Professional services",
+   "Holding and family structures"
+  ],
+  "licenseTypes": [
+   "Financial services (DFSA authorised)",
+   "Non-financial commercial licence",
+   "Retail",
+   "Innovation licence",
+   "Prescribed Company / SPV",
+   "Foundation"
+  ],
+  "activitiesNote": "A financial free zone with its own English-language common-law framework; financial activities need DFSA authorisation, while non-financial, retail and holding entities register with the DIFC Registrar of Companies.",
+  "officeOptions": [
+   "Co-working / Innovation Hub desk",
+   "Business centre",
+   "Office",
+   "Retail unit"
+  ],
+  "visaNotes": "Visas are sponsored through the DIFC establishment card and depend on leased space; DIFC handbooks list establishment-card and sponsorship-deposit fees in USD.",
+  "shareholderNotes": "Private company, public company, Prescribed Company, recognised company (branch), LLP/partnerships, foundation, variable capital company, and fund structures.",
+  "processingTime": null,
+  "renewalNote": "Commercial licence fees are annual and published in USD in DIFC handbooks (not converted here); see notes file.",
+  "advantages": [
+   "Independent common-law courts and regulator",
+   "Leading regional financial ecosystem",
+   "Low-cost Prescribed Company and Innovation licence routes",
+   "Strong counterparty and banking recognition"
+  ],
+  "limitations": [
+   "Fees are published in USD and vary widely by entity type",
+   "DFSA authorisation is demanding and capital-intensive",
+   "Premium office costs",
+   "Excluded from the 2025 Dubai mainland operating permit framework"
+  ],
+  "dualLicenseOrMainlandNote": "DIFC entities are excluded from Executive Council Resolution No. 11 of 2025; onshore activity generally requires a separate mainland licence or branch.",
+  "sources": [
+   "https://www.difc.com/business/establish-a-business/special-purpose-vehicles",
+   "https://www.difc.com/business/establish-a-business/multinationals-and-corporates",
+   "https://www.difc.com/business/establish-a-business/variable-capital-companies",
+   "https://landing.difc.ae/innovation-license-offer",
+   "https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Executive%20Council%20Resolution%20No.%20(11)%20of%202025%20Regulating%20the%20Conduct%20of%20Free%20Zone%20Establishments%E2%80%99%20Activities.html"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-healthcare-city",
+  "name": "Dubai Healthcare City",
+  "shortName": "DHCC",
+  "emirate": "Dubai",
+  "authority": "Dubai Healthcare City Authority (DHCA); regulation by Dubai Healthcare City Authority - Regulatory (DHCR)",
+  "officialUrl": "https://www.dhcc.ae/",
+  "location": "Phase 1 in Oud Metha / Umm Hurair; Phase 2 in Al Jaddaf",
+  "established": "2002",
+  "sectors": [
+   "Hospitals and clinics",
+   "Medical education",
+   "Pharma and medical devices",
+   "Wellness",
+   "Healthcare consultancy and support services"
+  ],
+  "licenseTypes": [
+   "Clinical (inpatient, outpatient, diagnostic, laboratory, pharmacy)",
+   "Non-clinical commercial",
+   "Education",
+   "Retail"
+  ],
+  "activitiesNote": "Healthcare-focused zone: clinical operators need a commercial licence plus DHCR operating permits and licensed professionals; non-clinical commercial licences are available in bundles.",
+  "officeOptions": [
+   "Business centre desk / office",
+   "Clinic unit",
+   "Office",
+   "Retail unit"
+  ],
+  "visaNotes": "Visa allocation follows the leased facility; no public formula confirmed.",
+  "shareholderNotes": "FZ-LLC and branch of a UAE/foreign company; older DHCA rules set share-capital levels by clinical category.",
+  "processingTime": null,
+  "renewalNote": "Commercial licences are valid one year; the bundle page says standard fees apply on renewal after first-year subsidies.",
+  "advantages": [
+   "Dedicated healthcare regulator and ecosystem",
+   "Central Dubai location",
+   "Bundled commercial licence options",
+   "Recognised brand for medical tourism"
+  ],
+  "limitations": [
+   "Clinical licences involve operating permits and professional licensing",
+   "Activity scope limited to health-related sectors",
+   "Several published fee documents are dated"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.dhcc.ae/E-Services/DepartmentService/view/commercial-license-bundle",
+   "https://www.dhcr.gov.ae/en/E-Services/departmentservice?DSID=112",
+   "https://www.dhcr.gov.ae/en/FAQsStatic"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "dubai-humanitarian",
+  "name": "Dubai Humanitarian (formerly International Humanitarian City)",
+  "shortName": "Dubai Humanitarian / IHC",
+  "emirate": "Dubai",
+  "authority": "Dubai Humanitarian Authority",
+  "officialUrl": "https://dubaihumanitarian.ae/",
+  "location": "Dubai Industrial City area, near Al Maktoum International Airport (confirm exact address with the authority)",
+  "established": "2003",
+  "sectors": [
+   "UN agencies and international NGOs",
+   "Humanitarian logistics",
+   "Commercial suppliers to the aid sector"
+  ],
+  "licenseTypes": [
+   "Humanitarian Organization licence (branch)",
+   "Commercial Entity licence (FZ-LLC or branch)"
+  ],
+  "activitiesNote": "A non-profit free zone for humanitarian organisations and for commercial companies whose business supports aid and development supply chains.",
+  "officeOptions": [
+   "Business centre desk",
+   "Standard office",
+   "Warehouse"
+  ],
+  "visaNotes": "Visa costs are charged on top of membership packages",
+  "shareholderNotes": "Non-profit branch for humanitarian bodies; FZ-LLC or branch for commercial members.",
+  "processingTime": null,
+  "renewalNote": "Packages are annual; a tariff annex also mentions a two-year licence option.",
+  "advantages": [
+   "Published membership prices",
+   "Purpose-built humanitarian logistics hub",
+   "Community of UN and NGO members"
+  ],
+  "limitations": [
+   "Membership limited to humanitarian bodies and aligned commercial suppliers",
+   "Visa costs excluded from packages",
+   "Not a general-purpose business zone"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://dubaihumanitarian.ae/become-a-member/",
+   "https://dubaihumanitarian.ae/membership-faqs/",
+   "https://dubaihumanitarian.ae/wp-content/uploads/2025/01/Annex-2-Dubai-Humanitarian-Authority-List-of-tarrifs.pdf",
+   "https://dubaihumanitarian.ae/wp-content/uploads/2026/01/Dubai-Humanitarian-Authority-Regulations.pdf"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "duqe",
+  "name": "DUQE Free Zone",
+  "shortName": "DUQE",
+  "emirate": "Dubai",
+  "authority": "DUQE Free Zone (under Dubai's Ports, Customs and Free Zone Corporation framework; confirm with the zone)",
+  "officialUrl": "https://www.duqe.ae/",
+  "location": "Aboard and around the Queen Elizabeth 2 (QE2), Mina Rashid",
+  "established": null,
+  "sectors": [
+   "Consultancy and services",
+   "Trading",
+   "E-commerce",
+   "Start-ups and SMEs"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "Service / Professional",
+   "General Trading",
+   "Industrial"
+  ],
+  "activitiesNote": "General-purpose start-up zone; packages include three business activities with additional activities charged individually.",
+  "officeOptions": [
+   "Flexi desk",
+   "Co-working",
+   "Office"
+  ],
+  "visaNotes": "Packages are tiered from zero to six visa allocations; medical, Emirates ID and stamping are billed separately.",
+  "shareholderNotes": "Free zone company (commonly described as FZCO); confirm available forms with the zone.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Transparent tiered pricing",
+   "Central Dubai waterfront address",
+   "Zero-visa entry option"
+  ],
+  "limitations": [
+   "Visa processing costs are extra",
+   "Limited physical facilities compared with industrial zones",
+   "Pricing page should be re-checked for currency before publication"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.duqe.ae/pricing-packages/",
+   "https://www.duqe.ae/free-zone-company-setup/",
+   "https://www.duqe.ae/free-zone-visa/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "expo-city-dubai",
+  "name": "Expo City Dubai Free Zone",
+  "shortName": "Expo City Dubai",
+  "emirate": "Dubai",
+  "authority": "Expo City Dubai Authority (ECDA)",
+  "officialUrl": "https://www.expocitydubai.com/en/free-zone/",
+  "location": "Expo City Dubai (former Expo 2020 site), Dubai South area",
+  "established": "2022",
+  "sectors": [
+   "Sustainability and clean tech",
+   "Logistics and mobility",
+   "Technology",
+   "Events and education",
+   "SMEs and freelancers"
+  ],
+  "licenseTypes": [
+   "Company licence (Business Hub packages)",
+   "Standard licence",
+   "Expo Multi (3-year)",
+   "Freelance permit",
+   "Retail and dining"
+  ],
+  "activitiesNote": "Mixed-use innovation district offering company, branch and freelance licences with a sustainability emphasis.",
+  "officeOptions": [
+   "Co-working / Business Hub desk",
+   "Private office",
+   "Leased office (250 sqm+ for Expo Multi)",
+   "Retail unit"
+  ],
+  "visaNotes": "Visa availability depends on the package or leased space; freelance packages may bundle a residence visa.",
+  "shareholderNotes": "FZ-LLC or branch of a UAE/foreign company; freelance permit for individuals.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Published package prices",
+   "New district with metro access and event venues",
+   "Multi-year licence option",
+   "Sustainability-led brand"
+  ],
+  "limitations": [
+   "Young zone with smaller community",
+   "Freelance prices differ between official pages",
+   "Far from central Dubai"
+  ],
+  "dualLicenseOrMainlandNote": "Dubai Executive Council Resolution No. 11 of 2025 and the Free Zone Mainland Operating Permit (launched October 2025 by DET's Dubai Business Registration and Licensing Corporation) let eligible Dubai free zone companies apply to carry out permitted activities on the Dubai mainland; eligibility depends on activity and the zone's participation. Without such a permit or a mainland branch, onshore sales of goods generally go through a mainland distributor.",
+  "sources": [
+   "https://www.expocitydubai.com/en/free-zone/",
+   "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/",
+   "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/business-hub-packages/",
+   "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/expo-multi/",
+   "https://www.expocitydubai.com/en/business-at-expo-city-dubai/business-setup/new-company-or-branch/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "adgm",
+  "name": "Abu Dhabi Global Market",
+  "shortName": "ADGM",
+  "emirate": "Abu Dhabi",
+  "authority": "ADGM Registration Authority; financial services regulated by the Financial Services Regulatory Authority (FSRA); ADGM Courts",
+  "officialUrl": "https://www.adgm.com/",
+  "location": "Al Maryah Island and Al Reem Island, Abu Dhabi",
+  "established": "2013",
+  "sectors": [
+   "Banking and asset management",
+   "FinTech and virtual assets",
+   "Holding companies and SPVs",
+   "Family offices",
+   "Professional services",
+   "Technology start-ups"
+  ],
+  "licenseTypes": [
+   "Financial (FSRA authorised)",
+   "Non-financial commercial (Category B)",
+   "Retail",
+   "Tech start-up",
+   "SPV",
+   "Foundation"
+  ],
+  "activitiesNote": "International financial centre applying English common law directly; non-financial companies, SPVs and foundations register with the Registration Authority, financial firms need FSRA permission.",
+  "officeOptions": [
+   "Co-working / business centre",
+   "Office",
+   "Retail unit",
+   "Registered-office address for SPVs via corporate service provider"
+  ],
+  "visaNotes": "Visas are linked to leased premises; SPVs without premises generally do not carry visa entitlement. Confirm with the Registration Authority.",
+  "shareholderNotes": "Private company limited by shares, public company, company limited by guarantee, LLP/partnerships, branch, SPV, foundation, trusts and fund vehicles.",
+  "processingTime": null,
+  "renewalNote": "Fees are set in USD in the Registration Authority schedule of fees (2025 version found; reduced commercial licence fees applied from January 2025). The Al Reem Island transitional fee exemptions have ended.",
+  "advantages": [
+   "Direct application of English common law with own courts",
+   "Widely used for SPVs, holdings and foundations",
+   "Strong regulator reputation",
+   "Tech start-up fee incentive"
+  ],
+  "limitations": [
+   "Fees published in USD and no 2026 schedule was located",
+   "Physical presence expected for operating companies",
+   "FSRA authorisation is demanding"
+  ],
+  "dualLicenseOrMainlandNote": "Abu Dhabi free zone companies generally need a mainland (ADRA/ADDED) branch or licence, or a local distributor, to trade directly onshore; confirm any dual-licence arrangement with the zone.",
+  "sources": [
+   "https://www.adgm.com/faqs/setting-up",
+   "https://www.adgm.com/media/announcements/adgm-reduces-commercial-licence-fees-from-january-2025",
+   "https://assets.adgm.com/download/assets/ADGM-Schedule-of-Fees.pdf/6c5c6ff4b0a911ef9bb96218d165befe"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "kezad",
+  "name": "Khalifa Economic Zones Abu Dhabi (KEZAD Group)",
+  "shortName": "KEZAD",
+  "emirate": "Abu Dhabi",
+  "authority": "KEZAD Group, part of AD Ports Group (free zone licensing under Abu Dhabi Free Zone regulations)",
+  "officialUrl": "https://www.kezadgroup.com/",
+  "location": "Multiple zones across Abu Dhabi; main free zone areas at KEZAD Al Ma'mourah beside Khalifa Port (Taweelah)",
+  "established": "2010",
+  "sectors": [
+   "Manufacturing and heavy industry",
+   "Logistics",
+   "Metals, polymers, food and automotive clusters",
+   "Trading",
+   "Services"
+  ],
+  "licenseTypes": [
+   "Industrial",
+   "Trading",
+   "Service"
+  ],
+  "activitiesNote": "Formed by merging KIZAD and ZonesCorp; combines free zone and non-free-zone (mainland) industrial land, so tenants must confirm which regime a given plot or office falls under.",
+  "officeOptions": [
+   "Office / business centre packages",
+   "Warehouse",
+   "Light industrial unit",
+   "Serviced land"
+  ],
+  "visaNotes": "Start-up office packages are sold in four visa tiers; the zone advertises no security deposits on start-up packages or visas.",
+  "shareholderNotes": "Free zone limited company (single or multiple shareholders) and branch; mainland structures also available in non-free-zone areas.",
+  "processingTime": null,
+  "renewalNote": "Tariff page lists a renewal fee of AED 5,000 after the first two years for industrial, trading and service licences; verify on the live tariff.",
+  "advantages": [
+   "Low published entry packages",
+   "Port-connected industrial land at scale",
+   "Free zone and mainland options in one group",
+   "Public tariff page"
+  ],
+  "limitations": [
+   "Main zone is distant from Abu Dhabi city and Dubai",
+   "Package and tariff pages are not fully aligned",
+   "Free zone status differs by area within the group"
+  ],
+  "dualLicenseOrMainlandNote": "KEZAD Group operates both free zone and non-free-zone areas, so a mainland presence can be arranged within the group. Abu Dhabi free zone companies generally need a mainland (ADRA/ADDED) branch or licence, or a local distributor, to trade directly onshore; confirm any dual-licence arrangement with the zone.",
+  "sources": [
+   "https://www.kezadgroup.com/business-facilities/free-zone-business-setup-solutions/",
+   "https://www.kezadgroup.com/business-facilities/tariffs/",
+   "https://www.kezadgroup.com/en/business-facilities/free-zone",
+   "https://www.kezadgroup.com/business-facilities/golden-visa-offers/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "masdar-city-free-zone",
+  "name": "Masdar City Free Zone",
+  "shortName": "MCFZ",
+  "emirate": "Abu Dhabi",
+  "authority": "Masdar City Free Zone authority (Masdar City)",
+  "officialUrl": "https://masdarcityfreezone.com/",
+  "location": "Masdar City, near Zayed International Airport",
+  "established": null,
+  "sectors": [
+   "Clean tech and renewable energy",
+   "AI and advanced technology",
+   "Life sciences",
+   "Mobility and space",
+   "General services and start-ups"
+  ],
+  "licenseTypes": [
+   "Business licence (package tiers)",
+   "Freelance permit"
+  ],
+  "activitiesNote": "Sustainability-themed zone that also licenses general commercial and service activities; packages limit the number of activities.",
+  "officeOptions": [
+   "Flexi desk",
+   "Dedicated smart desk",
+   "Office"
+  ],
+  "visaNotes": "Visa eligibility is bundled into desk packages (the landing page cites one visa on the starter tier and up to four on the next tier).",
+  "shareholderNotes": "Limited liability company with 100% foreign ownership and branch options; freelance permit for individuals.",
+  "processingTime": "Zone's landing page cites average licence issuance of about one day",
+  "renewalNote": null,
+  "advantages": [
+   "Low published entry price",
+   "Fast, paperless setup claim",
+   "Close to Abu Dhabi airport",
+   "Strong sustainability brand"
+  ],
+  "limitations": [
+   "Package names and inclusions differ between the landing page and blog posts",
+   "Workspace, visas and VAT add to the headline price",
+   "Smaller ecosystem than Dubai zones"
+  ],
+  "dualLicenseOrMainlandNote": "Abu Dhabi free zone companies generally need a mainland (ADRA/ADDED) branch or licence, or a local distributor, to trade directly onshore; confirm any dual-licence arrangement with the zone.",
+  "sources": [
+   "https://ads.masdarcityfreezone.com/",
+   "https://masdarcityfreezone.com/resources/blog/company-registration-abu-dhabi-free-zones",
+   "https://masdarcityfreezone.com/resources/blog/freelance-permit-vs-business-licence-abu-dhabi"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "twofour54",
+  "name": "twofour54 Abu Dhabi (media free zone)",
+  "shortName": "twofour54",
+  "emirate": "Abu Dhabi",
+  "authority": "Creative Media Authority (CMA), successor to the Media Zone Authority - Abu Dhabi",
+  "officialUrl": "https://www.twofour54.com/",
+  "location": "Yas Creative Hub, Yas Island (plus studio facilities elsewhere in Abu Dhabi)",
+  "established": "2008",
+  "sectors": [
+   "Film and TV production",
+   "Gaming and esports",
+   "Digital media and content",
+   "Publishing",
+   "Advertising and creative services"
+  ],
+  "licenseTypes": [
+   "Business licence",
+   "Branch licence",
+   "Freelance licence"
+  ],
+  "activitiesNote": "Media and entertainment zone; the CMA issues licences while twofour54 provides the campus, production facilities and setup support.",
+  "officeOptions": [
+   "Hot desk / co-working",
+   "Office",
+   "Studio and production facilities"
+  ],
+  "visaNotes": "Visas are sponsored through the zone's support team",
+  "shareholderNotes": "Free zone LLC, branch of a UAE/foreign company, and freelance licence for individuals.",
+  "processingTime": null,
+  "renewalNote": "CMA and twofour54 pages describe licence and registration fees being waived for the first two years for new entrants; standard fees then apply.",
+  "advantages": [
+   "Fee waiver for new licences as published",
+   "Production rebate ecosystem and studios",
+   "Freelance licence for creatives",
+   "Yas Island campus"
+  ],
+  "limitations": [
+   "Media and creative sector scope only",
+   "Health insurance and admin costs still apply during waiver",
+   "Waiver terms may change"
+  ],
+  "dualLicenseOrMainlandNote": "Abu Dhabi free zone companies generally need a mainland (ADRA/ADDED) branch or licence, or a local distributor, to trade directly onshore; confirm any dual-licence arrangement with the zone.",
+  "sources": [
+   "https://www.twofour54.com/en/business-setup/",
+   "https://www.cma.gov.ae/regulation-license",
+   "https://www.cma.gov.ae/freelance-package",
+   "https://www.twofour54.com/en/news-and-updates/highlights/how-to-start-a-small-business-with-twofour54/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "adafz",
+  "name": "Abu Dhabi Airports Free Zone",
+  "shortName": "ADAFZ",
+  "emirate": "Abu Dhabi",
+  "authority": "Abu Dhabi Airports (Abu Dhabi Airports Company)",
+  "officialUrl": "https://www.adafz.ae/en",
+  "location": "Around Zayed International Airport (logistics park, business park), with areas at Al Ain and Al Bateen airports",
+  "established": null,
+  "sectors": [
+   "Aviation and aerospace",
+   "Air cargo and logistics",
+   "Pharma and perishables",
+   "Trading",
+   "Consultancy and services"
+  ],
+  "licenseTypes": [
+   "Commercial / Trading",
+   "Service / Consultancy",
+   "Light industrial",
+   "Logistics"
+  ],
+  "activitiesNote": "Airport-linked zone for logistics, aviation and service companies, with entrepreneur and enterprise package tracks.",
+  "officeOptions": [
+   "Flexi desk / business centre",
+   "Office",
+   "Warehouse",
+   "Land plot"
+  ],
+  "visaNotes": "Annual package tiers bundle different visa quotas (from none up to two on the tiers seen); per-visa fees and a refundable deposit are listed separately.",
+  "shareholderNotes": "Free zone limited liability company and branch; see the zone's company regulations.",
+  "processingTime": "Zone says most applications reach licence issuance within days",
+  "renewalNote": null,
+  "advantages": [
+   "On-airport logistics access",
+   "Tiered annual packages bundling registration and licence",
+   "One-stop shop for licensing, visas and leasing"
+  ],
+  "limitations": [
+   "Package figures were seen without a currency label and with inconsistent tier descriptions, so none are recorded here",
+   "Smaller business community",
+   "Outside Abu Dhabi city centre"
+  ],
+  "dualLicenseOrMainlandNote": "Abu Dhabi free zone companies generally need a mainland (ADRA/ADDED) branch or licence, or a local distributor, to trade directly onshore; confirm any dual-licence arrangement with the zone.",
+  "sources": [
+   "https://www.adafz.ae/en",
+   "https://www.adafz.ae/en/enterprise",
+   "https://www.adafz.ae/en/entrepreneur",
+   "https://www.adairports.ae/en/services/freezone"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "spc-free-zone",
+  "name": "Sharjah Publishing City Free Zone",
+  "shortName": "SPC Free Zone",
+  "emirate": "Sharjah",
+  "authority": "Sharjah Publishing City Free Zone Authority (subsidiary of the Sharjah Book Authority)",
+  "officialUrl": "https://www.spcfz.ae/",
+  "location": "Al Zahia area, Sharjah (near Sharjah International Airport / University City)",
+  "established": "2017",
+  "sectors": [
+   "Publishing and e-publishing",
+   "E-commerce",
+   "Media",
+   "Consulting and professional services",
+   "General trading",
+   "Technology"
+  ],
+  "licenseTypes": [
+   "E-Publishing",
+   "E-commerce",
+   "Standard (professional, commercial, general trading)",
+   "Entrepreneur packages (Starter, Premium, Premium Pro, Elite)"
+  ],
+  "activitiesNote": "The zone says it licenses more than 2,000 activities, far beyond publishing; several activities (commonly up to five) can be combined on one licence, with lower caps on some packages.",
+  "officeOptions": [
+   "flexi desk",
+   "dedicated office",
+   "shell-and-core unit",
+   "retail unit",
+   "warehouse"
+  ],
+  "visaNotes": "Marketed as pay-as-you-go: visas are allocated and paid for individually rather than bundled. The zone's own pages quote different ceilings for a flexi-desk licence (20, 25 or 'unlimited'), so the applicable cap must be confirmed in writing.",
+  "shareholderNotes": "FZE (single shareholder), FZC (two or more shareholders) and branch. Pages cite up to 100 shareholders per licence on standard packages and up to 5 on the e-publishing package; an older page says 7.",
+  "processingTime": "Zone pages cite an instant licence on eligible packages / licensing in under 24 hours; residency quoted at 3-5 working days.",
+  "renewalNote": null,
+  "advantages": [
+   "Low published entry price for zero-visa licences",
+   "Pay-as-you-go visa model avoids paying for unused quota",
+   "Very wide activity list that can be mixed on one licence",
+   "High shareholder ceiling on standard packages"
+  ],
+  "limitations": [
+   "The zone's own pages disagree on one-visa package prices, visa caps and shareholder limits",
+   "Physical office, retail and warehouse space cost extra",
+   "Free zone licence does not by itself permit trading on the UAE mainland"
+  ],
+  "dualLicenseOrMainlandNote": "SPC states it is authorised to issue a dual licence pairing the free zone licence with a Sharjah mainland licence; its FAQ limits this to Sharjah mainland, so it should not be presented as Dubai mainland access.",
+  "sources": [
+   "https://www.spcfz.ae/",
+   "https://www.spcfz.ae/blogs/why-spc-free-zone/",
+   "https://www.spcfz.ae/pay-as-you-go/",
+   "https://www.spcfz.ae/blogs/sharjah-free-zones-a-comprehensive-guide/",
+   "https://www.spcfz.ae/blogs/dubai-free-zone-license-cost/",
+   "https://www.spcfz.ae/investors-visa-promotion/",
+   "https://www.spcfz.ae/terms-conditions/",
+   "https://spcfz.ae/faqs"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "shams-sharjah-media-city",
+  "name": "Sharjah Media City Free Zone",
+  "shortName": "Shams",
+  "emirate": "Sharjah",
+  "authority": "Sharjah Media City Free Zone Authority",
+  "officialUrl": "https://www.shams.ae/",
+  "location": "Al Messaned, Al Bataeh, Sharjah",
+  "established": "2017",
+  "sectors": [
+   "Media and creative industries",
+   "E-commerce and trading",
+   "Services and consultancy",
+   "Gaming",
+   "Venture studios / startups"
+  ],
+  "licenseTypes": [
+   "Media Package",
+   "Standard Package",
+   "Venture Studio licence",
+   "Service licence",
+   "Trading licence",
+   "Industrial licence"
+  ],
+  "activitiesNote": "Shams groups its activities into media, wholesale and retail, and services and consultancy; media-only packages are priced below the standard package that covers trading and services.",
+  "officeOptions": [
+   "shared desk / flexi desk",
+   "office"
+  ],
+  "visaNotes": "Current Shams pages advertise licences with up to 50 visas and no NOC requirement; older Shams pages quote 6 or 12 visas on a shared desk. The quota depends on package and facility and should be confirmed.",
+  "shareholderNotes": "100% foreign ownership; Shams states shareholders need not be in the UAE to incorporate. Structures referenced by the zone include LLC-type free zone companies and branches of foreign companies.",
+  "processingTime": "Zone marketing: fully online setup with a licence in 60 minutes.",
+  "renewalNote": null,
+  "advantages": [
+   "Low published starting prices",
+   "Fast online incorporation claimed by the zone",
+   "Remote incorporation without shareholder presence",
+   "Published brand guidelines and partner programme"
+  ],
+  "limitations": [
+   "Location in Al Bataeh is distant from central Sharjah and Dubai",
+   "Published visa quotas differ between current and older zone pages",
+   "Main landing page quotes AED 5,760 while the calculator quotes AED 5,750"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://www.shams.ae/en/about-shams",
+   "https://startwith.shams.ae/",
+   "https://startwith.shams.ae/cost-calculator/",
+   "https://startwith.shams.ae/russian-landing-page/",
+   "https://www.shams.ae/introducing-venture-studio-license",
+   "https://www.shams.ae/business-setup/licensing",
+   "https://www.shams.ae/hubfs/Shams%20Brand%20Guidelines-2.pdf?hsLang=en",
+   "https://startwith.shams.ae/partner-with-shams/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "saif-zone",
+  "name": "Sharjah Airport International Free Zone",
+  "shortName": "SAIF Zone",
+  "emirate": "Sharjah",
+  "authority": "Sharjah Airport International Free Zone Authority",
+  "officialUrl": "https://www.saif-zone.com/",
+  "location": "Adjacent to Sharjah International Airport",
+  "established": "1995",
+  "sectors": [
+   "Trading and distribution",
+   "Logistics and air cargo",
+   "Light industry",
+   "Food sector",
+   "Services"
+  ],
+  "licenseTypes": [
+   "Trade (Commercial) licence",
+   "Service licence",
+   "Industrial licence"
+  ],
+  "activitiesNote": "A trade licence covers import, export, storage and warehousing, with the zone's business setup page limiting it to a small number of similar product lines; service and industrial licences cover the activities named on the licence.",
+  "officeOptions": [
+   "office",
+   "warehouse (125, 250, 400, 600 sqm)",
+   "storage area / container parking",
+   "land",
+   "labour accommodation"
+  ],
+  "visaNotes": "The zone states it provides sponsorship and visas for a company's own staff; no quota table was found on the pages reviewed.",
+  "shareholderNotes": "FZE (single owner), FZC (multiple shareholders) and branch of a local or foreign company. 100% foreign ownership.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Airport-side location with access to Sharjah's Gulf and east-coast ports",
+   "Long-established zone (1995) with a large tenant base",
+   "Range of ready warehouses that can be combined",
+   "Suited to physical trading and light industrial operations"
+  ],
+  "limitations": [
+   "Oriented to physical premises rather than low-cost desk packages",
+   "Fee figures in downloadable forms date from 2018-2019"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://www.saif-zone.com/en/about-us/",
+   "https://www.saif-zone.com/en/business-set-up/",
+   "https://www.saif-zone.com/en/landing-page/sw-business-support-package/",
+   "https://www.saif-zone.com/en/landing-page/overview-of-the-sharjah-airport-international-free-zone/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "hamriyah-free-zone",
+  "name": "Hamriyah Free Zone",
+  "shortName": "HFZA",
+  "emirate": "Sharjah",
+  "authority": "Hamriyah Free Zone Authority (Government of Sharjah)",
+  "officialUrl": "https://hfza.ae/",
+  "location": "Al Hamriyah, Sharjah, on the Arabian Gulf coast with a 14 m deep-water port and 7 m inner harbour",
+  "established": "1995",
+  "sectors": [
+   "Heavy and light industry",
+   "Petrochemicals and oil and gas",
+   "Maritime and steel",
+   "Food processing (Food Park)",
+   "Trading and logistics"
+  ],
+  "licenseTypes": [
+   "Commercial licence",
+   "Service licence",
+   "Industrial licence",
+   "E-commerce activity"
+  ],
+  "activitiesNote": "Commercial licences allow import, export, distribution and storage of the items named on the licence; industrial licences allow import of raw materials for manufacturing, processing or assembly and export of finished goods.",
+  "officeOptions": [
+   "office",
+   "warehouse (200, 400, 600 sqm)",
+   "industrial and commercial land incl. sea-facing plots",
+   "labour accommodation"
+  ],
+  "visaNotes": "No visa quota information was found on the pages reviewed; the published indicative fees state that visa costs are excluded.",
+  "shareholderNotes": "FZE (single owner) and FZC (more than one shareholder; package pages describe 1-5 shareholders), plus branch options. Facilities are leased, not sold.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Deep-water port inside the zone",
+   "Very large land bank for industrial projects",
+   "Sea-facing plots and rent holiday during construction advertised",
+   "Established 1995 by Emiri decree"
+  ],
+  "limitations": [
+   "Official fee figures are indicative and inconsistent between pages",
+   "Industrial projects involve environmental, health and safety approvals",
+   "Premises can only be leased"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://hfza.ae/",
+   "https://hfza.ae/about/",
+   "https://hfza.ae/faq/",
+   "https://hfza.ae/infrastructure-facilities/",
+   "https://hfza.ae/setup-a-business-2/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "srtip",
+  "name": "Sharjah Research, Technology and Innovation Park",
+  "shortName": "SRTIP (SRTI Park)",
+  "emirate": "Sharjah",
+  "authority": "Sharjah Research, Technology and Innovation Park Free Zone Authority",
+  "officialUrl": "https://srtip.ae/",
+  "location": "University City, Sharjah (next to the American University of Sharjah)",
+  "established": "2016",
+  "sectors": [
+   "Technology and AI",
+   "Research and development",
+   "Digitalisation",
+   "Consultancy and services",
+   "E-commerce and trading"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "Trading",
+   "Services",
+   "E-Commerce",
+   "Consultancy",
+   "Industrial",
+   "R&D / innovation permits"
+  ],
+  "activitiesNote": "Up to five activities, mixing trading, consultancy and services, can sit on one licence according to the park's pages.",
+  "officeOptions": [
+   "flexi desk / co-working (lease agreement included in packages)",
+   "office",
+   "lab / R&D space"
+  ],
+  "visaNotes": "Sold as visa-tier packages (zero visa upward). A park guide lists per-visa government and processing costs in addition to the package price.",
+  "shareholderNotes": "FZE (one shareholder), FZC (at least two; a park form caps FZC at five shareholders), and branches of UAE or foreign companies. 100% foreign ownership; no mandated paid-up capital for most licences per park policy.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Technology and research positioning beside a university campus",
+   "Low published zero-visa price",
+   "No paid-up capital requirement for most licences (park policy)",
+   "Dedicated AI company packages"
+  ],
+  "limitations": [
+   "Several price points are launch or limited-time offers on pages over a year old",
+   "FZC shareholder cap of five on park forms",
+   "5% VAT and a small Sharjah knowledge fee are added to package prices"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://srtip.ae/freezone-business-setup/",
+   "https://srtip.ae/go-global-from-sharjahs-innovation-hub/",
+   "https://lp.srtip.ae/",
+   "https://ai.srtip.ae/",
+   "https://srtip.ae/rules-regulations/establishing-companies-institutions/",
+   "https://srtip.ae/ai-company-uae-free-zone-setup-guide/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "sharjah-healthcare-city",
+  "name": "Sharjah Healthcare City",
+  "shortName": "SHCC",
+  "emirate": "Sharjah",
+  "authority": "Sharjah Healthcare City Authority, regulated by the Sharjah Health Authority",
+  "officialUrl": "https://shcc.shj.ae/",
+  "location": "Sharjah (near University City and Sharjah International Airport)",
+  "established": null,
+  "sectors": [
+   "Hospitals and clinics",
+   "Medical and dental centres",
+   "Pharmaceutical and medical trading",
+   "Healthcare support services"
+  ],
+  "licenseTypes": [
+   "Commercial licence",
+   "Facility licence",
+   "Professional licence"
+  ],
+  "activitiesNote": "A healthcare-only free zone: commercial licences cover trading in the items specified, facility licences cover clinical operations, and practitioners are licensed individually.",
+  "officeOptions": [
+   "clinic / medical unit",
+   "office",
+   "land plot"
+  ],
+  "visaNotes": "No published quota found on the pages reviewed.",
+  "shareholderNotes": "100% ownership of the entity; facility listings use the FZ-LLC suffix. Corporate shareholders must provide licence, constitutional documents, board resolution and UBO list.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Single-window licensing for commercial, facility and professional licences",
+   "Sector cluster for healthcare operators",
+   "100% ownership and duty exemptions as stated by the zone"
+  ],
+  "limitations": [
+   "Restricted to healthcare-related activities",
+   "Clinical activities require a business plan and Sharjah Health Authority professional licensing",
+   "No company licence fees published online"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://shcc.shj.ae/",
+   "https://shcc.shj.ae/about",
+   "https://shcc.shj.ae/setup-business",
+   "https://sha.shj.ae/Sharjah-Healthcare-City"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "ajman-free-zone",
+  "name": "Ajman Free Zone",
+  "shortName": "AFZ",
+  "emirate": "Ajman",
+  "authority": "Free Zones Authority of Ajman (Ajman Free Zone Authority, Emiri Decree No. 8 of 2021)",
+  "officialUrl": "https://afz.gov.ae/",
+  "location": "Ajman city, adjacent to Ajman Port",
+  "established": "1988",
+  "sectors": [
+   "Trading",
+   "E-commerce",
+   "Services",
+   "Industrial / manufacturing",
+   "Freelancers"
+  ],
+  "licenseTypes": [
+   "Trading",
+   "Services",
+   "E-commerce",
+   "Industrial / Manufacturing",
+   "Freelancer",
+   "Pioneers",
+   "Offshore company"
+  ],
+  "activitiesNote": "The zone lists over 3,500 activities; entry packages allow up to ten activities on one licence. It also registers offshore companies, which are a separate non-resident product.",
+  "officeOptions": [
+   "co-working / freelancer hub",
+   "office",
+   "warehouse",
+   "land"
+  ],
+  "visaNotes": "Visa allocation is not fixed by legal form; it depends on package, premises and immigration approval. Additional quota can be requested, subject to immigration approval.",
+  "shareholderNotes": "FZE (one owner), FZC (more than one owner; up to 10 shareholders depending on package), branch of a foreign or local company. Freelancer and Pioneers licences are single-holder. 100% foreign ownership.",
+  "processingTime": null,
+  "renewalNote": "Licence renewal is offered as an online service; the zone states that the approved fees in force on the application date apply.",
+  "advantages": [
+   "One of the lowest published entry prices in the UAE",
+   "Operating since 1988 with port access",
+   "Wide range from freelancer permits to industrial facilities",
+   "Quarterly payment plans advertised on Pioneers licences"
+  ],
+  "limitations": [
+   "Visa quota tied to package and premises",
+   "Final fee varies by activity, legal form and package",
+   "Shareholder cap of 10 on standard FZC packages"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://afz.gov.ae/",
+   "https://afz.gov.ae/business-setup-in-the-uae",
+   "https://afz.gov.ae/en/start-your-business/type-of-business.html",
+   "https://afz.gov.ae/en/help-and-support/faqs.html",
+   "https://afz.gov.ae/services/service/license-renewal",
+   "https://afz.ae/media/AFZ/Files/HUB/AFZ-Brochure-Final-Eng.pdf",
+   "https://www.gulftoday.ae/Business/2021/09/06/Ajman-Ruler-issues-new-decree-to--establish-Ajman-Free-Zone-Authority"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "ajman-media-city-free-zone",
+  "name": "Ajman Media City Free Zone",
+  "shortName": "AMCFZ",
+  "emirate": "Ajman",
+  "authority": "Ajman Media City Free Zone Authority, under the oversight of the Ajman Free Zone Authority (Emiri Decree No. 8 of 2021)",
+  "officialUrl": "https://amcfz.ae/en/",
+  "location": "Ajman city",
+  "established": "2018",
+  "sectors": [
+   "Media and digital content",
+   "E-commerce and trading",
+   "Technology",
+   "Consultancy and services"
+  ],
+  "licenseTypes": [
+   "Multi-category business licence",
+   "Freelancer permit",
+   "One-person company"
+  ],
+  "activitiesNote": "Despite the media name, the zone lists trading, services, e-commerce, tech, consultancy, logistics, healthcare and fintech-related activities alongside media.",
+  "officeOptions": [
+   "flexi desk",
+   "co-working space",
+   "executive office"
+  ],
+  "visaNotes": "Packages are sold by visa count (0 to 3 visas in the English package list). Visa processing fees are published separately by validity period.",
+  "shareholderNotes": null,
+  "processingTime": null,
+  "renewalNote": "Renewals, visa management and payments are handled through the zone's online member portal; no renewal fee found.",
+  "advantages": [
+   "Broad activity scope beyond media",
+   "Digital lease agreements and online member portal",
+   "Itemised visa service fees published"
+  ],
+  "limitations": [
+   "An Arabic 'Silver Premium' package at AED 21,500 does not match the English package list",
+   "VAT and name-approval fees are additional on at least some packages"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://amcfz.ae/en/",
+   "https://amcfz.ae/en/services/",
+   "https://lps.amcfz.ae/",
+   "https://www.gulftoday.ae/Business/2021/09/06/Ajman-Ruler-issues-new-decree-to--establish-Ajman-Free-Zone-Authority"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "ajman-nuventures-centre-free-zone",
+  "name": "Ajman NuVentures Centre Free Zone",
+  "shortName": "ANCFZ",
+  "emirate": "Ajman",
+  "authority": "Ajman NuVentures Centre Free Zone (established by Ajman Emiri Decree No. 15 of 2023 as the 'Ajman Centre for New Projects' free zone)",
+  "officialUrl": "https://ancfz.ae/",
+  "location": "Ajman (head office), with a representative office in Dubai",
+  "established": "2024",
+  "sectors": [
+   "IT and software",
+   "E-commerce",
+   "Digital marketing",
+   "Consultancy",
+   "Trading"
+  ],
+  "licenseTypes": [
+   "FZE licence",
+   "FZC licence",
+   "Branch"
+  ],
+  "activitiesNote": "The zone advertises over 3,500 activities with up to ten on one licence; regulated sectors such as finance, healthcare and education need prior approval from the relevant regulator.",
+  "officeOptions": [
+   "flexi desk",
+   "shared office",
+   "private office"
+  ],
+  "visaNotes": "Packages are priced by visa count (0, 1, 2, 3, 5, 10). Health insurance is mandatory during visa processing and is not included in package prices.",
+  "shareholderNotes": "FZE (one shareholder), FZC (up to 50 shareholders on the company-types page, while package pages say 'unlimited shareholders'), and branches of foreign companies.",
+  "processingTime": "Zone marketing: remote company setup in 2 hours.",
+  "renewalNote": "Licences are renewed annually and renewal can usually be completed online, per the zone's FAQ.",
+  "advantages": [
+   "Full visa-tier price list published",
+   "Low zero-visa entry price",
+   "Multi-year terms and instalment options advertised",
+   "Fast remote setup claimed"
+  ],
+  "limitations": [
+   "New zone with a short track record",
+   "Shareholder limit stated inconsistently (50 vs unlimited)",
+   "Health insurance and visa-related extras are outside package prices"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://ancfz.ae/",
+   "https://ancfz.ae/packages-and-offers/",
+   "https://ancfz.ae/ancfz-license-cost/",
+   "https://ancfz.ae/faq/",
+   "https://ancfz.ae/types-of-companies/",
+   "https://www.wam.ae/en/article/13pqdr6-ajman-ruler-establishes-free-zone-dubbed-ajman"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "rakez",
+  "name": "Ras Al Khaimah Economic Zone",
+  "shortName": "RAKEZ",
+  "emirate": "Ras Al Khaimah",
+  "authority": "Ras Al Khaimah Economic Zone Authority (Government of Ras Al Khaimah)",
+  "officialUrl": "https://rakez.com/en/",
+  "location": "Multiple zones across Ras Al Khaimah: business zone in the city plus industrial zones (e.g. Al Hamra, Al Ghail, Al Hulaila) and an academic zone",
+  "established": "2017",
+  "sectors": [
+   "Trading and general trading",
+   "Manufacturing and industry",
+   "Services and consultancy",
+   "E-commerce",
+   "Media",
+   "Education"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "General Trading",
+   "Service",
+   "Industrial",
+   "E-commerce",
+   "Media",
+   "Educational",
+   "Individual / Professional",
+   "Influencer permit",
+   "Non-free zone: Commercial, Professional, Industrial"
+  ],
+  "activitiesNote": "RAKEZ licenses both free zone and non-free zone (mainland-type) businesses, from desk-based service firms to heavy industry; selected zones are VAT designated zones.",
+  "officeOptions": [
+   "flexi desk",
+   "shared workstation",
+   "dedicated workstation",
+   "executive office",
+   "warehouse",
+   "land",
+   "labour accommodation"
+  ],
+  "visaNotes": "Quota follows the facility: the FAQ states a flexi desk is limited to one visa, and a product overview lists 2, 4 and 6 visas for shared workstation, dedicated workstation and executive office. Single-shareholder companies get an investor visa, multi-shareholder companies a partner visa.",
+  "shareholderNotes": "Free zone: FZ-LLC (1-50 shareholders, minimum share capital AED 10,000 per the FAQ) and branches of UAE or foreign companies. Non-free zone: individual establishment, single-person LLC, LLC and branches.",
+  "processingTime": null,
+  "renewalNote": "Licences are generally valid one year; certain free zone licence types can be issued and renewed for three years at discounted rates (RAKEZ FAQ).",
+  "advantages": [
+   "Free zone and non-free zone licences under one authority",
+   "Full range from flexi desks to industrial land",
+   "Designated-zone options for goods businesses",
+   "Multi-year licence option"
+  ],
+  "limitations": [
+   "Flexi desk limited to one visa",
+   "Distance from Dubai and Abu Dhabi for client-facing businesses",
+   "Several promotional prices coexist; the applicable one depends on campaign and activity"
+  ],
+  "dualLicenseOrMainlandNote": "RAKEZ itself issues non-free zone licences (commercial, professional, industrial) for businesses that need to operate in the local market, alongside its free zone licences.",
+  "sources": [
+   "https://rakez.com/en/",
+   "https://rakez.com/en/faqs",
+   "https://rakez.com/en/start-a-business/legal-entities",
+   "https://rakez.com/en/promotions/instant-licence",
+   "https://rakez.com/en/promotions/sme-business-setup",
+   "https://rakez.com/en/promotions/rakez-designated-zone",
+   "https://rakez.com/en/join-us/getting-started/licence-types/influencer-permit"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "rak-icc",
+  "name": "Ras Al Khaimah International Corporate Centre",
+  "shortName": "RAK ICC",
+  "emirate": "Ras Al Khaimah",
+  "authority": "RAK International Corporate Centre (Government of Ras Al Khaimah)",
+  "officialUrl": "https://www.rakicc.com/",
+  "location": "Ras Al Khaimah (corporate registry; companies are formed through registered agents)",
+  "established": null,
+  "sectors": [
+   "Offshore",
+   "Holding and asset protection",
+   "Wealth and succession planning",
+   "International trading structures"
+  ],
+  "licenseTypes": [
+   "International Business Company (IBC) - limited by shares",
+   "IBC - limited by guarantee",
+   "IBC - unlimited company",
+   "Restricted purpose company",
+   "Segregated portfolio company",
+   "Foundation",
+   "Premium Product (IBC with RAKEZ free zone subsidiary)"
+  ],
+  "activitiesNote": "OFFSHORE / international company registry, not a free zone: entities are registered, not licensed to trade onshore, and do not carry a visa or office entitlement. Type: offshore.",
+  "officeOptions": [
+   "registered office via registered agent (no physical office product)"
+  ],
+  "visaNotes": "Not applicable - an IBC or foundation does not provide UAE residence visa eligibility.",
+  "shareholderNotes": "IBCs and foundations must be incorporated through a RAK ICC registered agent. Foundations require a registered agent and UAE registered office with initial capital of USD 100 or equivalent. Fees rise for more than three shareholders or directors.",
+  "processingTime": null,
+  "renewalNote": "Fee schedule effective 1 January 2026: one-month grace period after expiry, then surcharges of 10%, 15%, 25% and 50% of the renewal fee by month; restoration of a struck-off entity costs AED 550 plus arrears.",
+  "advantages": [
+   "Official fee schedule published as a dated PDF",
+   "Multi-year incorporation and renewal options",
+   "Foundations regime for succession planning",
+   "Premium Product links an IBC to a RAKEZ free zone company"
+  ],
+  "limitations": [
+   "Offshore entity: no UAE residence visas and no onshore trading licence",
+   "Must be set up through a registered agent, whose fees are additional",
+   "Fees are subject to change without notice per the schedule"
+  ],
+  "dualLicenseOrMainlandNote": "The Premium Product, run with RAKEZ, pairs an offshore IBC with a RAKEZ free zone subsidiary for those needing an operating presence.",
+  "sources": [
+   "https://www.rakicc.com/",
+   "https://www.rakicc.com/wp-content/uploads/2026/01/RAK-ICC-Fee-Schedule-2026.pdf",
+   "https://www.rakicc.com/services/rak-icc-foundation/",
+   "https://www.rakicc.com/faqs/renewals/",
+   "https://www.rakicc.com/faqs/rak-icc-foundations/"
+  ],
+  "kind": "offshore"
+ },
+ {
+  "slug": "innovation-city-rak",
+  "name": "Innovation City (formerly RAK Digital Assets Oasis)",
+  "shortName": "Innovation City / RAK DAO",
+  "emirate": "Ras Al Khaimah",
+  "authority": "Innovation City Authority (Government of Ras Al Khaimah)",
+  "officialUrl": "https://innovationcity.com/",
+  "location": "Ras Al Khaimah",
+  "established": "2023",
+  "sectors": [
+   "AI",
+   "Web3, blockchain and digital assets",
+   "Gaming",
+   "Robotics",
+   "Healthtech",
+   "SaaS and software"
+  ],
+  "licenseTypes": [
+   "Idea package",
+   "Seed package",
+   "Startup package",
+   "Growth package"
+  ],
+  "activitiesNote": "A technology-focused free zone that began in 2023 as RAK Digital Assets Oasis and relaunched as Innovation City; it cites over 1,500 approved activities. Regulated virtual-asset activities need separate regulatory approval.",
+  "officeOptions": [
+   "shared desk",
+   "dedicated desk",
+   "premium office"
+  ],
+  "visaNotes": "Per the zone FAQ: Idea 0 visas; Seed 1 (capped at 1); Startup and Growth 1 included each with a higher cap (FAQ says 4; Extra visas are sold individually.",
+  "shareholderNotes": "Shareholder allowance varies by package (the Seed tier is shown with a low shareholder allowance; Idea allows multiple shareholders).",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Dedicated regime for Web3, AI and gaming founders",
+   "Package price includes licence, lease and workspace per the zone",
+   "Published per-visa add-on price",
+   "Government authority with a tech-specific mandate"
+  ],
+  "limitations": [
+   "Rebrand means older RAK DAO pages and prices still circulate",
+   "Low visa caps on entry tiers",
+   "Growth price and visa cap differ between the zone's own pages"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://innovationcity.com/",
+   "https://innovationcity.com/packages",
+   "https://innovationcity.com/faq",
+   "https://www.rakmediaoffice.ae/en/media-center/press-releases/rak-digital-assets-oasis-relaunches-as-innovation-city/",
+   "https://www.rak.ae/wps/portal/rak/government-entities/innovation-city-auth/Innovation+City+Authority",
+   "https://www.rakdao.com/cost-calculator/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "uaq-free-trade-zone",
+  "name": "Umm Al Quwain Free Trade Zone",
+  "shortName": "UAQ FTZ",
+  "emirate": "Umm Al Quwain",
+  "authority": "Umm Al Quwain Free Trade Zone Authority (Government of Umm Al Quwain)",
+  "officialUrl": "https://uaqftz.com/",
+  "location": "Umm Al Quwain, on Sheikh Mohammed Bin Zayed Road (E311), adjoining Ahmed Bin Rashid Port; about 45 km from Dubai",
+  "established": "1987",
+  "sectors": [
+   "Trading and general trading",
+   "Consultancy and services",
+   "Light industry",
+   "E-commerce",
+   "Freelancers"
+  ],
+  "licenseTypes": [
+   "Commercial",
+   "General Trading",
+   "Consultancy",
+   "Service",
+   "Industrial",
+   "Freelance Permit"
+  ],
+  "activitiesNote": "Commercial licences cover import, export, distribution and storage of specified items; the Freelance Permit lets an individual work under their own name in selected media, tech and creative roles.",
+  "officeOptions": [
+   "co-working / flexi desk",
+   "office",
+   "warehouse",
+   "industrial and commercial land (leases up to 25 years)",
+   "staff accommodation"
+  ],
+  "visaNotes": "No quota table found. Bundled packages include one investor visa; the zone states visas have two-year validity and that timelines depend on UAE authorities.",
+  "shareholderNotes": "FZE (single shareholder), FZC (2-50 shareholders) or branch of an existing company. 100% foreign ownership for eligible businesses.",
+  "processingTime": "Licence typically issued within 1 working day of complete documents and payment (zone promotion page).",
+  "renewalNote": null,
+  "advantages": [
+   "Bundled visa-inclusive package with itemised inclusions",
+   "Long land leases beside a port",
+   "Freelance permit available",
+   "Listed by the zone as a designated free zone under Cabinet Decision No. 54 of 2023"
+  ],
+  "limitations": [
+   "Smaller ecosystem and further from Dubai's commercial centre",
+   "No published visa quota table",
+   "Value-added services are quoted case by case"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://uaqftz.com/uaqftz",
+   "https://promotion.uaqftz.com/uaq-start/",
+   "https://promotion.uaqftz.com/uaq-start-emi/",
+   "https://uaqftz.com/campaign/BusinessLYTE/",
+   "https://promotion.uaqftz.com/industrial-land-uae/",
+   "https://uaqftz.com/aboutLeadership.php"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "fujairah-free-zone",
+  "name": "Fujairah Free Zone",
+  "shortName": "FFZA",
+  "emirate": "Fujairah",
+  "authority": "Fujairah Free Zone Authority (Government of Fujairah)",
+  "officialUrl": "https://www.fujairahfreezone.com/",
+  "location": "Adjacent to the Port of Fujairah on the UAE east coast (Gulf of Oman)",
+  "established": "1987",
+  "sectors": [
+   "Trading",
+   "Manufacturing and assembly",
+   "Distribution and logistics",
+   "Services"
+  ],
+  "licenseTypes": [
+   "Flexi-Desk licence",
+   "Trading",
+   "Manufacturing / industrial",
+   "Service"
+  ],
+  "activitiesNote": "The authority accommodates trading, manufacturing, assembly and distribution businesses in trading offices, warehouses or on land, plus a flexi-desk licence for smaller setups.",
+  "officeOptions": [
+   "flexi desk",
+   "trading office",
+   "warehouse / pre-built unit",
+   "land"
+  ],
+  "visaNotes": "Visa fees are published per visa; fees differ for office and warehouse tenants. No quota table found on the pages reviewed.",
+  "shareholderNotes": "FZE (single owner, natural or legal person), FZC (more than one shareholder), or branch of a foreign or local entity.",
+  "processingTime": "Authority states the licence is issued within one hour of final agreement and payment of first-year commitments (elsewhere: within one working day).",
+  "renewalNote": "Trade licence renewal is processed online through the authority's portal (fujairahfreetradezone.com/login); no renewal fee found.",
+  "advantages": [
+   "East-coast port location outside the Strait of Hormuz",
+   "Very fast licence issuance claimed",
+   "Offices, warehouses and land under one authority"
+  ],
+  "limitations": [
+   "Higher published flexi-desk minimum than northern-emirate competitors",
+   "Distance from Dubai and Abu Dhabi",
+   "Fee tables on the site are sparsely labelled and should be reconfirmed"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://www.fujairahfreezone.com/",
+   "https://www.fujairahfreezone.com/about-us/about-ffza/",
+   "https://www.fujairahfreezone.com/start-your-business/flexi-desk/",
+   "https://www.fujairahfreezone.com/our-services/visas/",
+   "https://www.fujairahfreezone.com/contact-us/"
+  ],
+  "kind": "free_zone"
+ },
+ {
+  "slug": "creative-city-fujairah",
+  "name": "Creative City Free Zone (Fujairah Creative City)",
+  "shortName": "Creative City",
+  "emirate": "Fujairah",
+  "authority": "Creative City Free Zone Authority (Government of Fujairah)",
+  "officialUrl": "https://www.creativecity.ae/",
+  "location": "Fujairah",
+  "established": null,
+  "sectors": [
+   "Media and creative industries",
+   "Consultancy",
+   "Marketing and events",
+   "Freelancers",
+   "E-commerce and services"
+  ],
+  "licenseTypes": [
+   "Media package",
+   "Elite package",
+   "Elite+ package",
+   "Freelancer"
+  ],
+  "activitiesNote": "A media-origin free zone that licenses media, creative, consultancy and related service activities, with up to ten activities on one licence.",
+  "officeOptions": [
+   "flexi desk (24/7)"
+  ],
+  "visaNotes": "Media package has no visa; Elite includes 1 visa; Elite+ includes 2 visas and can extend up to 15 visas, per the authority's homepage.",
+  "shareholderNotes": "Up to 10 shareholders per licence on the published packages.",
+  "processingTime": null,
+  "renewalNote": null,
+  "advantages": [
+   "Very low published entry price",
+   "Ten activities and ten shareholders on entry packages",
+   "Establishment card and e-channel bundled in visa packages"
+  ],
+  "limitations": [
+   "Flexi-desk only; not for physical trading or industrial use",
+   "Third-party agents quote much higher all-in prices than the authority's headline figures"
+  ],
+  "dualLicenseOrMainlandNote": null,
+  "sources": [
+   "https://www.creativecity.ae/"
+  ],
+  "kind": "free_zone"
+ }
+]

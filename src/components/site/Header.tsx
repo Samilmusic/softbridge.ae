@@ -1,216 +1,187 @@
-import { useEffect, useState } from "react";
-import { Menu, X, LayoutDashboard, Calendar, FileText, Sparkles, ArrowRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
-import { useBooking } from "@/lib/booking-context";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, ChevronDown, ArrowRight, LayoutDashboard } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { useAuth } from "@/lib/auth-context";
-
-const NAV = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/#services" },
-  { label: "Remote Setup", href: "/remote-company-setup" },
-  { label: "AI Advisor", href: "/advisor" },
-  { label: "Insights", href: "/insights" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
-];
+import { NAV, NAV_SIMPLE, NAV_COMPANY, type NavGroup } from "@/components/site/nav";
+import { WA_LINK } from "@/lib/site";
 
 export function Header() {
+  const [open, setOpen] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { openBooking } = useBooking();
   const { isAuthenticated } = useAuth();
+  const ref = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); setMobile(false); } };
+    const onClick = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(null); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobile ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [open]);
+  }, [mobile]);
+
+  const hoverOpen = (label: string) => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(label); };
+  const hoverClose = () => { closeTimer.current = setTimeout(() => setOpen(null), 160); };
+  const company: NavGroup = { label: "Company", href: "/about", columns: [{ title: "Soft Bridge", links: NAV_COMPANY }] };
+  const groups = [...NAV];
+  const active = groups.find((g) => g.label === open) ?? (open === "Company" ? company : null);
 
   return (
-    <div className="fixed top-0 inset-x-0 z-50 px-3 md:px-5 pt-3 md:pt-5">
-      <header
-        className={`mx-auto max-w-[1360px] rounded-full transition-all duration-500 ${
-          scrolled
-            ? "glass-strong shadow-[0_20px_60px_-30px_oklch(0_0_0/0.6)]"
-            : "bg-white/[0.025] border border-white/5 backdrop-blur-md"
-        }`}
-      >
-        <div className="px-5 lg:px-6 h-14 lg:h-16 flex items-center justify-between gap-4">
-          {/* Logo — fixed footprint */}
-          <Link to="/" className="flex items-center gap-2.5 group shrink-0 lg:w-[170px]">
-            <Logo size={36} glow />
-            <div className="leading-tight hidden sm:block min-w-0">
-              <div className="text-[13px] font-semibold tracking-tight text-foreground whitespace-nowrap">Soft Bridge</div>
-              <div className="text-[9px] uppercase tracking-[0.22em] text-muted-foreground whitespace-nowrap">FZE LLC</div>
-            </div>
-          </Link>
+    <div ref={ref} className="fixed inset-x-0 top-0 z-50">
+      <header className={`border-b bg-background/95 backdrop-blur transition-shadow ${scrolled || open ? "border-border shadow-[0_8px_30px_-20px_rgba(15,23,42,0.35)]" : "border-transparent"}`}>
+        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center gap-6 px-5 lg:h-[84px] lg:px-8">
+          <a href="/" className="flex shrink-0 items-center gap-3" aria-label="Soft Bridge — home">
+            <Logo size={38} />
+            <span className="leading-tight">
+              <span className="block font-display text-[15px] font-semibold tracking-tight text-foreground">Soft Bridge</span>
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Business Setup · UAE</span>
+            </span>
+          </a>
 
-          {/* Center nav — single row, no wrap */}
-          <nav className="hidden lg:flex items-center justify-center gap-1 flex-1 min-w-0">
-            {NAV.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className="text-[13px] px-2.5 xl:px-3 py-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/[0.04] transition whitespace-nowrap"
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 xl:flex">
+            {groups.map((g) => (
+              <button
+                key={g.label}
+                type="button"
+                aria-expanded={open === g.label}
+                aria-haspopup="true"
+                onMouseEnter={() => hoverOpen(g.label)}
+                onMouseLeave={hoverClose}
+                onClick={() => setOpen(open === g.label ? null : g.label)}
+                className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[14px] font-medium transition-colors ${open === g.label ? "text-primary" : "text-foreground/80 hover:text-foreground"}`}
               >
-                {n.label}
-              </a>
+                {g.label}
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open === g.label ? "rotate-180" : ""}`} aria-hidden />
+              </button>
             ))}
+            {NAV_SIMPLE.map((l) => (
+              <a key={l.href} href={l.href} className="whitespace-nowrap rounded-md px-2.5 py-2 text-[14px] font-medium text-foreground/80 transition-colors hover:text-foreground">{l.label}</a>
+            ))}
+            <button
+              type="button"
+              aria-expanded={open === "Company"}
+              aria-haspopup="true"
+              onMouseEnter={() => hoverOpen("Company")}
+              onMouseLeave={hoverClose}
+              onClick={() => setOpen(open === "Company" ? null : "Company")}
+              className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-[14px] font-medium transition-colors ${open === "Company" ? "text-primary" : "text-foreground/80 hover:text-foreground"}`}
+            >
+              Company
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open === "Company" ? "rotate-180" : ""}`} aria-hidden />
+            </button>
           </nav>
 
-          {/* Right actions — Desktop */}
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
-            <Link
-              to="/quote"
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[12px] text-gold hover:text-foreground transition whitespace-nowrap"
-            >
-              Get a Quote
-            </Link>
-            <Link
-              to={isAuthenticated ? "/portal" : "/login"}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[12px] text-muted-foreground hover:text-foreground transition whitespace-nowrap"
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />{isAuthenticated ? "Portal" : "Sign in"}
-            </Link>
-            <ThemeToggle />
-            <button
-              onClick={() => openBooking()}
-              className="inline-flex items-center justify-center rounded-full glass-strong px-4 py-2 text-[13px] font-medium text-foreground hover:border-gold/40 transition whitespace-nowrap"
-            >
-              Book Consultation
-            </button>
-          </div>
-
-          {/* Right actions — Mobile */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <ThemeToggle />
-            <button
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/70 backdrop-blur ring-1 ring-violet-200 text-slate-900 hover:bg-white transition"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu className="w-5 h-5" />
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+            <a href={isAuthenticated ? "/portal" : "/login"} className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-[13px] font-medium text-foreground/70 hover:text-foreground md:inline-flex">
+              <LayoutDashboard className="h-4 w-4" aria-hidden />{isAuthenticated ? "Client portal" : "Sign in"}
+            </a>
+            <span className="hidden md:block"><ThemeToggle /></span>
+            <a href="/book-consultation" className="sb-btn hidden !py-2.5 sm:inline-flex">Book a consultation</a>
+            <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground xl:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
+
+        {/* Mega panel */}
+        {active && (
+          <div className="hidden border-t border-border bg-background xl:block" onMouseEnter={() => hoverOpen(active.label)} onMouseLeave={hoverClose}>
+            <div className="mx-auto max-w-[1320px] px-8 py-8">
+              <div className="grid gap-8" style={{ gridTemplateColumns: `repeat(${Math.min(Math.max(active.columns.length, 3), 6)}, minmax(0, 1fr))` }}>
+                {active.columns.map((c) => (
+                  <div key={c.title}>
+                    {c.href ? (
+                      <a href={c.href} className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">{c.title}</a>
+                    ) : (
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{c.title}</div>
+                    )}
+                    <ul className="mt-3 space-y-0.5">
+                      {c.links.map((l, i) =>
+                        l.label.startsWith("— ") ? (
+                          <li key={i} className="pb-1 pt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{l.label.slice(2)}</li>
+                        ) : (
+                          <li key={l.href + i}>
+                            <a href={l.href} className="block rounded py-1.5 text-[14px] text-foreground/85 hover:text-primary">{l.label}</a>
+                          </li>
+                        ),
+                      )}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {active.footer && (
+                <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-5">
+                  {active.footer.map((l) => (
+                    <a key={l.href} href={l.href} className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary">
+                      {l.label}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
-
-      {/* Mobile drawer */}
-      <div
-        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-        aria-hidden={!open}
-      >
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        />
-
-        {/* Panel */}
-        <aside
-          className={`absolute right-0 top-0 bottom-0 w-[88%] max-w-[400px] bg-white/95 backdrop-blur-2xl shadow-[0_30px_100px_-20px_rgba(91,33,182,0.4)] ring-1 ring-violet-100 transition-transform duration-300 flex flex-col ${
-            open ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          {/* Ambient glow */}
-          <div aria-hidden className="pointer-events-none absolute -top-32 -right-20 w-80 h-80 rounded-full bg-violet-300/30 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 w-80 h-80 rounded-full bg-fuchsia-300/25 blur-3xl" />
-
-          {/* Header */}
-          <div className="relative flex items-center justify-between px-5 py-4 border-b border-violet-100/70">
-            <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-              <Logo size={38} />
-              <div className="leading-tight">
-                <div className="text-sm font-semibold text-slate-900">Soft Bridge</div>
-                <div className="text-[9px] uppercase tracking-[0.22em] text-violet-600">FZE LLC</div>
-              </div>
-            </Link>
-            <button
-              onClick={() => setOpen(false)}
-              className="w-10 h-10 rounded-full bg-violet-50 hover:bg-violet-100 ring-1 ring-violet-200 flex items-center justify-center text-slate-700 transition"
-              aria-label="Close menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Nav */}
-          <nav className="relative flex-1 overflow-y-auto px-4 py-5">
-            <div className="text-[10px] uppercase tracking-[0.22em] text-violet-600 font-semibold px-2 mb-2">
-              Navigate
+      {/* Mobile / tablet drawer */}
+      {mobile && (
+        <div className="fixed inset-0 z-[60] xl:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="absolute inset-0 bg-slate-900/40" onClick={() => setMobile(false)} />
+          <aside className="absolute inset-y-0 right-0 flex w-full max-w-[420px] flex-col bg-background shadow-2xl">
+            <div className="flex h-[72px] items-center justify-between border-b border-border px-5">
+              <span className="font-display text-[15px] font-semibold">Menu</span>
+              <button type="button" onClick={() => setMobile(false)} aria-label="Close menu" className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border"><X className="h-5 w-5" /></button>
             </div>
-            <ul className="space-y-1">
-              {NAV.map((n) => (
-                <li key={n.href}>
-                  <a
-                    href={n.href}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between px-4 py-3.5 rounded-2xl text-[15px] font-medium text-slate-800 hover:bg-violet-50 active:bg-violet-100 transition min-h-[48px]"
-                  >
-                    <span>{n.label}</span>
-                    <ArrowRight className="w-4 h-4 text-violet-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
-                  </a>
-                </li>
+            <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-3">
+              {[...groups, company].map((g) => (
+                <div key={g.label} className="border-b border-border">
+                  <button type="button" className="flex w-full items-center justify-between py-4 text-left text-[16px] font-semibold" aria-expanded={mobileGroup === g.label} onClick={() => setMobileGroup(mobileGroup === g.label ? null : g.label)}>
+                    {g.label}
+                    <ChevronDown className={`h-4 w-4 transition-transform ${mobileGroup === g.label ? "rotate-180" : ""}`} aria-hidden />
+                  </button>
+                  {mobileGroup === g.label && (
+                    <div className="space-y-5 pb-5">
+                      {g.columns.map((c) => (
+                        <div key={c.title}>
+                          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{c.title}</div>
+                          <ul className="mt-1.5 grid grid-cols-2 gap-x-4">
+                            {c.links.filter((l) => !l.label.startsWith("— ")).map((l, i) => (
+                              <li key={l.href + i}><a href={l.href} className="block py-2 text-[14px] text-foreground/85">{l.label}</a></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                      {g.footer?.map((l) => <a key={l.href} href={l.href} className="block text-[14px] font-semibold text-primary">{l.label} →</a>)}
+                    </div>
+                  )}
+                </div>
               ))}
-            </ul>
-
-            <div className="text-[10px] uppercase tracking-[0.22em] text-violet-600 font-semibold px-2 mt-6 mb-2">
-              Account
+              {NAV_SIMPLE.map((l) => <a key={l.href} href={l.href} className="block border-b border-border py-4 text-[16px] font-semibold">{l.label}</a>)}
+              <a href={isAuthenticated ? "/portal" : "/login"} className="block border-b border-border py-4 text-[16px] font-semibold">{isAuthenticated ? "Client portal" : "Sign in"}</a>
+              <div className="flex items-center justify-between py-4 text-sm text-muted-foreground">Theme <ThemeToggle /></div>
+            </nav>
+            <div className="grid gap-2 border-t border-border p-5">
+              <a href="/book-consultation" className="sb-btn">Book a consultation</a>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-outline">Chat on WhatsApp</a>
             </div>
-            <ul className="space-y-1">
-              <li>
-                <Link
-                  to="/quote"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-[15px] font-medium text-slate-800 hover:bg-violet-50 transition min-h-[48px]"
-                >
-                  <FileText className="w-4 h-4 text-violet-600" />
-                  Get a Quote
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to={isAuthenticated ? "/portal" : "/login"}
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 px-4 py-3.5 rounded-2xl text-[15px] font-medium text-slate-800 hover:bg-violet-50 transition min-h-[48px]"
-                >
-                  <LayoutDashboard className="w-4 h-4 text-violet-600" />
-                  {isAuthenticated ? "Client Portal" : "Sign In"}
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          {/* CTA footer */}
-          <div className="relative p-4 border-t border-violet-100/70 bg-white/50">
-            <button
-              onClick={() => { setOpen(false); openBooking(); }}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[15px] font-semibold py-4 shadow-[0_15px_40px_-12px_rgba(124,58,237,0.6)] active:scale-[0.99] transition min-h-[52px]"
-            >
-              <Calendar className="w-4 h-4" />
-              Book Consultation
-            </button>
-            <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-              <Sparkles className="w-3 h-3 text-violet-500" />
-              AI-powered UAE business setup
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

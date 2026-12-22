@@ -5,7 +5,7 @@ import {
 
 const BRAND = "Soft Bridge FZE LLC";
 const REG_NO = "262524808888";
-const ADDRESS = "Amber Gem Tower, Ajman, UAE";
+const ADDRESS = "Dubai office: Office 1017, Park Lane Tower, Business Bay, Dubai, UAE";
 const SUPPORT_EMAIL = "info@softbridge.ae";
 const WEBSITE = "https://softbridge.ae";
 const LOGO_URL = "https://softbridge.ae/logo-sb.png";
@@ -304,3 +304,127 @@ export const InternalSetupNotice = (s: InternalSetupProps) => (
   </Shell>
 );
 
+
+
+// ---------------------------------------------------------------------
+// Consultation appointments (booking system)
+// ---------------------------------------------------------------------
+export interface AppointmentProps {
+  kind: "confirmed" | "rescheduled" | "cancelled" | "reminder";
+  name: string;
+  reference: string;
+  whenDubai: string;          // e.g. "Monday, 4 January 2027 at 10:00 (Dubai time, GST)"
+  whenLocal?: string;         // same instant in the customer's own timezone, when it differs
+  mode: "in_person" | "online";
+  providerLabel?: string;     // "Google Meet" …
+  meetingUrl?: string;        // only set when a real link exists
+  consultantName?: string;
+  languageLabel?: string;
+  service?: string;
+  manageUrl?: string;
+  officeAddress: string;
+  mapsUrl: string;
+}
+const APPT_TITLES: Record<AppointmentProps["kind"], string> = {
+  confirmed: "Your consultation is confirmed",
+  rescheduled: "Your consultation has been rescheduled",
+  cancelled: "Your consultation has been cancelled",
+  reminder: "Reminder: your Soft Bridge consultation",
+};
+export const AppointmentEmail = (a: AppointmentProps) => (
+  <Shell preview={`${APPT_TITLES[a.kind]} — ${a.reference}`}>
+    <Heading style={h1}>{APPT_TITLES[a.kind]}</Heading>
+    <Text style={sub}>Hello {a.name}, reference <strong>{a.reference}</strong>.</Text>
+    {a.kind !== "cancelled" && (
+      <>
+        <span style={stat}><strong>When:</strong> {a.whenDubai}</span>
+        {a.whenLocal && <span style={stat}><strong>Your local time:</strong> {a.whenLocal}</span>}
+        {a.mode === "in_person" ? (
+          <>
+            <span style={stat}><strong>Where:</strong> {a.officeAddress}</span>
+            <Text style={p}>
+              Please bring a passport copy or Emirates ID for building reception and arrive five minutes early.{" "}
+              <Link href={a.mapsUrl} style={{ color: "#6d28d9" }}>Open in Google Maps</Link>
+            </Text>
+          </>
+        ) : (
+          <>
+            <span style={stat}><strong>Where:</strong> Online{a.providerLabel ? ` — ${a.providerLabel}` : ""}</span>
+            {a.meetingUrl ? (
+              <Section style={{ textAlign: "center", margin: "18px 0 6px" }}>
+                <Button href={a.meetingUrl} style={btn}>Join the meeting</Button>
+              </Section>
+            ) : (
+              <Text style={p}>Your consultant will email the meeting link to this address before the consultation.</Text>
+            )}
+          </>
+        )}
+        {a.consultantName && <span style={stat}><strong>Consultant:</strong> {a.consultantName}</span>}
+        {a.languageLabel && <span style={stat}><strong>Language:</strong> {a.languageLabel}</span>}
+        {a.service && <span style={stat}><strong>Topic:</strong> {a.service}</span>}
+      </>
+    )}
+    {a.kind === "cancelled" && (
+      <Text style={p}>The consultation scheduled for {a.whenDubai} is cancelled. You can book a new time whenever suits you.</Text>
+    )}
+    {a.manageUrl && a.kind !== "cancelled" && (
+      <>
+        <Hr style={{ borderColor: "#eceef5", margin: "22px 0 14px" }} />
+        <Text style={p}>Need a different time? Use your private link to reschedule or cancel. Do not forward it.</Text>
+        <Section style={{ textAlign: "center" }}>
+          <Button href={a.manageUrl} style={btnGhost}>Reschedule or cancel</Button>
+        </Section>
+      </>
+    )}
+  </Shell>
+);
+
+export interface InternalAppointmentProps {
+  event: string;
+  reference: string;
+  name: string;
+  email: string;
+  phone: string;
+  whenDubai: string;
+  mode: string;
+  consultantName?: string;
+  language?: string;
+  service?: string;
+  requirements?: string;
+  adminUrl: string;
+}
+export const InternalAppointmentNotice = (a: InternalAppointmentProps) => (
+  <Shell preview={`[${a.event}] ${a.reference} · ${a.name}`}>
+    <Heading style={h1}>{a.event}: {a.reference}</Heading>
+    <span style={stat}><strong>Client:</strong> {a.name} · {a.email} · {a.phone}</span>
+    <span style={stat}><strong>When:</strong> {a.whenDubai}</span>
+    <span style={stat}><strong>Mode:</strong> {a.mode}{a.language ? ` · ${a.language}` : ""}</span>
+    {a.consultantName && <span style={stat}><strong>Consultant:</strong> {a.consultantName}</span>}
+    {a.service && <span style={stat}><strong>Topic:</strong> {a.service}</span>}
+    {a.requirements && <Text style={p}>{a.requirements}</Text>}
+    <Section style={{ textAlign: "center", marginTop: 16 }}>
+      <Button href={a.adminUrl} style={btn}>Open in admin</Button>
+    </Section>
+  </Shell>
+);
+
+export interface InternalLeadProps {
+  source: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  interest?: string;
+  lines: string[];
+  adminUrl: string;
+}
+export const InternalLeadNotice = (a: InternalLeadProps) => (
+  <Shell preview={`[Lead] ${a.name} · ${a.source}`}>
+    <Heading style={h1}>New lead: {a.name}</Heading>
+    <span style={stat}><strong>Source:</strong> {a.source}{a.interest ? ` · ${a.interest}` : ""}</span>
+    <span style={stat}><strong>Contact:</strong> {[a.email, a.phone].filter(Boolean).join(" · ")}</span>
+    {a.lines.map((l, i) => <Text key={i} style={lineItem}>{l}</Text>)}
+    <Section style={{ textAlign: "center", marginTop: 16 }}>
+      <Button href={a.adminUrl} style={btn}>Open CRM</Button>
+    </Section>
+  </Shell>
+);

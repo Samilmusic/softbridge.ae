@@ -33,7 +33,7 @@ const TIERS = [
       "Upgrade anytime",
     ],
     cta: "Explore Starter Setup",
-    href: "/packages",
+    href: "/pricing",
     popular: false,
   },
   {
@@ -61,7 +61,7 @@ const TIERS = [
       "AI business advisor",
     ],
     cta: "Talk to an Advisor",
-    href: "/#contact",
+    href: "/contact",
     popular: false,
   },
 ] as const;
@@ -299,7 +299,7 @@ export function PricingOffer({ id = "pricing-offer", onStartSetup }: PricingOffe
                   </button>
                 ) : (
                   <Link
-                    to="/packages"
+                    to="/pricing"
                     className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-full bg-slate-900 text-white px-7 py-3.5 text-sm font-semibold hover:bg-slate-800 transition-all shadow-[0_10px_30px_-10px_rgba(15,23,42,0.5)]"
                   >
                     Start Your Setup

@@ -1,0 +1,105 @@
+import * as React from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import { submitEnquiry } from "@/lib/enquiry.functions";
+import { WA_LINK } from "@/lib/site";
+
+export function readUtm(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const out: Record<string, string> = {};
+  const p = new URLSearchParams(window.location.search);
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"]) {
+    const v = p.get(k);
+    if (v) out[k] = v.slice(0, 200);
+  }
+  try {
+    const stored = JSON.parse(sessionStorage.getItem("sb-utm") || "{}");
+    const merged = { ...stored, ...out };
+    if (Object.keys(out).length) sessionStorage.setItem("sb-utm", JSON.stringify(merged));
+    return merged;
+  } catch { return out; }
+}
+
+/** Fire a conversion event to Google Analytics / Ads when the tag is present. */
+export function track(event: string, params: Record<string, unknown> = {}) {
+  try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", event, params); } catch { /* noop */ }
+}
+
+interface Props {
+  interest?: string;
+  kind?: "contact" | "quote" | "demo_request" | "callback";
+  title?: string;
+  submitLabel?: string;
+  messageLabel?: string;
+  compact?: boolean;
+}
+
+/** Short lead form: name + one contact method. Everything else is optional. */
+export function EnquiryForm({ interest, kind = "quote", title = "Request a quotation", submitLabel = "Send request", messageLabel = "What do you need? (optional)", compact }: Props) {
+  const send = useServerFn(submitEnquiry);
+  const [state, setState] = React.useState<"idle" | "sending" | "done">("idle");
+  const [error, setError] = React.useState<string | null>(null);
+  const [f, setF] = React.useState({ fullName: "", email: "", phone: "", message: "", website: "" });
+  const id = React.useId();
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (!f.email.trim() && !f.phone.trim()) { setError("Please give an email address or a phone number so we can reply."); return; }
+    setState("sending");
+    try {
+      await send({ data: { ...f, interest: interest ?? "", kind, sourcePage: window.location.pathname, utm: readUtm() } });
+      track("generate_lead", { lead_source: kind, interest });
+      setState("done");
+    } catch (err) {
+      setState("idle");
+      const m = err instanceof Error ? err.message : "";
+      setError(/valid|Too many|Please/.test(m) ? m.replace(/^\[.*?\]\s*/, "") : "We could not send your request. Please try again or message us on WhatsApp.");
+    }
+  };
+
+  if (state === "done") {
+    return (
+      <div className="sb-card p-6" role="status">
+        <CheckCircle2 className="h-6 w-6 text-primary" aria-hidden />
+        <h3 className="sb-h3 mt-3">Request received</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A consultant will reply within one working day (Mon–Fri, Dubai time). For anything urgent, message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        <a href="/book-consultation" className="sb-btn-outline mt-5">Book a consultation now</a>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="sb-card p-6" noValidate>
+      <h3 className="sb-h3">{title}</h3>
+      {interest && <p className="mt-1 text-sm text-muted-foreground">Regarding: {interest}</p>}
+      <div className={`mt-5 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
+        <div className={compact ? "" : "sm:col-span-2"}>
+          <label className="sb-label" htmlFor={`${id}-n`}>Full name</label>
+          <input id={`${id}-n`} className="sb-input" required minLength={2} maxLength={200} autoComplete="name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} />
+        </div>
+        <div>
+          <label className="sb-label" htmlFor={`${id}-e`}>Email</label>
+          <input id={`${id}-e`} type="email" className="sb-input" maxLength={320} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
+        </div>
+        <div>
+          <label className="sb-label" htmlFor={`${id}-p`}>Phone / WhatsApp</label>
+          <input id={`${id}-p`} type="tel" className="sb-input" maxLength={40} autoComplete="tel" placeholder="+971 …" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+        </div>
+        <div className={compact ? "" : "sm:col-span-2"}>
+          <label className="sb-label" htmlFor={`${id}-m`}>{messageLabel}</label>
+          <textarea id={`${id}-m`} className="sb-input min-h-[88px]" maxLength={4000} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
+        </div>
+        {/* Honeypot: hidden from people, filled by bots */}
+        <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label>
+        </div>
+      </div>
+      {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
+      <button type="submit" className="sb-btn mt-5 w-full sm:w-auto" disabled={state === "sending" || f.fullName.trim().length < 2}>
+        {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{submitLabel}
+      </button>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">We use your details only to answer this enquiry. See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
+    </form>
+  );
+}

@@ -129,11 +129,11 @@ function PortalPage() {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-3 mt-10">
-            <Link to="/quote" className="glass-strong rounded-2xl p-5 border border-white/8 hover:border-gold/40 transition">
+            <Link to="/calculator" className="glass-strong rounded-2xl p-5 border border-white/8 hover:border-gold/40 transition">
               <div className="flex items-center gap-3"><Sparkles className="w-5 h-5 text-gold" /><div className="font-medium">Complete onboarding</div></div>
               <p className="text-xs text-muted-foreground mt-1.5">Tell us about your business so we can prepare your setup plan.</p>
             </Link>
-            <Link to="/quote" className="glass-strong rounded-2xl p-5 border border-white/8 hover:border-gold/40 transition">
+            <Link to="/calculator" className="glass-strong rounded-2xl p-5 border border-white/8 hover:border-gold/40 transition">
               <div className="flex items-center gap-3"><CreditCard className="w-5 h-5 text-gold" /><div className="font-medium">Request a quotation</div></div>
               <p className="text-xs text-muted-foreground mt-1.5">Get an instant cost & timeline estimate.</p>
             </Link>
@@ -286,7 +286,7 @@ function PortalPage() {
             <div className="glass-strong rounded-3xl p-6 border border-white/8">
               <h3 className="font-display text-base flex items-center gap-2 mb-3"><CreditCard className="w-4 h-4 text-gold" />Quotes &amp; invoices</h3>
               {quotes.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No quotes yet. <Link to="/quote" className="text-gold">Generate one →</Link></p>
+                <p className="text-xs text-muted-foreground">No quotes yet. <Link to="/calculator" className="text-gold">Generate one →</Link></p>
               ) : (
                 <ul className="space-y-2">
                   {quotes.map((q: any) => (

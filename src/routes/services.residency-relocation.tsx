@@ -1,97 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  IdCard,
-  Plane,
-  Stethoscope,
-  Users,
-  Home,
-  ShieldCheck,
-  Compass,
-  Sparkles,
-  Globe,
-  Zap,
-} from "lucide-react";
 import { ServicePageLayout, type ServicePageConfig } from "@/components/site/ServicePageLayout";
+import { faqJsonLd, seo } from "@/components/platform/ui";
 
 const config: ServicePageConfig = {
-  eyebrow: "Residency & Relocation",
-  title: (
-    <>
-      Make the UAE <span className="gradient-text">Your Home</span>
-    </>
-  ),
-  subtitle:
-    "Investor visas, Emirates ID, medical coordination, and family residency — coordinated end-to-end so you can focus on your business, not paperwork.",
-  accentGradient: "from-emerald-500/20 via-amber-400/10 to-transparent",
-  accentColor: "oklch(0.7 0.18 165)",
-  secondaryAccentColor: "oklch(0.84 0.10 82)",
-  overview: {
-    heading: (
-      <>
-        A residency process built for <span className="gradient-text">founders &amp; families</span>
-      </>
-    ),
-    body: [
-      "UAE residency is more than a visa — it's the foundation for banking, schooling, healthcare, and long-term planning. We design every step around your timeline, your family, and your operational needs.",
-      "From investor visa applications and medical coordination to Emirates ID, family sponsorship, and relocation guidance — everything is handled by a dedicated coordinator and visible in your portal.",
-    ],
-  },
-  services: [
-    { icon: IdCard, title: "Investor / Partner Visa", text: "2-year and 10-year Golden Visa pathways structured around eligibility." },
-    { icon: Plane, title: "Entry Permit", text: "E-visa coordination for status change inside the UAE." },
-    { icon: Stethoscope, title: "Medical Test", text: "Booking, coordination, and same-day premium options where available." },
-    { icon: IdCard, title: "Emirates ID", text: "Biometrics, processing, and delivery — fully tracked." },
-    { icon: Users, title: "Family Residency", text: "Spouse, children, parents, and domestic staff sponsorship." },
-    { icon: Home, title: "Relocation Guidance", text: "Housing, schooling, banking introductions, and lifestyle setup." },
-    { icon: Compass, title: "Golden Visa Eligibility", text: "Structured review and application strategy for long-term residency." },
-    { icon: ShieldCheck, title: "Renewal Management", text: "Proactive renewal reminders and end-to-end handling." },
-    { icon: Globe, title: "Multi-Country Coordination", text: "Documentation, attestations, and apostilles across jurisdictions." },
+  name: "Residence visas",
+  title: "Your visa, your family's and your staff's, as one process",
+  lead: "We book each step, tell you what to bring and follow the file until the Emirates ID arrives.",
+  notice: "Visas are granted by the immigration authorities. Eligibility and the number of visas depend on your licence and premises.",
+  included: [
+    {
+      title: "Investor and partner visas",
+      text: "Residence for owners, tied to the licence and establishment card."
+    },
+    {
+      title: "Employee visas",
+      text: "Work permit, contract and residence for each member of staff."
+    },
+    {
+      title: "Family visas",
+      text: "Spouse, children and, where the income rules are met, parents."
+    },
+    {
+      title: "Golden Visa",
+      text: "We check the published categories and prepare the nomination or application."
+    },
+    {
+      title: "Medical and Emirates ID",
+      text: "Appointments, biometrics and follow-up."
+    },
+    {
+      title: "Renewals and cancellations",
+      text: "Handled before the date, including staff who leave."
+    }
   ],
-  process: [
-    { title: "Eligibility Review", text: "We confirm your visa pathway, quota, and family scope." },
-    { title: "Entry Permit", text: "Application filed and tracked through immigration." },
-    { title: "Status Change & Medical", text: "Medical test and biometrics scheduled at premium centers." },
-    { title: "Emirates ID Issuance", text: "ID processed, delivered, and stored in your portal." },
-    { title: "Family Sponsorship", text: "Spouse and children processed in parallel where possible." },
-    { title: "Renewal & Ongoing", text: "Automated reminders and full lifecycle management." },
+  steps: [
+    "We confirm which visa applies and how many your licence allows.",
+    "We file the entry permit or the change of status.",
+    "You attend the medical test and biometrics.",
+    "The residence is issued and the Emirates ID is delivered.",
+    "Family visas follow once your own residence is active."
   ],
-  benefits: [
-    { icon: Zap, title: "Fast-Tracked Where Possible", text: "Premium and express channels used when timing matters." },
-    { icon: Users, title: "Family-First", text: "Spouse and children planned alongside the founder from day one." },
-    { icon: ShieldCheck, title: "Zero Missed Steps", text: "Coordinated checklist, nothing falls between the cracks." },
-    { icon: Sparkles, title: "Premium Concierge", text: "Dedicated coordinator from application to ID delivery." },
-    { icon: Globe, title: "Global Documentation", text: "Attestation and legalization across multiple countries." },
-    { icon: Home, title: "Lifestyle Setup", text: "Housing, schools, and banking introductions when you arrive." },
-  ],
-  whyUs: [
-    "Dedicated relocation coordinator from day one",
-    "Premium medical and biometric centers used by default",
-    "Family sponsorship structured alongside founder visa",
-    "Proactive renewal management — never expire by surprise",
-    "End-to-end attestation and documentation support",
-    "Lifestyle and relocation guidance beyond the paperwork",
-  ],
-  portalNote:
-    "Every residency stage — entry permit, medical, biometrics, Emirates ID — is tracked digitally. Upload passport scans, monitor status, and receive document delivery confirmations in real time.",
   faqs: [
-    { q: "How long does UAE residency take?", a: "Most investor visas complete within 2–4 weeks from entry permit to Emirates ID, depending on jurisdiction and biometric scheduling." },
-    { q: "Can I sponsor my family?", a: "Yes — once your residency is active, you can sponsor your spouse, children, and (in many cases) parents and domestic staff." },
-    { q: "Do I qualify for the Golden Visa?", a: "Eligibility varies by investment, profession, and category. We review your case and apply where it makes strategic sense." },
-    { q: "What's the cost of medical and Emirates ID?", a: "Government fees are transparent and quoted upfront. We use premium centers for faster turnaround at a fixed service fee." },
-    { q: "Do I need to live in the UAE full-time?", a: "Residents must enter the UAE at least once every 180 days to keep their visa active. We help you plan accordingly." },
-  ],
+    {
+      q: "How long does it take?",
+      a: "It depends on the permit type, the medical appointment and security checks. We give you a realistic range before we file."
+    },
+    {
+      q: "Can I bring my family?",
+      a: "Yes, once your own residence is active and you meet the income and housing conditions."
+    },
+    {
+      q: "Do I qualify for a Golden Visa?",
+      a: "It depends on the category: property, investment, profession, talent and others. We check the published conditions before you apply."
+    },
+    {
+      q: "Do I have to live in the UAE?",
+      a: "Standard residence normally lapses after more than 180 days in a row outside the country. Some categories, including the Golden Visa, are exempt."
+    }
+  ]
 };
 
 export const Route = createFileRoute("/services/residency-relocation")({
-  head: () => ({
-    meta: [
-      { title: "UAE Residency & Relocation — Investor Visa, Emirates ID, Family | Soft Bridge" },
-      { name: "description", content: "End-to-end UAE residency: investor visa, medical, Emirates ID, family sponsorship, Golden Visa, and full relocation guidance with digital tracking." },
-      { property: "og:title", content: "UAE Residency & Relocation — Soft Bridge" },
-      { property: "og:description", content: "Premium residency coordination for founders and families relocating to the UAE." },
-      { property: "og:url", content: "https://softbridge.ae/services/residency-relocation" },
-    ],
-    links: [{ rel: "canonical", href: "https://softbridge.ae/services/residency-relocation" }],
+  head: () => seo({
+    title: "UAE residence visas for owners, staff and family | Soft Bridge",
+    description: "Investor, employee and family visas: entry permit, medical test, Emirates ID and stamping, coordinated as one process.",
+    path: "/services/residency-relocation",
+    extraScripts: [faqJsonLd(config.faqs)],
   }),
   component: () => <ServicePageLayout config={config} />,
 });

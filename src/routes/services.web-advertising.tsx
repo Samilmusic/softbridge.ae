@@ -1,98 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Globe,
-  Cpu,
-  Megaphone,
-  Sparkles,
-  LayoutDashboard,
-  Palette,
-  Zap,
-  Rocket,
-  Code2,
-  Bot,
-} from "lucide-react";
 import { ServicePageLayout, type ServicePageConfig } from "@/components/site/ServicePageLayout";
+import { faqJsonLd, seo } from "@/components/platform/ui";
 
 const config: ServicePageConfig = {
-  eyebrow: "Web & Advertising",
-  title: (
-    <>
-      Digital Infrastructure For{" "}
-      <span className="gradient-text">Modern Businesses</span>
-    </>
-  ),
-  subtitle:
-    "Websites, SaaS systems, AI integrations, automation, client portals, branding, and advertising — Soft Bridge combines business setup with the technology that makes it scale.",
-  accentGradient: "from-purple-500/25 via-cyan-400/15 to-transparent",
-  accentColor: "oklch(0.65 0.25 295)",
-  secondaryAccentColor: "oklch(0.75 0.18 210)",
-  overview: {
-    heading: (
-      <>
-        We don't just license you — we <span className="gradient-text">build your stack</span>
-      </>
-    ),
-    body: [
-      "Most consultancies stop at the license. We start there. Once your business is live, you need a website that converts, systems that scale, and advertising that brings qualified pipeline — not just impressions.",
-      "From conversion-focused websites and custom SaaS systems to AI agents, automation, branding, and full-funnel digital advertising — we build your operating layer alongside your legal structure.",
-    ],
-  },
-  services: [
-    { icon: Globe, title: "Website Development", text: "Conversion-focused websites built on modern, fast frameworks." },
-    { icon: Code2, title: "Custom SaaS Systems", text: "Internal tools, dashboards, and customer-facing software built to spec." },
-    { icon: Bot, title: "AI Integrations", text: "AI agents, chatbots, and intelligent automation embedded in your workflow." },
-    { icon: Zap, title: "Workflow Automation", text: "CRM, lead routing, document processing, and operations automated." },
-    { icon: LayoutDashboard, title: "Client Portals", text: "Branded portals so your customers feel the same premium experience." },
-    { icon: Palette, title: "Branding & Identity", text: "Logo systems, visual identity, brand guidelines, and marketing collateral." },
-    { icon: Megaphone, title: "Digital Advertising", text: "Google, Meta, and LinkedIn campaigns engineered for qualified pipeline." },
-    { icon: Cpu, title: "Digital Infrastructure", text: "Hosting, domains, email, security, and the foundations that don't break." },
-    { icon: Sparkles, title: "Conversion Optimization", text: "Analytics, A/B testing, and funnel optimization for measurable lift." },
+  name: "Website and advertising",
+  title: "A website and adverts for your new company",
+  lead: "Once the licence is issued, customers need to find you. We design the brand, build the website and run the campaigns.",
+  included: [
+    { title: "Website", text: "Design, writing and build, on a domain you own." },
+    { title: "Brand identity", text: "Logo, colours, typefaces and the files your printers and staff need." },
+    { title: "Advertising", text: "Google, Meta and LinkedIn campaigns, with the spend paid from your own account." },
+    { title: "Business software", text: "Customer portals and internal tools, built to a written scope." },
+    { title: "Automation", text: "Enquiries, documents and follow-ups connected to the tools you already use." },
+    { title: "Hosting and email", text: "Domain, business email, hosting and security set up in your company's name." },
   ],
-  process: [
-    { title: "Discovery & Strategy", text: "We map your audience, offer, funnel, and the technology that supports them." },
-    { title: "Design & Architecture", text: "Brand, UX, system architecture, and integrations designed as one." },
-    { title: "Build & Integrate", text: "Engineering, content, and AI integrations developed and connected." },
-    { title: "Launch & Campaigns", text: "Website goes live, campaigns activate, tracking is fully instrumented." },
-    { title: "Optimize", text: "A/B testing, funnel tuning, and performance optimization." },
-    { title: "Scale & Evolve", text: "Ongoing iteration, new features, and infrastructure that grows with you." },
-  ],
-  benefits: [
-    { icon: Rocket, title: "One Accountable Team", text: "Setup + tech under one roof — no finger-pointing between vendors." },
-    { icon: Zap, title: "Speed of Execution", text: "Modern stacks and AI-augmented delivery mean weeks, not quarters." },
-    { icon: Bot, title: "AI-Native Workflows", text: "Automation and AI built in from day one, not retrofitted." },
-    { icon: Cpu, title: "Premium Performance", text: "Fast, secure, SEO-ready infrastructure that ranks and converts." },
-    { icon: Megaphone, title: "Measurable Pipeline", text: "Campaigns instrumented for ROAS, CPA, and pipeline — not vanity metrics." },
-    { icon: Sparkles, title: "Cinematic Brand", text: "Visual identity that matches the premium of your offering." },
-  ],
-  whyUs: [
-    "Business setup + technology delivered by one accountable team",
-    "Modern stacks: React, TanStack, Vite, Supabase, AI gateways",
-    "AI and automation built in from the first sprint",
-    "Brand, web, and advertising aligned for conversion",
-    "Lifetime portal and infrastructure support",
-    "Transparent roadmaps, sprint reviews, and measurable KPIs",
-  ],
-  portalNote:
-    "Every project sprint, design iteration, ad campaign, and analytics report is visible in your portal. Approve designs, monitor performance, and request changes — all digitally.",
+  steps: ["You tell us who the customers are and what they should do on the site.", "You get a written scope, price and delivery dates.", "We design it, you comment, and we build the version you approve.", "The site goes live and we hand over every account and file."],
   faqs: [
-    { q: "Do I need to use you for setup to access web/AI services?", a: "No. Many clients come to us purely for web, AI, or advertising. Our digital infrastructure team operates as a standalone offering." },
-    { q: "What tech stack do you build on?", a: "Modern React (TanStack Start, Vite, Tailwind), serverless edge functions, Supabase/Postgres, and AI gateways. Fast, SEO-friendly, and scalable." },
-    { q: "Can you integrate AI into my existing business?", a: "Yes — we build AI agents, automation, and copilots that integrate with your CRM, email, documents, and customer support flows." },
-    { q: "How do you measure advertising performance?", a: "Every campaign is instrumented with full-funnel tracking: ROAS, CPA, qualified pipeline, and downstream conversion — not just clicks." },
-    { q: "Do you support ongoing changes?", a: "Yes — ongoing retainers cover content updates, new features, ad optimization, and infrastructure maintenance. We treat it as a long-term partnership." },
+    { q: "Do I have to set up my company with you first?", a: "No. You can use this service on its own." },
+    { q: "Who owns the website?", a: "You do. The domain, content and accounts are in your company's name." },
+    { q: "How do I know if the adverts work?", a: "We measure enquiries and cost per enquiry, and you have access to the advertising account at all times." },
+    { q: "Can you change an existing website?", a: "Yes. We look at how it was built and tell you whether changing it or replacing it costs less." },
   ],
 };
 
 export const Route = createFileRoute("/services/web-advertising")({
-  head: () => ({
-    meta: [
-      { title: "Web, AI & Advertising — Digital Infrastructure | Soft Bridge" },
-      { name: "description", content: "Websites, SaaS systems, AI integrations, automation, branding, and digital advertising — Soft Bridge combines UAE business setup with modern technology infrastructure." },
-      { property: "og:title", content: "Web, AI & Advertising — Soft Bridge" },
-      { property: "og:description", content: "Modern digital infrastructure: web, AI, automation, and full-funnel advertising for UAE businesses." },
-      { property: "og:url", content: "https://softbridge.ae/services/web-advertising" },
-    ],
-    links: [{ rel: "canonical", href: "https://softbridge.ae/services/web-advertising" }],
+  head: () => seo({
+    title: "Website, branding and advertising for UAE companies | Soft Bridge",
+    description: "Brand identity, website, business email and advertising campaigns for new and existing UAE companies.",
+    path: "/services/web-advertising",
+    extraScripts: [faqJsonLd(config.faqs)],
   }),
   component: () => <ServicePageLayout config={config} />,
 });

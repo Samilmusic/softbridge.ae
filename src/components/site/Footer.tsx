@@ -27,40 +27,31 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="sb-dark">
-      <div className="sb-container grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr] lg:py-20">
-        <div className="max-w-md">
-          <div className="flex items-center gap-3">
-            <Logo size={40} />
-            <span className="font-display text-[26px] leading-none text-white">Soft Bridge</span>
+    <footer className="mt-4 px-2 pb-2 md:px-4 md:pb-4">
+      <div className="rounded-[36px] bg-white">
+        <div className="sb-container grid gap-12 py-14 lg:grid-cols-[1.2fr_2fr] lg:py-20">
+          <div className="max-w-md">
+            <div className="flex items-center gap-2.5"><Logo size={40} /><span className="text-[24px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span></div>
+            <address className="mt-7 space-y-1 text-[16px] not-italic leading-relaxed text-muted-foreground">
+              <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-foreground">{OFFICE.line1}, {OFFICE.area}<br />{OFFICE.city}, {OFFICE.country}</a>
+              <a href={`tel:+${SITE.phoneRaw}`} className="block pt-2 hover:text-foreground">{SITE.phone}</a>
+              <a href={`mailto:${SITE.email}`} className="block hover:text-foreground">{SITE.email}</a>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block hover:text-foreground">WhatsApp</a>
+            </address>
+            <p className="mt-3 text-[14px] text-muted-foreground">{SITE.hours}, Gulf Standard Time</p>
           </div>
-          <p className="mt-6 font-display text-[22px] leading-[1.25] text-white/90">Company formation in the United Arab Emirates, from first idea to operating business.</p>
-          <address className="mt-7 space-y-1 text-[15px] not-italic leading-relaxed text-white/75">
-            <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
-              {OFFICE.line1}, {OFFICE.area}<br />{OFFICE.city}, {OFFICE.country}
-            </a>
-            <a href={`tel:+${SITE.phoneRaw}`} className="block pt-2 hover:text-white">{SITE.phone}</a>
-            <a href={`mailto:${SITE.email}`} className="block hover:text-white">{SITE.email}</a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block hover:text-white">WhatsApp</a>
-          </address>
-          <p className="mt-3 text-[13px] text-white/50">{SITE.hours}, Gulf Standard Time</p>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            {COLS.map((c) => (
+              <div key={c.title}>
+                <div className="text-[16px] font-medium">{c.title}</div>
+                <ul className="mt-4 space-y-2.5 text-[16px]">
+                  {c.links.map((l) => <li key={l.h}><a href={l.h} className="text-muted-foreground transition-colors hover:text-foreground">{l.l}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
-
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
-          {COLS.map((c) => (
-            <div key={c.title}>
-              <div className="font-display text-[17px] italic text-[var(--gold-soft)]">{c.title}</div>
-              <ul className="mt-4 space-y-2.5 text-[15px]">
-                {c.links.map((l) => <li key={l.h}><a href={l.h} className="text-white/75 transition-colors hover:text-white">{l.l}</a></li>)}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-
-      <div className="sb-hairline opacity-40" />
-      <div className="sb-container space-y-2 py-6 text-[12.5px] leading-relaxed text-white/50">
-        <p>
+        <div className="sb-container"><div className="space-y-2 border-t border-border py-7 text-[13px] leading-relaxed text-muted-foreground">        <p>
           © {new Date().getFullYear()} {SITE.name}. Registration No. <span className="tabular-nums">{SITE.registrationNumber}</span>. Registered address: {SITE.registeredAddress}.
         </p>
         <p>
@@ -69,8 +60,9 @@ export function Footer() {
         </p>
         <p>
           Map: contains modified Copernicus Sentinel data 2026; Natural Earth; terrain from Mapzen Terrain Tiles; buildings, roads and coastline © OpenStreetMap contributors, Overture Maps Foundation. Activity records come from each authority's published list, linked on the page where they appear.
-          {" "}<a href="/privacy-policy" className="underline underline-offset-2 hover:text-white">Privacy</a>{" · "}<a href="/terms" className="underline underline-offset-2 hover:text-white">Terms</a>{" · "}<a href="/login" className="underline underline-offset-2 hover:text-white">Existing client sign-in</a>
+          {" "}<a href="/privacy-policy" className="underline underline-offset-2 hover:text-foreground">Privacy</a>{" · "}<a href="/terms" className="underline underline-offset-2 hover:text-foreground">Terms</a>{" · "}<a href="/login" className="underline underline-offset-2 hover:text-foreground">Existing client sign-in</a>
         </p>
+        </div></div>
       </div>
     </footer>
   );

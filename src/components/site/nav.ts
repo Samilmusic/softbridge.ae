@@ -67,17 +67,17 @@ export const NAV: NavGroup[] = [
 
 /** Public navigation: company formation only. */
 export const NAV_MAIN: NavLink[] = [
-  { label: "Business Atlas", href: "/atlas" },
+  { label: "Services", href: "/services" },
   { label: "Free zones", href: "/free-zones" },
   { label: "Mainland", href: "/mainland" },
-  { label: "Industries", href: "/industries" },
-  { label: "Activities", href: "/activities" },
-  { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
 ];
 export const NAV_MORE: NavLink[] = [
   { label: "About Soft Bridge", href: "/about" },
   { label: "Dubai office", href: "/dubai-office" },
+  { label: "Industries", href: "/industries" },
+  { label: "Official activities", href: "/activities" },
+  { label: "Map of the UAE", href: "/atlas" },
   { label: "Guides", href: "/insights" },
   { label: "Questions", href: "/faq" },
   { label: "Contact", href: "/contact" },

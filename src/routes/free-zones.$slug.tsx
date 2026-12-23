@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
-import { freeZoneBySlug, zonesIn, EMIRATE_GUIDE, type FreeZone } from "@/data";
+import { freeZoneBySlug, zonesIn, type FreeZone } from "@/data";
 
 function faqs(z: FreeZone) {
   const n = z.shortName || z.name;
@@ -143,7 +143,6 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           <ArrowLink to="/free-zones">All free zones</ArrowLink>
           <ArrowLink to={`/atlas?emirate=${encodeURIComponent(z.emirate)}`}>See {z.emirate} on the Atlas</ArrowLink>
-          {EMIRATE_GUIDE[z.emirate] && <ArrowLink to={EMIRATE_GUIDE[z.emirate]}>{z.emirate} setup guide</ArrowLink>}
         </div>
       </Section>
       <CtaBand context={`${n} company formation`} />

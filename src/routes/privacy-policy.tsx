@@ -1,8 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
+import { createFileRoute } from "@tanstack/react-router";
+import { PageHero, PageShell } from "@/components/platform/ui";
 import { SITE, WA_LINK } from "@/lib/site";
-import { Shield, Mail, ArrowLeft } from "lucide-react";
+import { Mail } from "lucide-react";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -311,102 +310,23 @@ const SECTIONS = [
 
 function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      <Header />
-
-      <main className="flex-1">
-        {/* Hero banner */}
-        <section className="relative overflow-hidden border-b border-white/10">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_oklch(0.22_0.03_260)_0%,_transparent_55%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_oklch(0.18_0.025_82/0.08)_0%,_transparent_50%)]" />
-          <div className="relative mx-auto max-w-4xl px-6 py-20 md:py-28">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-gold transition mb-8"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Home
-            </Link>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center">
-                <Shield className="w-5 h-5 text-gold" />
-              </div>
-              <span className="text-xs uppercase tracking-[0.2em] text-gold">Legal</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold font-display tracking-tight">
-              Privacy Policy
-            </h1>
-            <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              How Soft Bridge FZE LLC collects, uses, stores, and protects your information.
-            </p>
-            <p className="mt-3 text-xs text-muted-foreground/60">
-              Last Updated: 2026
-            </p>
-          </div>
-        </section>
-
-        {/* Content */}
-        <section className="relative mx-auto max-w-4xl px-6 py-16 md:py-24">
-          {/* Table of contents */}
-          <div className="mb-16 p-6 md:p-8 rounded-2xl bg-card/50 border border-white/8 backdrop-blur-sm">
-            <h2 className="text-sm font-semibold uppercase tracking-[0.15em] text-foreground mb-5">
-              Contents
-            </h2>
-            <nav className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
-              {SECTIONS.map((s, i) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="text-sm text-muted-foreground hover:text-gold transition truncate"
-                >
-                  {i + 1}. {s.title.replace(/^\d+\.\s*/, "")}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          {/* Sections */}
-          <div className="space-y-16">
-            {SECTIONS.map((s) => (
-              <article
-                key={s.id}
-                id={s.id}
-                className="scroll-mt-28"
-              >
-                <div className="flex items-start gap-4 mb-5">
-                  <span className="mt-1.5 w-8 h-8 rounded-lg bg-gold/10 border border-gold/15 flex items-center justify-center text-[11px] font-semibold text-gold flex-shrink-0">
-                    {s.title.split(".")[0]}
-                  </span>
-                  <h2 className="text-xl md:text-2xl font-semibold font-display tracking-tight pt-0.5">
-                    {s.title.replace(/^\d+\.\s*/, "")}
-                  </h2>
-                </div>
-                <div className="pl-12 text-sm md:text-base leading-relaxed text-foreground/90">
-                  {s.content}
-                </div>
-                <div className="mt-8 ml-12 h-px bg-gradient-to-r from-white/10 via-transparent to-transparent" />
-              </article>
-            ))}
-          </div>
-
-          {/* Bottom CTA */}
-          <div className="mt-20 text-center">
-            <p className="text-sm text-muted-foreground">
-              Questions about your privacy? We&apos;re here to help.
-            </p>
-            <a
-              href={WA_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-4 px-6 py-3 rounded-xl bg-gold/10 border border-gold/20 text-gold text-sm font-medium hover:bg-gold/15 transition"
-            >
-              Contact Us on WhatsApp
-            </a>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </div>
+    <PageShell>
+      <PageHero title={"Privacy Policy"} lead={"How Soft Bridge FZE LLC collects, uses, stores, and protects your information."} crumbs={[{ label: "Privacy Policy" }]} />
+      <div className="sb-container grid gap-10 pb-16 md:pb-24 lg:grid-cols-[260px_1fr] lg:gap-16">
+        <nav aria-label="Contents" className="self-start lg:sticky lg:top-28 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto">
+          <ul className="space-y-1.5 text-[15px] text-muted-foreground">
+            {SECTIONS.map((s) => <li key={s.id}><a href={`#${s.id}`} className="hover:text-foreground">{s.title}</a></li>)}
+          </ul>
+        </nav>
+        <div className="sb-panel max-w-3xl divide-y divide-foreground/8 px-5 py-2 md:px-10 md:py-4">
+          {SECTIONS.map((s) => (
+            <section key={s.id} id={s.id} className="scroll-mt-28 py-8">
+              <h2 className="text-[21px] font-medium tracking-tight">{s.title}</h2>
+              <div className="mt-3 text-[16px] leading-relaxed text-foreground/85">{s.content}</div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </PageShell>
   );
 }

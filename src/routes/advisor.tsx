@@ -13,10 +13,10 @@ import { recommend, type Answers, type Recommendation } from "@/lib/advisor";
 export const Route = createFileRoute("/advisor")({
   head: () => ({
     meta: [
-      { title: "AI UAE Structure Advisor — Soft Bridge FZE LLC" },
-      { name: "description", content: "Get an AI-driven recommendation for the right UAE business structure — jurisdiction, banking, compliance, and growth fit, with a personalized setup report." },
-      { property: "og:title", content: "AI UAE Structure Advisor — Soft Bridge" },
-      { property: "og:description", content: "AI-driven UAE business structure recommendation with personalized setup roadmap and PDF report." },
+      { title: "Compare UAE company structures | Soft Bridge" },
+      { name: "description", content: "Eight short questions on your business, visas, office and bank account, and the UAE structures that fit." },
+      { property: "og:title", content: "Compare UAE company structures" },
+      { property: "og:description", content: "Eight short questions and the UAE structures that fit." },
     ],
   }),
   component: AdvisorPage,
@@ -66,7 +66,7 @@ function AdvisorPage() {
   }, [phase, answers, recs]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="sb-page flex min-h-screen flex-col">
       <Header />
 
       {/* Subtle back-to-home link for in-advisor pages */}

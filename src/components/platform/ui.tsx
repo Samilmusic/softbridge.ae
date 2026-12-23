@@ -8,15 +8,15 @@ import { SITE } from "@/lib/site";
 import { DATA_REVIEWED } from "@/data";
 import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 
-/** `film`: the page opens on a full-screen film, so the bar at the top is replaced by a logo and a menu button. */
-export function PageShell({ children, film = false }: { children: React.ReactNode; film?: boolean }) {
+/** Every public page: sky gradient at the top, then white panels. `home` gives the gradient more height. */
+export function PageShell({ children, home = false }: { children: React.ReactNode; home?: boolean }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">
+    <div className="sb-page flex min-h-screen flex-col" data-home={home ? "" : undefined}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white">
         Skip to content
       </a>
-      <Header film={film} />
-      <main id="main" className={film ? "flex-1" : "flex-1 pt-[64px] lg:pt-[72px]"}>{children}</main>
+      <Header />
+      <main id="main" className="flex-1 pt-[68px] lg:pt-[80px]">{children}</main>
       <Footer />
       <FloatingActions />
     </div>
@@ -27,7 +27,7 @@ export interface Crumb { label: string; to?: string }
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-[13px] text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="text-[14px] text-foreground/65">
       <ol className="flex flex-wrap items-center gap-1.5">
         <li><a href="/" className="hover:text-foreground">Home</a></li>
         {items.map((c, i) => (
@@ -43,8 +43,8 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 export function PageHero({ eyebrow, title, lead, crumbs, children, aside, photo }: { eyebrow?: string; title: React.ReactNode; lead?: React.ReactNode; crumbs?: Crumb[]; children?: React.ReactNode; aside?: React.ReactNode; photo?: PhotoInfo }) {
   return (
-    <section className="border-b border-foreground/10">
-      <div className="sb-container pb-10 pt-7 md:pb-16 md:pt-10">
+    <section>
+      <div className="sb-container pb-10 pt-7 md:pb-14 md:pt-10">
         {crumbs && <Breadcrumbs items={crumbs} />}
         <div className={`mt-8 grid gap-10 md:mt-12 ${aside || photo ? "lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16" : ""}`}>
           <div className="max-w-3xl">
@@ -54,7 +54,7 @@ export function PageHero({ eyebrow, title, lead, crumbs, children, aside, photo 
             {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
           {aside}
-          {!aside && photo && <Photo photo={photo} className="aspect-[4/3] w-full" sizes="(min-width:1024px) 40vw, 100vw" eager />}
+          {!aside && photo && <Photo photo={photo} className="aspect-[4/3] w-full rounded-[36px]" sizes="(min-width:1024px) 40vw, 100vw" eager />}
         </div>
       </div>
     </section>
@@ -82,7 +82,7 @@ export function Section({ id, eyebrow, title, lead, children, className = "" }: 
 export function FactList({ rows }: { rows: { label: string; value: React.ReactNode }[] }) {
   const shown = rows.filter((r) => r.value !== null && r.value !== undefined && r.value !== "");
   return (
-    <dl className="divide-y divide-foreground/12 border-y border-foreground/12">
+    <dl className="divide-y divide-foreground/8 rounded-[28px] bg-white px-5 py-1 md:px-8 md:py-2">
       {shown.map((r) => (
         <div key={r.label} className="grid gap-1 py-4 md:grid-cols-[220px_1fr] md:gap-8">
           <dt className="text-[14.5px] text-muted-foreground">{r.label}</dt>
@@ -108,9 +108,9 @@ export function CheckList({ items, tone = "check" }: { items: string[]; tone?: "
 
 export function Steps({ items }: { items: string[] }) {
   return (
-    <ol className="max-w-3xl border-t border-foreground/12">
+    <ol className="max-w-3xl rounded-[28px] bg-white px-5 py-1 md:px-8 md:py-2">
       {items.map((t, i) => (
-        <li key={i} className="flex gap-5 border-b border-foreground/12 py-4">
+        <li key={i} className="flex gap-5 border-foreground/8 py-4 [&+li]:border-t">
           <span className="sb-num w-7 shrink-0 text-[22px] leading-tight text-[var(--primary)]">{i + 1}</span>
           <span className="text-[16px] leading-relaxed">{t}</span>
         </li>
@@ -121,7 +121,7 @@ export function Steps({ items }: { items: string[] }) {
 
 export function Notice({ children, title }: { children: React.ReactNode; title?: string }) {
   return (
-    <aside className="border-l-2 border-[var(--accent)] pl-4 text-[14.5px] leading-relaxed text-muted-foreground">
+    <aside className="rounded-[22px] bg-[#E9EDF6] px-5 py-4 text-[15px] leading-relaxed text-muted-foreground">
       {title && <strong className="mb-0.5 block font-semibold text-foreground">{title}</strong>}{children}
     </aside>
   );
@@ -141,14 +141,14 @@ export function GuidanceNotice({ authority, authorityUrl }: { authority?: string
 
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="max-w-3xl divide-y divide-foreground/12 border-y border-foreground/12">
+    <div className="max-w-3xl space-y-2.5">
       {items.map((f) => (
-        <details key={f.q} className="group py-5">
+        <details key={f.q} className="group rounded-[22px] bg-white px-5 py-[18px] md:px-6">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[17px] font-medium">
             {f.q}
             <span className="mt-0.5 text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45" aria-hidden>+</span>
           </summary>
-          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">{f.a}</p>
+          <p className="mt-3 max-w-3xl text-[16px] leading-relaxed text-muted-foreground">{f.a}</p>
         </details>
       ))}
     </div>
@@ -198,7 +198,7 @@ export function Monogram({ text, size = 44 }: { text: string; size?: number }) {
   const letters = text.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean);
   const mark = (letters.length === 1 ? letters[0].slice(0, 4) : letters.map((w) => w[0]).join("").slice(0, 4)).toUpperCase();
   return (
-    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-full border border-foreground/20 font-display text-foreground/80" style={{ width: size, height: size, fontSize: Math.max(11, size / (mark.length > 3 ? 3.4 : 2.8)) }}>
+    <span aria-hidden className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#E6EBFA] font-medium text-[#2E3F94]" style={{ width: size, height: size, fontSize: Math.max(11, size / (mark.length > 3 ? 3.4 : 2.8)) }}>
       {mark}
     </span>
   );
@@ -207,22 +207,14 @@ export function Monogram({ text, size = 44 }: { text: string; size?: number }) {
 export function CtaBand({ title, lead, context }: { title?: string; lead?: string; context?: string }) {
   const q = context ? `&topic=${encodeURIComponent(context)}` : "";
   return (
-    <section className="sb-dark">
-      <div className="sb-container grid gap-10 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
-        <div>
-          <h2 className="sb-h2">{title ?? "Talk it through with a consultant"}</h2>
-          <p className="sb-lead mt-4 max-w-xl">{lead ?? "You leave with a recommended structure and an itemised quotation: authority fees and our service charge shown separately."}</p>
-          <p className="mt-5 text-[15px]"><a className="sb-link" href={`/calculator${context ? `?q=${encodeURIComponent(context)}` : ""}`}>Or find the right setup yourself first</a></p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <a href={`/book-consultation?mode=in_person${q}`} className="sb-glass-dark block p-5 transition-colors hover:bg-white/10">
-            <span className="font-display text-[24px] leading-tight text-white">Meet us in Business Bay</span>
-            <span className="mt-2 block text-[14.5px] text-white/70">Office 1017, Park Lane Tower, Dubai</span>
-          </a>
-          <a href={`/book-consultation?mode=online${q}`} className="sb-glass-dark block p-5 transition-colors hover:bg-white/10">
-            <span className="font-display text-[24px] leading-tight text-white">Meet us online</span>
-            <span className="mt-2 block text-[14.5px] text-white/70">A video call from wherever you are</span>
-          </a>
+    <section className="sb-container pb-14 pt-6 md:pb-20">
+      <div className="sb-dark rounded-[36px] px-6 py-12 md:px-14 md:py-16">
+        <h2 className="sb-h2 max-w-2xl">{title ?? "Get your price in writing"}</h2>
+        <p className="sb-lead mt-4">{lead ?? "A consultant checks your case and sends an itemised quotation: authority fees and our service charge shown separately."}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={`/book-consultation?mode=online${q}`} className="sb-btn">Speak to a consultant</a>
+          <a href={`/book-consultation?mode=in_person${q}`} className="sb-btn-light">Meet us in Business Bay</a>
+          <a href={`/calculator${context ? `?q=${encodeURIComponent(context)}` : ""}`} className="sb-btn-light">Find my setup first</a>
         </div>
       </div>
     </section>

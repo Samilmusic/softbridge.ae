@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
-import { ScrollFilm } from "@/components/home/ScrollFilm";
-import { EXAMPLES } from "@/components/finder/Finder";
-import { FREE_ZONES, INDUSTRIES } from "@/data";
+import { EnquiryForm } from "@/components/platform/EnquiryForm";
+import { AnswerCard, type Answer } from "@/components/home/AnswerCard";
+import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
@@ -23,7 +23,7 @@ const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) =
 export const Route = createFileRoute("/")({
   head: () => seo({
     title: "Soft Bridge | Company formation in Dubai and the UAE",
-    description: `Open a company in Dubai or anywhere in the UAE: trade licence, residence visas, tax registration and bank file, on the mainland or in ${FREE_ZONES.length} free zones and registries. Speak to a consultant in Business Bay or online.`,
+    description: `We open your company in the UAE: trade licence, residence visas, tax registration and bank file. Mainland or ${FREE_ZONES.length} free zones and registries, with a written, itemised price before you pay.`,
     path: "/",
     extraScripts: [{
       type: "application/ld+json",
@@ -37,188 +37,180 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const SERVICES: [string, string, string][] = [
-  ["Company formation", "Activity check, trade name, application and licence, for a mainland company, a free zone company, a branch or a holding.", "/services#company-formation"],
-  ["Visas and residence", "Entry permit, medical test, Emirates ID and residence for owners, staff and family, plus Golden and Green Visa files.", "/services#visa-residency"],
-  ["Bank account file", "Business profile, ownership chart and supporting documents in the form banks ask for, and an introduction to banks that suit you.", "/services#banking-finance"],
-  ["Tax and accounting", "Corporate tax and VAT registration, bookkeeping and filing dates, arranged before the first deadline.", "/services"],
-  ["Government paperwork", "Establishment card, labour file, attestation, permits and submissions to government offices.", "/services#pro-government"],
-  ["Renewals and changes", "Licence and visa renewals, new activities, new partners, a new address, or an orderly closure.", "/services"],
+const WORK: [string, string, string][] = [
+  ["Trade licence", "Name, activity, application and approvals, on the mainland or in a free zone.", "/services#company-formation"],
+  ["Residence visas", "Yours, your family's and your staff's: medical test, Emirates ID, stamping.", "/services#visa-residency"],
+  ["Bank account file", "The profile and documents banks ask for, and an introduction to suitable banks.", "/services/banking-preparation"],
+  ["Tax registration", "Corporate tax and VAT, then bookkeeping and filing dates.", "/services"],
+  ["Office or desk", "A flexi desk, office, shop or warehouse that satisfies your licence.", "/services"],
+  ["Yearly renewals", "Licence, visas and establishment card, before they expire.", "/services"],
 ];
 
+/** The lines every quotation carries. No amounts here: they depend on the case. */
+const LINES: [string, string, boolean][] = [
+  ["Licence and registration", "Paid to the authority", true],
+  ["Government fees", "Paid to the authority", false],
+  ["Visas, per person", "Paid to the authority", false],
+  ["Office or desk", "Paid to the landlord or zone", true],
+  ["Our service charge", "Paid to Soft Bridge", false],
+  ["VAT", "Where it applies", false],
+];
+/** Real records, copied from the authorities' published lists (see /activities). */
+const RECORDS: [string, string, string][] = [
+  ["7220010", "Artificial Intelligence Developing Service", "Dubai Silicon Oasis"],
+  ["5219-04", "General Trading", "DMCC"],
+  ["743004", "Advertising Agency", "Jafza"],
+];
+const STEPS: [string, string, string][] = [
+  ["Plan", "Tell us the business, who owns it and how many visas you need.", "We name the licence, the authority and the full price in writing."],
+  ["Apply", "Send passport copies and three company names. Sign what we prepare.", "We file the application and follow every approval."],
+  ["Licence", "Pay the authority's fees shown in your quotation.", "We collect the licence and company documents for you."],
+  ["Run", "Attend the medical test, Emirates ID and bank appointments.", "We handle visas, tax registration, the bank file and renewals."],
+];
 const COMPARE: [string, string, string][] = [
-  ["Who licenses you", "The economic department of the emirate", "The authority of that free zone"],
-  ["Where you can sell", "Directly to customers anywhere in the UAE", "Inside the zone and abroad; UAE mainland sales usually need a distributor, a branch or a permit"],
-  ["Premises", "A leased office, shop or warehouse for most activities", "Often a shared desk or office inside the zone"],
-  ["Foreign ownership", "100% for most commercial and industrial activities", "100%"],
-  ["Often chosen for", "Shops, restaurants, clinics, contracting, local services", "Consulting, online business, trading, media, holding companies"],
+  ["Sell to", "Anyone in the UAE", "The zone and abroad; the mainland usually through a distributor, branch or permit"],
+  ["Premises", "Your own office, shop or warehouse for most activities", "Often a shared desk or office in the zone"],
+  ["Foreign ownership", "100% for most activities", "100%"],
+  ["Good for", "Shops, restaurants, clinics, contracting", "Consulting, online business, trading, holding"],
 ];
 
 function Home() {
-  const [idea, setIdea] = React.useState("");
+  const [ask, setAsk] = React.useState<Answer | null>(null);
   return (
-    <PageShell film>
-      <ScrollFilm>
-        <div>
-          <h1 className="sb-film-h !text-[clamp(2.3rem,5vw,4.3rem)]">Open your company in Dubai.</h1>
-          <p className="sb-film-p max-w-[36em]">We find the right licence for your business, file it, and stay for the visas, the tax registration and the bank paperwork. Mainland or free zone, in all seven emirates.</p>
-          <form className="mt-6" action="/calculator" method="get" onSubmit={(e) => { if (idea.trim().length < 2) { e.preventDefault(); document.getElementById("home-idea")?.focus(); } }}>
-            <label htmlFor="home-idea" className="block text-[15px] font-medium">What business do you want to start?</label>
-            <div className="mt-2.5 flex flex-col gap-2.5 sm:flex-row">
-              <input id="home-idea" name="q" list="home-ideas" className="sb-input !min-h-[54px] flex-1 !bg-white !text-[17px] !text-[oklch(0.2_0.03_268)]" maxLength={200} autoComplete="off" enterKeyHint="go" placeholder="For example, a restaurant" value={idea} onChange={(e) => setIdea(e.target.value)} />
-              <datalist id="home-ideas">{EXAMPLES.map((x) => <option key={x} value={x} />)}</datalist>
-              <button type="submit" className="sb-btn-glow !min-h-[54px] shrink-0">See my options <ArrowRight className="h-4 w-4" aria-hidden /></button>
-            </div>
-          </form>
-          <p className="mt-4 text-[15px] text-white/90">Free, no sign-up. Or <a className="sb-link !text-white" href="/book-consultation">speak to a consultant</a>.</p>
-        </div>
-
-        <div>
-          <h2 className="sb-film-h">First decision: mainland or free zone.</h2>
-          <p className="sb-film-p">A <strong>mainland</strong> company can sell to anyone in the UAE and open a shop, clinic or restaurant on the street. A <strong>free zone</strong> company has its own authority, often a ready desk, and suits consulting, online business and international trade.</p>
-          <p className="sb-film-p">Choose wrong and you pay for a licence that does not cover your work. We check your exact activity before you pay for anything.</p>
-          <a href="#choose" className="sb-btn-light mt-6">Compare the two</a>
-        </div>
-
-        <div>
-          <h2 className="sb-film-h">Live here with your family.</h2>
-          <p className="sb-film-p">Your company can sponsor your residence visa, then visas for your staff. Once you are resident and meet the income rules, you can sponsor your husband or wife and children.</p>
-          <p className="sb-film-p">We book the medical test and Emirates ID appointments and follow the file until the visa is issued. The number of visas depends on your licence and office, so we settle that at the start.</p>
-          <a href="/services#visa-residency" className="sb-btn-light mt-6">Visas and residence</a>
-        </div>
-
-        <div>
-          <h2 className="sb-film-h">Walk into the bank prepared.</h2>
-          <p className="sb-film-p">Many new companies get their licence and then wait on the bank account. Banks want to see what you do, who you trade with and where your money comes from.</p>
-          <p className="sb-film-p">We build that file with you and introduce you to banks that fit your business. The decision is always the bank's, and nobody can honestly promise it.</p>
-          <a href="/services/banking-preparation" className="sb-btn-light mt-6">What the bank will ask</a>
-        </div>
-
-        <div>
-          <h2 className="sb-film-h">Four steps to a working company.</h2>
-          <ol className="mt-5 space-y-3.5 text-[16px] leading-relaxed lg:text-[17px]">
-            {[
-              ["Plan", "Activity, emirate and structure, with a written quotation that separates government fees from ours."],
-              ["Apply", "Trade name, documents and approvals. You sign; we file."],
-              ["Licence", "Your licence is issued and you receive the company documents."],
-              ["Run", "Visas, tax registration, bank file and renewals."],
-            ].map(([t, d], i) => (
-              <li key={t} className="flex gap-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/45 font-display text-[15px]">{i + 1}</span><span><strong className="font-semibold">{t}.</strong> <span className="text-white/90">{d}</span></span></li>
-            ))}
-          </ol>
-        </div>
-
-        <div>
-          <h2 className="sb-film-h">Come and talk it through.</h2>
-          <p className="sb-film-p">Bring the idea. Leave knowing which licence you need, where, what it involves and what happens next. In English, Arabic or Persian.</p>
-          <p className="sb-film-p"><strong>{OFFICE.line1}</strong><br />{OFFICE.area}, {OFFICE.city}</p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <a href="/book-consultation" className="sb-btn-glow">Speak to a consultant</a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp</a>
-            <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light">{SITE.phone}</a>
+    <PageShell home>
+      <section className="sb-container grid gap-9 pb-16 pt-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:items-start lg:gap-14 lg:pb-24 lg:pt-14">
+        <div className="lg:pt-10">
+          <h1 className="sb-display !text-[clamp(2.55rem,4.7vw,4.35rem)]">We open your <span className="whitespace-nowrap">company in the UAE</span></h1>
+          <p className="mt-5 max-w-[31em] text-[18px] leading-relaxed text-[#2F374E] lg:mt-7 lg:text-[21px] lg:leading-[1.5]">Licence, visas, tax registration and bank file, all handled by one team in Dubai. You see the full price in writing before you pay.</p>
+          <div className="mt-7 flex flex-wrap gap-2.5 lg:mt-9">
+            <a href="#quote" className="sb-btn">Get my price</a>
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp us</a>
           </div>
-        </div>
-      </ScrollFilm>
-
-      <section className="py-16 lg:py-28">
-        <div className="sb-container">
-          <h2 className="sb-h2 max-w-2xl !text-[clamp(1.75rem,3.4vw,2.9rem)]">One team, from the first question to the yearly renewal</h2>
-          <ul className="mt-9 grid gap-x-12 border-t border-foreground/12 md:grid-cols-2 lg:mt-14">
-            {SERVICES.map(([t, d, h]) => (
-              <li key={t} className="border-b border-foreground/12">
-                <a href={h} className="group flex items-start justify-between gap-6 py-6">
-                  <span><span className="block font-display text-[21px] font-semibold leading-tight group-hover:text-primary">{t}</span><span className="mt-2 block text-[16px] leading-relaxed text-muted-foreground">{d}</span></span>
-                  <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-foreground/30 transition-transform group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
-                </a>
-              </li>
-            ))}
+          <ul className="mt-9 hidden space-y-3 text-[17px] text-[#2F374E] lg:block">
+            {["100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Arabic and Persian"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
           </ul>
         </div>
+        <AnswerCard onQuote={setAsk} />
       </section>
 
-      <section id="choose" className="sb-tint scroll-mt-6 border-y border-foreground/10 py-16 lg:py-28">
-        <div className="sb-container">
-          <h2 className="sb-h2 max-w-2xl !text-[clamp(1.75rem,3.4vw,2.9rem)]">Mainland or free zone, side by side</h2>
-          <p className="sb-lead mt-4">The general rule. Your activity can change it, which is why we check the authority's own list first.</p>
-          <div className="sb-card mt-9 overflow-hidden">
-            <div className="hidden grid-cols-[0.8fr_1.2fr_1.2fr] gap-8 border-b border-foreground/12 px-7 py-5 font-display text-[19px] font-semibold md:grid"><span /><span>Mainland</span><span>Free zone</span></div>
-            <dl className="divide-y divide-foreground/10">
-              {COMPARE.map(([k, m, f]) => (
-                <div key={k} className="grid gap-2 px-5 py-5 md:grid-cols-[0.8fr_1.2fr_1.2fr] md:gap-8 md:px-7">
-                  <dt className="font-semibold">{k}</dt>
-                  <dd className="text-[16px] leading-relaxed text-foreground/85"><span className="block text-[14px] font-medium text-primary md:hidden">Mainland</span>{m}</dd>
-                  <dd className="text-[16px] leading-relaxed text-foreground/85"><span className="block text-[14px] font-medium text-primary md:hidden">Free zone</span>{f}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="/calculator" className="sb-btn">Which one fits me? <ArrowRight className="h-4 w-4" aria-hidden /></a>
-            <a href="/free-zones" className="sb-btn-outline">All {FREE_ZONES.length} free zones and registries</a>
-            <a href="/mainland" className="sb-btn-outline">Mainland by emirate</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-28">
-        <div className="sb-container grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h2 className="sb-h2 !text-[clamp(1.6rem,2.6vw,2.2rem)]">What we need from you to start</h2>
-            <ul className="mt-6 space-y-3.5 text-[17px]">
-              {["Passport copy of each owner and manager", "Three names you would like for the company", "A few lines about what the business will do", "Proof of address and a short professional profile"].map((x) => (
-                <li key={x} className="flex gap-3"><Check className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />{x}</li>
+      <section className="px-2 md:px-4" id="work">
+        <div className="sb-panel py-14 lg:py-24">
+          <div className="sb-container">
+            <h2 className="sb-h2 max-w-[17em]">What we do, from first form to yearly renewal</h2>
+            <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-12">
+              {WORK.map(([t, d, h]) => (
+                <li key={t}><a href={h} className="group block"><span className="flex items-center gap-2 text-[22px] font-medium tracking-[-0.03em]">{t}<ArrowRight className="h-[18px] w-[18px] text-foreground/35 transition-transform group-hover:translate-x-1 group-hover:text-foreground" aria-hidden /></span><span className="mt-2 block max-w-[24em] text-[17px] leading-relaxed text-muted-foreground">{d}</span></a></li>
               ))}
             </ul>
-            <p className="mt-6 text-[16px] leading-relaxed text-muted-foreground">Some activities, such as health, food, education and finance, need extra approvals. We list them for you before you commit.</p>
           </div>
-          <div>
-            <h2 className="sb-h2 !text-[clamp(1.6rem,2.6vw,2.2rem)]">Your licence is a list of activities</h2>
-            <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">A UAE licence only covers the activities written on it. We loaded {TOTAL_ACTIVITIES.toLocaleString("en")} of them from {ACTIVITY_SOURCES.length} lists the authorities publish, so you can look yours up by name. Dubai's mainland list is not among them yet; we confirm those with the authority.</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a className="sb-btn-outline" href="/activities">Search activities</a>
-              <a className="sb-btn-outline" href="/industries">{INDUSTRIES.length} industry guides</a>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-28" id="why">
+        <div className="sb-container">
+          <h2 className="sb-h2">Why Soft Bridge</h2>
+          <div className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
+            <article className="sb-card p-6 sm:p-8 lg:col-span-7">
+              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">You see where every dirham goes</h3>
+              <p className="mt-2.5 max-w-[34em] text-[17px] leading-relaxed text-muted-foreground">Our quotation separates the authority's fees from our own charge and marks what you pay again next year.</p>
+              <ul className="sb-soft mt-6 px-4 sm:px-5" aria-label="How a quotation is laid out">
+                {LINES.map(([a, b, again], i) => (
+                  <li key={a} className={`grid grid-cols-[1fr_auto] items-center gap-x-4 py-3 text-[16px] sm:grid-cols-[1.1fr_1.2fr_auto] ${i ? "border-t border-foreground/8" : ""}`}>
+                    <span className="font-medium">{a}</span>
+                    <span className={`col-start-1 text-[15px] sm:col-start-auto ${b === "Paid to Soft Bridge" ? "font-medium text-primary" : "text-muted-foreground"}`}>{b}</span>
+                    <span className="col-start-2 row-span-2 row-start-1 w-[88px] text-right text-[14px] text-muted-foreground sm:col-start-3 sm:row-span-1">{again ? "Every year" : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="sb-card flex flex-col p-6 sm:p-8 lg:col-span-5">
+              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">We check your activity first</h3>
+              <p className="mt-2.5 text-[17px] leading-relaxed text-muted-foreground">A licence only covers the activities written on it. We look yours up in the authority's own list before you pay: {TOTAL_ACTIVITIES.toLocaleString("en")} activities from {ACTIVITY_SOURCES.length} published lists.</p>
+              <ul className="mt-6 space-y-2">
+                {RECORDS.map(([c, n, z]) => <li key={c} className="sb-soft !rounded-[18px] px-4 py-3"><span className="block text-[16px] font-medium leading-snug">{n}</span><span className="mt-0.5 block text-[14px] text-muted-foreground"><span className="tabular-nums">{c}</span>, {z}</span></li>)}
+              </ul>
+              <a href="/activities" className="sb-btn-outline mt-6 self-start">Search the lists</a>
+            </article>
+
+            <article className="sb-dark rounded-[28px] p-6 sm:p-8 lg:col-span-5">
+              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">We say no when it is no</h3>
+              <p className="mt-4 text-[19px] leading-relaxed">If a cheaper free zone will not let you do the work, we tell you. If anyone promises you a bank account, be careful: only the bank decides. We make sure your file is ready for it.</p>
+            </article>
+
+            <article className="sb-card p-6 sm:p-8 lg:col-span-7">
+              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">You know who has your file</h3>
+              <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+                {TEAM.map((p) => <li key={p.name}><img src={p.photo} alt="" loading="lazy" className="aspect-square w-full rounded-[22px] object-cover object-top" /><span className="mt-3 block text-[17px] font-medium leading-tight">{p.name}</span><span className="block text-[15px] text-muted-foreground">{p.role}</span></li>)}
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-2 md:px-4" id="steps">
+        <div className="sb-panel py-14 lg:py-24">
+          <div className="sb-container">
+            <h2 className="sb-h2">Four steps. Your part is small.</h2>
+            <div className="mt-9 lg:mt-12">
+              <div className="hidden grid-cols-[180px_1fr_1fr] gap-10 pb-3 text-[16px] text-muted-foreground md:grid"><span /><span>You</span><span>Soft Bridge</span></div>
+              <ol>
+                {STEPS.map(([t, you, we], i) => (
+                  <li key={t} className="grid gap-3 border-t border-foreground/10 py-6 md:grid-cols-[180px_1fr_1fr] md:gap-10 md:py-7">
+                    <span className="text-[25px] font-medium leading-tight tracking-[-0.035em]">{i + 1}. {t}</span>
+                    <span className="text-[17px] leading-relaxed text-muted-foreground"><span className="mr-1.5 font-medium text-foreground md:hidden">You:</span>{you}</span>
+                    <span className="text-[17px] leading-relaxed"><span className="mr-1.5 font-medium md:hidden">Us:</span>{we}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sb-dark py-16 lg:py-28">
+      <section id="choose" className="scroll-mt-20 py-16 lg:py-28">
         <div className="sb-container">
-          <h2 className="sb-h2 max-w-2xl !text-[clamp(1.75rem,3.4vw,2.9rem)] text-white">The people who will handle your file</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 lg:gap-x-8">
-            {TEAM.map((p) => (
-              <li key={p.name}>
-                <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[20px] object-cover" />
-                <h3 className="mt-4 font-display text-[20px] font-semibold text-white">{p.name}</h3>
-                <p className="text-[15px] text-[var(--gold-soft)]">{p.role}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-white/75">{p.text}</p>
-              </li>
+          <h2 className="sb-h2">Mainland or free zone?</h2>
+          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:mt-12 lg:gap-5">
+            {([["Mainland", 1, "/mainland", "Mainland by emirate"], ["Free zone", 2, "/free-zones", `See all ${FREE_ZONES.length}`]] as const).map(([t, col, href, cta]) => (
+              <article key={t} className="sb-card flex flex-col p-6 sm:p-8">
+                <h3 className="text-[28px] font-medium tracking-[-0.035em]">{t}</h3>
+                <dl className="mt-5 flex-1 space-y-4">
+                  {COMPARE.map((r) => <div key={r[0]}><dt className="text-[15px] text-muted-foreground">{r[0]}</dt><dd className="mt-0.5 text-[17px] leading-snug">{r[col]}</dd></div>)}
+                </dl>
+                <a href={href} className="sb-btn-outline mt-7 self-start">{cta}</a>
+              </article>
             ))}
-          </ul>
+          </div>
+          <p className="mt-5 max-w-[44em] text-[16px] leading-relaxed text-muted-foreground">This is the general rule. Your exact activity can change it, so we confirm it with the authority.</p>
+        </div>
+      </section>
+
+      <section id="quote" className="scroll-mt-20 px-2 md:px-4">
+        <div className="sb-dark rounded-[36px] py-10 lg:py-20">
+          <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-14">
+            <div>
+              <h2 className="sb-h2">Get your price in writing</h2>
+              <p className="mt-4 max-w-[30em] text-[18px] leading-relaxed lg:text-[20px]">Leave a phone number or an email. A consultant replies within one working day with the right licence and an itemised quotation. It costs nothing.</p>
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp</a>
+                <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light">{SITE.phone}</a>
+                <a href="/book-consultation" className="sb-btn-light">Meet a consultant</a>
+              </div>
+              <p className="mt-7 text-[17px] leading-relaxed">{OFFICE.line1}, {OFFICE.area}, {OFFICE.city}<br />{SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}</p>
+            </div>
+            <EnquiryForm title="Your quotation" submitLabel="Send me the price" interest={ask?.label} context={ask?.summary} messageLabel="Anything we should know? (optional)" />
+          </div>
         </div>
       </section>
 
       <section className="py-16 lg:py-28">
-        <div className="sb-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
-            <h2 className="sb-h2 !text-[clamp(1.75rem,3.4vw,2.9rem)]">Before you ask</h2>
-            <p className="sb-lead mt-4">Something else on your mind? Call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>, {SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}.</p>
+            <h2 className="sb-h2">Questions we hear most</h2>
             <a href="/faq" className="sb-btn-outline mt-6">All questions</a>
           </div>
           <FaqList items={QUESTIONS} />
-        </div>
-      </section>
-
-      <section className="sb-dark py-16 lg:py-24">
-        <div className="sb-container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <h2 className="sb-h2 !text-[clamp(1.75rem,3.4vw,2.9rem)] text-white">Tell us what you want to build</h2>
-            <p className="sb-lead mt-4">Meet us at {OFFICE.line1}, {OFFICE.area}, or by video call.</p>
-          </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href="/book-consultation" className="sb-btn-glow">Speak to a consultant</a>
-            <a href="/atlas" className="sb-btn-light">Explore the UAE map</a>
-          </div>
         </div>
       </section>
     </PageShell>

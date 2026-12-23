@@ -31,7 +31,7 @@ export function AdvisorResults({ answers, recs, onRestart }: Props) {
       return;
     }
     const text =
-      `Hello Soft Bridge,%0A%0AI completed the AI Structure Advisor and would like a human review.` +
+      `Hello Soft Bridge,%0A%0AI completed the structure comparison and would like a human review.` +
       `%0A%0ARecommended structure: ${top.jurisdiction.name} (${top.confidence}% match)` +
       `%0AName: ${encodeURIComponent(form.name)}` +
       `%0AEmail: ${encodeURIComponent(form.email)}` +
@@ -52,7 +52,7 @@ export function AdvisorResults({ answers, recs, onRestart }: Props) {
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-gold">
-              <Sparkles className="w-3.5 h-3.5" /> AI Analysis Complete
+              <Sparkles className="w-3.5 h-3.5" /> Your result
             </div>
             <h1 className="mt-3 text-3xl md:text-5xl font-semibold leading-[1.05]">
               Your Recommended <span className="gradient-text">UAE Structure</span>
@@ -188,7 +188,7 @@ export function AdvisorResults({ answers, recs, onRestart }: Props) {
               <span className="gradient-text">This Structure?</span>
             </h3>
             <p className="mt-4 text-muted-foreground">
-              Receive a personalized setup roadmap from the Soft Bridge team — built on your AI
+              Receive a personalized setup roadmap from the Soft Bridge team — built on your
               analysis and refined for your real-world goals.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">

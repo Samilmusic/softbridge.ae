@@ -72,16 +72,6 @@ export const mainlandBySlug = (slug: string) => MAINLAND.find((m) => m.slug === 
 export const industryBySlug = (slug: string) => INDUSTRIES.find((i) => i.slug === slug);
 export const zonesIn = (emirate: string) => FREE_ZONES.filter((z) => z.emirate === emirate);
 
-/** Existing long-form emirate guides already on the site. */
-export const EMIRATE_GUIDE: Record<string, string> = {
-  Dubai: "/dubai-company-formation",
-  "Abu Dhabi": "/abu-dhabi-company-formation",
-  Sharjah: "/sharjah-company-formation",
-  Ajman: "/ajman-company-formation",
-  "Ras Al Khaimah": "/rak-company-formation",
-  "Umm Al Quwain": "/uaq-company-formation",
-  Fujairah: "/fujairah-company-formation",
-};
 
 // ---- Sector tags (derived from each zone's stated focus; used by search, filters and the calculator) ----
 export type Tag = "services" | "trading" | "ecommerce" | "tech" | "media" | "logistics" | "industrial" | "finance" | "education" | "health" | "holding" | "freelance";

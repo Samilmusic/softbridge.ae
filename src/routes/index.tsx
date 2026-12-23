@@ -81,7 +81,7 @@ function Home() {
           </div>
           <p className="mt-5 flex gap-2.5 text-[16px] text-[#2F374E] lg:hidden"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{TRACK_RECORD.headline}</p>
           <ul className="mt-9 hidden space-y-3 text-[17px] text-[#2F374E] lg:block">
-            {[TRACK_RECORD.headline, "100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Arabic and Persian"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
+            {[TRACK_RECORD.headline, "100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Filipino and Urdu"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
           </ul>
         </div>
         <AnswerCard onQuote={setAsk} />

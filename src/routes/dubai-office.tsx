@@ -46,7 +46,7 @@ function Page() {
               </ul>
             </address>
             <h2 className="sb-h3 mt-10 mb-4">What happens here</h2>
-            <CheckList items={["Setup consultations in English, Arabic or Persian", "Client onboarding and KYC document review", "Signing of incorporation and banking documents", "Partner and investor meetings", "Handover of licences, visas and company documents"]} />
+            <CheckList items={["Setup consultations in English, Filipino or Urdu", "Client onboarding and KYC document review", "Signing of incorporation and banking documents", "Partner and investor meetings", "Handover of licences, visas and company documents"]} />
           </div>
           <div>
             <div className="overflow-hidden rounded-xl border border-border bg-muted">

@@ -1,6 +1,7 @@
 // Public lead capture + public pricing + calculator submissions.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { LANG_CODES } from "./slots";
 import { PublicError, rateLimit, clientIp, captureLead, db, requestOrigin } from "./platform.server";
 import { sendEmail } from "./email/send.server";
 import { ADMIN_NOTIFY_EMAIL } from "./email/notify";
@@ -20,7 +21,7 @@ const contactZ = z
     interest: z.string().trim().max(160).optional().or(z.literal("")),
     message: z.string().trim().max(4000).optional().or(z.literal("")),
     kind: z.enum(["contact", "quote", "demo_request", "callback"]).default("contact"),
-    language: z.enum(["en", "ar", "fa"]).optional(),
+    language: z.enum(LANG_CODES).optional(),
     sourcePage: z.string().trim().max(200).optional(),
     utm: z.record(z.string().max(200)).optional(),
     website: z.string().max(0).optional().or(z.literal("")),

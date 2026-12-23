@@ -25,6 +25,6 @@ export const FAQ_GROUPS: { title: string; id: string; items: { q: string; a: str
   { title: "Working with Soft Bridge", id: "soft-bridge", items: [
     ...GENERAL,
     { q: "Is Soft Bridge a government entity or an official agent?", a: "No. Soft Bridge is an independent consultancy. We are not part of, and do not speak for, any government authority or free zone. Where we hold a formal registration with an authority, we say so specifically." },
-    { q: "How do consultations work?", a: "Book a time online. You choose in person at our Business Bay office or a video call, and English, Arabic or Persian. You receive a confirmation with a link to reschedule or cancel." },
+    { q: "How do consultations work?", a: "Book a time online. You choose in person at our Business Bay office or a video call, and English, Filipino or Urdu. You receive a confirmation with a link to reschedule or cancel." },
   ] },
 ];

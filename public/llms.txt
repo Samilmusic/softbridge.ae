@@ -11,7 +11,7 @@ Office: Office 1017, Park Lane Tower, Business Bay, Dubai, United Arab Emirates.
 - [Home](/): Overview of services, packages, and the UAE setup process.
 - [About](/about): Company background, team, and approach.
 - [Structure comparison](/advisor): Eight questions that compare UAE company structures.
-- [Book a Consultation](/book-consultation): In person at the Business Bay office or online; English, Arabic or Persian.
+- [Book a Consultation](/book-consultation): In person at the Business Bay office or online; English, Filipino or Urdu.
 - [Setup Calculator](/calculator): Recommended jurisdiction shortlist and itemised estimate.
 - [Pricing](/pricing): Packages, fee categories and payment terms.
 - [Free Zone Directory](/free-zones): Profiles of UAE free zones and RAK ICC offshore.

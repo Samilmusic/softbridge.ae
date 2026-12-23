@@ -6,7 +6,7 @@ import { ADMIN_NOTIFY_EMAIL } from "./email/notify";
 import { syncCalendarEvent, deleteCalendarEvent } from "./meeting.server";
 import { OFFICE } from "./site";
 
-export const LANG_LABEL: Record<string, string> = { en: "English", ar: "Arabic", fa: "Persian (Farsi)" };
+export const LANG_LABEL: Record<string, string> = { en: "English", fil: "Filipino", ur: "Urdu", ar: "Arabic", fa: "Persian (Farsi)" };
 export const PROVIDER_LABEL: Record<string, string> = { google_meet: "Google Meet", zoom: "Zoom", teams: "Microsoft Teams" };
 
 export async function loadSettings(): Promise<Settings> {
@@ -147,8 +147,8 @@ export async function createAppointment(input: CreateInput) {
   });
 
   const manageUrl = `${requestOrigin()}/booking/manage?token=${token}`;
-  await notify("confirmed", row, consultant?.full_name, manageUrl);
-  return { appointment: row, consultantName: consultant?.full_name ?? null, manageUrl };
+  const emailSent = await notify("confirmed", row, consultant?.full_name, manageUrl);
+  return { appointment: row, consultantName: consultant?.full_name ?? null, manageUrl, emailSent };
 }
 
 export async function findByToken(token: string) {
@@ -244,22 +244,28 @@ const SUBJECT = {
 } as const;
 
 /** Customer + internal emails. Failures are logged, never thrown: the booking itself already succeeded. */
-async function notify(kind: "confirmed" | "rescheduled" | "cancelled", a: Record<string, any>, consultantName?: string | null, manageUrl?: string) {
+/** Emails the customer, the office inbox and the consultant. Returns whether the customer email went out. */
+async function notify(kind: "confirmed" | "rescheduled" | "cancelled", a: Record<string, any>, consultantName?: string | null, manageUrl?: string): Promise<boolean> {
+  let customerSent = false;
   try {
     await sendEmail(a.email, { name: "appointment", subject: `${SUBJECT[kind]} — ${a.reference}`, props: emailPropsFor(kind, a, consultantName, manageUrl) });
+    customerSent = true;
   } catch (e) { console.error("appointment email failed", e); }
-  try {
-    await sendEmail(ADMIN_NOTIFY_EMAIL, {
+  const { data: c } = await db().from("consultants").select("full_name, email").eq("id", a.consultant_id).maybeSingle();
+  const inboxes = new Set([ADMIN_NOTIFY_EMAIL.toLowerCase(), ...(c?.email ? [String(c.email).toLowerCase()] : [])]);
+  for (const inbox of inboxes) try {
+    await sendEmail(inbox, {
       name: "internal_appointment_notice",
       subject: `[Consultation ${kind}] ${a.reference} · ${a.full_name}`,
       props: {
         event: `Consultation ${kind}`, reference: a.reference, name: a.full_name, email: a.email, phone: a.phone,
         whenDubai: formatDubaiLong(a.starts_at), mode: a.mode === "in_person" ? "In person — Business Bay office" : `Online${a.provider ? ` (${PROVIDER_LABEL[a.provider]})` : ""}`,
-        consultantName: consultantName || undefined, language: LANG_LABEL[a.language], service: a.service || undefined,
+        consultantName: consultantName || c?.full_name || undefined, language: LANG_LABEL[a.language], service: a.service || undefined,
         requirements: a.requirements || undefined, adminUrl: `${requestOrigin()}/admin/consultations`,
       },
     });
   } catch (e) { console.error("internal appointment email failed", e); }
+  return customerSent;
 }
 
 /**

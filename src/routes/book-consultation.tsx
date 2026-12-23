@@ -7,17 +7,12 @@ import { readUtm, track } from "@/components/platform/EnquiryForm";
 import { SlotPicker, localZone, zoneDiffers, hhmm, type SlotOption } from "@/components/platform/SlotPicker";
 import { getBookingOptions, getAvailability, bookConsultation } from "@/lib/consult.functions";
 import { submitEnquiry } from "@/lib/enquiry.functions";
-import { addDays, formatDubaiLong, formatInZone, officeHourSlots } from "@/lib/slots";
+import { addDays, formatDubaiLong, formatInZone, LANGUAGES, officeHourSlots, type Lang } from "@/lib/slots";
 import { OFFICE, SITE, WA_LINK, waLink } from "@/lib/site";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
 type Mode = "in_person" | "online";
-type Lang = "en" | "ar" | "fa";
-const LANGS: { id: Lang; label: string; native: string }[] = [
-  { id: "en", label: "English", native: "English" },
-  { id: "ar", label: "Arabic", native: "العربية" },
-  { id: "fa", label: "Persian", native: "فارسی" },
-];
+const LANGS = LANGUAGES;
 const TOPICS = ["Not sure yet, I need guidance", ...SERVICE_CATEGORIES.map((c) => c.name), "Existing client: renewal or change"];
 
 export const Route = createFileRoute("/book-consultation")({
@@ -119,10 +114,11 @@ function Page() {
     if (s && matchMedia("(max-width: 1023px)").matches) details.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   // Office meetings start the day after the office opens, so the first visitors find it ready.
-  const officeFrom = opts ? (asking ? addDays(opts.inPersonFrom, 1) : opts.inPersonFrom) : "";
+  const officeFrom = opts ? (addDays(opts.inPersonFrom, 1)) : "";
   const place = mode === "in_person" ? "Business Bay office" : "Online";
   const langName = LANGS.find((l) => l.id === lang)!.label;
 
+  const withWhom = asking ? null : pool.length === 1 ? pool[0].name : pool.find((c) => c.id === consultant)?.name ?? null;
   React.useEffect(() => { if (asked) window.scrollTo({ top: 0, behavior: "instant" }); }, [asked]);
 
   const submit = async (e: React.FormEvent) => {
@@ -163,7 +159,7 @@ function Page() {
           <div className="mx-auto max-w-2xl" role="status">
             <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden />
             <h1 className="sb-h1 mt-4">Your consultation is booked</h1>
-            <p className="sb-lead mt-3">Reference <strong className="text-foreground">{done.reference}</strong>. A confirmation has been sent to {f.email}.</p>
+            <p className="sb-lead mt-3">Reference <strong className="text-foreground">{done.reference}</strong>. {done.emailSent ? `A confirmation has been sent to ${f.email}.` : "The confirmation email could not be sent, so please save this page or the calendar file below."}</p>
             <dl className="mt-8 divide-y divide-border border-y border-border text-[15px]">
               <div className="grid gap-1 py-4 sm:grid-cols-[160px_1fr]"><dt className="text-muted-foreground">When</dt><dd className="font-medium">{formatDubaiLong(done.start)}{zoneDiffers(tz, done.start) && <span className="block text-sm font-normal text-muted-foreground">{formatInZone(done.start, tz, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hour12: false })} your time ({tz.replace(/_/g, " ")})</span>}</dd></div>
               <div className="grid gap-1 py-4 sm:grid-cols-[160px_1fr]"><dt className="text-muted-foreground">Where</dt><dd className="font-medium">
@@ -178,7 +174,7 @@ function Page() {
               <a className="sb-btn" href={icsFor(done)} download={`soft-bridge-${done.reference}.ics`}><CalendarPlus className="h-4 w-4" aria-hidden />Add to calendar</a>
               <a className="sb-btn-outline" href={done.manageUrl}>Reschedule or cancel</a>
             </div>
-            <div className="mt-8"><Notice>Keep the link in your confirmation email private: anyone who has it can change this booking. If the email does not arrive within a few minutes, check your spam folder or message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</Notice></div>
+            <div className="mt-8"><Notice>Keep the link that changes this booking private: anyone who has it can move or cancel the meeting. If you need help, message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</Notice></div>
           </div>
         </Section>
       </PageShell>
@@ -265,7 +261,8 @@ function Page() {
                     {zoneDiffers(tz, slot.start) && <p className="text-[15px] text-white/75">{formatInZone(slot.start, tz, { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })} your time</p>}
                   </div>
                 ) : <p className="mt-1 text-[24px] font-medium leading-tight tracking-[-0.03em]">Choose a day and time</p>}
-                <p className="mt-4 flex items-start gap-2 text-[15px] text-white/85">{mode === "in_person" ? <><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/40 underline-offset-4">{OFFICE.line1}, {OFFICE.area}</a></> : <><Video className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />Video call, {langName}</>}</p>
+                <p className="mt-4 flex items-start gap-2 text-[15px] text-white/85">{mode === "in_person" ? <><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/40 underline-offset-4">{OFFICE.line1}, {OFFICE.area}</a></> : <><Video className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />Video call</>}</p>
+                <p className="mt-2 text-[15px] text-white/85">{langName}{withWhom ? `, with ${withWhom}` : ""}</p>
               </div>
 
               <div className="grid gap-4 p-4 pt-6 md:p-5 md:pt-6">

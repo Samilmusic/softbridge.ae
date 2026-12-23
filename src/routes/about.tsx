@@ -61,7 +61,7 @@ function Page() {
             { label: "Client office", value: <>{OFFICE.full}. <a className="sb-link" href="/dubai-office">Directions</a></> },
             { label: "Coverage", value: `All seven emirates: mainland licensing and ${FREE_ZONES.length} free zones and offshore registries` },
             { label: "Experience", value: `${TRACK_RECORD.headline}, most often in ${TRACK_RECORD.most.map((m) => m.name).join(", ")}` },
-            { label: "Languages", value: "English, Arabic, Persian" },
+            { label: "Languages", value: "English, Filipino, Urdu" },
             { label: "Contact", value: <><a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>, <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></> },
           ]} />
           <p className="mt-6 text-[14.5px] leading-relaxed text-muted-foreground">Soft Bridge is an independent consultancy. We are not a government body and are not part of, or endorsed by, any authority or free zone named on this site.</p>

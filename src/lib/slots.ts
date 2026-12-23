@@ -4,7 +4,15 @@
 export const DUBAI_OFFSET_MIN = 240;
 
 export type Mode = "in_person" | "online";
-export type Lang = "en" | "ar" | "fa";
+/** Offered to visitors. */
+export const LANGUAGES = [
+  { id: "en", label: "English", native: "English" },
+  { id: "fil", label: "Filipino", native: "Filipino" },
+  { id: "ur", label: "Urdu", native: "اردو" },
+] as const;
+/** Every language a record may hold; Arabic and Persian stay valid for older records. */
+export const LANG_CODES = ["en", "fil", "ur", "ar", "fa"] as const;
+export type Lang = (typeof LANG_CODES)[number];
 
 export interface ConsultantRow {
   id: string;

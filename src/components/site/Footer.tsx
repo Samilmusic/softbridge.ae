@@ -1,6 +1,7 @@
 import { Landmark, Link2, Lock, ReceiptText } from "lucide-react";
 import { SITE, OFFICE, WA_LINK } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
+import { PaymentMarks } from "@/components/site/PaymentMarks";
 
 const COLS = [
   { title: "Plan", links: [
@@ -26,10 +27,10 @@ const COLS = [
   ]},
 ];
 
-/** Methods stated by the owner on 23 December 2026: payment link or bank transfer, against a Soft Bridge invoice. */
+/** Methods stated by the owner on 23 December 2026: Stripe payment link or bank transfer, against a Soft Bridge invoice. */
 const PAYMENT = [
   { icon: ReceiptText, t: "Invoice first", d: `Issued by ${SITE.name}, with each charge listed.` },
-  { icon: Link2, t: "Secure payment link", d: "We send it to you. It opens the payment provider's protected page." },
+  { icon: Link2, t: "Secure payment link", d: "We send it to you. You pay by card on Stripe's protected page." },
   { icon: Landmark, t: "Bank transfer", d: "To the company account written on your invoice." },
   { icon: Lock, t: "No card details here", d: "This website never asks for a card number." },
 ];
@@ -74,6 +75,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 border-t border-[#DCE3F1] pt-5"><PaymentMarks /></div>
           </section>
         </div>
         <div className="sb-container"><div className="space-y-2 border-t border-border py-7 text-[13px] leading-relaxed text-muted-foreground">        <p>

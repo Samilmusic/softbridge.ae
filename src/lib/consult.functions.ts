@@ -3,12 +3,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { PublicError, rateLimit, clientIp, captureLead, db } from "./platform.server";
-import { computeSlots, dubaiDateOf, addDays } from "./slots";
+import { computeSlots, dubaiDateOf, addDays, LANG_CODES, type Lang } from "./slots";
 import { loadSettings, loadAvailabilityData, createAppointment, findByToken, rescheduleAppointment, cancelAppointment, LANG_LABEL, PROVIDER_LABEL } from "./consult.server";
 import { googleConfigured } from "./meeting.server";
 
 const modeZ = z.enum(["in_person", "online"]);
-const langZ = z.enum(["en", "ar", "fa"]);
+const langZ = z.enum(LANG_CODES);
 const dateZ = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 function fail(e: unknown): never {
@@ -108,7 +108,7 @@ export const bookConsultation = createServerFn({ method: "POST" })
         status: "consultation_booked",
       });
 
-      const { appointment: a, consultantName, manageUrl } = await createAppointment({
+      const { appointment: a, consultantName, manageUrl, emailSent } = await createAppointment({
         startIso: data.start, mode: data.mode, provider: data.provider, language: data.language,
         consultantId: data.consultantId, service: data.service, fullName: data.fullName, email: data.email,
         phone: data.phone, requirements: data.requirements || undefined, customerTimezone: data.timezone, leadId,
@@ -124,6 +124,7 @@ export const bookConsultation = createServerFn({ method: "POST" })
         consultantName,
         language: LANG_LABEL[a.language],
         manageUrl,
+        emailSent,
       };
     } catch (e) { fail(e); }
   });
@@ -137,7 +138,7 @@ function publicView(a: Record<string, any>, consultantName: string | null) {
     mode: a.mode as "in_person" | "online",
     provider: a.provider ? PROVIDER_LABEL[a.provider] : null,
     meetingUrl: (a.meeting_url as string | null) ?? null,
-    language: a.language as "en" | "ar" | "fa",
+    language: a.language as Lang,
     languageLabel: LANG_LABEL[a.language],
     service: (a.service as string | null) ?? null,
     firstName: String(a.full_name).split(" ")[0],

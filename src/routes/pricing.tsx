@@ -138,7 +138,7 @@ function Page() {
             ) : (
               <p className="text-[15px] leading-relaxed text-muted-foreground">Payment terms are set out in your quotation and agreed before work starts. Authority and third-party fees are normally payable before the related submission, because the authority must be paid for the application to proceed. We do not currently advertise an instalment or financing plan on this page; if staged payments matter to you, raise it in your consultation and your consultant will confirm in writing what can be arranged.</p>
             )}
-            <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">You pay against an invoice issued by Soft Bridge, by secure payment link or by transfer to the company bank account on that invoice. This website never asks for a card number. Nothing on this page is an offer of credit.</p>
+            <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">You pay against an invoice issued by Soft Bridge, by card through a secure Stripe payment link or by transfer to the company bank account on that invoice. This website never asks for a card number. Nothing on this page is an offer of credit.</p>
           </div>
           <EnquiryForm interest="Itemised quotation" title="Request an itemised quotation" compact />
         </div>

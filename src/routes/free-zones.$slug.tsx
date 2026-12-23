@@ -1,6 +1,7 @@
+import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
-import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
+import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
 import { freeZoneBySlug, zonesIn, type FreeZone } from "@/data";
@@ -69,14 +70,14 @@ function Page() {
       <section className="py-14 md:py-20">
         <div className="sb-container grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="flex items-center gap-4"><Monogram text={n} size={64} /><p className="font-display text-[24px] leading-tight">{z.name}</p></div>
+            <ZoneLogo slug={z.slug} name={n} size="lg" /><p className="mt-5 font-display text-[24px] leading-tight">{z.name}</p>
             <dl className="mt-6 space-y-4 text-[15.5px]">
               {z.authority && <div><dt className="text-[14px] text-muted-foreground">Authority</dt><dd className="mt-0.5">{z.authority}</dd></div>}
               <div><dt className="text-[14px] text-muted-foreground">Location</dt><dd className="mt-0.5">{z.location ? `${z.location}, ${z.emirate}` : z.emirate}</dd></div>
               {z.established && <div><dt className="text-[14px] text-muted-foreground">Established</dt><dd className="mt-0.5">{z.established}</dd></div>}
               {z.officialUrl && <div><dt className="text-[14px] text-muted-foreground">Official website</dt><dd className="mt-0.5"><a href={z.officialUrl} target="_blank" rel="noopener noreferrer nofollow" className="sb-link inline-flex items-center gap-1">{new URL(z.officialUrl).hostname.replace(/^www\./, "")}<ExternalLink className="h-3.5 w-3.5" aria-hidden /></a></dd></div>}
             </dl>
-            <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">We show a monogram, not the authority's logo: Soft Bridge is independent and uses authority names for identification only.</p>
+            <p className="mt-6 text-[13px] leading-relaxed text-muted-foreground">Name and logo belong to the authority and are shown only to identify it. Soft Bridge is an independent consultancy.</p>
           </div>
           <div>
             <h2 className="sb-h2">{n} in brief</h2>

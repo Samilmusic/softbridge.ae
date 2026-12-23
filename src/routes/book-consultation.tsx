@@ -99,7 +99,6 @@ function Page() {
   React.useEffect(() => { if (consultant && !pool.some((c) => c.id === consultant)) setConsultant(""); }, [pool, consultant]);
   const hasMode = (m: Mode) => (opts?.consultants ?? []).some((c) => c.modes.includes(m));
   const hasLang = (l: Lang) => (opts?.consultants ?? []).some((c) => c.modes.includes(mode) && c.languages.includes(l));
-  const inPersonLater = !!opts && opts.inPersonFrom > opts.today;
 
   const load = React.useCallback(
     async (from: string, days: number) => (await loadAvail({ data: { from, days, mode, language: lang, consultantId: consultant || undefined } })).days,
@@ -179,7 +178,7 @@ function Page() {
               <h2 className="sb-h2">How would you like to meet?</h2>
               <p className="sb-lead mt-4">Our online calendar is not open yet, so we arrange the time with you directly. Choose how you want to meet, leave a number or an email, and a consultant calls you back, usually within one working day.</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label="Meeting type">
-                {([["in_person", "Meet us in Business Bay", OFFICE.line1 + (inPersonLater ? ". Opens 25 December 2026." : "")], ["online", "Meet us online", "A video call from wherever you are"]] as [Mode, string, string][]).map(([m, t, d]) => (
+                {([["in_person", "Meet us in Business Bay", OFFICE.line1], ["online", "Meet us online", "A video call from wherever you are"]] as [Mode, string, string][]).map(([m, t, d]) => (
                   <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`sb-option !mb-0 p-6 text-left ${mode === m ? "is-on" : ""}`}>
                     <span className="font-display text-[20px] font-semibold leading-tight">{t}</span>
                     <span className={`mt-2 block text-[15px] text-muted-foreground`}>{d}</span>
@@ -209,7 +208,7 @@ function Page() {
                     <Building2 className="h-5 w-5 text-primary" aria-hidden />
                     <span className="mt-2 block font-semibold">Meet us in Business Bay</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{OFFICE.short}</span>
-                    {inPersonLater && <span className="mt-2 block text-[13px] font-medium text-brass">Office opens 25 December 2026; in-person times start from that date.</span>}
+                    
                   </Choice>
                   <Choice selected={mode === "online"} disabled={!hasMode("online")} onClick={() => { setMode("online"); setSlot(null); }}>
                     <Video className="h-5 w-5 text-primary" aria-hidden />

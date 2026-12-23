@@ -74,7 +74,7 @@ export const MAINLAND_POINT: Record<string, LngLat> = {
 
 /** Camera scenes: centre point and how much ground (in degrees of longitude) is in view. */
 export const SCENES: Record<string, { center: LngLat; span: number; tilt: number; bearing: number }> = {
-  UAE: { center: [54.15, 24.25], span: 7, tilt: 38, bearing: -10 },
+  UAE: { center: [54.75, 24.55], span: 3.3, tilt: 42, bearing: -8 },
   Dubai: { center: [55.225, 25.15], span: 0.36, tilt: 24, bearing: -46 },
   "Abu Dhabi": { center: [54.4, 24.465], span: 0.36, tilt: 24, bearing: 38 },
   Sharjah: { center: [55.405, 25.335], span: 0.24, tilt: 24, bearing: -40 },

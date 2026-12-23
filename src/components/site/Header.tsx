@@ -4,14 +4,15 @@ import { Logo } from "@/components/site/Logo";
 import { NAV_MAIN, NAV_MORE } from "@/components/site/nav";
 import { WA_LINK, SITE } from "@/lib/site";
 
-export function Header() {
+export function Header({ film = false }: { film?: boolean }) {
+  const [past, setPast] = useState(false); // scrolled beyond the film
   const [more, setMore] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => { setScrolled(window.scrollY > 8); const f = document.getElementById("film"); setPast(!!f && f.getBoundingClientRect().bottom < 60); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -30,6 +31,19 @@ export function Header() {
 
   return (
     <div ref={ref} className="fixed inset-x-0 top-0 z-50">
+      {film ? (
+        <header className="pointer-events-none">
+          <div className="sb-container flex h-[64px] items-center justify-between lg:h-[84px]">
+            <a href="/" className={`flex items-center gap-2.5 text-white transition-opacity duration-300 ${past ? "opacity-0" : "pointer-events-auto opacity-100"}`} aria-label="Soft Bridge, home" tabIndex={past ? -1 : undefined}>
+              <Logo size={38} />
+              <span className="font-display text-[21px] leading-none tracking-[-0.01em]">Soft Bridge</span>
+            </a>
+            <button type="button" onClick={() => setMobile(true)} aria-label="Open menu" className={`pointer-events-auto inline-flex h-12 w-12 items-center justify-center !rounded-full transition-colors ${past ? "sb-glass text-foreground" : "sb-film-btn text-white"}`}>
+              <Menu className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+        </header>
+      ) : (
       <header className={`border-b bg-[linear-gradient(180deg,oklch(1_0_0/0.97),oklch(0.98_0.014_290/0.95))] backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_oklch(1_0_0/0.9)] transition-[border-color,box-shadow] ${scrolled ? "border-border shadow-[0_10px_30px_-24px_oklch(0.44_0.19_287/0.45)]" : "border-transparent"}`}>
         <div className="sb-container flex h-[64px] items-center gap-4 lg:h-[72px] xl:gap-6">
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">
@@ -62,9 +76,10 @@ export function Header() {
           </div>
         </div>
       </header>
+      )}
 
       {mobile && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className={`fixed inset-0 z-[60] ${film ? "" : "lg:hidden"}`} role="dialog" aria-modal="true" aria-label="Menu">
           <div className="absolute inset-0 bg-[oklch(0.44_0.19_287/0.45)]" onClick={() => setMobile(false)} />
           <aside className="absolute inset-y-0 right-0 flex w-full max-w-[400px] flex-col bg-[var(--card)] shadow-2xl">
             <div className="flex h-[64px] items-center justify-between border-b border-border px-5">

@@ -1,13 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CtaBand, seo, breadcrumbJsonLd } from "@/components/platform/ui";
-import { SITE, OFFICE, officeIsOpen } from "@/lib/site";
+import { SITE, OFFICE } from "@/lib/site";
+import { TEAM } from "@/data/team";
 import { FREE_ZONES } from "@/data";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
 import { PHOTOS } from "@/components/platform/Photo";
-import aliImg from "@/assets/team/ali.webp";
-import samilImg from "@/assets/team/samil.webp";
-import chaiImg from "@/assets/team/chai.webp";
-import mahiImg from "@/assets/team/mahi.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => seo({
@@ -19,15 +16,8 @@ export const Route = createFileRoute("/about")({
   component: Page,
 });
 
-const TEAM = [
-  { photo: chaiImg, name: "Chai", role: "Chief executive", text: "Leads the company, its operations and its growth." },
-  { photo: samilImg, name: "Samil", role: "Manager", text: "Runs client experience, operations and project coordination." },
-  { photo: aliImg, name: "Ali", role: "Sales", text: "Helps clients find the right structure and jurisdiction." },
-  { photo: mahiImg, name: "Mahi", role: "Documents processing", text: "Manages documents, applications and processing." },
-];
 
 function Page() {
-  const open = officeIsOpen();
   return (
     <PageShell>
       <PageHero crumbs={[{ label: "About" }]} title="An independent guide to setting up in the UAE"
@@ -68,7 +58,7 @@ function Page() {
             { label: "Legal name", value: SITE.name },
             { label: "Registration number", value: <span className="tabular-nums">{SITE.registrationNumber}</span> },
             { label: "Registered address", value: SITE.registeredAddress },
-            { label: "Client office", value: <>{OFFICE.full}{open ? "" : ". Opens 25 December 2026."} <a className="sb-link" href="/dubai-office">Directions</a></> },
+            { label: "Client office", value: <>{OFFICE.full}. <a className="sb-link" href="/dubai-office">Directions</a></> },
             { label: "Coverage", value: `All seven emirates: mainland licensing and ${FREE_ZONES.length} free zones and offshore registries` },
             { label: "Languages", value: "English, Arabic, Persian" },
             { label: "Contact", value: <><a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>, <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></> },

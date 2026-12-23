@@ -3,6 +3,9 @@
 import * as React from "react";
 import { GEO, SCENES, PLACES, placeByKey, type LngLat } from "@/data/geo";
 import type { AtlasViewProps } from "./types";
+import reliefUrl from "@/assets/atlas/relief-2k.webp";
+import dubaiUrl from "@/assets/atlas/inset-dubai.webp";
+import abuDhabiUrl from "@/assets/atlas/inset-abudhabi.webp";
 import { MarkerLayer, type MarkerLayerHandle } from "./MarkerLayer";
 
 const LON0 = 54.0, LAT0 = 24.4;
@@ -13,6 +16,12 @@ type Rings = [number, number][][];
 const toPath = (rings: Rings) => rings.map((r) => "M" + r.map(([a, b]) => `${toX(a).toFixed(2)},${toY(b).toFixed(2)}`).join("L") + "Z").join("");
 const PATHS = GEO.emirates.map((e) => ({ name: e.name, d: toPath(e.rings as Rings) }));
 let fine: { name: string; d: string }[] | null = null; // surveyed coastline, fetched only if the flat map stays in use
+
+// Sharper pictures of the two big cities, loaded when one of them is opened.
+const CLOSE: Record<string, { url: string; w: number; e: number; s: number; n: number }> = {
+  Dubai: { url: dubaiUrl, w: 54.88, e: 55.68, s: 24.88, n: 25.52 },
+  "Abu Dhabi": { url: abuDhabiUrl, w: 54.15, e: 54.85, s: 24.2, n: 24.76 },
+};
 
 interface View { cx: number; cy: number; w: number }
 const sceneView = (name: string, aspect: number): View => {
@@ -86,22 +95,22 @@ export default function Atlas2D({ emirate, selectedKey, highlight, onSelectEmira
   const drag = React.useRef<{ x: number; y: number } | null>(null);
   const zoom = (f: number) => flyTo({ ...view.current, w: Math.max(12, Math.min(900, view.current.w * f)) });
 
+  const close = emirate ? CLOSE[emirate] : undefined;
+
   return (
     <div ref={wrap} className="absolute inset-0">
       <svg ref={svg} role="img" aria-label="Map of the United Arab Emirates showing the seven emirates" className="absolute inset-0 h-full w-full cursor-grab touch-pan-y active:cursor-grabbing" preserveAspectRatio="xMidYMid slice"
         onPointerDown={(e) => { if (e.pointerType !== "touch") { drag.current = { x: e.clientX, y: e.clientY }; (e.target as Element).setPointerCapture?.(e.pointerId); } }}
         onPointerMove={(e) => { const d = drag.current; if (!d) return; const k = view.current.w / (wrap.current?.clientWidth || 1); view.current.cx -= (e.clientX - d.x) * k; view.current.cy -= (e.clientY - d.y) * k; d.x = e.clientX; d.y = e.clientY; apply(); }}
         onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
-        <defs>
-          <linearGradient id="sb-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F1EDFF" /><stop offset="1" stopColor="#CFC4F5" /></linearGradient>
-        </defs>
-        {/* A flat, printed-map look (grid and outlines), so it is never mistaken for the 3D view. */}
-        <defs><pattern id="sb-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#8B6CFF" strokeOpacity="0.22" style={{ strokeWidth: "var(--sw, 1)" }} /></pattern></defs>
-        <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#sb-grid)" />
+        {/* The same satellite picture as the 3D map, seen from straight above. */}
+        <rect x="-3000" y="-3000" width="7000" height="7000" fill="#0F3B60" />
+        <image href={reliefUrl} x={toX(GEO.bounds.w)} y={toY(GEO.bounds.n)} width={toX(GEO.bounds.e) - toX(GEO.bounds.w)} height={toY(GEO.bounds.s) - toY(GEO.bounds.n)} preserveAspectRatio="none" />
+        {close && <image href={close.url} x={toX(close.w)} y={toY(close.n)} width={toX(close.e) - toX(close.w)} height={toY(close.s) - toY(close.n)} preserveAspectRatio="none" />}
         {paths.map((p) => {
           const on = !emirate || emirate === p.name;
           return (
-            <path key={p.name} d={p.d} fillRule="evenodd" fill={on ? "url(#sb-land)" : "#3A3270"} stroke="#8B6CFF" strokeLinejoin="round" style={{ strokeWidth: "calc(var(--sw, 1) * 1.1)", cursor: "pointer", transition: "fill .4s" }}
+            <path key={p.name} d={p.d} fillRule="evenodd" fill={on ? "#FFFFFF" : "#1B1440"} fillOpacity={on ? 0.04 : 0.45} stroke="#FFFFFF" strokeOpacity={0.7} strokeLinejoin="round" style={{ strokeWidth: "calc(var(--sw, 1) * 1.1)", cursor: "pointer", transition: "fill .4s, fill-opacity .4s" }}
               onClick={() => onSelectEmirate(p.name)}><title>{p.name}</title></path>
           );
         })}

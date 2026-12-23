@@ -551,6 +551,16 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .sb-atlas-stage { background: radial-gradient(120% 90% at 50% 0%, oklch(0.36 0.13 285) 0%, oklch(0.21 0.07 272) 45%, oklch(0.13 0.04 268) 100%); }
 .sb-hero-scrim { background: linear-gradient(180deg, oklch(0.13 0.04 268 / 0.92) 0%, oklch(0.13 0.04 268 / 0.7) 46%, transparent 66%); }
 @media (min-width: 1024px) { .sb-hero-scrim { background: radial-gradient(56% 70% at 18% 50%, oklch(0.13 0.04 268 / 0.86) 0%, oklch(0.13 0.04 268 / 0.5) 55%, transparent 100%); } }
+/* Homepage film: shade only where the text sits, so the picture stays bright. */
+.sb-film-scrim { background: linear-gradient(180deg, oklch(0.14 0.05 290 / 0.5) 0%, transparent 18%, transparent 30%, oklch(0.14 0.05 290 / 0.72) 58%, oklch(0.12 0.05 290 / 0.93) 100%); }
+@media (min-width: 1024px) { .sb-film-scrim { background: linear-gradient(180deg, oklch(0.14 0.05 290 / 0.45) 0%, transparent 20%), linear-gradient(90deg, oklch(0.13 0.05 290 / 0.84) 0%, oklch(0.13 0.05 290 / 0.68) 34%, oklch(0.13 0.05 290 / 0.24) 54%, transparent 70%); } }
+.sb-film .sb-btn-light { background: #fff; color: oklch(0.3 0.12 288); border-color: #fff; }
+.sb-film .sb-film-p { text-shadow: 0 1px 14px oklch(0.12 0.05 290 / 0.6); }
+.sb-dark .sb-btn-light { background: #fff; color: oklch(0.3 0.12 288); border-color: #fff; }
+.sb-film-btn { background: oklch(0.14 0.05 290 / 0.42); border: 1px solid oklch(1 0 0 / 0.3); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.25); }
+.sb-film-btn:hover { background: oklch(0.14 0.05 290 / 0.62); }
+.sb-film .sb-film-h { color: #fff; text-shadow: 0 2px 24px oklch(0.12 0.05 290 / 0.55); font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 3.9vw, 3.4rem); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+.sb-film-p { margin-top: 1rem; font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.6; color: oklch(0.95 0.01 290); text-wrap: pretty; }
 .sb-scroll-x { scrollbar-width: none; } .sb-scroll-x::-webkit-scrollbar { display: none; }
 .sb-sheet { animation: sb-sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes sb-sheet-in { from { transform: translateY(18px); opacity: 0; } }

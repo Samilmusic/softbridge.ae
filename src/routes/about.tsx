@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CtaBand, seo, breadcrumbJsonLd } from "@/components/platform/ui";
-import { SITE, OFFICE } from "@/lib/site";
+import { SITE, OFFICE, TRACK_RECORD } from "@/lib/site";
 import { TEAM } from "@/data/team";
 import { FREE_ZONES } from "@/data";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
@@ -60,6 +60,7 @@ function Page() {
             { label: "Registered address", value: SITE.registeredAddress },
             { label: "Client office", value: <>{OFFICE.full}. <a className="sb-link" href="/dubai-office">Directions</a></> },
             { label: "Coverage", value: `All seven emirates: mainland licensing and ${FREE_ZONES.length} free zones and offshore registries` },
+            { label: "Experience", value: `${TRACK_RECORD.headline}, most often in ${TRACK_RECORD.most.map((m) => m.name).join(", ")}` },
             { label: "Languages", value: "English, Arabic, Persian" },
             { label: "Contact", value: <><a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>, <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></> },
           ]} />

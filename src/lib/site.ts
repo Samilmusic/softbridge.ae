@@ -47,3 +47,14 @@ export const WA_LINK = `https://wa.me/${SITE.phoneRaw}?text=${WA_MESSAGE}`;
 export function waLink(message: string) {
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(message)}`;
 }
+
+/** Stated by the owner on 23 December 2026. Order is by number of companies registered. */
+export const TRACK_RECORD = {
+  headline: "More than 100 companies registered",
+  most: [
+    { name: "IFZA", place: "Free zone in Dubai", to: "/free-zones/ifza" },
+    { name: "Dubai mainland", place: "Mainland licence", to: "/mainland/dubai" },
+    { name: "Ajman Free Zone", place: "Free zone in Ajman", to: "/free-zones/ajman-free-zone" },
+    { name: "SPC Free Zone", place: "Free zone in Sharjah", to: "/free-zones/spc-free-zone" },
+  ],
+} as const;

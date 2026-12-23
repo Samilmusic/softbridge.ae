@@ -8,7 +8,7 @@ import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
-import { OFFICE, SITE, WA_LINK } from "@/lib/site";
+import { OFFICE, SITE, WA_LINK, TRACK_RECORD } from "@/lib/site";
 
 const ASKED = [
   "Can a foreigner own 100% of a UAE company?",
@@ -86,8 +86,9 @@ function Home() {
             <a href="#quote" className="sb-btn">Get my price</a>
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp us</a>
           </div>
+          <p className="mt-5 flex gap-2.5 text-[16px] text-[#2F374E] lg:hidden"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{TRACK_RECORD.headline}</p>
           <ul className="mt-9 hidden space-y-3 text-[17px] text-[#2F374E] lg:block">
-            {["100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Arabic and Persian"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
+            {[TRACK_RECORD.headline, "100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Arabic and Persian"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
           </ul>
         </div>
         <AnswerCard onQuote={setAsk} />
@@ -110,6 +111,21 @@ function Home() {
         <div className="sb-container">
           <h2 className="sb-h2">Why Soft Bridge</h2>
           <div className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
+            <article className="sb-card grid gap-7 p-6 sm:p-8 lg:col-span-12 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-14 lg:p-10">
+              <div>
+                <h3 className="max-w-[12em] text-[32px] font-medium leading-[1.08] tracking-[-0.04em] lg:text-[42px]">{TRACK_RECORD.headline}</h3>
+                <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed text-muted-foreground">These are the four places we register most often. Your activity decides whether one of them suits you.</p>
+              </div>
+              <ol className="grid gap-2 sm:grid-cols-2">
+                {TRACK_RECORD.most.map((m, i) => (
+                  <li key={m.name}><a href={m.to} className="sb-soft group flex items-center gap-4 !rounded-[20px] px-5 py-4 transition-colors hover:bg-[#E9EDF6]">
+                    <span className="w-4 text-[20px] font-medium text-primary">{i + 1}</span>
+                    <span className="flex-1"><span className="block text-[18px] font-medium leading-snug">{m.name}</span><span className="block text-[15px] text-muted-foreground">{m.place}</span></span>
+                    <ArrowRight className="h-4 w-4 text-foreground/35 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </a></li>
+                ))}
+              </ol>
+            </article>
             <article className="sb-card p-6 sm:p-8 lg:col-span-7">
               <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">You see where every dirham goes</h3>
               <p className="mt-2.5 max-w-[34em] text-[17px] leading-relaxed text-muted-foreground">Our quotation separates the authority's fees from our own charge and marks what you pay again next year.</p>

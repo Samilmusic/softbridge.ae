@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Building2, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { AnswerCard, type Answer } from "@/components/home/AnswerCard";
 import { AuthorityBand } from "@/components/home/AuthorityBand";
+import { ZoneLogo, ZONES_WITH_LOGO } from "@/components/platform/ZoneLogo";
 import { WorkGrid } from "@/components/home/WorkGrid";
 import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
@@ -109,10 +110,14 @@ function Home() {
               </div>
               <ol className="grid gap-2 sm:grid-cols-2">
                 {TRACK_RECORD.most.map((m, i) => (
-                  <li key={m.name}><a href={m.to} className="sb-soft group flex items-center gap-4 !rounded-[20px] px-5 py-4 transition-colors hover:bg-[#E9EDF6]">
-                    <span className="w-4 text-[20px] font-medium text-primary">{i + 1}</span>
-                    <span className="flex-1"><span className="block text-[18px] font-medium leading-snug">{m.name}</span><span className="block text-[15px] text-muted-foreground">{m.place}</span></span>
-                    <ArrowRight className="h-4 w-4 text-foreground/35 transition-transform group-hover:translate-x-1" aria-hidden />
+                  <li key={m.name}><a href={m.to} className="sb-soft group block h-full !rounded-[24px] p-3 transition-colors hover:bg-[#E9EDF6]">
+                    <span className="flex items-start justify-between">
+                      {ZONES_WITH_LOGO.includes(m.to.split("/").pop()!)
+                        ? <ZoneLogo slug={m.to.split("/").pop()!} name={m.name} size="sm" decorative />
+                        : <span className="grid h-14 w-28 place-items-center rounded-[18px] bg-white text-primary"><Building2 className="h-6 w-6" strokeWidth={1.6} aria-hidden /></span>}
+                      <ArrowRight className="mr-2 mt-2 h-4 w-4 text-foreground/35 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </span>
+                    <span className="block px-2 pb-1 pt-3 text-[18px] font-medium leading-snug">{i + 1}. {m.name}</span><span className="block px-2 pb-1 text-[15px] text-muted-foreground">{m.place}</span>
                   </a></li>
                 ))}
               </ol>

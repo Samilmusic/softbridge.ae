@@ -541,9 +541,9 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 
 /* Moving band of authorities. Two copies of each row make the loop seamless. */
 .sb-band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.sb-band-track { display: flex; width: max-content; animation: sb-band 95s linear infinite; }
+.sb-band-track { display: flex; width: max-content; animation: sb-band 80s linear infinite; }
 .sb-band-track[data-reverse] { animation-direction: reverse; }
-.sb-band-row { display: flex; gap: 10px; padding: 4px 10px 14px 0; }
+.sb-band-row { display: flex; gap: 10px; padding: 0 10px 10px 0; }
 .sb-band:hover .sb-band-track, .sb-band:focus-within .sb-band-track, [data-paused] .sb-band-track { animation-play-state: paused; }
 @keyframes sb-band { to { transform: translateX(-50%); } }
 

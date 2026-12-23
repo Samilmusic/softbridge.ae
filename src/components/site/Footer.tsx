@@ -82,7 +82,7 @@ export function Footer() {
           © {new Date().getFullYear()} {SITE.name}. Registration No. <span className="tabular-nums">{SITE.registrationNumber}</span>. Registered address: {SITE.registeredAddress}.
         </p>
         <p>
-          Soft Bridge is an independent business setup consultancy. Free zone and government authority names are used for identification only and do not imply partnership, authorisation or endorsement.
+          Soft Bridge is an independent business setup consultancy. Free zone and government authority names and logos belong to their owners, are used for identification only and do not imply partnership, authorisation or endorsement.
           Licences, visas and bank accounts are granted at the sole discretion of the relevant authority or bank.
         </p>
         <p>

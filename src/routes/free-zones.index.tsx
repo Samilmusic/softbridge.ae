@@ -1,7 +1,8 @@
+import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
-import { PageShell, PageHero, Section, Monogram, CtaBand, GuidanceNotice, seo, breadcrumbJsonLd } from "@/components/platform/ui";
+import { PageShell, PageHero, Section, CtaBand, GuidanceNotice, seo, breadcrumbJsonLd } from "@/components/platform/ui";
 import { FREE_ZONES, EMIRATES, zoneTags, TAG_LABEL, type Tag } from "@/data";
 
 const offshoreCount = FREE_ZONES.filter((z) => z.kind === "offshore").length;
@@ -86,8 +87,8 @@ function Page() {
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((z) => (
                   <li key={z.slug} className="sb-tile">
-                    <a href={`/free-zones/${z.slug}`} className="group flex h-full gap-4 p-5 transition-colors hover:bg-muted/50">
-                      <Monogram text={z.shortName || z.name} />
+                    <a href={`/free-zones/${z.slug}`} className="group flex h-full flex-col gap-4 p-5 transition-colors hover:bg-muted/50">
+                      <span className="flex h-[84px] items-center"><ZoneLogo slug={z.slug} name={z.shortName || z.name} decorative flush /></span>
                       <span className="min-w-0">
                         <span className="flex items-center gap-2">
                           <span className="font-semibold text-foreground group-hover:text-primary">{z.shortName || z.name}</span>

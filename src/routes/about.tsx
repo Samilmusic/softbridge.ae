@@ -49,13 +49,13 @@ function Page() {
         </div>
       </Section>
 
-      <Section className="sb-sand border-y border-foreground/10" title="The team">
+      <Section className="sb-tint border-y border-foreground/10" title="The team">
         <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {TEAM.map((p) => (
             <li key={p.name}>
-              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[4px] object-cover" />
+              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
               <p className="mt-3 font-display text-[24px] leading-tight">{p.name}</p>
-              <p className="text-[14.5px] text-[var(--champagne-deep)]">{p.role}</p>
+              <p className="text-[14.5px] text-[var(--primary)]">{p.role}</p>
               <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
             </li>
           ))}

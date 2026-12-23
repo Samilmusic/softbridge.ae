@@ -47,7 +47,7 @@ function icsFor(b: Booked) {
 function Choice({ selected, onClick, children, disabled }: { selected: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
   return (
     <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}
-      className={`rounded-[4px] border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-border hover:border-foreground/40"}`}>
+      className={`rounded-2xl border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-border hover:border-foreground/40"}`}>
       {children}
     </button>
   );
@@ -161,7 +161,7 @@ function Page() {
     <PageShell>
       <PageHero crumbs={[{ label: "Speak to a consultant" }]} title="Speak to a consultant" lead="Bring the idea. You leave with the route, the activity and a written, itemised quotation." />
       {(search.topic || search.details) && (
-        <div className="sb-sand border-b border-foreground/10">
+        <div className="sb-tint border-b border-foreground/10">
           <div className="sb-container py-5">
             <p className="text-[14px] text-muted-foreground">Carried over from your search</p>
             {search.topic && <p className="mt-1 font-display text-[22px] leading-tight">{search.topic}</p>}
@@ -178,11 +178,11 @@ function Page() {
             <div>
               <h2 className="sb-h2">How would you like to meet?</h2>
               <p className="sb-lead mt-4">Our online calendar is not open yet, so we arrange the time with you directly. Choose how you want to meet, leave a number or an email, and a consultant calls you back, usually within one working day.</p>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[4px] border border-foreground/15 bg-foreground/15 sm:grid-cols-2" role="group" aria-label="Meeting type">
+              <div className="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label="Meeting type">
                 {([["in_person", "Meet us in Business Bay", OFFICE.line1 + (inPersonLater ? ". Opens 25 December 2026." : "")], ["online", "Meet us online", "A video call from wherever you are"]] as [Mode, string, string][]).map(([m, t, d]) => (
-                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`p-6 text-left transition-colors ${mode === m ? "bg-[var(--midnight)] text-white" : "bg-[var(--paper)] hover:bg-white"}`}>
-                    <span className="font-display text-[26px] leading-tight">{t}</span>
-                    <span className={`mt-2 block text-[15px] ${mode === m ? "text-white/70" : "text-muted-foreground"}`}>{d}</span>
+                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`sb-option !mb-0 p-6 text-left ${mode === m ? "is-on" : ""}`}>
+                    <span className="font-display text-[20px] font-semibold leading-tight">{t}</span>
+                    <span className={`mt-2 block text-[15px] text-muted-foreground`}>{d}</span>
                   </button>
                 ))}
               </div>

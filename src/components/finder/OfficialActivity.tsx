@@ -58,7 +58,7 @@ export function OfficialActivity({ jurisdictionKey, jurisdictionName, query, ter
                     <li key={(r.c ?? "") + r.n}>
                       <button type="button" aria-pressed={on} onClick={() => onChoose(on ? null : { key: jurisdictionKey, code: r.c, name: r.n, authority: s.authority })}
                         className={`flex w-full items-baseline gap-3 px-2 py-2.5 text-left hover:bg-foreground/[0.04] ${on ? "bg-foreground/[0.06]" : ""}`}>
-                        <span className="w-[86px] shrink-0 text-[13.5px] tabular-nums text-[var(--champagne-deep)]">{r.c ?? "no code"}</span>
+                        <span className="w-[86px] shrink-0 text-[13.5px] tabular-nums text-[var(--primary)]">{r.c ?? "no code"}</span>
                         <span className="min-w-0 flex-1 text-[15.5px] leading-snug">{r.n}{r.l && <span className="ml-2 text-[13px] text-muted-foreground">{r.l}</span>}</span>
                         <span className="shrink-0 text-[13px] text-muted-foreground">{on ? "Chosen" : "Choose"}</span>
                       </button>

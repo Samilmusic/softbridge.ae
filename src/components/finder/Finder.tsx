@@ -65,8 +65,8 @@ const labelOf = (s: State) => industryBySlug(s.activity)?.name ?? (s.text || "Yo
 function Option({ selected, onClick, title, hint }: { selected: boolean; onClick: () => void; title: string; hint?: string }) {
   return (
     <button type="button" aria-pressed={selected} onClick={onClick}
-      className={`group flex w-full items-center gap-4 border-b border-foreground/15 py-4 text-left transition-colors first:border-t hover:bg-foreground/[0.03] ${selected ? "bg-foreground/[0.04]" : ""}`}>
-      <span aria-hidden className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${selected ? "border-foreground bg-foreground text-background" : "border-foreground/30"}`}>{selected && <Check className="h-3.5 w-3.5" />}</span>
+      className={`group flex w-full items-center gap-4 sb-option px-4 py-3.5 text-left sm:px-5 ${selected ? "is-on" : ""}`}>
+      <span aria-hidden className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${selected ? "border-primary bg-primary text-white" : "border-primary/40 bg-white/60"}`}>{selected && <Check className="h-3.5 w-3.5" />}</span>
       <span className="min-w-0 flex-1"><span className="block text-[18px] font-medium leading-snug">{title}</span>{hint && <span className="mt-0.5 block text-[14.5px] text-muted-foreground">{hint}</span>}</span>
       <ArrowRight className="h-4 w-4 shrink-0 text-foreground/30 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden />
     </button>
@@ -149,7 +149,7 @@ export function Finder() {
             <div className="flex items-center gap-4">
               {idx > 0 && <button type="button" onClick={back} className="inline-flex items-center gap-1.5 text-[14.5px] text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" aria-hidden />Back</button>}
               <div className="flex-1" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={idx + 1} aria-label={`Question ${idx + 1} of ${steps.length}`}>
-                <div className="h-px w-full bg-foreground/15"><div className="h-px bg-foreground transition-[width] duration-500" style={{ width: `${((idx + 1) / steps.length) * 100}%` }} /></div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-primary/12"><div className="h-full rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] transition-[width] duration-500" style={{ width: `${((idx + 1) / steps.length) * 100}%` }} /></div>
               </div>
               <span className="text-[13.5px] tabular-nums text-muted-foreground">{idx + 1} of {steps.length}</span>
             </div>
@@ -212,7 +212,7 @@ export function Finder() {
                   <div className="mt-7 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label="Number of visas">
                     {VISAS.map((n) => (
                       <button key={n} type="button" aria-pressed={s.visas === n} onClick={() => go({ ...s, visas: n }, "visas")}
-                        className={`h-[72px] rounded-[4px] border font-display text-[28px] transition-colors ${s.visas === n ? "border-foreground bg-foreground text-background" : "border-foreground/20 hover:border-foreground"}`}>
+                        className={`sb-option h-[72px] font-display text-[26px] ${s.visas === n ? "is-on" : ""}`}>
                         {n === 10 ? "10+" : n}
                       </button>
                     ))}
@@ -233,7 +233,7 @@ export function Finder() {
           </div>
 
           <div className="hidden lg:block">
-            <Atlas className="sticky top-[96px] h-[calc(100svh-140px)] min-h-[480px] rounded-[6px]" emirate={s.emirate && s.emirate !== "any" ? s.emirate : mapEmirate}
+            <Atlas className="sticky top-[96px] h-[calc(100svh-140px)] min-h-[480px] rounded-2xl" emirate={s.emirate && s.emirate !== "any" ? s.emirate : mapEmirate}
               onEmirate={(e) => { setMapEmirate(e); if (step === "location" && e) go({ ...s, emirate: e as CalcInput["emirate"] }, "location"); else if (e && s.emirate && s.emirate !== "any") setS({ ...s, emirate: e as CalcInput["emirate"] }); }}
               selectedKey={mapSel} onSelect={setMapSel} showList={false} />
           </div>
@@ -321,13 +321,13 @@ function ResultView({ s, setS, result, answers, onEdit, onRestart, headingRef, h
           </div>
 
           <div>
-            <Atlas className="h-[420px] rounded-[6px] lg:sticky lg:top-[96px] lg:h-[calc(100svh-150px)] lg:min-h-[520px]" emirate={mapEmirate} onEmirate={setMapEmirate} selectedKey={mapSel} onSelect={setMapSel}
+            <Atlas className="h-[420px] rounded-2xl lg:sticky lg:top-[96px] lg:h-[calc(100svh-150px)] lg:min-h-[520px]" emirate={mapEmirate} onEmirate={setMapEmirate} selectedKey={mapSel} onSelect={setMapSel}
               highlight={highlight} highlightLabel={`for ${/^[aeiou]/i.test(name) ? "an" : "a"} ${name.toLowerCase()}`} showList={false} />
           </div>
         </div>
       </section>
 
-      <section className="sb-sand border-y border-foreground/10 py-12 lg:py-16">
+      <section className="sb-tint border-y border-foreground/10 py-12 lg:py-16">
         <div className="sb-container">
           <h2 className="sb-h2">{result.shortlist.length === 1 ? "Where to license it" : `Your ${result.shortlist.length} best options`}</h2>
           <p className="sb-lead mt-3 max-w-2xl">Ranked by fit with your answers, not by price. Each one shows what the authority's own activity list says.</p>
@@ -346,19 +346,19 @@ function ResultView({ s, setS, result, answers, onEdit, onRestart, headingRef, h
               <h3 className="sb-h3">Adjust the details</h3>
               <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4 text-[15px]">
                 <label className="flex items-center gap-3">Shareholders
-                  <span className="inline-flex items-center rounded-[4px] border border-foreground/25">
+                  <span className="inline-flex items-center rounded-2xl border border-foreground/25">
                     <button type="button" aria-label="Fewer shareholders" className="h-10 w-10 text-lg disabled:opacity-30" disabled={s.shareholders <= 1} onClick={() => setS({ ...s, shareholders: s.shareholders - 1 })}>−</button>
                     <span className="w-8 text-center font-semibold tabular-nums" aria-live="polite">{s.shareholders}</span>
                     <button type="button" aria-label="More shareholders" className="h-10 w-10 text-lg disabled:opacity-30" disabled={s.shareholders >= 20} onClick={() => setS({ ...s, shareholders: s.shareholders + 1 })}>+</button>
                   </span>
                 </label>
-                <label className="flex items-center gap-2.5"><input type="checkbox" className="h-5 w-5 accent-[var(--midnight)]" checked={s.banking} onChange={(e) => setS({ ...s, banking: e.target.checked })} />I need a UAE business bank account</label>
+                <label className="flex items-center gap-2.5"><input type="checkbox" className="h-5 w-5 accent-[var(--navy)]" checked={s.banking} onChange={(e) => setS({ ...s, banking: e.target.checked })} />I need a UAE business bank account</label>
               </div>
             </div>
             {result.notes.length > 0 && (
               <div>
                 <h3 className="sb-h3">Worth knowing</h3>
-                <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed">{result.notes.map((n) => <li key={n} className="border-l border-[var(--champagne)] pl-3">{n}</li>)}</ul>
+                <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed">{result.notes.map((n) => <li key={n} className="border-l border-[var(--accent)] pl-3">{n}</li>)}</ul>
               </div>
             )}
           </div>
@@ -384,7 +384,7 @@ function OptionRow({ o, rank, query, term, chosen, setChosen, onShow, inCompare,
         <p className="text-[14px] text-muted-foreground">{rank > 0 && <span className="sb-num mr-2">{rank}</span>}{o.type === "mainland" ? "Mainland" : "Free zone"}, {o.emirate}</p>
         <h3 className="mt-1 font-display text-[32px] leading-[1.08]">{o.name}</h3>
         <ul className="mt-4 space-y-2 text-[15.5px] leading-relaxed">
-          {o.reasons.map((r) => <li key={r} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-[var(--champagne-deep)]" aria-hidden />{r.replace(" — ", ". ")}</li>)}
+          {o.reasons.map((r) => <li key={r} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden />{r.replace(" — ", ". ")}</li>)}
         </ul>
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14.5px]">
           <a className="sb-link" href={`${o.href}?q=${encodeURIComponent(query)}`}>Read the full profile</a>
@@ -461,7 +461,7 @@ function NextStep({ s, result, save, carry, chosen }: { s: State; result: Result
               <h3 className="sb-h3">Request received</h3>
               <p className="mt-3 text-[16px] leading-relaxed text-white/80">Your reference is <strong className="text-white">{saved.reference}</strong>. A consultant will send your itemised quotation to {contact.email}.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <button type="button" className="sb-btn-champagne" onClick={async () => { const { downloadPdf } = await import("@/lib/estimate-pdf"); downloadPdf(saved.reference, contact.fullName, input(), saved.result); }}><Download className="h-4 w-4" aria-hidden />Download this result</button>
+                <button type="button" className="sb-btn-glow" onClick={async () => { const { downloadPdf } = await import("@/lib/estimate-pdf"); downloadPdf(saved.reference, contact.fullName, input(), saved.result); }}><Download className="h-4 w-4" aria-hidden />Download this result</button>
                 <a className="sb-btn-light" href={`/book-consultation?topic=${encodeURIComponent(`Estimate ${saved.reference}`)}&${carry.replace(/^topic=[^&]*&/, "")}`}>Book a consultation</a>
               </div>
             </div>
@@ -476,7 +476,7 @@ function NextStep({ s, result, save, carry, chosen }: { s: State; result: Result
                 <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabIndex={-1} autoComplete="off" value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} /></label></div>
               </div>
               {error && <p role="alert" className="mt-3 text-[15px] text-[#FFB4A8]">{error}</p>}
-              <button type="submit" className="sb-btn-champagne mt-5" disabled={saving}>{saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}Send me the quotation</button>
+              <button type="submit" className="sb-btn-glow mt-5" disabled={saving}>{saving && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}Send me the quotation</button>
               <p className="mt-3 text-[13px] leading-relaxed text-white/50">This result is guidance, not a quotation or a promise of eligibility. Licences, visas and bank accounts are decided by the authority or the bank. See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
             </form>
           )}

@@ -1,7 +1,7 @@
 // Flat, fully interactive version of the map. Used until the 3D scene has loaded, when WebGL is
 // unavailable, and whenever the visitor prefers it. Same outlines, same markers, same actions.
 import * as React from "react";
-import { GEO, SCENES, PLACES, type LngLat } from "@/data/geo";
+import { GEO, SCENES, PLACES, placeByKey, type LngLat } from "@/data/geo";
 import type { AtlasViewProps } from "./types";
 import { MarkerLayer, type MarkerLayerHandle } from "./MarkerLayer";
 
@@ -9,12 +9,15 @@ const LON0 = 54.0, LAT0 = 24.4;
 const KX = 111.32 * Math.cos((LAT0 * Math.PI) / 180), KZ = 110.57;
 const toX = (lon: number) => (lon - LON0) * KX;
 const toY = (lat: number) => -(lat - LAT0) * KZ;
-const PATHS = GEO.emirates.map((e) => ({ name: e.name, d: e.rings.map((r) => "M" + r.map(([a, b]) => `${toX(a).toFixed(1)},${toY(b).toFixed(1)}`).join("L") + "Z").join("") }));
+type Rings = [number, number][][];
+const toPath = (rings: Rings) => rings.map((r) => "M" + r.map(([a, b]) => `${toX(a).toFixed(2)},${toY(b).toFixed(2)}`).join("L") + "Z").join("");
+const PATHS = GEO.emirates.map((e) => ({ name: e.name, d: toPath(e.rings as Rings) }));
+let fine: { name: string; d: string }[] | null = null; // surveyed coastline, fetched only if the flat map stays in use
 
 interface View { cx: number; cy: number; w: number }
 const sceneView = (name: string, aspect: number): View => {
   const s = SCENES[name] ?? SCENES.UAE;
-  return { cx: toX(s.center[0]), cy: toY(s.center[1]) + (name === "UAE" ? 40 : 0), w: s.span * KX * (aspect < 1 ? 0.82 : 1.05) };
+  return { cx: toX(s.center[0]), cy: toY(s.center[1]) + (name === "UAE" ? 40 : 0), w: (name === "UAE" ? s.span * 1.15 : Math.max(0.3, s.span * 1.6)) * KX * (aspect < 1 ? 0.8 : 1) };
 };
 
 export default function Atlas2D({ emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace, onReady, focus }: AtlasViewProps) {
@@ -25,6 +28,15 @@ export default function Atlas2D({ emirate, selectedKey, highlight, onSelectEmira
   const markers = React.useRef<MarkerLayerHandle>(null);
   const view = React.useRef<View>(sceneView(emirate ?? "UAE", 1.6));
   const anim = React.useRef(0);
+  const [paths, setPaths] = React.useState(fine ?? PATHS);
+  React.useEffect(() => {
+    if (fine) return;
+    const t = setTimeout(() => {
+      fetch("/data/atlas/coast.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("coast"))))
+        .then((j: Record<string, Rings>) => { fine = Object.entries(j).map(([name, rings]) => ({ name, d: toPath(rings) })); setPaths(fine); }).catch(() => {});
+    }, 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   const apply = React.useCallback(() => {
     const el = wrap.current, s = svg.current;
@@ -65,8 +77,10 @@ export default function Atlas2D({ emirate, selectedKey, highlight, onSelectEmira
   }, []);
   React.useEffect(() => {
     const el = wrap.current!;
-    flyTo(sceneView(emirate ?? "UAE", el.clientWidth / Math.max(1, el.clientHeight)));
-  }, [emirate, flyTo]);
+    const p = selectedKey ? placeByKey(selectedKey) : null;
+    if (p) flyTo({ cx: toX(p.point[0]), cy: toY(p.point[1]), w: el.clientWidth < 700 ? 12 : 22 });
+    else flyTo(sceneView(emirate ?? "UAE", el.clientWidth / Math.max(1, el.clientHeight)));
+  }, [emirate, selectedKey, flyTo]);
   React.useEffect(() => { apply(); }, [selectedKey, highlight, apply, focus?.x, focus?.y]);
 
   const drag = React.useRef<{ x: number; y: number } | null>(null);
@@ -79,18 +93,21 @@ export default function Atlas2D({ emirate, selectedKey, highlight, onSelectEmira
         onPointerMove={(e) => { const d = drag.current; if (!d) return; const k = view.current.w / (wrap.current?.clientWidth || 1); view.current.cx -= (e.clientX - d.x) * k; view.current.cy -= (e.clientY - d.y) * k; d.x = e.clientX; d.y = e.clientY; apply(); }}
         onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
         <defs>
-          <linearGradient id="sb-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3EAD6" /><stop offset="1" stopColor="#D9C6A0" /></linearGradient>
+          <linearGradient id="sb-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F1EDFF" /><stop offset="1" stopColor="#CFC4F5" /></linearGradient>
         </defs>
-        {PATHS.map((p) => {
+        {/* A flat, printed-map look (grid and outlines), so it is never mistaken for the 3D view. */}
+        <defs><pattern id="sb-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#8B6CFF" strokeOpacity="0.22" style={{ strokeWidth: "var(--sw, 1)" }} /></pattern></defs>
+        <rect x="-2000" y="-2000" width="5000" height="5000" fill="url(#sb-grid)" />
+        {paths.map((p) => {
           const on = !emirate || emirate === p.name;
           return (
-            <path key={p.name} d={p.d} fill={on ? "url(#sb-land)" : "#2A3352"} stroke="#C9AD76" strokeLinejoin="round" style={{ strokeWidth: "calc(var(--sw, 1) * 1.1)", cursor: "pointer", transition: "fill .4s" }}
+            <path key={p.name} d={p.d} fillRule="evenodd" fill={on ? "url(#sb-land)" : "#3A3270"} stroke="#8B6CFF" strokeLinejoin="round" style={{ strokeWidth: "calc(var(--sw, 1) * 1.1)", cursor: "pointer", transition: "fill .4s" }}
               onClick={() => onSelectEmirate(p.name)}><title>{p.name}</title></path>
           );
         })}
       </svg>
       <MarkerLayer ref={markers} places={PLACES} emirate={emirate} selectedKey={selectedKey} highlight={highlight} onSelectEmirate={onSelectEmirate} onSelectPlace={onSelectPlace} />
-      <div className="absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden rounded-[4px] border border-white/20 bg-[rgb(10_18_38/0.7)] text-white backdrop-blur">
+      <div className="absolute bottom-4 right-4 z-10 flex flex-col overflow-hidden sb-glass-dark !rounded-2xl text-white">
         <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center text-lg hover:bg-white/10" onClick={() => zoom(0.7)}>+</button>
         <button type="button" aria-label="Zoom out" className="grid h-10 w-10 place-items-center border-t border-white/15 text-lg hover:bg-white/10" onClick={() => zoom(1.4)}>−</button>
       </div>

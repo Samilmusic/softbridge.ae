@@ -22,9 +22,9 @@ export const Route = createFileRoute("/services/")({
       </div>
       {SERVICE_CATEGORIES.map((c, idx) => (
         <Section key={c.slug} id={c.slug} className={`scroll-mt-32 ${idx % 2 ? "bg-muted/40" : ""} ${idx ? "border-t border-border" : ""}`} eyebrow={c.short} title={c.name} lead={c.intro}>
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
+          <ul className="grid gap-3 md:grid-cols-2">
             {c.items.map((i) => (
-              <li key={i.slug} className="bg-card">
+              <li key={i.slug} className="sb-tile">
                 <a href={`/services/${i.slug}`} className="group block h-full p-5 hover:bg-muted/50">
                   <span className="flex items-start justify-between gap-4">
                     <span className="font-semibold group-hover:text-primary">{i.name}</span>

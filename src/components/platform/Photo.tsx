@@ -6,7 +6,7 @@ export const PHOTOS = photosJson as Record<string, PhotoInfo | undefined>;
 
 export function Photo({ photo, className = "", sizes = "100vw", eager = false }: { photo: PhotoInfo; className?: string; sizes?: string; eager?: boolean }) {
   return (
-    <figure className={`relative overflow-hidden bg-[var(--sand)] ${className}`}>
+    <figure className={`relative overflow-hidden bg-[var(--secondary)] ${className}`}>
       <img src={photo.src} srcSet={photo.srcSmall ? `${photo.srcSmall} 800w, ${photo.src} ${photo.width}w` : undefined} sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
         loading={eager ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: photo.position ?? "center" }} />
       <figcaption className="sb-credit absolute bottom-0 right-0">

@@ -84,9 +84,9 @@ function Page() {
       </Section>
 
       <Section className="border-t border-border bg-muted/40" eyebrow="What a quotation shows" title="Nine lines, never one lump sum">
-        <dl className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c, i) => (
-            <div key={c.name} className="bg-card p-5">
+            <div key={c.name} className="sb-tile p-5">
               <dt className="flex items-baseline gap-3 text-[15px] font-semibold"><span className="font-display text-sm tabular-nums text-brass">{String(i + 1).padStart(2, "0")}</span>{c.name}</dt>
               <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</dd>
             </div>

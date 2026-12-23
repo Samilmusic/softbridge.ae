@@ -11,7 +11,7 @@ import { MISSING_NOTE } from "@/components/finder/OfficialActivity";
 export function LocatorMap({ placeKey, emirate, name }: { placeKey: string; emirate: string; name: string }) {
   const [em, setEm] = React.useState<string | null>(emirate);
   const [sel, setSel] = React.useState<string | null>(null);
-  return <Atlas className="h-[360px] w-full rounded-[6px] lg:h-[440px]" emirate={em} onEmirate={setEm} selectedKey={sel} onSelect={setSel} highlight={[placeKey]} highlightLabel={`: ${name}`} showList={false} />;
+  return <Atlas className="h-[360px] w-full rounded-2xl lg:h-[440px]" emirate={em} onEmirate={setEm} selectedKey={sel} onSelect={setSel} highlight={[placeKey]} highlightLabel={`: ${name}`} showList={false} />;
 }
 
 export function CompareButton({ placeKey }: { placeKey: string }) {
@@ -24,7 +24,7 @@ export function ActivitiesSection({ placeKey, name, authority }: { placeKey: str
   const sources = sourcesFor(placeKey);
   const quote = (a: string) => `/book-consultation?topic=${encodeURIComponent(`${name}: ${a}`.slice(0, 150))}`;
   return (
-    <Section id="activities" className="sb-sand border-y border-foreground/10" title={`Activities ${name} licenses`}
+    <Section id="activities" className="sb-tint border-y border-foreground/10" title={`Activities ${name} licenses`}
       lead={sources.length ? "Search the authority's own published list. Open any activity for its description and ask for a quotation on it." : undefined}>
       {sources.length ? <ActivityExplorer sources={sources} jurisdictionName={name} quoteHref={quote} /> : (
         <div className="max-w-2xl">

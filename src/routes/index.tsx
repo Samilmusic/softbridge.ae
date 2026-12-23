@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { AnswerCard, type Answer } from "@/components/home/AnswerCard";
+import { WorkGrid } from "@/components/home/WorkGrid";
 import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
@@ -36,15 +37,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const WORK: [string, string, string][] = [
-  ["Trade licence", "Name, activity, application and approvals, on the mainland or in a free zone.", "/services#company-formation"],
-  ["Residence visas", "Yours, your family's and your staff's: medical test, Emirates ID, stamping.", "/services#visa-residency"],
-  ["Bank account file", "The profile and documents banks ask for, and an introduction to suitable banks.", "/services/banking-preparation"],
-  ["Tax registration", "Corporate tax and VAT, then bookkeeping and filing dates.", "/services"],
-  ["Office or desk", "A flexi desk, office, shop or warehouse that satisfies your licence.", "/services"],
-  ["Yearly renewals", "Licence, visas and establishment card, before they expire.", "/services"],
-];
 
 /** The lines every quotation carries. No amounts here: they depend on the case. */
 const LINES: [string, string, boolean][] = [
@@ -98,11 +90,7 @@ function Home() {
         <div className="sb-panel py-14 lg:py-24">
           <div className="sb-container">
             <h2 className="sb-h2 max-w-[17em]">What we do, from first form to yearly renewal</h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-12">
-              {WORK.map(([t, d, h]) => (
-                <li key={t}><a href={h} className="group block"><span className="flex items-center gap-2 text-[22px] font-medium tracking-[-0.03em]">{t}<ArrowRight className="h-[18px] w-[18px] text-foreground/35 transition-transform group-hover:translate-x-1 group-hover:text-foreground" aria-hidden /></span><span className="mt-2 block max-w-[24em] text-[17px] leading-relaxed text-muted-foreground">{d}</span></a></li>
-              ))}
-            </ul>
+            <WorkGrid />
           </div>
         </div>
       </section>

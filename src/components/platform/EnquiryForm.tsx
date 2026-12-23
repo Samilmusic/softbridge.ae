@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { WA_LINK } from "@/lib/site";
+import { briefLines, briefText, briefTopic, saveBrief, useBrief } from "@/lib/brief";
 
 export function readUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -43,6 +44,10 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
   const [error, setError] = React.useState<string | null>(null);
   const [f, setF] = React.useState({ fullName: "", email: "", phone: "", message: "", website: "" });
   const id = React.useId();
+  // Whatever the visitor already told us elsewhere on the site goes with the request.
+  const brief = useBrief();
+  const sent = [context?.trim(), brief && briefText(brief)].filter(Boolean).join("\n\n");
+  const about = [interest, brief && briefTopic(brief)].filter(Boolean).join(": ");
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +55,7 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
     if (!f.email.trim() && !f.phone.trim()) { setError("Please give an email address or a phone number so we can reply."); return; }
     setState("sending");
     try {
-      await send({ data: { ...f, message: [f.message.trim(), context?.trim()].filter(Boolean).join("\n\n").slice(0, 4000), interest: interest ?? "", kind, sourcePage: window.location.pathname, utm: readUtm() } });
+      await send({ data: { ...f, message: [f.message.trim(), sent].filter(Boolean).join("\n\n").slice(0, 4000), interest: about.slice(0, 160), kind, sourcePage: window.location.pathname, utm: readUtm() } });
       track("generate_lead", { lead_source: kind, interest });
       setState("done");
     } catch (err) {
@@ -74,7 +79,12 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
   return (
     <form onSubmit={onSubmit} className="sb-card p-6 md:p-7" noValidate>
       <h3 className="sb-h3">{title}</h3>
-      {interest && <p className="mt-1 text-sm text-muted-foreground">Regarding: {interest}</p>}
+      {brief ? (
+        <div className="sb-soft mt-4 px-4 py-3.5">
+          <p className="flex items-baseline justify-between gap-4 text-[15px] font-medium">We attach what you told us<button type="button" className="text-[14px] font-normal text-muted-foreground underline underline-offset-4" onClick={() => saveBrief(null)}>Remove</button></p>
+          <dl className="mt-2 space-y-1 text-[14.5px] leading-snug">{briefLines(brief).map(([k, v]) => <div key={k} className="grid grid-cols-[112px_1fr] gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="min-w-0 break-words">{v}</dd></div>)}</dl>
+        </div>
+      ) : interest && <p className="mt-1 text-sm text-muted-foreground">Regarding: {interest}</p>}
       <div className={`mt-5 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div className={compact ? "" : "sm:col-span-2"}>
           <label className="sb-label" htmlFor={`${id}-n`}>Full name</label>

@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell, PageHero, Section, Notice, CheckList, FaqList, CtaBand, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
+import { PageShell, PageHero, Section, CheckList, FaqList, CtaBand, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { getPublicPricing } from "@/lib/enquiry.functions";
 import { CATEGORY_LABEL, formatAed } from "@/lib/calculator";
-import { PACKAGES } from "@/components/site/Packages";
+import { PriceBuilder } from "@/components/plan/PriceBuilder";
+import { PackageTable, SampleQuotation } from "@/components/plan/Packages";
+import { PACKS, aed } from "@/data/packages";
+import { SITE } from "@/lib/site";
 import { freeZoneBySlug, mainlandBySlug } from "@/data";
 
 const FAQS = [
@@ -16,10 +19,11 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/pricing")({
-  loader: () => getPublicPricing(),
+  // The packages and the estimate do not depend on the database, so the page still works if it is slow or down.
+  loader: () => getPublicPricing().catch((): Awaited<ReturnType<typeof getPublicPricing>> => ({ items: [], packages: [], plans: [] })),
   head: () => seo({
-    title: "Pricing — UAE Company Setup Packages & Fees | Soft Bridge",
-    description: "How Soft Bridge prices UAE company setup: package starting prices, the fee categories on every quotation, what recurs annually, and payment terms.",
+    title: "UAE company setup cost, from AED 4,999 | Soft Bridge",
+    description: "See what your UAE company setup costs: packages from AED 4,999, an instant estimate for your business, visas and office, and what you pay again each year.",
     path: "/pricing",
     extraScripts: [breadcrumbJsonLd([{ name: "Pricing", path: "/pricing" }]), faqJsonLd(FAQS)],
   }),
@@ -44,60 +48,43 @@ function jurisdictionName(slug: string) {
 }
 
 function Page() {
-  const { items, packages, plans } = Route.useLoaderData();
+  const { items, plans } = Route.useLoaderData();
   const grouped = new Map<string, typeof items>();
   for (const it of items) grouped.set(it.jurisdiction_slug, [...(grouped.get(it.jurisdiction_slug) ?? []), it]);
 
   return (
     <PageShell>
-      <PageHero eyebrow="Pricing" crumbs={[{ label: "Pricing" }]} title="Clear prices, itemised before you pay" lead="Every Soft Bridge quotation separates what goes to the authorities from what you pay us, shows VAT on its own line and marks what recurs next year.">
-        <a href="/calculator" className="sb-btn">Estimate my setup</a>
-        <a href="/book-consultation?topic=Pricing" className="sb-btn-outline">Book a consultation</a>
-      </PageHero>
+      <PageHero crumbs={[{ label: "Pricing" }]} title="See your price before you give us your number" lead={`Set up your company from ${aed(PACKS[0].from)}. Describe your business, choose visas and workspace, and see what a package covers and what has to be quoted.`} />
 
-      <Section eyebrow="Packages" title="Standard packages" lead="Starting prices for our most requested scopes. The final figure depends on jurisdiction, activity, shareholders and visas, and is confirmed in a written quotation.">
-        <div className="grid gap-4 lg:grid-cols-3">
-          {packages.length > 0
-            ? packages.map((p: any) => (
-              <article key={p.slug} className="sb-card flex flex-col p-6">
-                <h3 className="text-[18px] font-medium">{p.name}</h3>
-                <p className="mt-3 font-display text-3xl font-semibold tabular-nums">{p.price_aed != null ? <>{p.price_prefix ? <span className="mr-1.5 text-base font-medium text-muted-foreground">{p.price_prefix}</span> : null}{formatAed(Number(p.price_aed))}</> : "Quoted per case"}</p>
-                {p.billing && p.billing !== "one_time" && <p className="text-[13px] text-muted-foreground">{p.billing === "monthly" ? "per month" : p.billing === "annual" ? "per year" : p.billing}</p>}
-                {p.summary && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>}
-                {Array.isArray(p.inclusions) && p.inclusions.length > 0 && <div className="mt-5"><CheckList items={p.inclusions} /></div>}
-                {Array.isArray(p.exclusions) && p.exclusions.length > 0 && <div className="mt-5 border-t border-border pt-4"><p className="mb-2 text-[13px] font-semibold">Not included</p><CheckList tone="dash" items={p.exclusions} /></div>}
-                <div className="h-6" />
-                <a href={`/book-consultation?topic=${encodeURIComponent(p.name)}`} className="sb-btn-outline w-full" style={{ marginTop: "auto" }}>Discuss this package</a>
-              </article>
-            ))
-            : PACKAGES.map((p) => (
-              <article key={p.name} className="sb-card flex flex-col p-6">
-                <h3 className="text-[18px] font-medium">{p.name}</h3>
-                <p className="mt-3 font-display text-3xl font-semibold tabular-nums">{p.price}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                <div className="mt-5 mb-6"><CheckList items={p.features} /></div>
-                <a href={`/book-consultation?topic=${encodeURIComponent(p.name)}`} className="sb-btn-outline w-full" style={{ marginTop: "auto" }}>Discuss this package</a>
-              </article>
-            ))}
+      <section id="estimate" className="scroll-mt-20 pb-14 md:pb-20"><div className="sb-container"><h2 className="sr-only">Your estimate</h2><PriceBuilder items={items} /></div></section>
+
+      <section id="quote" className="scroll-mt-20 px-2 md:px-4">
+        <div className="sb-dark rounded-[36px] py-10 lg:py-16">
+          <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-14">
+            <div>
+              <h2 className="sb-h2">Get the exact price in writing</h2>
+              <p className="mt-4 max-w-[30em] text-[18px] leading-relaxed lg:text-[20px]">The estimate shows where our packages start. The quotation is the formal document: every line in dirhams, the total for this year and the renewal for next year. It is free, and a consultant replies within one working day.</p>
+              <p className="mt-5 max-w-[30em] text-[17px] leading-relaxed">Your answers above go with the request, so you do not have to repeat them.</p>
+            </div>
+            <EnquiryForm title="Your written quotation" submitLabel="Send me the quotation" interest="Itemised quotation" messageLabel="Anything to add? (optional)" />
+          </div>
         </div>
-        <div className="mt-6"><Notice title="About starting prices">“From” means the lowest price at which the package can be delivered. Jurisdiction, activity, visas and premises change the total. Bank account assistance means preparing and submitting your application; the bank alone decides whether to open an account.</Notice></div>
+      </section>
+
+      <Section id="packages" title="Three packages, three situations" lead="The difference is what you need besides the licence: nothing more, a remote setup, or your own residence visa.">
+        <PackageTable />
+        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Setting up from abroad in one particular zone? <a className="sb-link" href="/remote-company-setup">See remote setup with IFZA and Meydan</a>.</p>
       </Section>
 
-      <Section className="border-t border-border bg-muted/40" eyebrow="What a quotation shows" title="Nine lines, never one lump sum">
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((c) => (
-            <div key={c.name} className="sb-tile p-5">
-              <dt className="flex items-baseline gap-3 text-[15px] font-semibold">{c.name}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</dd>
-            </div>
-          ))}
+      <Section className="!pt-0" title="What your quotation looks like" lead="Authority fees and our own charge never share a line, and every yearly cost is marked.">
+        <SampleQuotation />
+        <dl className="mt-5 grid gap-x-10 gap-y-5 rounded-[28px] bg-white p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-3">
+          {CATEGORIES.map((c) => <div key={c.name}><dt className="text-[17px] font-medium">{c.name}</dt><dd className="mt-1 text-[15.5px] leading-relaxed text-muted-foreground">{c.body}</dd></div>)}
         </dl>
       </Section>
 
-      <Section eyebrow="Verified fees" title="Published fee schedule" lead="We publish a fee only after checking it against the authority's own source and dating the check.">
-        {grouped.size === 0 ? (
-          <Notice title="No verified fees published yet">Our team is verifying authority fees against official sources. Until a fee carries a source and a verification date we do not show it here. Use the calculator for a recommendation, or request a quotation and we will itemise the current fees for your case.</Notice>
-        ) : (
+      {grouped.size > 0 ? (
+        <Section title="Authority fees we have checked" lead="Each fee was compared with the authority's own source on the date shown.">
           <div className="space-y-8">
             {[...grouped.entries()].map(([slug, rows]) => (
               <div key={slug} className="overflow-x-auto">
@@ -118,10 +105,17 @@ function Page() {
               </div>
             ))}
           </div>
-        )}
-      </Section>
+        </Section>
+      ) : (
+        <Section className="!pt-0" title="Which prices are fixed, and which are quoted">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Known today</h3><div className="mt-4"><CheckList items={[...PACKS.map((p) => `${p.name}: from ${aed(p.from)}`), "Professional website and tax registration support: included in all three", "The first consultation and the written quotation: free"]} /></div></div>
+            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Quoted for your case</h3><p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">Authorities change their fees, so we confirm the current amount with them instead of printing an old one. To do that we need:</p><div className="mt-4"><CheckList items={["What the business does and where it will be", "How many shareholders and visas", "The workspace or premises you want"]} /></div><a href="#estimate" className="sb-btn-outline mt-6">Enter these above</a></div>
+          </div>
+        </Section>
+      )}
 
-      <Section id="payment" className="border-t border-border" eyebrow="Payment" title="Payment terms">
+      <Section id="payment" className="!pt-0" title="How you pay">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             {plans.length > 0 ? (
@@ -140,11 +134,11 @@ function Page() {
             )}
             <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground">You pay against an invoice issued by Soft Bridge, by card through a secure Stripe payment link or by transfer to the company bank account on that invoice. This website never asks for a card number. Nothing on this page is an offer of credit.</p>
           </div>
-          <EnquiryForm interest="Itemised quotation" title="Request an itemised quotation" compact />
+          <div className="sb-card self-start p-6"><h3 className="text-[19px] font-medium">Check before you pay</h3><p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">Your invoice names {SITE.name}, registration number <span className="tabular-nums">{SITE.registrationNumber}</span>. If it does not, or payment details reach you from another number, call {SITE.phone} first.</p><a className="sb-link mt-4 inline-block" href="/about#company">All company details</a></div>
         </div>
       </Section>
 
-      <Section className="border-t border-border" eyebrow="Questions" title="Pricing questions"><FaqList items={FAQS} /></Section>
+      <Section className="!pt-0" title="Pricing questions"><FaqList items={FAQS} /></Section>
       <CtaBand context="Pricing" />
     </PageShell>
   );

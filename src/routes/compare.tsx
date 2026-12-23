@@ -44,16 +44,17 @@ function Page() {
   const compare = useCompare();
   const [q, setQ] = React.useState("");
   const [slug, setSlug] = React.useState("");
+  const [detail, setDetail] = React.useState("");
   const [match, setMatch] = React.useState<Record<string, string>>({});
   React.useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const items = (p.get("items") ?? "").split(",").filter((k) => placeByKey(k)).slice(0, MAX_COMPARE);
     if (items.length) compare.set(items);
-    setQ(p.get("q")?.slice(0, 120) ?? ""); setSlug(p.get("activity") ?? "");
+    setQ(p.get("q")?.slice(0, 500) ?? ""); setDetail(p.get("detail") ?? ""); setSlug(p.get("activity") ?? "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const keys = compare.keys;
-  const term = termFor(slug) ?? (q ? detectBusiness(q) : null);
+  const term = termFor(slug, detail) ?? (q ? detectBusiness(q) : null);
   React.useEffect(() => {
     let live = true;
     if (!term && !q) { setMatch({}); return; }

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { PageShell, PageHero, Section, Notice, CheckList, CtaBand, seo, breadcrumbJsonLd } from "@/components/platform/ui";
+import { OfficePhotos } from "@/components/platform/Proof";
 import { OFFICE, SITE, WA_LINK } from "@/lib/site";
 
 const localBusiness = {
@@ -56,6 +57,8 @@ function Page() {
           </div>
         </div>
       </Section>
+
+      <OfficePhotos />
 
       <Section className="border-t border-border bg-muted/40" eyebrow="Getting here" title="Directions">
         <div className="grid gap-6 md:grid-cols-3">

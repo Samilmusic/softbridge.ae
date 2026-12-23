@@ -8,6 +8,7 @@ import { CountrySelect } from "@/components/ui/country-select";
 import { CtaBand, FaqList, Notice, PageShell, Section, Steps, faqJsonLd, seo } from "@/components/platform/ui";
 import { submitLead } from "@/lib/lead.functions";
 import { WA_LINK } from "@/lib/site";
+import { PACKS, aed } from "@/data/packages";
 
 const FAQS = [
   { q: "Can I open the company without flying in?", a: "Often, yes. Several free zones accept remote applications. You need to travel for visa biometrics and the medical test if you want UAE residence." },
@@ -16,11 +17,7 @@ const FAQS = [
   { q: "What do the starting prices include?", a: "Each package lists its contents on the pricing page. Your activity, the authority, visas and premises change the total, so you get an itemised quotation before you pay." },
 ];
 
-const PACKAGES = [
-  { name: "Starter setup", price: "From AED 4,999", text: "Company formation, trade licence, tax registration support and a business website." },
-  { name: "Remote setup", price: "From AED 13,900", text: "The starter package plus remote signing, document handling and bank file preparation." },
-  { name: "All-inclusive", price: "From AED 18,900", text: "Licence, establishment card, residence visa, Emirates ID, bank file and ongoing support." },
-];
+const PACKAGES = PACKS.map((p) => ({ name: p.name, price: `From ${aed(p.from)}`, text: p.forWhom }));
 
 export const Route = createFileRoute("/start")({
   head: () => seo({

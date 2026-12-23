@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CtaBand, seo, breadcrumbJsonLd } from "@/components/platform/ui";
 import { SITE, OFFICE, TRACK_RECORD } from "@/lib/site";
-import { TEAM } from "@/data/team";
+import { CONSULTATION_LANGUAGES, TEAM } from "@/data/team";
+import { OfficePhotos, Partnerships, Reviews, Stories } from "@/components/platform/Proof";
 import { FREE_ZONES } from "@/data";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
 import { PHOTOS } from "@/components/platform/Photo";
@@ -40,19 +41,31 @@ function Page() {
       </Section>
 
       <Section className="sb-tint border-y border-foreground/10" title="The team">
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((p) => (
-            <li key={p.name}>
-              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
-              <p className="mt-3 font-display text-[24px] leading-tight">{p.name}</p>
-              <p className="text-[14.5px] text-[var(--primary)]">{p.role}</p>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">{p.text}</p>
+            <li key={p.name} className="sb-card flex flex-col p-3">
+              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[20px] object-cover object-top" />
+              <div className="flex flex-1 flex-col px-2.5 pb-3 pt-4">
+                <h3 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">{p.name}</h3>
+                <p className="mt-0.5 text-[16px] text-primary">{p.role}</p>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-muted-foreground">{p.text}</p>
+                <dl className="mt-4 space-y-2 border-t border-foreground/10 pt-4 text-[15px]">
+                  <div><dt className="text-muted-foreground">Responsible for</dt><dd>{p.does.join(", ")}</dd></div>
+                  {p.languages && <div><dt className="text-muted-foreground">Consults in</dt><dd>{p.languages.join(", ")}</dd></div>}
+                </dl>
+                {p.meets && <a href="/book-consultation" className="sb-link mt-4 text-[15px]">Book a meeting</a>}
+              </div>
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-[17px] leading-relaxed">You can meet us in {CONSULTATION_LANGUAGES.map(([l, who], i) => <span key={l}>{i ? (i === CONSULTATION_LANGUAGES.length - 1 ? " or " : ", ") : ""}<span className="font-medium">{l}</span> with {who}</span>)}, in Business Bay or online.</p>
       </Section>
+      <OfficePhotos />
+      <Stories />
+      <Reviews />
+      <Partnerships />
 
-      <Section title="Company details">
+      <Section id="company" title="Check who you are dealing with" lead="Compare these details with your invoice before you pay.">
         <div className="max-w-3xl">
           <FactList rows={[
             { label: "Legal name", value: SITE.name },
@@ -62,6 +75,9 @@ function Page() {
             { label: "Coverage", value: `All seven emirates: mainland licensing and ${FREE_ZONES.length} free zones and offshore registries` },
             { label: "Experience", value: `${TRACK_RECORD.headline}, most often in ${TRACK_RECORD.most.map((m) => m.name).join(", ")}` },
             { label: "Languages", value: "English, Filipino, Urdu" },
+            { label: "Invoices", value: <>Issued by {SITE.name}, with authority fees and our own charge on separate lines</> },
+            { label: "How you pay", value: "By card on a Stripe payment link we send you, or by transfer to the company bank account written on the invoice. We never ask for card details on this website, by phone or on WhatsApp." },
+            { label: "Before you pay", value: <>If payment details reach you from another number or address, call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a> first</> },
             { label: "Contact", value: <><a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a>, <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></> },
           ]} />
           <p className="mt-6 text-[14.5px] leading-relaxed text-muted-foreground">Soft Bridge is an independent consultancy. We are not a government body and are not part of, or endorsed by, any authority or free zone named on this site.</p>

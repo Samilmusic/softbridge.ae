@@ -9,6 +9,7 @@ import { getBookingOptions, getAvailability, bookConsultation } from "@/lib/cons
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { addDays, formatDubaiLong, formatInZone, LANGUAGES, officeHourSlots, type Lang } from "@/lib/slots";
 import { OFFICE, SITE, WA_LINK, waLink } from "@/lib/site";
+import { briefText, briefTopic, loadBrief } from "@/lib/brief";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
 type Mode = "in_person" | "online";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/book-consultation")({
   validateSearch: (s: Record<string, unknown>) => ({
     topic: typeof s.topic === "string" ? s.topic.slice(0, 160) : undefined,
     mode: s.mode === "in_person" || s.mode === "online" ? (s.mode as Mode) : undefined,
-    details: typeof s.details === "string" ? s.details.slice(0, 900) : undefined,
+    details: typeof s.details === "string" ? s.details.slice(0, 1500) : undefined,
   }),
   head: () => seo({
     title: "Book a Consultation — Business Bay Office or Online | Soft Bridge",
@@ -83,6 +84,15 @@ function Page() {
   const [done, setDone] = React.useState<Booked | null>(null);
   const [asked, setAsked] = React.useState(false);
   const tz = React.useMemo(localZone, []);
+
+  // Opened without a prefilled link: bring along what the visitor told us on other pages.
+  React.useEffect(() => {
+    const b = search.details ? null : loadBrief();
+    if (!b) return;
+    setF((x) => (x.requirements ? x : { ...x, requirements: briefText(b) }));
+    if (!search.topic) setTopic(briefTopic(b));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   React.useEffect(() => {
     loadOptions().then((o) => {
@@ -196,7 +206,7 @@ function Page() {
               ))}
             </dl>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a className="sb-btn" target="_blank" rel="noopener noreferrer" href={waLink(`Hello Soft Bridge, I asked for a meeting on ${when}, ${place}. My name is ${f.fullName}.`)}><MessageCircle className="h-4 w-4" aria-hidden />Confirm faster on WhatsApp</a>
+              <a className="sb-btn" target="_blank" rel="noopener noreferrer" data-own href={waLink(`Hello Soft Bridge, I asked for a meeting on ${when}, ${place}. My name is ${f.fullName}.${f.requirements.trim() ? `\n\n${f.requirements.trim()}` : ""}`)}><MessageCircle className="h-4 w-4" aria-hidden />Confirm faster on WhatsApp</a>
               {mode === "in_person" && <a className="sb-btn-outline" href={OFFICE.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>}
             </div>
           </div>
@@ -275,7 +285,7 @@ function Page() {
                     {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
-                <div><label className="sb-label" htmlFor="br">Anything we should know? (optional)</label><textarea id="br" className="sb-input min-h-[84px]" maxLength={3400} value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
+                <div><label className="sb-label" htmlFor="br">{f.requirements.startsWith("Business:") ? "What you already told us" : "Anything we should know? (optional)"}</label><textarea id="br" className={`sb-input ${f.requirements.startsWith("Business:") ? "min-h-[190px]" : "min-h-[84px]"}`} maxLength={3400} value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
                 <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label></div>
                 {error && <p role="alert" className="text-[15px] text-destructive">{error}</p>}
                 <button type="submit" className="sb-btn w-full" disabled={busy || !ready}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{asking ? "Request this time" : "Confirm booking"}</button>

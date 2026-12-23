@@ -20,7 +20,7 @@ export function FloatingActions() {
       {!quiet && show && (
         <div className="fixed inset-x-0 bottom-0 z-30 bg-white/90 px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-10px_30px_-18px_rgb(16_22_43/0.35)] backdrop-blur-xl md:hidden">
           <div className="flex items-center gap-2">
-            <a href={path === "/" ? "#quote" : "/book-consultation"} className="sb-btn !min-h-[48px] flex-1">{path === "/" ? "Get my price" : "Speak to a consultant"}</a>
+            <a href={path === "/" ? "/pricing#estimate" : path === "/pricing" ? "#quote" : "/book-consultation"} className="sb-btn !min-h-[48px] flex-1">{path === "/" ? "See my price" : path === "/pricing" ? "Get it in writing" : "Speak to a consultant"}</a>
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-outline !min-h-[48px] !px-5">WhatsApp</a>
           </div>
         </div>

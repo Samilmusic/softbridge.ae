@@ -1,106 +1,89 @@
-// The working part of the homepage: pick or type a business and see, straight away, where it is licensed.
-// Every line comes from the same rules and official lists as the full setup finder. Nothing is illustrative.
+// The working part of the homepage: describe a business and see where it can be licensed, why, and what to watch for.
+// Every line comes from the same rules and official lists as the setup finder and the price page.
 import * as React from "react";
-import { ArrowRight, Building2, MapPin, Search } from "lucide-react";
-import { detectBusiness } from "@/lib/activities";
-import { recommend, type CalcInput } from "@/lib/calculator";
-import { industryBySlug, isMainlandFirst } from "@/data";
+import { ArrowRight, Building2, Search } from "lucide-react";
+import { ZoneLogo } from "@/components/platform/ZoneLogo";
+import { FollowUp } from "@/components/plan/FollowUp";
+import { aed } from "@/data/packages";
+import { briefFrom, briefWhatsApp, saveBrief } from "@/lib/brief";
+import { estimateFor } from "@/lib/estimate";
+import { readIntent, type Answers } from "@/lib/intent";
 
-const PICKS: { slug: string; label: string; abroad: boolean }[] = [
-  { slug: "general-trading", label: "Trading", abroad: false },
-  { slug: "restaurant", label: "Restaurant", abroad: false },
-  { slug: "consultancy", label: "Consultancy", abroad: true },
-  { slug: "e-commerce", label: "Online shop", abroad: true },
-  { slug: "beauty-salon", label: "Beauty salon", abroad: false },
-  { slug: "artificial-intelligence-company", label: "AI company", abroad: true },
-];
-const TINTS: [string, string][] = [["#A9B6FB", "#F2C6D2"], ["#F7B6A3", "#F9DFA8"], ["#9FD0F8", "#C9C2F8"], ["#A8E0DA", "#B9C6FF"], ["#F3AFD0", "#F9D3C4"], ["#B4A8F8", "#A8DDF5"]];
-const an = (s: string) => (/^[aeiou]/i.test(s) ? "An" : "A");
-const lower = (s: string) => (/^(AI|IT)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+const EXAMPLES = ["Consultancy for clients abroad", "Restaurant in Dubai Marina", "Online clothing store", "Gents barbershop in Sharjah", "Trading company", "AI software reseller"];
 
-export interface Answer { label: string; summary: string }
-
-export function AnswerCard({ onQuote }: { onQuote: (a: Answer) => void }) {
-  const [pick, setPick] = React.useState({ slug: PICKS[0].slug, label: "Trading business" });
-  const [abroad, setAbroad] = React.useState(false);
+export function AnswerCard() {
   const [text, setText] = React.useState("");
-  const [miss, setMiss] = React.useState("");
+  const [plan, setPlan] = React.useState<{ text: string; answers: Answers }>({ text: EXAMPLES[0], answers: {} });
+  const i = React.useMemo(() => readIntent(plan.text, plan.answers), [plan]);
+  const est = React.useMemo(() => estimateFor(i), [i]);
+  const { rec } = est;
+  const unclear = i.confidence === "low";
+  const options = unclear ? [] : rec.shortlist.slice(0, 3);
+  const q = i.questions[0];
+  const price = est.fits ? `${est.pack.name}, from ${aed(est.pack.from)}` : "";
+  const brief = briefFrom(i, plan.answers, { options: options.map((o) => o.name), price });
 
-  const ind = industryBySlug(pick.slug)!;
-  const walkIn = isMainlandFirst(ind);
-  const input: CalcInput = {
-    activity: pick.slug, activityText: "", emirate: "any", structure: "not_sure", shareholders: 1, visas: 1, banking: false,
-    office: walkIn ? "retail" : "flexi", market: walkIn ? "uae_public" : abroad ? "international" : "uae_b2b",
+  const go = (t: string, answers: Answers = {}) => {
+    const next = { text: t, answers }; setPlan(next);
+    const n = readIntent(t, answers), e = estimateFor(n);
+    saveBrief(briefFrom(n, answers, { options: n.confidence === "low" ? [] : e.rec.shortlist.slice(0, 3).map((o) => o.name), price: e.fits ? `${e.pack.name}, from ${aed(e.pack.from)}` : "" }));
   };
-  const r = recommend(input);
-  const route = r.route === "mainland" ? "needs a mainland licence" : r.route === "free_zone" ? "fits a free zone" : "can use the mainland or a free zone";
-  const title = `${an(pick.label)} ${lower(pick.label)} ${route}`;
-  const options = r.shortlist.slice(0, 3);
-  const bodies = ind.approvalBodies.filter((b) => !/equivalent|other emirates|^abu dhabi|trade licence|\(licence\)|free zone authority|^sector regulators/i.test(b)).slice(0, 3).map((b) => b.replace(/\s*\(.*\)\s*$/, "").replace(/ - .*$/, ""));
-  const tint = TINTS[[...pick.slug].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
-
-  const choose = (slug: string, label: string, out: boolean) => { setPick({ slug, label }); setAbroad(out); setMiss(""); };
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const t = text.trim(); if (t.length < 2) return;
-    const f = detectBusiness(t);
-    if (!f || !industryBySlug(f.slug)) { setMiss(t); return; }
-    choose(f.slug, f.label, false);
-  };
-  const summary = `${title}. ${walkIn ? "" : `Customers: ${abroad ? "abroad or online" : "in the UAE"}. `}Options shown: ${options.map((o) => o.name).join(", ")}.`;
+  const submit = (e: React.FormEvent) => { e.preventDefault(); const t = text.trim(); if (t.length > 1) go(t); };
+  const keep = () => saveBrief(brief);
+  const place = i.emirate && !i.emirateIsMarket ? ` in ${i.emirate}` : "";
+  const title = i.reserved && unclear ? `${i.reserved}: a consultant checks this first`
+    : unclear ? "Tell us a little more"
+      : rec.route === "mainland" ? `You need a mainland licence${place}`
+        : rec.route === "free_zone" ? `A free zone company fits${place ? `, ${place.trim()}` : ""}` : "Mainland or free zone can both work";
+  const why = i.reserved && unclear ? "This field has its own regulator. We do not name a jurisdiction until a consultant has checked your exact activity with it."
+    : unclear ? "We could not match these words to a licensed activity with confidence, so we will not guess. Say what you sell or do, or answer a few short questions." : rec.routeReason;
+  const qs = `q=${encodeURIComponent(plan.text)}&resume=1`;
 
   return (
-    <div className="min-w-0 sb-panel p-4 sm:p-6">
-      <form onSubmit={submit} className="relative">
+    <div className="min-w-0 sb-panel p-5 sm:p-7">
+      {/* Pressed before the page has finished loading, the browser sends the words to the setup finder by itself. */}
+      <form onSubmit={submit} action="/calculator" className="relative">
         <label htmlFor="home-idea" className="sb-label !text-[17px]">What do you want to open?</label>
-        <input id="home-idea" className="sb-input !min-h-[58px] !rounded-full !pl-5 !pr-[66px] !text-[17px]" maxLength={200} autoComplete="off" enterKeyHint="go" placeholder="Type your business" value={text} onChange={(e) => { setText(e.target.value); setMiss(""); }} />
+        <input id="home-idea" name="q" className="sb-input !min-h-[58px] !rounded-full !pl-5 !pr-[66px] !text-[17px]" maxLength={500} autoComplete="off" enterKeyHint="go" placeholder="Your business, and where" value={text} onChange={(e) => setText(e.target.value)} />
         <button type="submit" aria-label="Show the answer" className="sb-btn absolute bottom-[6px] right-[6px] !h-[46px] !min-h-0 !w-[46px] !p-0"><Search className="h-5 w-5" aria-hidden /></button>
       </form>
-      <div className="sb-scroll-x -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Common businesses">
-        {PICKS.map((p) => <button key={p.slug} type="button" aria-pressed={pick.slug === p.slug && !miss} className="sb-chip shrink-0 !px-3.5" onClick={() => { setText(""); choose(p.slug, p.slug === "general-trading" ? "Trading business" : p.label, p.abroad); }}>{p.label}</button>)}
+      <div className="sb-scroll-x -mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Examples">
+        {EXAMPLES.map((x) => <button key={x} type="button" aria-pressed={plan.text === x} className="sb-chip shrink-0 !px-3.5" onClick={() => { setText(""); go(x); }}>{x}</button>)}
       </div>
 
-      <div className="sb-soft mt-4 p-4 sm:p-5" aria-live="polite">
-        {miss ? (
-          <div className="sb-answer py-3">
-            <p className="text-[22px] font-medium leading-tight tracking-[-0.03em]">We need a little more about “{miss.slice(0, 60)}”</p>
-            <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">Our finder asks four or five short questions, or a consultant can place it for you.</p>
-          </div>
-        ) : (
-          <div key={pick.slug + abroad} className="sb-answer">
-            <div className="flex items-center gap-4">
-              <span aria-hidden className="sb-orb h-14 w-14 shrink-0" style={{ "--o1": tint[0], "--o2": tint[1] } as React.CSSProperties} />
-              <p className="text-[22px] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[25px]">{title}</p>
-            </div>
-            {!walkIn && (
-              <div className="mt-4 grid grid-cols-2 rounded-full bg-[#E4E9F3] p-1 text-[14.5px] sm:text-[15px]" role="group" aria-label="Where are your clients?">
-                {([[false, "Clients in the UAE"], [true, "Abroad or online"]] as [boolean, string][]).map(([v, t]) => (
-                  <button key={t} type="button" aria-pressed={abroad === v} onClick={() => setAbroad(v)} className={`min-h-[40px] rounded-full px-2 transition-colors ${abroad === v ? "bg-white font-medium shadow-sm" : "text-foreground/70"}`}>{t}</button>
-                ))}
-              </div>
-            )}
-            <ul className="mt-4 space-y-1.5">
-              {options.map((o) => {
-                const listed = /^On its official activity list: (.*)$/.exec(o.reasons[0]);
-                return (
-                  <li key={o.key}>
-                    <a href={o.href} className="group flex items-center gap-3 rounded-[18px] bg-white px-3 py-2.5">
-                      <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E6EBFA] text-[#2E3F94]">{o.type === "mainland" ? <Building2 className="h-[18px] w-[18px]" /> : <MapPin className="h-[18px] w-[18px]" />}</span>
-                      <span className="min-w-0 flex-1"><span className="block text-[16px] font-medium leading-tight">{o.name}</span><span className="mt-0.5 block text-[14px] leading-snug text-muted-foreground">{listed ? `On its official list: ${listed[1]}` : o.type === "mainland" ? "Trade anywhere in the UAE" : `Free zone in ${o.emirate}`}</span></span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-foreground/35 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </a>
-                  </li>
-                );
-              })}
+      <div className="mt-6" aria-live="polite">
+        <div key={plan.text + JSON.stringify(plan.answers)} className="sb-answer">
+          <p className="text-[15px] leading-snug text-muted-foreground">{i.label && !unclear ? <>{i.label}{place}</> : <>“{plan.text.length > 90 ? `${plan.text.slice(0, 90)}…` : plan.text}”</>}</p>
+          <h2 className="mt-1 text-[25px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[29px]">{title}</h2>
+          <p className="mt-2.5 text-[16px] leading-relaxed text-[#2F374E]">{why}</p>
+
+          {q && !(i.reserved && unclear) && <div className="mt-4"><FollowUp q={q} onAnswer={(a) => go(plan.text, { ...plan.answers, ...a })} /></div>}
+
+          {options.length > 0 && (
+            <ul className="mt-3 divide-y divide-foreground/10" aria-label="Where to license it">
+              {options.map((o) => (
+                <li key={o.key}>
+                  <a href={o.href} className="group grid grid-cols-[72px_1fr_auto] items-start gap-3.5 py-3.5">
+                    <span className="block h-9 w-[72px]">{o.type === "mainland" ? <span className="grid h-full place-items-center"><Building2 className="h-6 w-6 text-primary" strokeWidth={1.6} aria-hidden /></span>
+                      : <span className="grid h-14 w-28 origin-top-left scale-[0.643] place-items-center"><ZoneLogo slug={o.key} name={o.name} size="sm" decorative flush /></span>}</span>
+                    <span className="min-w-0"><span className="block text-[17px] font-medium leading-tight">{o.name}</span>
+                      <span className="mt-1 block text-[14.5px] leading-snug text-[#2F374E]">{o.reasons.find((r) => /list:/.test(r)) ?? o.reasons[0]}</span>
+                      <span className="mt-1 block text-[14px] leading-snug text-muted-foreground">Keep in mind: {o.limits[0].charAt(0).toLowerCase() + o.limits[0].slice(1)}</span></span>
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-foreground/35 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </a>
+                </li>
+              ))}
             </ul>
-            {ind.regulated && bodies.length > 0 && <p className="mt-3 px-1 text-[15px] leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Also needs approval from:</span> {bodies.join(", ")}.</p>}
-          </div>
-        )}
+          )}
+          {!unclear && rec.regulated && rec.approvalBodies.length > 0 && <p className="border-t border-foreground/10 pt-3 text-[15px] leading-relaxed"><span className="font-medium">Approvals usually needed:</span> {rec.approvalBodies.slice(0, 3).join(", ")}{i.emirate ? "" : ". These are the Dubai bodies; other emirates have their own"}.</p>}
+        </div>
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <a href="#quote" onClick={() => onQuote(miss ? { label: miss.slice(0, 80), summary: `Business described as: ${miss}` } : { label: pick.label, summary })} className="sb-btn flex-1">Get my price</a>
-        <a href={`/calculator?${miss ? `q=${encodeURIComponent(miss)}` : `activity=${pick.slug}`}`} className="sb-btn-outline flex-1">{miss ? "Answer a few questions" : "Narrow it down"}</a>
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+        {unclear && i.reserved
+          ? <><a data-own href={briefWhatsApp(brief)} onClick={keep} target="_blank" rel="noopener noreferrer" className="sb-btn flex-1">Ask on WhatsApp</a><a href="/book-consultation" onClick={keep} className="sb-btn-outline flex-1">Meet a consultant</a></>
+          : unclear ? <a href={`/calculator?${qs}`} onClick={keep} className="sb-btn flex-1">Answer a few questions</a>
+            : <><a href={`/pricing?${qs}#estimate`} onClick={keep} className="sb-btn flex-1">See my price</a><a href={`/calculator?${qs}`} onClick={keep} className="sb-btn-outline flex-1">Compare in detail</a></>}
       </div>
     </div>
   );

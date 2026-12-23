@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import * as React from "react";
 import { ArrowRight, Building2, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
-import { AnswerCard, type Answer } from "@/components/home/AnswerCard";
+import { AnswerCard } from "@/components/home/AnswerCard";
 import { AuthorityBand } from "@/components/home/AuthorityBand";
 import { ZoneLogo, ZONES_WITH_LOGO } from "@/components/platform/ZoneLogo";
 import { WorkGrid } from "@/components/home/WorkGrid";
@@ -11,6 +10,7 @@ import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
+import { PACKS, aed } from "@/data/packages";
 import { OFFICE, SITE, WA_LINK, TRACK_RECORD } from "@/lib/site";
 
 const ASKED = [
@@ -69,23 +69,25 @@ const COMPARE: [string, string, string][] = [
 ];
 
 function Home() {
-  const [ask, setAsk] = React.useState<Answer | null>(null);
   return (
     <PageShell home>
       <section className="sb-container grid gap-9 pb-14 pt-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:items-start lg:gap-14 lg:pb-16 lg:pt-14">
-        <div className="sb-hero-in lg:pt-10">
-          <h1 className="sb-display !text-[clamp(2.55rem,4.7vw,4.35rem)]">We open your <span className="whitespace-nowrap">company in the UAE</span></h1>
-          <p className="mt-5 max-w-[31em] text-[18px] leading-relaxed text-[#2F374E] lg:mt-7 lg:text-[21px] lg:leading-[1.5]">Licence, visas, tax registration and bank file, all handled by one team in Dubai. You see the full price in writing before you pay.</p>
-          <div className="mt-7 flex flex-wrap gap-2.5 lg:mt-9">
-            <a href="#quote" className="sb-btn">Get my price</a>
+        <div className="sb-hero-in lg:pt-8">
+          <h1 className="sb-display !text-[clamp(2.45rem,4.5vw,4.15rem)]">The right UAE licence, and the full cost before you pay</h1>
+          <p className="mt-5 max-w-[31em] text-[18px] leading-relaxed text-[#2F374E] lg:mt-6 lg:text-[21px] lg:leading-[1.5]">Tell us your business. We find the mainland or free zone that fits it, and write down this year's price and next year's renewal.</p>
+          <div className="mt-6 max-w-[500px] rounded-[26px] bg-white/60 p-5 shadow-[0_18px_50px_-34px_rgb(16_22_43/0.55)] ring-1 ring-white/80 backdrop-blur-md sm:p-6 lg:mt-8">
+            <p className="flex flex-wrap items-baseline gap-x-3"><span className="text-[17px]">Company setup from</span><span className="text-[40px] font-medium leading-none tracking-[-0.045em] tabular-nums sm:text-[48px]">{aed(PACKS[0].from)}</span></p>
+            <p className="mt-3 text-[16px] leading-relaxed text-[#2F374E]">Includes the trade licence, a professional website and tax registration support. For eligible activities, without a visa. <a href="/pricing#packages" className="sb-link">What the packages cover</a></p>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <a href="/book-consultation" className="sb-btn">Meet a consultant</a>
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp us</a>
           </div>
-          <p className="mt-5 flex gap-2.5 text-[16px] text-[#2F374E] lg:hidden"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{TRACK_RECORD.headline}</p>
-          <ul className="mt-9 hidden space-y-3 text-[17px] text-[#2F374E] lg:block">
-            {[TRACK_RECORD.headline, "100% foreign ownership for most businesses", `Mainland in all ${EMIRATES.length} emirates, plus ${FREE_ZONES.length} free zones and registries`, "English, Filipino and Urdu"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
+          <ul className="mt-7 space-y-2.5 text-[16px] text-[#2F374E] lg:mt-8 lg:text-[17px]">
+            {[TRACK_RECORD.headline, "We stay on after the licence: visas, tax registration, bank file and renewals", "Consultations in English, Filipino and Urdu"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
           </ul>
         </div>
-        <AnswerCard onQuote={setAsk} />
+        <AnswerCard />
       </section>
 
       <AuthorityBand />
@@ -211,7 +213,7 @@ function Home() {
               </div>
               <p className="mt-7 text-[17px] leading-relaxed">{OFFICE.line1}, {OFFICE.area}, {OFFICE.city}<br />{SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}</p>
             </div>
-            <EnquiryForm title="Your quotation" submitLabel="Send me the price" interest={ask?.label} context={ask?.summary} messageLabel="Anything we should know? (optional)" />
+            <EnquiryForm title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" />
           </div>
         </div>
       </section>

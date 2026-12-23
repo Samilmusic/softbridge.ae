@@ -5,11 +5,13 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { SITE } from "@/lib/site";
+import { useBriefedWhatsApp } from "@/lib/brief";
 import { DATA_REVIEWED } from "@/data";
 import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 
 /** Every public page: sky gradient at the top, then white panels. `home` gives the gradient more height. */
 export function PageShell({ children, home = false }: { children: React.ReactNode; home?: boolean }) {
+  useBriefedWhatsApp();
   return (
     <div className="sb-page flex min-h-screen flex-col" data-home={home ? "" : undefined}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white">

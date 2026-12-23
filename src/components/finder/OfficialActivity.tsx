@@ -1,6 +1,6 @@
 // What the authority's own published list says about this kind of business.
 import * as React from "react";
-import { loadCatalogue, searchActivities, sourcesFor, type ActivityRecord, type ActivitySource } from "@/lib/activities";
+import { loadCatalogue, searchActivities, sourcesFor, type ActivityRecord, type ActivitySource, type Term } from "@/lib/activities";
 
 export interface ChosenActivity { key: string; code?: string; name: string; authority: string }
 const fmtDate = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -15,10 +15,10 @@ export function SourceLine({ s }: { s: ActivitySource }) {
 }
 
 export const MISSING_NOTE: Record<string, string> = {
-  "mainland-dubai": "Dubai's Department of Economy and Tourism publishes its activity list on Dubai Pulse and Invest in Dubai. We could not load that file into this catalogue, so no code is shown here. Your consultant confirms the exact DET activity and code in writing before you apply.",
+  "mainland-dubai": "Dubai's Department of Economy and Tourism publishes its activity list on Dubai Pulse and Invest in Dubai. We do not hold that list here, so no code is shown. Your consultant confirms the exact DET activity and code in writing before you apply.",
 };
 
-export function OfficialActivity({ jurisdictionKey, jurisdictionName, query, term, chosen, onChoose }: { jurisdictionKey: string; jurisdictionName: string; query: string; term: { official: RegExp; label: string } | null; chosen: ChosenActivity | null; onChoose: (c: ChosenActivity | null) => void }) {
+export function OfficialActivity({ jurisdictionKey, jurisdictionName, query, term, chosen, onChoose }: { jurisdictionKey: string; jurisdictionName: string; query: string; term: Term | null; chosen: ChosenActivity | null; onChoose: (c: ChosenActivity | null) => void }) {
   const sources = sourcesFor(jurisdictionKey);
   const [hits, setHits] = React.useState<{ s: ActivitySource; rows: ActivityRecord[] }[] | null>(null);
   const [failed, setFailed] = React.useState(false);
@@ -32,7 +32,7 @@ export function OfficialActivity({ jurisdictionKey, jurisdictionName, query, ter
       .then((r) => { if (live) setHits(r); }).catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [srcKey, query, term?.label]);
+  }, [srcKey, query, term?.slug, term?.label]);
 
   const title = <h4 className="text-[14.5px] text-muted-foreground">Official activity</h4>;
   if (!sources.length) {
@@ -48,7 +48,7 @@ export function OfficialActivity({ jurisdictionKey, jurisdictionName, query, ter
         <p className="mt-1.5 text-[15.5px] leading-relaxed"><strong className="font-semibold">No matching activity in this authority's published list.</strong> Treat this option with caution until a consultant has checked it with the authority.</p>
       ) : (
         <>
-          <p className="mt-1.5 text-[14px] text-muted-foreground">Choose the one that describes your business. It travels with your enquiry.</p>
+          <p className="mt-1.5 text-[14px] text-muted-foreground">{term?.nearest ? "No activity on this list names your work exactly. These are the closest; the authority has to confirm that one covers it." : "Choose the one that describes your business. It travels with your enquiry."}</p>
           {hits.filter((h) => h.rows.length).map(({ s, rows }) => (
             <div key={s.key} className="mt-2">
               <ul className="divide-y divide-foreground/10 border-y border-foreground/10">

@@ -38,8 +38,8 @@ export function Header() {
       <header className={`transition-[background,box-shadow] duration-300 ${scrolled ? "bg-white/85 shadow-[0_12px_40px_-28px_rgb(16_22_43/0.5)] backdrop-blur-xl" : ""}`}>
         <div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">
-            <Logo size={38} />
-            <span className="text-[22px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span>
+            <Logo size={46} />
+            <span className="text-[23px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span>
           </a>
           <nav aria-label="Main" className="hidden items-center lg:flex">
             {NAV_MAIN.map((l) => (

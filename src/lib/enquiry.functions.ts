@@ -120,7 +120,10 @@ export const saveCalculation = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       await notifyLead(data.wantsCustomQuote ? "calculator — custom quote requested" : "calculator", data.fullName, data.email, data.phone || undefined, top?.name, [
         `Reference ${row.reference}`,
-        `Activity: ${data.input.activity}`,
+        `In their words: ${data.input.activityText || "not given"}`,
+        `Activity: ${data.input.activity}${data.input.detail ? ` (${data.input.detail})` : ""}`,
+        `Customers: ${data.input.market}${data.input.zone ? ` · Named free zone: ${data.input.zone}` : ""}`,
+        ...(data.input.operations ? [data.input.operations] : []),
         `Visas: ${data.input.visas} · Shareholders: ${data.input.shareholders} · Office: ${data.input.office}`,
         `Preference: ${data.input.structure} · Emirate: ${data.input.emirate}`,
       ]);

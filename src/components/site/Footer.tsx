@@ -1,3 +1,4 @@
+import { FileText, Lock, ReceiptText, ShieldCheck } from "lucide-react";
 import { SITE, OFFICE, WA_LINK } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
 
@@ -25,6 +26,14 @@ const COLS = [
   ]},
 ];
 
+/** Only what is true today: payment is against an invoice, and the site has no card form. */
+const PAYMENT = [
+  { icon: FileText, t: "Price in writing first", d: "Authority fees and our charge on separate lines." },
+  { icon: ReceiptText, t: "Pay against an invoice", d: `Issued by ${SITE.name}, with each charge listed.` },
+  { icon: ShieldCheck, t: "No card details here", d: "This website never asks for a card number." },
+  { icon: Lock, t: "Encrypted connection", d: "Forms and documents are sent over HTTPS." },
+];
+
 export function Footer() {
   return (
     <footer className="mt-4 px-2 pb-2 md:px-4 md:pb-4">
@@ -50,6 +59,22 @@ export function Footer() {
               </div>
             ))}
           </nav>
+        </div>
+        <div className="sb-container pb-10 lg:pb-14">
+          <section aria-label="Safe payment" className="rounded-[28px] bg-[#F1F4FA] p-6 lg:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className="text-[20px] font-medium tracking-[-0.03em]">Safe payment</h2>
+              <a href="/pricing#payment" className="text-[15px] underline underline-offset-4 hover:text-primary">Payment terms</a>
+            </div>
+            <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PAYMENT.map(({ icon: I, t, d }) => (
+                <li key={t} className="flex gap-3.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-primary"><I className="h-5 w-5" aria-hidden /></span>
+                  <span><span className="block text-[16px] font-medium leading-snug">{t}</span><span className="mt-0.5 block text-[14.5px] leading-snug text-muted-foreground">{d}</span></span>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
         <div className="sb-container"><div className="space-y-2 border-t border-border py-7 text-[13px] leading-relaxed text-muted-foreground">        <p>
           © {new Date().getFullYear()} {SITE.name}. Registration No. <span className="tabular-nums">{SITE.registrationNumber}</span>. Registered address: {SITE.registeredAddress}.

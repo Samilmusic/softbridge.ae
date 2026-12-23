@@ -538,3 +538,38 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 
 /* Headline words keep one colour. */
 .gradient-text, .gradient-text-cool { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+
+/* Moving band of authorities. Two copies of each row make the loop seamless. */
+.sb-band { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.sb-band-track { display: flex; width: max-content; animation: sb-band 95s linear infinite; }
+.sb-band-track[data-reverse] { animation-direction: reverse; }
+.sb-band-row { display: flex; gap: 10px; padding: 4px 10px 14px 0; }
+.sb-band:hover .sb-band-track, .sb-band:focus-within .sb-band-track, [data-paused] .sb-band-track { animation-play-state: paused; }
+@keyframes sb-band { to { transform: translateX(-50%); } }
+
+/* Entrances: the block waits below the fold, then its parts arrive in order (--i). */
+.sb-enter[data-enter="wait"] :is(.sb-rise, .sb-pop, .sb-slide, .sb-grow) { opacity: 0; }
+.sb-enter[data-enter="play"] :is(.sb-rise, .sb-pop, .sb-slide, .sb-grow) { animation: sb-pop 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+.sb-enter[data-enter="play"] .sb-rise { animation-name: sb-rise; animation-duration: 0.75s; }
+.sb-enter[data-enter="play"] .sb-slide { animation-name: sb-slide; }
+.sb-enter[data-enter="play"] .sb-grow { animation-name: sb-grow; animation-duration: 0.7s; transform-origin: right; }
+@keyframes sb-pop { from { opacity: 0; scale: 0.6; } }
+@keyframes sb-rise { from { opacity: 0; margin-top: 90px; } }
+@keyframes sb-slide { from { opacity: 0; translate: -26px 0; } }
+@keyframes sb-grow { from { opacity: 0; scale: 0 1; } }
+
+/* Homepage opening: text and card settle once; the light behind them keeps drifting. */
+.sb-hero-in > * { animation: sb-settle 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.sb-hero-in > :nth-child(2) { animation-delay: 0.08s; } .sb-hero-in > :nth-child(3) { animation-delay: 0.16s; } .sb-hero-in > :nth-child(n + 4) { animation-delay: 0.24s; }
+@keyframes sb-settle { from { opacity: 0; translate: 0 18px; } }
+.sb-page[data-home] { overflow-x: clip; }
+.sb-page[data-home]::before { transform-origin: 80% 0; animation: sb-drift 16s ease-in-out infinite alternate; }
+@keyframes sb-drift { from { transform: scale(1); } to { transform: scale(1.22, 1.1) translateX(-4%); } }
+.sb-orb { animation: sb-float 6s ease-in-out infinite alternate; }
+@keyframes sb-float { from { translate: 0 -2px; rotate: -8deg; } to { translate: 0 3px; rotate: 14deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-band { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .sb-band-track, .sb-hero-in > *, .sb-page[data-home]::before, .sb-orb { animation: none; }
+  .sb-band-row[aria-hidden], .sb-band-toggle { display: none; }
+}

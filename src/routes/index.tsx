@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { AnswerCard, type Answer } from "@/components/home/AnswerCard";
+import { AuthorityBand } from "@/components/home/AuthorityBand";
 import { WorkGrid } from "@/components/home/WorkGrid";
 import { EMIRATES, FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
@@ -70,8 +71,8 @@ function Home() {
   const [ask, setAsk] = React.useState<Answer | null>(null);
   return (
     <PageShell home>
-      <section className="sb-container grid gap-9 pb-16 pt-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:items-start lg:gap-14 lg:pb-24 lg:pt-14">
-        <div className="lg:pt-10">
+      <section className="sb-container grid gap-9 pb-14 pt-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:items-start lg:gap-14 lg:pb-16 lg:pt-14">
+        <div className="sb-hero-in lg:pt-10">
           <h1 className="sb-display !text-[clamp(2.55rem,4.7vw,4.35rem)]">We open your <span className="whitespace-nowrap">company in the UAE</span></h1>
           <p className="mt-5 max-w-[31em] text-[18px] leading-relaxed text-[#2F374E] lg:mt-7 lg:text-[21px] lg:leading-[1.5]">Licence, visas, tax registration and bank file, all handled by one team in Dubai. You see the full price in writing before you pay.</p>
           <div className="mt-7 flex flex-wrap gap-2.5 lg:mt-9">
@@ -85,6 +86,8 @@ function Home() {
         </div>
         <AnswerCard onQuote={setAsk} />
       </section>
+
+      <AuthorityBand />
 
       <section className="px-2 md:px-4" id="work">
         <div className="sb-panel py-14 lg:py-24">

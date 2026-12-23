@@ -1,4 +1,4 @@
-import { FileText, Lock, ReceiptText, ShieldCheck } from "lucide-react";
+import { Landmark, Link2, Lock, ReceiptText } from "lucide-react";
 import { SITE, OFFICE, WA_LINK } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
 
@@ -26,12 +26,12 @@ const COLS = [
   ]},
 ];
 
-/** Only what is true today: payment is against an invoice, and the site has no card form. */
+/** Methods stated by the owner on 23 December 2026: payment link or bank transfer, against a Soft Bridge invoice. */
 const PAYMENT = [
-  { icon: FileText, t: "Price in writing first", d: "Authority fees and our charge on separate lines." },
-  { icon: ReceiptText, t: "Pay against an invoice", d: `Issued by ${SITE.name}, with each charge listed.` },
-  { icon: ShieldCheck, t: "No card details here", d: "This website never asks for a card number." },
-  { icon: Lock, t: "Encrypted connection", d: "Forms and documents are sent over HTTPS." },
+  { icon: ReceiptText, t: "Invoice first", d: `Issued by ${SITE.name}, with each charge listed.` },
+  { icon: Link2, t: "Secure payment link", d: "We send it to you. It opens the payment provider's protected page." },
+  { icon: Landmark, t: "Bank transfer", d: "To the company account written on your invoice." },
+  { icon: Lock, t: "No card details here", d: "This website never asks for a card number." },
 ];
 
 export function Footer() {
@@ -61,9 +61,9 @@ export function Footer() {
           </nav>
         </div>
         <div className="sb-container pb-10 lg:pb-14">
-          <section aria-label="Safe payment" className="rounded-[28px] bg-[#F1F4FA] p-6 lg:p-8">
+          <section aria-label="Secure payment" className="rounded-[28px] bg-[#F1F4FA] p-6 lg:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h2 className="text-[20px] font-medium tracking-[-0.03em]">Safe payment</h2>
+              <h2 className="text-[20px] font-medium tracking-[-0.03em]">Secure payment</h2>
               <a href="/pricing#payment" className="text-[15px] underline underline-offset-4 hover:text-primary">Payment terms</a>
             </div>
             <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">

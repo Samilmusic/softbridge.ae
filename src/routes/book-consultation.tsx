@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import * as React from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Building2, Video, CalendarPlus, CheckCircle2, Loader2, MapPin } from "lucide-react";
-import { PageShell, PageHero, Section, Notice, seo, breadcrumbJsonLd } from "@/components/platform/ui";
-import { EnquiryForm, readUtm, track } from "@/components/platform/EnquiryForm";
-import { SlotPicker, localZone, zoneDiffers, type SlotOption } from "@/components/platform/SlotPicker";
+import { Building2, Video, CalendarPlus, CheckCircle2, Loader2, MapPin, MessageCircle } from "lucide-react";
+import { PageShell, Section, Notice, seo, breadcrumbJsonLd } from "@/components/platform/ui";
+import { readUtm, track } from "@/components/platform/EnquiryForm";
+import { SlotPicker, localZone, zoneDiffers, hhmm, type SlotOption } from "@/components/platform/SlotPicker";
 import { getBookingOptions, getAvailability, bookConsultation } from "@/lib/consult.functions";
-import { formatDubaiLong, formatInZone } from "@/lib/slots";
-import { OFFICE, SITE, WA_LINK } from "@/lib/site";
+import { submitEnquiry } from "@/lib/enquiry.functions";
+import { addDays, formatDubaiLong, formatInZone, officeHourSlots } from "@/lib/slots";
+import { OFFICE, SITE, WA_LINK, waLink } from "@/lib/site";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
 type Mode = "in_person" | "online";
@@ -44,22 +45,22 @@ function icsFor(b: Booked) {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(body)}`;
 }
 
-function Choice({ selected, onClick, children, disabled }: { selected: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
+const chip = (on: boolean) => `min-h-[46px] rounded-full px-5 text-[16px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${on ? "bg-[var(--night)] text-white" : "bg-[#EEF2FA] hover:bg-[#D5DFF8]"}`;
+
+function ModeCard({ on, icon: Icon, title, text, tone, ...rest }: { on: boolean; icon: typeof Video; title: string; text: string; tone: string } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}
-      className={`rounded-2xl border p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${selected ? "border-primary bg-primary/[0.06] ring-1 ring-primary" : "border-border hover:border-foreground/40"}`}>
-      {children}
+    <button type="button" aria-pressed={on} {...rest}
+      className={`flex items-center gap-4 rounded-[24px] p-3 pr-5 text-left transition-shadow disabled:cursor-not-allowed disabled:opacity-50 ${on ? "bg-white shadow-[inset_0_0_0_2px_var(--night)]" : "bg-[#F1F4FA] hover:shadow-[inset_0_0_0_1px_rgb(61_87_200/0.45)]"}`}>
+      <span className="grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[18px]" style={{ background: tone }}><Icon className="h-7 w-7 text-[var(--night)]" strokeWidth={1.6} aria-hidden /></span>
+      <span><span className="block text-[18px] font-medium leading-tight tracking-[-0.02em]">{title}</span><span className="mt-1 block text-[15px] leading-snug text-muted-foreground">{text}</span></span>
     </button>
   );
 }
 
-function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Step({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <fieldset className="border-t border-border py-8 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-4 flex w-full items-baseline gap-3">
-        <span className="font-display text-sm font-semibold tabular-nums text-brass">{String(n).padStart(2, "0")}</span>
-        <span className="sb-h3">{title}</span>
-      </legend>
+    <fieldset className="border-t border-border py-8 first:border-t-0 first:pt-0 last:pb-0 lg:py-10">
+      <legend className="float-left mb-5 w-full text-[22px] font-medium leading-tight tracking-[-0.03em]">{title}</legend>
       <div className="clear-both">{children}</div>
     </fieldset>
   );
@@ -70,11 +71,13 @@ function Page() {
   const loadOptions = useServerFn(getBookingOptions);
   const loadAvail = useServerFn(getAvailability);
   const book = useServerFn(bookConsultation);
+  const request = useServerFn(submitEnquiry);
+  const details = React.useRef<HTMLDivElement>(null);
 
   const [opts, setOpts] = React.useState<Options | null>(null);
   const [optsError, setOptsError] = React.useState(false);
   const [topic, setTopic] = React.useState(search.topic && !TOPICS.includes(search.topic) ? search.topic : search.topic ?? TOPICS[0]);
-  const [mode, setMode] = React.useState<Mode>(search.mode ?? "online");
+  const [mode, setMode] = React.useState<Mode>(search.mode ?? "in_person");
   const [provider, setProvider] = React.useState<string>("");
   const [lang, setLang] = React.useState<Lang>("en");
   const [consultant, setConsultant] = React.useState<string>("");
@@ -83,33 +86,61 @@ function Page() {
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [done, setDone] = React.useState<Booked | null>(null);
+  const [asked, setAsked] = React.useState(false);
   const tz = React.useMemo(localZone, []);
 
   React.useEffect(() => {
     loadOptions().then((o) => {
       setOpts(o); setProvider(o.onlineProviders[0]?.id ?? "");
       // If the meeting type asked for has no consultant yet, fall back to the one that does.
+      if (o.consultants.length === 0) return;
       const has = (m: Mode) => o.consultants.some((c) => c.modes.includes(m));
       setMode((m) => (has(m) ? m : has("online") ? "online" : has("in_person") ? "in_person" : m));
     }).catch(() => setOptsError(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // No consultant calendar yet: the visitor asks for a time and a person confirms it.
+  const asking = !!opts && opts.consultants.length === 0;
   const pool = (opts?.consultants ?? []).filter((c) => c.modes.includes(mode) && c.languages.includes(lang));
   React.useEffect(() => { if (consultant && !pool.some((c) => c.id === consultant)) setConsultant(""); }, [pool, consultant]);
-  const hasMode = (m: Mode) => (opts?.consultants ?? []).some((c) => c.modes.includes(m));
-  const hasLang = (l: Lang) => (opts?.consultants ?? []).some((c) => c.modes.includes(mode) && c.languages.includes(l));
+  const hasMode = (m: Mode) => asking || (opts?.consultants ?? []).some((c) => c.modes.includes(m));
+  const hasLang = (l: Lang) => asking || (opts?.consultants ?? []).some((c) => c.modes.includes(mode) && c.languages.includes(l));
 
   const load = React.useCallback(
-    async (from: string, days: number) => (await loadAvail({ data: { from, days, mode, language: lang, consultantId: consultant || undefined } })).days,
-    [loadAvail, mode, lang, consultant],
+    async (from: string, days: number) => asking
+      ? officeHourSlots(from, days, mode, { slot_minutes: opts!.slotMinutes, max_days_ahead: opts!.maxDaysAhead, in_person_from: opts!.inPersonFrom })
+      : (await loadAvail({ data: { from, days, mode, language: lang, consultantId: consultant || undefined } })).days,
+    [loadAvail, asking, opts, mode, lang, consultant],
   );
+
+  const pick = (s: SlotOption | null) => {
+    setSlot(s); setError(null);
+    if (s && matchMedia("(max-width: 1023px)").matches) details.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  // Office meetings start the day after the office opens, so the first visitors find it ready.
+  const officeFrom = opts ? (asking ? addDays(opts.inPersonFrom, 1) : opts.inPersonFrom) : "";
+  const place = mode === "in_person" ? "Business Bay office" : "Online";
+  const langName = LANGS.find((l) => l.id === lang)!.label;
+
+  React.useEffect(() => { if (asked) window.scrollTo({ top: 0, behavior: "instant" }); }, [asked]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!slot) { setError("Please choose a date and time."); return; }
     setBusy(true); setError(null);
     try {
+      if (asking) {
+        await request({ data: {
+          kind: "callback", fullName: f.fullName, email: f.email, phone: f.phone, language: lang, website: f.website,
+          interest: `Meeting request: ${formatInZone(slot.start, "Asia/Dubai", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })} Dubai time, ${place}`.slice(0, 160),
+          message: [`Requested time: ${formatDubaiLong(slot.start)}`, `Meeting: ${place}`, `Language: ${langName}`, `Topic: ${topic}`, `Visitor's time zone: ${tz}`, f.requirements.trim()].filter(Boolean).join("\n").slice(0, 4000),
+          sourcePage: window.location.pathname, utm: readUtm(),
+        } });
+        track("generate_lead", { lead_source: "meeting_request", mode, language: lang });
+        setAsked(true);
+        return;
+      }
       const res = await book({ data: {
         start: slot.start, mode, provider: mode === "online" && provider ? (provider as "google_meet" | "zoom" | "teams") : undefined, language: lang,
         consultantId: consultant || undefined, service: topic, fullName: f.fullName, email: f.email, phone: f.phone,
@@ -120,7 +151,7 @@ function Page() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       const m = err instanceof Error ? err.message : "";
-      setError(/available|taken|already|Too many|valid/i.test(m) ? m : "We could not complete the booking. Please try again, or contact us on WhatsApp.");
+      setError(/available|taken|already|Too many/i.test(m) ? m : /valid/i.test(m) ? "Please check your email address and phone number." : "We could not send this. Please try again, or contact us on WhatsApp.");
       if (/available|taken/i.test(m)) setSlot(null);
     } finally { setBusy(false); }
   };
@@ -154,139 +185,112 @@ function Page() {
     );
   }
 
-  const noConsultants = !!opts && opts.consultants.length === 0;
+  if (asked && slot) {
+    const when = formatDubaiLong(slot.start);
+    return (
+      <PageShell>
+        <Section>
+          <div className="mx-auto max-w-2xl" role="status">
+            <CheckCircle2 className="h-10 w-10 text-primary" aria-hidden />
+            <h1 className="sb-h1 mt-5">We have your request</h1>
+            <p className="sb-lead mt-4">Our team checks the time and confirms it with you by phone, WhatsApp or email. The meeting is not final until you hear from us.</p>
+            <dl className="sb-card mt-8 divide-y divide-border px-6 text-[16px]">
+              {[["Time you asked for", when], ["Where", mode === "in_person" ? OFFICE.full : "Online video call"], ["Language", langName], ["Topic", topic]].map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr]"><dt className="text-muted-foreground">{k}</dt><dd className="font-medium">{v}</dd></div>
+              ))}
+            </dl>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a className="sb-btn" target="_blank" rel="noopener noreferrer" href={waLink(`Hello Soft Bridge, I asked for a meeting on ${when}, ${place}. My name is ${f.fullName}.`)}><MessageCircle className="h-4 w-4" aria-hidden />Confirm faster on WhatsApp</a>
+              {mode === "in_person" && <a className="sb-btn-outline" href={OFFICE.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>}
+            </div>
+          </div>
+        </Section>
+      </PageShell>
+    );
+  }
+
+  const ready = !!slot && f.fullName.trim().length >= 2 && /^\S+@\S+\.\S+$/.test(f.email) && f.phone.trim().length >= 5;
+  const missing = !slot ? "Choose a day and time first." : !ready ? "Fill in your name, email and phone." : null;
 
   return (
     <PageShell>
-      <PageHero crumbs={[{ label: "Speak to a consultant" }]} title="Speak to a consultant" lead="Bring the idea. You leave with the route, the activity and a written, itemised quotation." />
-      {(search.topic || search.details) && (
-        <div className="sb-tint border-b border-foreground/10">
-          <div className="sb-container py-5">
-            <p className="text-[14px] text-muted-foreground">Carried over from your search</p>
-            {search.topic && <p className="mt-1 font-display text-[22px] leading-tight">{search.topic}</p>}
-            {search.details && <p className="mt-1.5 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">{search.details}</p>}
-          </div>
-        </div>
-      )}
-      <Section>
-        {optsError && <Notice title="Booking is temporarily unavailable">Please contact us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a> or at <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will arrange a time with you.</Notice>}
-        {!opts && !optsError && <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />Loading the calendar</p>}
+      <section className="sb-container pb-20 pt-10 lg:pb-28 lg:pt-14">
+        <h1 className="sb-h1">Book a meeting</h1>
+        <p className="sb-lead mt-4 max-w-2xl">Pick a day and time. Bring the idea, and we go through the licence, the location and the price with you.</p>
 
-        {noConsultants && (
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-            <div>
-              <h2 className="sb-h2">How would you like to meet?</h2>
-              <p className="sb-lead mt-4">Our online calendar is not open yet, so we arrange the time with you directly. Choose how you want to meet, leave a number or an email, and a consultant calls you back, usually within one working day.</p>
-              <div className="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label="Meeting type">
-                {([["in_person", "Meet us in Business Bay", OFFICE.line1], ["online", "Meet us online", "A video call from wherever you are"]] as [Mode, string, string][]).map(([m, t, d]) => (
-                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`sb-option !mb-0 p-6 text-left ${mode === m ? "is-on" : ""}`}>
-                    <span className="font-display text-[20px] font-semibold leading-tight">{t}</span>
-                    <span className={`mt-2 block text-[15px] text-muted-foreground`}>{d}</span>
-                  </button>
-                ))}
-              </div>
-              <p className="mt-6 text-[15px] text-muted-foreground">Prefer to talk now? Call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a> or message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>. {SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}, Dubai time.</p>
-            </div>
-            <EnquiryForm key={mode} kind="callback" interest={`${mode === "in_person" ? "Business Bay meeting" : "Online meeting"}: ${topic}`.slice(0, 200)} context={search.details} title="Ask for a call back" submitLabel="Ask for a call back" messageLabel="Good days or times to reach you (optional)" compact />
-          </div>
-        )}
+        {optsError && <div className="mt-8"><Notice title="The calendar is not available right now">Please contact us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a> or at <a className="sb-link" href={`mailto:${SITE.email}`}>{SITE.email}</a> and we will arrange a time with you.</Notice></div>}
 
-        {opts && !noConsultants && (
-          <form onSubmit={submit} className="grid gap-12 lg:grid-cols-[1.5fr_1fr]" noValidate>
-            <div>
-              <Step n={1} title="What would you like to discuss?">
-                <label className="sr-only" htmlFor="topic">Service</label>
-                <select id="topic" className="sb-input" value={topic} onChange={(e) => setTopic(e.target.value)}>
-                  {!TOPICS.includes(topic) && <option value={topic}>{topic}</option>}
-                  {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
-                </select>
-              </Step>
-
-              <Step n={2} title="How would you like to meet?">
+        {!optsError && (
+          <form onSubmit={submit} className="mt-8 grid items-start gap-3 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_400px]" noValidate>
+            <div className="sb-card min-w-0 p-5 md:p-8 lg:p-10">
+              <Step title="How would you like to meet?">
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <Choice selected={mode === "in_person"} disabled={!hasMode("in_person")} onClick={() => { setMode("in_person"); setSlot(null); }}>
-                    <Building2 className="h-5 w-5 text-primary" aria-hidden />
-                    <span className="mt-2 block font-semibold">Meet us in Business Bay</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">{OFFICE.short}</span>
-                    
-                  </Choice>
-                  <Choice selected={mode === "online"} disabled={!hasMode("online")} onClick={() => { setMode("online"); setSlot(null); }}>
-                    <Video className="h-5 w-5 text-primary" aria-hidden />
-                    <span className="mt-2 block font-semibold">Meet us online</span>
-                    <span className="mt-1 block text-sm text-muted-foreground">Video call from anywhere. {opts.autoMeetingLinks ? "Your meeting link arrives with the confirmation." : "Your consultant emails the meeting link before the call."}</span>
-                  </Choice>
+                  <ModeCard on={mode === "in_person"} disabled={!!opts && !hasMode("in_person")} onClick={() => { setMode("in_person"); setSlot(null); }} icon={Building2} title="At our office" text={`${OFFICE.line1}, ${OFFICE.area}`} tone="linear-gradient(140deg,#A5D3F6,#8FA3E6)" />
+                  <ModeCard on={mode === "online"} disabled={!!opts && !hasMode("online")} onClick={() => { setMode("online"); setSlot(null); }} icon={Video} title="Video call" text={opts && !asking && opts.autoMeetingLinks ? "The link comes with your confirmation" : "From anywhere. We send you the link"} tone="linear-gradient(140deg,#C9C2EF,#F1D3E2)" />
                 </div>
-                {mode === "online" && opts.onlineProviders.length > 1 && (
+                {mode === "online" && opts && !asking && opts.onlineProviders.length > 1 && (
                   <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Meeting provider">
-                    {opts.onlineProviders.map((p) => <button key={p.id} type="button" aria-pressed={provider === p.id} onClick={() => setProvider(p.id)} className={`rounded-full border px-3.5 py-1.5 text-sm ${provider === p.id ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{p.label}</button>)}
+                    {opts.onlineProviders.map((p) => <button key={p.id} type="button" aria-pressed={provider === p.id} onClick={() => setProvider(p.id)} className={chip(provider === p.id)}>{p.label}</button>)}
                   </div>
                 )}
-              </Step>
-
-              <Step n={3} title="Preferred language">
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Consultation language">
+                <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Meeting language">
+                  <span className="mr-2 w-full text-[16px] text-muted-foreground sm:w-auto">Language</span>
                   {LANGS.map((l) => (
-                    <button key={l.id} type="button" disabled={!hasLang(l.id)} aria-pressed={lang === l.id} onClick={() => { setLang(l.id); setSlot(null); }}
-                      className={`rounded-full border px-4 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 ${lang === l.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground/40"}`}>
-                      {l.label}{l.id !== "en" && <bdi className="ml-2 opacity-70" lang={l.id}>{l.native}</bdi>}
-                    </button>
+                    <button key={l.id} type="button" disabled={!!opts && !hasLang(l.id)} aria-pressed={lang === l.id} aria-label={l.label} onClick={() => { setLang(l.id); if (!asking) setSlot(null); }} className={chip(lang === l.id)}><bdi lang={l.id}>{l.native}</bdi></button>
                   ))}
                 </div>
-                {LANGS.some((l) => !hasLang(l.id)) && <p className="mt-2.5 text-[13px] text-muted-foreground">Greyed-out languages have no consultant available for this meeting type at the moment.</p>}
-              </Step>
-
-              {pool.length > 1 && (
-                <Step n={4} title="Consultant">
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    <Choice selected={consultant === ""} onClick={() => { setConsultant(""); setSlot(null); }}><span className="block font-semibold">First available</span><span className="mt-0.5 block text-sm text-muted-foreground">Shows the most times</span></Choice>
-                    {pool.map((c) => <Choice key={c.id} selected={consultant === c.id} onClick={() => { setConsultant(c.id); setSlot(null); }}><span className="block font-semibold">{c.name}</span>{c.title && <span className="mt-0.5 block text-sm text-muted-foreground">{c.title}</span>}</Choice>)}
+                {!asking && pool.length > 1 && (
+                  <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Consultant">
+                    <span className="mr-2 w-full text-[16px] text-muted-foreground sm:w-auto">With</span>
+                    <button type="button" aria-pressed={consultant === ""} onClick={() => { setConsultant(""); setSlot(null); }} className={chip(consultant === "")}>First available</button>
+                    {pool.map((c) => <button key={c.id} type="button" aria-pressed={consultant === c.id} title={c.title ?? undefined} onClick={() => { setConsultant(c.id); setSlot(null); }} className={chip(consultant === c.id)}>{c.name}</button>)}
                   </div>
-                </Step>
-              )}
-
-              <Step n={pool.length > 1 ? 5 : 4} title="Date and time">
-                {pool.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">No consultant is available for this combination. Try another language or meeting type.</p>
-                ) : (
-                  <SlotPicker today={mode === "in_person" && opts.inPersonFrom > opts.today ? opts.inPersonFrom : opts.today} maxDaysAhead={opts.maxDaysAhead} load={load} depsKey={`${mode}|${lang}|${consultant}`} value={slot} onChange={setSlot} />
                 )}
               </Step>
 
-              <Step n={pool.length > 1 ? 6 : 5} title="Your details">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2"><label className="sb-label" htmlFor="bn">Full name</label><input id="bn" className="sb-input" required minLength={2} maxLength={200} autoComplete="name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} /></div>
-                  <div><label className="sb-label" htmlFor="be">Email</label><input id="be" type="email" className="sb-input" required maxLength={320} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-                  <div><label className="sb-label" htmlFor="bp">Phone / WhatsApp</label><input id="bp" type="tel" className="sb-input" required maxLength={40} autoComplete="tel" placeholder="+971 50 000 0000" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
-                  <div className="sm:col-span-2"><label className="sb-label" htmlFor="br">About your business requirements (optional)</label><textarea id="br" className="sb-input min-h-[96px]" maxLength={4000} placeholder="Activity, where your customers are, number of partners and visas…" value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
-                  <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label></div>
-                </div>
+              <Step title="Which day and time?">
+                {!opts ? <p className="flex min-h-[330px] items-center gap-2 text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" aria-hidden />Loading the calendar</p>
+                  : !asking && pool.length === 0 ? <p className="text-[16px] text-muted-foreground">Nobody is available for this combination. Try another language or meeting type.</p>
+                  : <SlotPicker today={mode === "in_person" && officeFrom > opts.today ? officeFrom : opts.today} maxDaysAhead={opts.maxDaysAhead} load={load} depsKey={asking ? mode : `${mode}|${lang}|${consultant}`} value={slot} onChange={pick} />}
               </Step>
             </div>
 
-            <aside className="lg:sticky lg:top-28 lg:self-start">
-              <div className="sb-card p-6">
-                <h2 className="sb-h3">Your booking</h2>
-                <dl className="mt-4 space-y-3 text-sm">
-                  <div><dt className="text-muted-foreground">Topic</dt><dd className="font-medium">{topic}</dd></div>
-                  <div><dt className="text-muted-foreground">Meeting</dt><dd className="font-medium">{mode === "in_person" ? "In person, Business Bay office" : `Online${opts.onlineProviders.find((p) => p.id === provider) ? ` — ${opts.onlineProviders.find((p) => p.id === provider)!.label}` : ""}`}</dd></div>
-                  <div><dt className="text-muted-foreground">Language</dt><dd className="font-medium">{LANGS.find((l) => l.id === lang)!.label}</dd></div>
-                  <div><dt className="text-muted-foreground">When</dt><dd className="font-medium">{slot ? formatDubaiLong(slot.start) : "Choose a date and time"}</dd></div>
-                  <div><dt className="text-muted-foreground">Duration</dt><dd className="font-medium">{opts.slotMinutes} minutes</dd></div>
-                </dl>
-                {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-                <button type="submit" className="sb-btn mt-5 w-full" disabled={busy || !slot || f.fullName.trim().length < 2 || !/^\S+@\S+\.\S+$/.test(f.email) || f.phone.trim().length < 5}>
-                  {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}Confirm booking
-                </button>
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">You will receive a confirmation email with a private link to reschedule or cancel. See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
+            <div ref={details} className="sb-card scroll-mt-24 overflow-hidden p-2 lg:sticky lg:top-24">
+              <div className="rounded-[24px] p-5 text-white" style={{ background: "linear-gradient(150deg,#10162B 0%,#1E2A5E 60%,#3D57C8 130%)" }} aria-live="polite">
+                <p className="text-[15px] text-white/75">Your meeting</p>
+                {slot ? (
+                  <div key={slot.start} className="sb-answer mt-1">
+                    <p className="text-[24px] font-medium leading-tight tracking-[-0.03em]">{formatInZone(slot.start, "Asia/Dubai", { weekday: "long", day: "numeric", month: "long" })}</p>
+                    <p className="mt-1 text-[17px]">{hhmm(slot.start, "Asia/Dubai")} to {hhmm(slot.end, "Asia/Dubai")}, Dubai time</p>
+                    {zoneDiffers(tz, slot.start) && <p className="text-[15px] text-white/75">{formatInZone(slot.start, tz, { weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false })} your time</p>}
+                  </div>
+                ) : <p className="mt-1 text-[24px] font-medium leading-tight tracking-[-0.03em]">Choose a day and time</p>}
+                <p className="mt-4 flex items-start gap-2 text-[15px] text-white/85">{mode === "in_person" ? <><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/40 underline-offset-4">{OFFICE.line1}, {OFFICE.area}</a></> : <><Video className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />Video call, {langName}</>}</p>
               </div>
-              <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-start gap-3 rounded-xl border border-border p-4 text-sm hover:border-foreground/30">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" aria-hidden />
-                <span><span className="block font-medium">Soft Bridge Dubai office</span><span className="text-muted-foreground">{OFFICE.full}</span></span>
-              </a>
-            </aside>
+
+              <div className="grid gap-4 p-4 pt-6 md:p-5 md:pt-6">
+                <div><label className="sb-label" htmlFor="bn">Full name</label><input id="bn" className="sb-input" required minLength={2} maxLength={200} autoComplete="name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} /></div>
+                <div><label className="sb-label" htmlFor="bp">Phone / WhatsApp</label><input id="bp" type="tel" className="sb-input" required maxLength={40} autoComplete="tel" placeholder="+971 50 000 0000" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
+                <div><label className="sb-label" htmlFor="be">Email</label><input id="be" type="email" className="sb-input" required maxLength={320} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
+                <div><label className="sb-label" htmlFor="topic">What is it about?</label>
+                  <select id="topic" className="sb-input" value={topic} onChange={(e) => setTopic(e.target.value)}>
+                    {!TOPICS.includes(topic) && <option value={topic}>{topic}</option>}
+                    {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+                  </select>
+                </div>
+                <div><label className="sb-label" htmlFor="br">Anything we should know? (optional)</label><textarea id="br" className="sb-input min-h-[84px]" maxLength={3400} value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
+                <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label></div>
+                {error && <p role="alert" className="text-[15px] text-destructive">{error}</p>}
+                <button type="submit" className="sb-btn w-full" disabled={busy || !ready}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{asking ? "Request this time" : "Confirm booking"}</button>
+                {missing && <p className="-mt-1 text-center text-[14px] text-muted-foreground">{missing}</p>}
+                <p className="text-[14px] leading-relaxed text-muted-foreground">{asking ? "This is a request. We check the time and confirm it with you, usually within one working day." : "You receive an email with a private link to move or cancel the meeting."} See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
+              </div>
+            </div>
           </form>
         )}
-      </Section>
+
+        <p className="mt-8 text-[16px] text-muted-foreground">Prefer to talk now? Call <a className="sb-link" href={`tel:+${SITE.phoneRaw}`}>{SITE.phone}</a> or message us on <a className="sb-link" href={WA_LINK} target="_blank" rel="noopener noreferrer">WhatsApp</a>. {SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}, Dubai time.</p>
+      </section>
     </PageShell>
   );
 }

@@ -150,3 +150,24 @@ export function formatDubaiLong(iso: string) {
     " (Dubai time, GST)"
   );
 }
+
+const FIXED_HOLIDAYS = ["01-01", "12-02", "12-03"];
+
+/**
+ * Times a visitor may ASK for while no consultant calendar is connected: office hours,
+ * Monday to Friday 9:00 to 19:00, less fixed public holidays. These are requests that a
+ * person confirms, never bookings, and the page must say so.
+ */
+export function officeHourSlots(from: string, days: number, mode: Mode, settings: Pick<Settings, "slot_minutes" | "max_days_ahead" | "in_person_from">): Record<string, Slot[]> {
+  const office: ConsultantRow = { id: "office", full_name: "", languages: ["en"], modes: ["in_person", "online"], active: true };
+  const hours = [1, 2, 3, 4, 5].map((weekday) => ({ consultant_id: "office", weekday, start_time: "09:00", end_time: "19:00" }));
+  const rules: Settings = { ...settings, buffer_minutes: Math.max(0, 60 - settings.slot_minutes), min_notice_hours: 12, online_providers: [] };
+  const out: Record<string, Slot[]> = {};
+  for (let i = 0; i < days; i++) {
+    const date = addDays(from, i);
+    if (FIXED_HOLIDAYS.includes(date.slice(5))) continue;
+    const s = computeSlots({ date, mode, language: "en", now: new Date() }, rules, [office], hours, [], []);
+    if (s.length) out[date] = s;
+  }
+  return out;
+}

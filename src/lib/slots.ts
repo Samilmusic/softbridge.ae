@@ -4,7 +4,15 @@
 export const DUBAI_OFFSET_MIN = 240;
 
 export type Mode = "in_person" | "online";
-export type Lang = "en" | "ar" | "fa";
+/** Offered to visitors. */
+export const LANGUAGES = [
+  { id: "en", label: "English", native: "English" },
+  { id: "fil", label: "Filipino", native: "Filipino" },
+  { id: "ur", label: "Urdu", native: "اردو" },
+] as const;
+/** Every language a record may hold; Arabic and Persian stay valid for older records. */
+export const LANG_CODES = ["en", "fil", "ur", "ar", "fa"] as const;
+export type Lang = (typeof LANG_CODES)[number];
 
 export interface ConsultantRow {
   id: string;
@@ -149,4 +157,25 @@ export function formatDubaiLong(iso: string) {
     formatInZone(iso, "Asia/Dubai", { hour: "2-digit", minute: "2-digit", hour12: false }) +
     " (Dubai time, GST)"
   );
+}
+
+const FIXED_HOLIDAYS = ["01-01", "12-02", "12-03"];
+
+/**
+ * Times a visitor may ASK for while no consultant calendar is connected: office hours,
+ * Monday to Friday 9:00 to 19:00, less fixed public holidays. These are requests that a
+ * person confirms, never bookings, and the page must say so.
+ */
+export function officeHourSlots(from: string, days: number, mode: Mode, settings: Pick<Settings, "slot_minutes" | "max_days_ahead" | "in_person_from">): Record<string, Slot[]> {
+  const office: ConsultantRow = { id: "office", full_name: "", languages: ["en"], modes: ["in_person", "online"], active: true };
+  const hours = [1, 2, 3, 4, 5].map((weekday) => ({ consultant_id: "office", weekday, start_time: "09:00", end_time: "19:00" }));
+  const rules: Settings = { ...settings, buffer_minutes: Math.max(0, 60 - settings.slot_minutes), min_notice_hours: 12, online_providers: [] };
+  const out: Record<string, Slot[]> = {};
+  for (let i = 0; i < days; i++) {
+    const date = addDays(from, i);
+    if (FIXED_HOLIDAYS.includes(date.slice(5))) continue;
+    const s = computeSlots({ date, mode, language: "en", now: new Date() }, rules, [office], hours, [], []);
+    if (s.length) out[date] = s;
+  }
+  return out;
 }

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { db, assertStaff, assertAdmin, audit, captureLead, PublicError } from "./platform.server";
 import { createAppointment, rescheduleAppointment, cancelAppointment, loadSettings, slotsForDate } from "./consult.server";
-import { dubaiInstant, addDays } from "./slots";
+import { LANG_CODES, dubaiInstant, addDays } from "./slots";
 
 type Ctx = { context: { userId: string } };
 const uid = (c: unknown) => (c as Ctx["context"]).userId;
@@ -22,7 +22,7 @@ function rethrow(e: unknown): never {
 
 const dateZ = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const timeZ = z.string().regex(/^\d{2}:\d{2}(:\d{2})?$/);
-const langsZ = z.array(z.enum(["en", "ar", "fa"])).min(1);
+const langsZ = z.array(z.enum(LANG_CODES)).min(1);
 const modesZ = z.array(z.enum(["in_person", "online"])).min(1);
 
 // ------------------------------------------------------------------ consultations
@@ -54,7 +54,7 @@ export const getAppointmentHistory = createServerFn({ method: "POST" })
 
 export const adminSlots = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ date: dateZ, mode: z.enum(["in_person", "online"]), language: z.enum(["en", "ar", "fa"]), consultantId: z.string().uuid().optional(), ignoreId: z.string().uuid().optional() }).parse(d))
+  .inputValidator((d) => z.object({ date: dateZ, mode: z.enum(["in_person", "online"]), language: z.enum(LANG_CODES), consultantId: z.string().uuid().optional(), ignoreId: z.string().uuid().optional() }).parse(d))
   .handler(async ({ data, context }) => {
     await assertStaff(uid(context));
     let ignore: { consultant_id: string; starts_at: string } | undefined;
@@ -75,7 +75,7 @@ export const adminCreateAppointment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({
     start: z.string().datetime(), mode: z.enum(["in_person", "online"]), provider: z.enum(["google_meet", "zoom", "teams"]).optional(),
-    language: z.enum(["en", "ar", "fa"]), consultantId: z.string().uuid().optional(), service: z.string().trim().max(160).optional(),
+    language: z.enum(LANG_CODES), consultantId: z.string().uuid().optional(), service: z.string().trim().max(160).optional(),
     fullName: z.string().trim().min(2).max(200), email: z.string().trim().email().max(320), phone: z.string().trim().min(5).max(40),
     requirements: z.string().trim().max(4000).optional(),
   }).parse(d))

@@ -1,5 +1,7 @@
+import { Landmark, Link2, Lock, ReceiptText } from "lucide-react";
 import { SITE, OFFICE, WA_LINK } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
+import { PaymentMarks } from "@/components/site/PaymentMarks";
 
 const COLS = [
   { title: "Plan", links: [
@@ -23,6 +25,14 @@ const COLS = [
     { l: "Questions", h: "/faq" },
     { l: "Contact", h: "/contact" },
   ]},
+];
+
+/** Methods stated by the owner on 23 December 2026: Stripe payment link or bank transfer, against a Soft Bridge invoice. */
+const PAYMENT = [
+  { icon: ReceiptText, t: "Invoice first", d: `Issued by ${SITE.name}, with each charge listed.` },
+  { icon: Link2, t: "Secure payment link", d: "We send it to you. You pay by card on Stripe's protected page." },
+  { icon: Landmark, t: "Bank transfer", d: "To the company account written on your invoice." },
+  { icon: Lock, t: "No card details here", d: "This website never asks for a card number." },
 ];
 
 export function Footer() {
@@ -50,6 +60,23 @@ export function Footer() {
               </div>
             ))}
           </nav>
+        </div>
+        <div className="sb-container pb-10 lg:pb-14">
+          <section aria-label="Secure payment" className="rounded-[28px] bg-[#F1F4FA] p-6 lg:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h2 className="text-[20px] font-medium tracking-[-0.03em]">Secure payment</h2>
+              <a href="/pricing#payment" className="text-[15px] underline underline-offset-4 hover:text-primary">Payment terms</a>
+            </div>
+            <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PAYMENT.map(({ icon: I, t, d }) => (
+                <li key={t} className="flex gap-3.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-primary"><I className="h-5 w-5" aria-hidden /></span>
+                  <span><span className="block text-[16px] font-medium leading-snug">{t}</span><span className="mt-0.5 block text-[14.5px] leading-snug text-muted-foreground">{d}</span></span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 border-t border-[#DCE3F1] pt-5"><PaymentMarks /></div>
+          </section>
         </div>
         <div className="sb-container"><div className="space-y-2 border-t border-border py-7 text-[13px] leading-relaxed text-muted-foreground">        <p>
           © {new Date().getFullYear()} {SITE.name}. Registration No. <span className="tabular-nums">{SITE.registrationNumber}</span>. Registered address: {SITE.registeredAddress}.

@@ -40,7 +40,7 @@ function LandingPage() {
           <h1 className="sb-display">Open a UAE company from abroad</h1>
           <p className="sb-lead mt-5">One team in Dubai handles the licence, visa, tax registration and bank file. Setup starts from AED 4,999, and you see the full price in writing before you pay.</p>
           <ul className="mt-7 space-y-3">
-            {["100% foreign ownership for most businesses", "Remote application where the authority allows it", "English, Arabic and Persian"].map((t) => (
+            {["100% foreign ownership for most businesses", "Remote application where the authority allows it", "English, Filipino and Urdu"].map((t) => (
               <li key={t} className="flex gap-3 text-[17px]"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{t}</li>
             ))}
           </ul>

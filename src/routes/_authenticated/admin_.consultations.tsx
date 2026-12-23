@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/admin_/consultations")({ c
 type View = "day" | "week" | "month";
 type Tab = "calendar" | "availability" | "settings";
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const LANGS = [["en", "English"], ["ar", "Arabic"], ["fa", "Persian"]] as const;
+const LANGS = [["en", "English"], ["fil", "Filipino"], ["ur", "Urdu"], ["ar", "Arabic"], ["fa", "Persian"]] as const;
 const MODES = [["in_person", "In person"], ["online", "Online"]] as const;
 const PROVIDERS = [["google_meet", "Google Meet"], ["zoom", "Zoom"], ["teams", "Microsoft Teams"]] as const;
 const prettyDate = (d: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${d}T00:00:00Z`));

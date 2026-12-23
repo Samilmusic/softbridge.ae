@@ -72,7 +72,7 @@ export interface LeadInput {
   email?: string | null;
   phone?: string | null;
   country?: string | null;
-  language?: "en" | "ar" | "fa" | null;
+  language?: import("./slots").Lang | null;
   source: string;
   sourcePage?: string | null;
   utm?: Record<string, string> | null;

@@ -8,7 +8,7 @@ export function FloatingActions() {
   const [path, setPath] = useState("");
   useEffect(() => {
     setPath(window.location.pathname);
-    const onScroll = () => setShow(window.scrollY > 520);
+    const onScroll = () => { const f = document.getElementById("film"); setShow(f ? f.getBoundingClientRect().bottom < window.innerHeight * 0.5 : window.scrollY > 520); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

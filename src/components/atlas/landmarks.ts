@@ -255,10 +255,10 @@ export const LANDMARK_MODELS: LandmarkSpec[] = [
 
 export function landmarkMaterials(): Mats {
   return {
-    glass: new THREE.MeshStandardMaterial({ color: 0xcfc6ff, roughness: 0.22, metalness: 0.55, emissive: 0x3b2a8f, emissiveIntensity: 0.22 }),
-    white: new THREE.MeshStandardMaterial({ color: 0xf6f3ff, roughness: 0.6, metalness: 0.05 }),
-    steel: new THREE.MeshStandardMaterial({ color: 0xe6e0ff, roughness: 0.3, metalness: 0.7, emissive: 0x4a3aa8, emissiveIntensity: 0.15 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0xb9aee8, roughness: 0.9, metalness: 0 }),
-    green: new THREE.MeshStandardMaterial({ color: 0x8f86c9, roughness: 0.95, metalness: 0 }),
+    glass: new THREE.MeshStandardMaterial({ color: 0xa9bccb, roughness: 0.25, metalness: 0.45 }),
+    white: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.6, metalness: 0.05 }),
+    steel: new THREE.MeshStandardMaterial({ color: 0xd4d8dc, roughness: 0.35, metalness: 0.5 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0xb3a58f, roughness: 0.9, metalness: 0 }),
+    green: new THREE.MeshStandardMaterial({ color: 0x7d8a5c, roughness: 0.95, metalness: 0 }),
   };
 }

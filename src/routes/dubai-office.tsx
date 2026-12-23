@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { PageShell, PageHero, Section, Notice, CheckList, CtaBand, seo, breadcrumbJsonLd } from "@/components/platform/ui";
-import { OFFICE, SITE, WA_LINK, officeIsOpen } from "@/lib/site";
+import { OFFICE, SITE, WA_LINK } from "@/lib/site";
 
 const localBusiness = {
   type: "application/ld+json",
@@ -19,7 +19,7 @@ const localBusiness = {
 export const Route = createFileRoute("/dubai-office")({
   head: () => seo({
     title: "Dubai Office — Park Lane Tower, Business Bay | Soft Bridge",
-    description: "Visit Soft Bridge at Office 1017, Park Lane Tower, Business Bay, Dubai. Opening 25 December 2026 for consultations, client onboarding and document signing.",
+    description: "Visit Soft Bridge at Office 1017, Park Lane Tower, Business Bay, Dubai. Consultations, client onboarding and document signing, by appointment.",
     path: "/dubai-office",
     extraScripts: [breadcrumbJsonLd([{ name: "Dubai office", path: "/dubai-office" }]), localBusiness],
   }),
@@ -27,10 +27,9 @@ export const Route = createFileRoute("/dubai-office")({
 });
 
 function Page() {
-  const open = officeIsOpen();
   return (
     <PageShell>
-      <PageHero eyebrow="Dubai office" crumbs={[{ label: "Dubai office" }]} title="Park Lane Tower, Business Bay" lead={open ? "Our Dubai office is open for consultations, client onboarding, document signing and partner meetings." : "Our new Dubai office opens on 25 December 2026. In-person consultations can be booked now for dates from opening day; online consultations are available today."}>
+      <PageHero eyebrow="Dubai office" crumbs={[{ label: "Dubai office" }]} title="Park Lane Tower, Business Bay" lead="Consultations, client onboarding, document signing and partner meetings, by appointment. Online consultations are available too.">
         <a href="/book-consultation?topic=Office%20visit" className="sb-btn">Book a visit</a>
         <a href={OFFICE.directionsUrl} target="_blank" rel="noopener noreferrer" className="sb-btn-outline">Get directions</a>
       </PageHero>
@@ -38,7 +37,6 @@ function Page() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            {!open && <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-[13px] font-medium"><span className="h-1.5 w-1.5 rounded-full bg-brass" aria-hidden />Opening 25 December 2026</p>}
             <address className="not-italic">
               <ul className="space-y-5 text-[15px]">
                 <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden /><span><strong className="block">Soft Bridge</strong>{OFFICE.line1}<br />{OFFICE.area}, {OFFICE.city}<br />{OFFICE.country}</span></li>

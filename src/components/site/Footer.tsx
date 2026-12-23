@@ -1,4 +1,4 @@
-import { SITE, OFFICE, WA_LINK, officeIsOpen } from "@/lib/site";
+import { SITE, OFFICE, WA_LINK } from "@/lib/site";
 import { Logo } from "@/components/site/Logo";
 
 const COLS = [
@@ -26,7 +26,6 @@ const COLS = [
 ];
 
 export function Footer() {
-  const open = officeIsOpen();
   return (
     <footer className="sb-dark">
       <div className="sb-container grid gap-12 py-14 lg:grid-cols-[1.3fr_2fr] lg:py-20">
@@ -38,7 +37,7 @@ export function Footer() {
           <p className="mt-6 font-display text-[22px] leading-[1.25] text-white/90">Company formation in the United Arab Emirates, from first idea to operating business.</p>
           <address className="mt-7 space-y-1 text-[15px] not-italic leading-relaxed text-white/75">
             <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
-              {OFFICE.line1}, {OFFICE.area}<br />{OFFICE.city}, {OFFICE.country}{open ? "" : " (opens 25 December 2026)"}
+              {OFFICE.line1}, {OFFICE.area}<br />{OFFICE.city}, {OFFICE.country}
             </a>
             <a href={`tel:+${SITE.phoneRaw}`} className="block pt-2 hover:text-white">{SITE.phone}</a>
             <a href={`mailto:${SITE.email}`} className="block hover:text-white">{SITE.email}</a>
@@ -69,7 +68,7 @@ export function Footer() {
           Licences, visas and bank accounts are granted at the sole discretion of the relevant authority or bank.
         </p>
         <p>
-          Map data: Natural Earth; terrain from Mapzen Terrain Tiles; buildings, roads and coastline © OpenStreetMap contributors, Overture Maps Foundation. Activity records come from each authority's published list, linked on the page where they appear.
+          Map: contains modified Copernicus Sentinel data 2026; Natural Earth; terrain from Mapzen Terrain Tiles; buildings, roads and coastline © OpenStreetMap contributors, Overture Maps Foundation. Activity records come from each authority's published list, linked on the page where they appear.
           {" "}<a href="/privacy-policy" className="underline underline-offset-2 hover:text-white">Privacy</a>{" · "}<a href="/terms" className="underline underline-offset-2 hover:text-white">Terms</a>{" · "}<a href="/login" className="underline underline-offset-2 hover:text-white">Existing client sign-in</a>
         </p>
       </div>

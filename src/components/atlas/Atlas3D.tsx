@@ -28,16 +28,17 @@ const INSETS = [
   { url: insetAbuDhabi, box: [54.15, 54.85, 24.2, 24.76] },
 ];
 
-const VOID = new THREE.Color(0x17114a); // open space beyond the mapped area
+const VOID = new THREE.Color(0x8fa8c2); // haze space beyond the mapped area
 
 interface Cam { x: number; z: number; dist: number; tilt: number; bearing: number }
 function sceneCam(name: string, aspect: number): Cam {
   const s = SCENES[name] ?? SCENES.UAE;
   const hfov = 2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * aspect);
-  // On tall screens the country is framed by a narrower span so it is not a thin strip.
-  const span = name === "UAE" && aspect < 1 ? 5.4 : aspect < 1 ? s.span * (name.endsWith("skyline") ? 0.55 : 0.8) : s.span;
-  const c = name === "UAE" && aspect < 1 ? [54.35, 24.35] : s.center;
-  return { x: toX(c[0]), z: toZ(c[1]), dist: (span * KX) / 2 / Math.tan(hfov / 2), tilt: s.tilt, bearing: s.bearing };
+  // On tall screens the coast from Abu Dhabi to Ras Al Khaimah runs up the screen, so the land fills it.
+  const tall = name === "UAE" && aspect < 1;
+  const span = tall ? 1.75 : aspect < 1 ? s.span * (name.endsWith("skyline") ? 0.55 : 0.8) : s.span;
+  const c = tall ? [55.3, 24.85] : s.center;
+  return { x: toX(c[0]), z: toZ(c[1]), dist: (span * KX) / 2 / Math.tan(hfov / 2), tilt: tall ? 56 : s.tilt, bearing: tall ? -46 : s.bearing };
 }
 const mix = (a: Cam, b: Cam, t: number): Cam => {
   let db = b.bearing - a.bearing; db = ((db + 540) % 360) - 180;
@@ -90,14 +91,14 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(VOID.getHex(), 500, 1500);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 4000);
-    // Soft violet sky light, a low warm-white sun for long shadows, and a cool rim from behind.
-    scene.add(new THREE.HemisphereLight(0xe6e0ff, 0x4a3c8c, 1.55));
-    const sun = new THREE.DirectionalLight(0xfff1e6, 1.75);
+    // Daylight: blue sky light, a low warm sun for long shadows, and a cool rim from behind.
+    scene.add(new THREE.HemisphereLight(0xdfeaf7, 0xa8937a, 1.75));
+    const sun = new THREE.DirectionalLight(0xfff0dc, 2.3);
     sun.castShadow = true;
     sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5;
     scene.add(sun, sun.target);
-    const rim = new THREE.DirectionalLight(0x8f7bff, 0.7);
+    const rim = new THREE.DirectionalLight(0xbfd4ee, 0.35);
     rim.position.set(300, 160, -260);
     scene.add(rim);
 
@@ -123,7 +124,7 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
     const selCanvas = document.createElement("canvas"); selCanvas.width = SW; selCanvas.height = SH;
     const selCtx = selCanvas.getContext("2d")!;
     const selTex = new THREE.CanvasTexture(selCanvas);
-    const uniforms = { uSel: { value: selTex }, uSurface: { value: null as THREE.Texture | null }, uDim: { value: 0.4 },
+    const uniforms = { uSel: { value: selTex }, uSurface: { value: null as THREE.Texture | null }, uDim: { value: 0.62 },
       uIn0: { value: null as THREE.Texture | null }, uIn1: { value: null as THREE.Texture | null }, uBox0: { value: new THREE.Vector4(2, 3, 2, 3) }, uBox1: { value: new THREE.Vector4(2, 3, 2, 3) } };
     const recolor = (sel: string | null) => {
       selCtx.filter = "none";
@@ -176,7 +177,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
           // Water reflects more sky at grazing angles, so the sea reads as water rather than a flat fill.
           // The mapped area dissolves into open space instead of ending in a hard rectangle.
           .replace("#include <opaque_fragment>", `  float sbFres = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
-  outgoingLight += (1.0 - sbSurf.r) * sbFres * vec3(0.3, 0.45, 1.0) * 0.22;
+  outgoingLight += (1.0 - sbSurf.r) * sbFres * vec3(0.55, 0.72, 0.9) * 0.18;
 #include <opaque_fragment>`)
           // After tone mapping and fog, so the faded edge is exactly the colour of the space around it.
           .replace("#include <fog_fragment>", `#include <fog_fragment>
@@ -187,8 +188,8 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       terrain.receiveShadow = true; terrain.castShadow = true;
       scene.add(terrain);
       // Beyond the mapped area: open water / distant land in the same tones.
-      // Sky: haze at the horizon rising to deep violet, so the ground meets it without an edge.
-      const sg = new THREE.SphereGeometry(3000, 24, 32), sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), hi = new THREE.Color(0x3b2a9a), sco = new THREE.Color();
+      // Sky: haze at the horizon rising to clear blue, so the ground meets it without an edge.
+      const sg = new THREE.SphereGeometry(3000, 24, 32), sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), hi = new THREE.Color(0x2f6296), sco = new THREE.Color();
       for (let i = 0; i < sp.count; i++) { const h = Math.max(0, sp.getY(i) / 3000); sco.copy(VOID).lerp(hi, Math.min(1, h * 2.2)); sc.set([sco.r, sco.g, sco.b], i * 3); }
       sg.setAttribute("color", new THREE.BufferAttribute(sc, 3));
       sky = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }));
@@ -211,7 +212,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     let roadMat: THREE.LineBasicMaterial | null = null;
     const buildRoads = (d: DataView) => {
       const pos: number[] = [], col: number[] = [];
-      const cols = [[1, 1, 1], [0.86, 0.8, 1], [0.7, 0.62, 1]];
+      const cols = [[1, 0.97, 0.9], [0.95, 0.9, 0.82], [0.85, 0.8, 0.72]];
       let o = 0;
       while (o < d.byteLength) {
         const cls = d.getUint8(o), n = d.getUint8(o + 1); let x = d.getInt32(o + 2, true), z = d.getInt32(o + 6, true); o += 10;
@@ -233,7 +234,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
 
     // ---- Buildings (real footprints and heights) ---------------------------------------
     const yScale = { value: 1 };
-    const towerMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.25, emissive: 0x2a1c7a, emissiveIntensity: 0.25 });
+    const towerMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.1 });
     towerMat.onBeforeCompile = (sh) => {
       sh.uniforms.uY = yScale;
       sh.vertexShader = "attribute float aBase;\nuniform float uY;\nvarying vec3 vSb;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vSb = position * 1000.0;\n transformed.y = aBase + transformed.y * uY;");
@@ -250,7 +251,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     const clearSpots = LANDMARK_MODELS.map((l) => ({ x: toX(l.point[0]) * 1000, z: toZ(l.point[1]) * 1000, r2: l.clear * l.clear }));
     const buildBuildings = (d: DataView, lowRise: boolean) => {
       const pos: number[] = [], col: number[] = [], base: number[] = [], idx: number[] = [];
-      const top = lowRise ? [0.8, 0.76, 0.98] : [1, 0.99, 1], bot = lowRise ? [0.42, 0.35, 0.74] : [0.3, 0.22, 0.72];
+      const top = lowRise ? [0.74, 0.69, 0.61] : [0.8, 0.82, 0.84], bot = lowRise ? [0.5, 0.45, 0.38] : [0.4, 0.42, 0.45];
       let o = 0;
       while (o < d.byteLength) {
         const ox = d.getInt32(o, true), oz = d.getInt32(o + 4, true), h = d.getUint16(o + 8, true) / 10000, n = d.getUint8(o + 10); o += 11;
@@ -301,10 +302,10 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     const applyScale = () => {
       // Real size when close. From further away buildings are stretched upwards and landmark models enlarged,
       // otherwise a 300 m tower would be a fraction of a pixel.
-      const k = Math.max(1, Math.min(9, cam.dist / 26));
+      const k = Math.max(1, Math.min(4, cam.dist / 40));
       if (Math.abs(k - modelScale) / (modelScale || 1) < 0.03) return;
       modelScale = k; shadowDirty = true;
-      yScale.value = Math.max(1, Math.min(3.4, cam.dist / 24));
+      yScale.value = Math.max(1, Math.min(2.2, cam.dist / 40));
       landmarkGroups.forEach((g) => g.scale.setScalar(k));
     };
 

@@ -36,7 +36,8 @@ export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function M
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
         const w = Number(el.dataset.w), pw = el.parentElement?.clientWidth ?? 0;
         let side = x > pw - w - 30 ? -1 : 1;
-        const boxOf = (sd: number): [number, number, number, number] => (sd > 0 ? [x - 8, y - 15, x + 14 + w, y + 15] : [x - 14 - w, y - 15, x + 8, y + 15]);
+        const hh = key.startsWith("e:") ? 24 : 15; // emirate labels have two lines
+        const boxOf = (sd: number): [number, number, number, number] => (sd > 0 ? [x - 8, y - hh, x + 14 + w, y + hh] : [x - 14 - w, y - hh, x + 8, y + hh]);
         const clash = (bx: [number, number, number, number]) => boxes.some((b) => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1])
           || dots.some((d) => d.key !== key && Math.hypot(d.x - x, d.y - y) > 6 && d.x + 9 > (bx[0] === x - 8 ? x + 12 : bx[0]) && d.x - 9 < (bx[2] === x + 8 ? x - 12 : bx[2]) && d.y + 9 > bx[1] && d.y - 9 < bx[3]);
         if (clash(boxOf(side)) && !clash(boxOf(-side)) && x - w - 20 > 0 && x + w + 20 < pw) side = -side;

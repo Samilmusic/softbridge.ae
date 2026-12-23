@@ -8,14 +8,15 @@ import { SITE } from "@/lib/site";
 import { DATA_REVIEWED } from "@/data";
 import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 
-export function PageShell({ children }: { children: React.ReactNode }) {
+/** `film`: the page opens on a full-screen film, so the bar at the top is replaced by a logo and a menu button. */
+export function PageShell({ children, film = false }: { children: React.ReactNode; film?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground">
         Skip to content
       </a>
-      <Header />
-      <main id="main" className="flex-1 pt-[64px] lg:pt-[72px]">{children}</main>
+      <Header film={film} />
+      <main id="main" className={film ? "flex-1" : "flex-1 pt-[64px] lg:pt-[72px]"}>{children}</main>
       <Footer />
       <FloatingActions />
     </div>

@@ -1,97 +1,70 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ShieldCheck,
-  FileCheck,
-  ScanLine,
-  Building2,
-  ScrollText,
-  Landmark,
-  AlertTriangle,
-  BookOpen,
-  Sparkles,
-  Zap,
-} from "lucide-react";
 import { ServicePageLayout, type ServicePageConfig } from "@/components/site/ServicePageLayout";
+import { faqJsonLd, seo } from "@/components/platform/ui";
 
 const config: ServicePageConfig = {
-  eyebrow: "AML & Compliance",
-  title: (
-    <>
-      Compliance Built Into <span className="gradient-text">Your Operations</span>
-    </>
-  ),
-  subtitle:
-    "AML registration, KYC frameworks, corporate tax, ESR, UBO, and ongoing regulatory readiness — engineered as part of your business, not a one-off filing.",
-  accentGradient: "from-amber-700/20 via-orange-500/10 to-transparent",
-  accentColor: "oklch(0.55 0.18 50)",
-  secondaryAccentColor: "oklch(0.84 0.10 82)",
-  overview: {
-    heading: (
-      <>
-        Compliance is now an <span className="gradient-text">operating system</span>
-      </>
-    ),
-    body: [
-      "The UAE regulatory landscape has matured rapidly: AML/CFT, goAML, ESR, UBO, corporate tax, and VAT all carry real obligations and real penalties. The cost of getting it wrong is far higher than the cost of getting it right.",
-      "We build your compliance posture from the structure outward — AML registration, KYC workflows, corporate tax registration, recordkeeping, and ongoing monitoring — so you're audit-ready, not panic-ready.",
-    ],
-  },
-  services: [
-    { icon: ShieldCheck, title: "AML Registration", text: "goAML registration and DNFBP/financial classification guidance." },
-    { icon: ScanLine, title: "KYC Frameworks", text: "Customer KYC, EDD, and ongoing monitoring procedures tailored to activity." },
-    { icon: FileCheck, title: "UBO Filing", text: "Ultimate Beneficial Owner declaration and ongoing updates." },
-    { icon: ScrollText, title: "ESR Compliance", text: "Economic Substance Regulation notifications and reports where applicable." },
-    { icon: Landmark, title: "Corporate Tax Registration", text: "9% UAE corporate tax registration and ongoing readiness." },
-    { icon: Building2, title: "VAT Registration", text: "VAT assessment, registration, and quarterly filing support." },
-    { icon: BookOpen, title: "Compliance Policies", text: "AML manual, KYC procedures, and internal controls documentation." },
-    { icon: AlertTriangle, title: "PEP & Sanctions Screening", text: "Workflow and tooling guidance for ongoing screening." },
-    { icon: Sparkles, title: "Operational Structuring", text: "Compliance embedded into invoicing, contracts, and customer onboarding." },
+  name: "Tax and compliance",
+  title: "Know which rules apply to your company, and meet them",
+  lead: "Not every company has the same duties. We work out which ones are yours, then prepare the registrations and records.",
+  notice: "Tax and legal advice that needs a licence is given by a licensed partner. We tell you who does the work before you agree.",
+  included: [
+    {
+      title: "Corporate tax",
+      text: "Registration with the Federal Tax Authority and the dates that follow."
+    },
+    {
+      title: "VAT",
+      text: "A check of whether you must register, then registration and return support."
+    },
+    {
+      title: "Beneficial owners",
+      text: "The register of real owners, and updates when shareholders change."
+    },
+    {
+      title: "goAML registration",
+      text: "For businesses the anti-money-laundering rules name, such as real estate and precious metals."
+    },
+    {
+      title: "Policies and checks",
+      text: "A customer identification procedure your staff can follow."
+    },
+    {
+      title: "Records",
+      text: "What to keep, for how long and in what form."
+    }
   ],
-  process: [
-    { title: "Compliance Audit", text: "We review your activity, customers, and current posture against UAE requirements." },
-    { title: "Registration Strategy", text: "AML, UBO, ESR, corporate tax, and VAT mapped to your obligations." },
-    { title: "Documentation Build", text: "AML manual, KYC procedures, and policy framework drafted." },
-    { title: "Filings & Submissions", text: "goAML, UBO, tax, and ESR filings handled on your behalf." },
-    { title: "Training & Handover", text: "Founders and staff briefed on day-to-day obligations." },
-    { title: "Ongoing Monitoring", text: "Renewal reminders, regulatory updates, and audit support continuous." },
+  steps: [
+    "We review the activity, turnover and ownership.",
+    "You get a list of the duties that apply and the dates.",
+    "We prepare the registrations and the documents behind them.",
+    "We explain the routine to whoever will keep it up."
   ],
-  benefits: [
-    { icon: ShieldCheck, title: "Audit-Ready", text: "Documentation, filings, and policies always in order." },
-    { icon: Zap, title: "Penalty Avoidance", text: "Missed AML or UBO filings carry serious financial penalties." },
-    { icon: Landmark, title: "Tax-Optimized", text: "Corporate tax and VAT structured efficiently within the law." },
-    { icon: BookOpen, title: "Founder-Friendly", text: "Plain-language guidance, not legalese — you understand what you sign." },
-    { icon: AlertTriangle, title: "Risk Reduction", text: "PEP and sanctions screening protect you from reputational damage." },
-    { icon: Sparkles, title: "Embedded Compliance", text: "Built into your operations, not bolted on at year-end." },
-  ],
-  whyUs: [
-    "Up-to-date on every recent UAE regulatory change",
-    "AML, UBO, ESR, corporate tax, and VAT under one roof",
-    "Plain-language explanations — no jargon shields",
-    "Documentation built to withstand audit",
-    "Renewals and deadlines tracked in your portal",
-    "Long-term compliance partnership, not one-off filings",
-  ],
-  portalNote:
-    "Every filing, renewal, and deadline tracked digitally. Upload supporting documents, monitor submission status, and receive proactive reminders before anything is due.",
   faqs: [
-    { q: "Do I need AML registration?", a: "If your business is classified as a DNFBP (real estate brokers, gold/precious metals dealers, corporate service providers, etc.) or a financial institution, AML registration is mandatory. We assess your classification first." },
-    { q: "What is UBO and do I need to file?", a: "UBO (Ultimate Beneficial Owner) declarations are required for almost all UAE entities. Failing to file or update carries fines. We handle filing and ongoing updates." },
-    { q: "Does my business pay UAE corporate tax?", a: "9% corporate tax applies to most UAE businesses with profits above AED 375,000, with specific Free Zone exemptions for qualifying income. We assess your case and register accordingly." },
-    { q: "How often do AML obligations need to be reviewed?", a: "AML policies, KYC files, and risk assessments should be reviewed at least annually, and after any material change in customers, activity, or regulation." },
-    { q: "What's the penalty for non-compliance?", a: "Penalties range from AED 5,000 to AED 1,000,000+ depending on the obligation. Some carry license suspension. The cost of compliance is always lower than the cost of non-compliance." },
-  ],
+    {
+      q: "Does every company register for corporate tax?",
+      a: "In general every UAE company must register, including free zone companies, even when the rate on its income is 0%."
+    },
+    {
+      q: "When is VAT registration mandatory?",
+      a: "When taxable supplies and imports pass AED 375,000 over 12 months. Voluntary registration starts at AED 187,500."
+    },
+    {
+      q: "Does goAML apply to me?",
+      a: "Only to the sectors named in the rules, such as real estate brokers, precious metal dealers, auditors and corporate service providers."
+    },
+    {
+      q: "Do free zone companies pay tax?",
+      a: "A qualifying free zone company can have a 0% rate on qualifying income. The conditions are strict and need checking for your case."
+    }
+  ]
 };
 
 export const Route = createFileRoute("/services/aml-compliance")({
-  head: () => ({
-    meta: [
-      { title: "UAE AML & Compliance — Tax, UBO, ESR, KYC | Soft Bridge" },
-      { name: "description", content: "UAE AML registration, corporate tax, UBO, ESR, KYC frameworks, and ongoing compliance — engineered into your operations with full digital tracking." },
-      { property: "og:title", content: "UAE AML & Compliance — Soft Bridge" },
-      { property: "og:description", content: "Complete UAE regulatory readiness: AML, corporate tax, UBO, ESR, and KYC built into your business." },
-      { property: "og:url", content: "https://softbridge.ae/services/aml-compliance" },
-    ],
-    links: [{ rel: "canonical", href: "https://softbridge.ae/services/aml-compliance" }],
+  head: () => seo({
+    title: "UAE compliance: corporate tax, VAT, UBO and AML | Soft Bridge",
+    description: "Which registrations your company needs, and help completing them: corporate tax, VAT, beneficial ownership and anti-money-laundering.",
+    path: "/services/aml-compliance",
+    extraScripts: [faqJsonLd(config.faqs)],
   }),
   component: () => <ServicePageLayout config={config} />,
 });

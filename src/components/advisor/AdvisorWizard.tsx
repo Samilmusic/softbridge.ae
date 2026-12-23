@@ -117,7 +117,7 @@ export function AdvisorWizard({ answers, setAnswers, onComplete, onExit }: Props
             Step <span className="text-foreground">{String(step + 1).padStart(2, "0")}</span> / 08
           </div>
         </div>
-        <div className="mt-2 text-[11px] uppercase tracking-[0.22em] text-gold">{STEPS[step]}</div>
+        <div className="mt-2 text-[11px] text-gold">{STEPS[step]}</div>
 
         {/* Step content */}
         <div key={animKey} className="mt-10 animate-fade-in">
@@ -263,7 +263,7 @@ export function AdvisorWizard({ answers, setAnswers, onComplete, onExit }: Props
             disabled={!canContinue}
             className="group inline-flex items-center gap-2 rounded-full gold-gradient px-7 py-3 text-sm font-semibold text-[oklch(0.15_0.02_260)] hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_20px_60px_-15px_oklch(0.84_0.10_82/0.45)]"
           >
-            {step === STEPS.length - 1 ? "Run AI Analysis" : "Continue"}
+            {step === STEPS.length - 1 ? "See my result" : "Continue"}
             <ArrowRight className="w-4 h-4 transition group-hover:translate-x-0.5" />
           </button>
         </div>

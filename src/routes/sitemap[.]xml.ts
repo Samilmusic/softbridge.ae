@@ -30,8 +30,6 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/faq", changefreq: "monthly", priority: "0.7" },
   { path: "/start", changefreq: "weekly", priority: "0.9" },
   { path: "/remote-company-setup", changefreq: "monthly", priority: "0.8" },
-  { path: "/resources", changefreq: "monthly", priority: "0.6" },
-  { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/insights", changefreq: "weekly", priority: "0.8" },
   // Services
   { path: "/services/business-formation", changefreq: "monthly", priority: "0.8" },
@@ -40,15 +38,6 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/services/operational-support", changefreq: "monthly", priority: "0.8" },
   { path: "/services/aml-compliance", changefreq: "monthly", priority: "0.8" },
   { path: "/services/web-advertising", changefreq: "monthly", priority: "0.8" },
-  { path: "/services/uae-company-formation-locations", changefreq: "monthly", priority: "0.8" },
-  // Jurisdictions
-  { path: "/dubai-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/abu-dhabi-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/sharjah-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/ajman-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/rak-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/fujairah-company-formation", changefreq: "monthly", priority: "0.9" },
-  { path: "/uaq-company-formation", changefreq: "monthly", priority: "0.9" },
   // Legal
   { path: "/privacy-policy", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },

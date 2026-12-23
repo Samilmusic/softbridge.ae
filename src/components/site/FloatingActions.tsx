@@ -8,7 +8,7 @@ export function FloatingActions() {
   const [path, setPath] = useState("");
   useEffect(() => {
     setPath(window.location.pathname);
-    const onScroll = () => { const f = document.getElementById("film"); setShow(f ? f.getBoundingClientRect().bottom < window.innerHeight * 0.5 : window.scrollY > 520); };
+    const onScroll = () => { setShow(window.scrollY > 700); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -18,10 +18,10 @@ export function FloatingActions() {
   return (
     <>
       {!quiet && show && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-[linear-gradient(180deg,oklch(1_0_0/0.92),oklch(0.97_0.02_290/0.88))] backdrop-blur-xl shadow-[inset_0_1px_0_oklch(1_0_0/0.95)] px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 bg-white/90 px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-10px_30px_-18px_rgb(16_22_43/0.35)] backdrop-blur-xl md:hidden">
           <div className="flex items-center gap-2">
-            <a href="/calculator" className="sb-btn !min-h-[46px] flex-1">Find my setup</a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-outline !min-h-[46px] !px-4">WhatsApp</a>
+            <a href={path === "/" ? "#quote" : "/book-consultation"} className="sb-btn !min-h-[48px] flex-1">{path === "/" ? "Get my price" : "Speak to a consultant"}</a>
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-outline !min-h-[48px] !px-5">WhatsApp</a>
           </div>
         </div>
       )}

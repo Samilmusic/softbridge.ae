@@ -1,19 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { EmiratePageLayout } from "@/components/site/EmiratePageLayout";
-import { EMIRATES } from "@/lib/emirates";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const data = EMIRATES.find((e) => e.slug === "abu-dhabi")!;
-
+// The former guide showed setup costs and timelines without a recorded source.
+// The sourced mainland profile covers the same emirate.
 export const Route = createFileRoute("/abu-dhabi-company-formation")({
-  head: () => ({
-    meta: [
-      { title: data.seo.title },
-      { name: "description", content: data.seo.description },
-      { property: "og:title", content: data.seo.title },
-      { property: "og:description", content: data.seo.description },
-      { property: "og:image", content: data.hero.image },
-      { property: "og:type", content: "article" },
-    ],
-  }),
-  component: () => <EmiratePageLayout data={data} />,
+  beforeLoad: () => { throw redirect({ to: "/mainland/$slug", params: { slug: "abu-dhabi" }, statusCode: 301 }); },
 });

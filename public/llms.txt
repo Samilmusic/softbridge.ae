@@ -4,13 +4,13 @@
 
 Soft Bridge helps founders establish compliant, scalable businesses in the UAE across Mainland and 40+ Free Zones, with long-term operational support.
 
-Office: Office 1017, Park Lane Tower, Business Bay, Dubai, United Arab Emirates (opens 25 December 2026). Soft Bridge is an independent consultancy and is not a government authority.
+Office: Office 1017, Park Lane Tower, Business Bay, Dubai, United Arab Emirates. Soft Bridge is an independent consultancy and is not a government authority.
 
 ## Pages
 
 - [Home](/): Overview of services, packages, and the UAE setup process.
 - [About](/about): Company background, team, and approach.
-- [AI Structure Advisor](/advisor): AI-driven recommendation for the right UAE business structure.
+- [Structure comparison](/advisor): Eight questions that compare UAE company structures.
 - [Book a Consultation](/book-consultation): In person at the Business Bay office or online; English, Arabic or Persian.
 - [Setup Calculator](/calculator): Recommended jurisdiction shortlist and itemised estimate.
 - [Pricing](/pricing): Packages, fee categories and payment terms.
@@ -33,17 +33,17 @@ Office: Office 1017, Park Lane Tower, Business Bay, Dubai, United Arab Emirates 
 - [Operational Support](/services/operational-support): Ongoing back-office, accounting, and compliance.
 - [AML Compliance](/services/aml-compliance): Anti-money-laundering registration and reporting.
 - [Web & Advertising](/services/web-advertising): Websites, branding, and paid acquisition.
-- [UAE Formation Locations](/services/uae-company-formation-locations): All jurisdictions we operate in.
+- [Free zones](/free-zones): Profiles of 42 free zones and one offshore registry.
 
 ## Jurisdictions
 
-- [Dubai](/dubai-company-formation): IFZA, DMCC, Meydan, JAFZA, DAFZA and Mainland.
-- [Abu Dhabi](/abu-dhabi-company-formation): ADGM, Masdar, KIZAD and Mainland.
-- [Sharjah](/sharjah-company-formation): SHAMS, SAIF Zone, Hamriyah and Mainland.
-- [Ajman](/ajman-company-formation): Ajman Free Zone and Mainland.
-- [Ras Al Khaimah](/rak-company-formation): RAKEZ and RAK ICC.
-- [Fujairah](/fujairah-company-formation): Fujairah Free Zone and Creative City.
-- [Umm Al Quwain](/uaq-company-formation): UAQ Free Trade Zone.
+- [Dubai](/mainland/dubai): Mainland licensing, sourced from the emirate's authority.
+- [Abu Dhabi](/mainland/abu-dhabi): Mainland licensing, sourced from the emirate's authority.
+- [Sharjah](/mainland/sharjah): Mainland licensing, sourced from the emirate's authority.
+- [Ajman](/mainland/ajman): Mainland licensing, sourced from the emirate's authority.
+- [Ras Al Khaimah](/mainland/ras-al-khaimah): Mainland licensing, sourced from the emirate's authority.
+- [Fujairah](/mainland/fujairah): Mainland licensing, sourced from the emirate's authority.
+- [Umm Al Quwain](/mainland/umm-al-quwain): Mainland licensing, sourced from the emirate's authority.
 
 ## Optional
 

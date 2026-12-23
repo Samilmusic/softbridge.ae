@@ -60,7 +60,7 @@ function Page() {
           {packages.length > 0
             ? packages.map((p: any) => (
               <article key={p.slug} className="sb-card flex flex-col p-6">
-                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">{p.name}</h3>
+                <h3 className="text-[18px] font-medium">{p.name}</h3>
                 <p className="mt-3 font-display text-3xl font-semibold tabular-nums">{p.price_aed != null ? <>{p.price_prefix ? <span className="mr-1.5 text-base font-medium text-muted-foreground">{p.price_prefix}</span> : null}{formatAed(Number(p.price_aed))}</> : "Quoted per case"}</p>
                 {p.billing && p.billing !== "one_time" && <p className="text-[13px] text-muted-foreground">{p.billing === "monthly" ? "per month" : p.billing === "annual" ? "per year" : p.billing}</p>}
                 {p.summary && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>}
@@ -72,7 +72,7 @@ function Page() {
             ))
             : PACKAGES.map((p) => (
               <article key={p.name} className="sb-card flex flex-col p-6">
-                <h3 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">{p.name}</h3>
+                <h3 className="text-[18px] font-medium">{p.name}</h3>
                 <p className="mt-3 font-display text-3xl font-semibold tabular-nums">{p.price}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                 <div className="mt-5 mb-6"><CheckList items={p.features} /></div>
@@ -85,9 +85,9 @@ function Page() {
 
       <Section className="border-t border-border bg-muted/40" eyebrow="What a quotation shows" title="Nine lines, never one lump sum">
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((c, i) => (
+          {CATEGORIES.map((c) => (
             <div key={c.name} className="sb-tile p-5">
-              <dt className="flex items-baseline gap-3 text-[15px] font-semibold"><span className="font-display text-sm tabular-nums text-brass">{String(i + 1).padStart(2, "0")}</span>{c.name}</dt>
+              <dt className="flex items-baseline gap-3 text-[15px] font-semibold">{c.name}</dt>
               <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.body}</dd>
             </div>
           ))}

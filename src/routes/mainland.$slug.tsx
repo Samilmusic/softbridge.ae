@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
-import { mainlandBySlug, zonesIn, EMIRATE_GUIDE, type MainlandEmirate } from "@/data";
+import { mainlandBySlug, zonesIn, type MainlandEmirate } from "@/data";
 
 const short = (m: MainlandEmirate) => m.licensingAuthority.split(/,| acting| through/)[0].trim();
 function faqs(m: MainlandEmirate) {
@@ -101,7 +101,6 @@ function Page() {
           </ul>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
             <ArrowLink to="/free-zones">Free zone directory</ArrowLink>
-            {EMIRATE_GUIDE[m.emirate] && <ArrowLink to={EMIRATE_GUIDE[m.emirate]}>{m.emirate} setup guide</ArrowLink>}
             <ArrowLink to="/industries">Requirements by industry</ArrowLink>
           </div>
         </Section>

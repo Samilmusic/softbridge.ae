@@ -101,7 +101,7 @@ export function Atlas({ emirate, onEmirate, selectedKey, onSelect, highlight = [
           {highlight.length} location{highlight.length > 1 ? "s" : ""} highlighted {highlightLabel}
         </p>
       )}
-      {!highlight.length && !selectedKey && !bare && !travel && !(showList && emirate) && (
+      {!highlight.length && !selectedKey && !bare && !travel && showList && !emirate && (
         <p className="pointer-events-none absolute bottom-4 left-4 z-10 hidden max-w-[60%] text-[12px] text-white/55 md:block">
           {use3d ? "Drag to move. Shift-drag to turn. Ctrl + scroll or the buttons to zoom." : "Choose an emirate, then a marker."}
         </p>

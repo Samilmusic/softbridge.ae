@@ -1,99 +1,71 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Landmark,
-  FileText,
-  ShieldCheck,
-  Briefcase,
-  TrendingUp,
-  ScanLine,
-  Building2,
-  Sparkles,
-  Zap,
-  Globe,
-} from "lucide-react";
 import { ServicePageLayout, type ServicePageConfig } from "@/components/site/ServicePageLayout";
+import { faqJsonLd, seo } from "@/components/platform/ui";
 
 const config: ServicePageConfig = {
-  eyebrow: "Banking Preparation",
-  title: (
-    <>
-      Bank-Ready From <span className="gradient-text">Day One</span>
-    </>
-  ),
-  subtitle:
-    "UAE banking has become highly compliance-driven. We prepare your business profile, KYC, and source of funds so your application is presented at its strongest — to the banks best matched to your activity.",
-  accentGradient: "from-blue-500/20 via-slate-300/10 to-transparent",
-  accentColor: "oklch(0.6 0.18 245)",
-  secondaryAccentColor: "oklch(0.9 0.02 230)",
-  disclaimer:
-    "Bank account approval is never guaranteed and remains entirely subject to each bank's independent review and compliance criteria. Soft Bridge prepares and presents your application — final approval rests solely with the bank.",
-  overview: {
-    heading: (
-      <>
-        Banking is <span className="gradient-text">a presentation</span>, not a transaction
-      </>
-    ),
-    body: [
-      "UAE banks evaluate applications on activity, structure, founder background, source of funds, and operational substance. Weak presentation is the single largest reason for rejections — even for legitimate businesses.",
-      "We build your application like an investor deck: a clean business profile, defensible source of funds narrative, KYC-ready documentation, and aligned activity codes. Then we introduce you to the banks most likely to accept your business model.",
-    ],
-  },
-  services: [
-    { icon: FileText, title: "Business Profile Preparation", text: "A clear, compliant business narrative tailored to bank expectations." },
-    { icon: ScanLine, title: "KYC Documentation", text: "Passport, residency, shareholder, and corporate KYC fully prepared." },
-    { icon: TrendingUp, title: "Source of Funds", text: "Defensible documentation of capital origin and historical activity." },
-    { icon: ShieldCheck, title: "Compliance Preparation", text: "AML/CFT alignment, UBO clarity, and PEP screening readiness." },
-    { icon: Briefcase, title: "Activity Alignment", text: "License activities mapped to bank-acceptable risk categories." },
-    { icon: Landmark, title: "Bank Introductions", text: "Direct introductions to banks most likely to accept your profile." },
-    { icon: Building2, title: "Onboarding Guidance", text: "Interview preparation, supporting evidence, and follow-up." },
-    { icon: Globe, title: "Multi-Currency Setup", text: "Guidance on AED, USD, EUR, GBP account structures." },
-    { icon: Sparkles, title: "Operational Structuring", text: "Invoicing, customer flow, and contract evidence prepared in advance." },
+  name: "Bank account file",
+  title: "A bank file that answers the questions before they are asked",
+  lead: "Banks look at what you do, who you trade with and where the money comes from. We prepare that file with you and introduce you to banks that suit it.",
+  notice: "No consultant can guarantee an account. We prepare and present the application; the bank alone decides.",
+  included: [
+    {
+      title: "Business profile",
+      text: "What the company does, for whom, and the payments the bank should expect."
+    },
+    {
+      title: "Owner documents",
+      text: "Passports, residence, address and the ownership structure in one clean set."
+    },
+    {
+      title: "Source of funds",
+      text: "Statements and contracts that show where the money comes from."
+    },
+    {
+      title: "Suitable banks",
+      text: "We suggest banks whose published requirements fit your activity and residency."
+    },
+    {
+      title: "The interview",
+      text: "We go through the questions the compliance team is likely to ask."
+    },
+    {
+      title: "After approval",
+      text: "Help with signatures, online access and the first documents the bank requests."
+    }
   ],
-  process: [
-    { title: "Profile Assessment", text: "We review your activity, structure, and founder background." },
-    { title: "Documentation Build", text: "Business profile, source of funds, contracts, and supporting evidence prepared." },
-    { title: "Bank Matching", text: "We map your profile to the banks most likely to accept it." },
-    { title: "Application Submission", text: "Coordinated introduction and submission to selected banks." },
-    { title: "Interview Preparation", text: "We prepare you for the compliance interview and likely questions." },
-    { title: "Account Activation", text: "If approved, we assist with onboarding, signatures, and access setup." },
+  steps: [
+    "We review the licence, the activity and the owners' background.",
+    "You send the documents on one checklist. We point out what is missing.",
+    "We write the profile and assemble the file.",
+    "You choose the bank. We introduce you and submit the application.",
+    "The bank reviews it. We help you answer its follow-up questions."
   ],
-  benefits: [
-    { icon: Zap, title: "Higher Acceptance Rates", text: "Prepared applications outperform raw submissions significantly." },
-    { icon: ShieldCheck, title: "Compliance-First", text: "Built around what banks actually require, not what brochures promise." },
-    { icon: Landmark, title: "Multi-Bank Strategy", text: "We don't tie you to one bank — we go where you fit." },
-    { icon: Briefcase, title: "Transparent Process", text: "You see every step, every document, every status update." },
-    { icon: Globe, title: "Local & International", text: "From UAE retail banks to digital and international institutions." },
-    { icon: Sparkles, title: "Premium Coordination", text: "Dedicated banking specialist, not a generic case worker." },
-  ],
-  whyUs: [
-    "Deep working knowledge of UAE bank compliance frameworks",
-    "Direct relationships across local and international banks",
-    "Transparent preparation — we never promise guaranteed approval",
-    "Activity, structure, and KYC aligned before submission",
-    "Interview preparation included as standard",
-    "Long-term banking support — not just account opening",
-  ],
-  portalNote:
-    "Track your banking preparation digitally: document checklist, profile drafts, bank introductions, and compliance status — all in one secure portal.",
   faqs: [
-    { q: "Can you guarantee a bank account?", a: "No — and any consultant who promises guaranteed approval is misleading you. Banks make independent decisions. What we guarantee is the strongest possible presentation of your application." },
-    { q: "How long does account opening take?", a: "Typically 2–6 weeks depending on the bank, structure complexity, and founder nationality. Some digital banks are faster." },
-    { q: "Which banks do you work with?", a: "We work across major UAE retail banks, digital banks, and international institutions. We match you based on your specific profile rather than promoting any single bank." },
-    { q: "What documents do banks require?", a: "Trade license, MOA, shareholder KYC, residency, source of funds, business profile, contracts, and supporting evidence. We prepare a complete pack." },
-    { q: "What if my first application is rejected?", a: "We analyze the reason, refine the presentation, and reapply to alternative banks. Rejection isn't the end — it's data." },
-  ],
+    {
+      q: "Can you guarantee an account?",
+      a: "No, and be careful with anyone who does. The bank decides alone. We make sure the file is complete and consistent."
+    },
+    {
+      q: "How long does it take?",
+      a: "It varies by bank and by case. Complex ownership and some activities take longer."
+    },
+    {
+      q: "What do banks ask for?",
+      a: "Usually the licence and company documents, owners' identification and residence, a business profile, contracts or invoices, and proof of the source of funds."
+    },
+    {
+      q: "What if a bank refuses?",
+      a: "We look at what can be improved and whether another bank is a better fit. Banks do not always give a reason."
+    }
+  ]
 };
 
 export const Route = createFileRoute("/services/banking-preparation")({
-  head: () => ({
-    meta: [
-      { title: "UAE Banking Preparation — Business Account Setup | Soft Bridge" },
-      { name: "description", content: "Premium UAE banking preparation: KYC, source of funds, business profile, and direct bank introductions. Higher acceptance through compliance-first preparation." },
-      { property: "og:title", content: "UAE Banking Preparation — Soft Bridge" },
-      { property: "og:description", content: "Bank-ready preparation for UAE business accounts. Note: approval is always subject to bank review." },
-      { property: "og:url", content: "https://softbridge.ae/services/banking-preparation" },
-    ],
-    links: [{ rel: "canonical", href: "https://softbridge.ae/services/banking-preparation" }],
+  head: () => seo({
+    title: "UAE business bank account: preparing your file | Soft Bridge",
+    description: "We prepare the business profile, ownership and source-of-funds documents UAE banks ask for. The bank alone decides.",
+    path: "/services/banking-preparation",
+    extraScripts: [faqJsonLd(config.faqs)],
   }),
   component: () => <ServicePageLayout config={config} />,
 });

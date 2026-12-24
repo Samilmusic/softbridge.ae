@@ -2,11 +2,10 @@ import dubaiFreeZonesCover from "@/assets/blog/dubai-free-zones.jpg";
 import bankingDocumentsCover from "@/assets/blog/banking-documents.jpg";
 import europeanFoundersCover from "@/assets/tax-comparison-2026.png";
 import uaeRemoteCompanyCover from "@/assets/uae-remote-company-2026.png";
-import ifzaRecognitionCover from "@/assets/ifza-recognition.jpg";
-import abuDhabiCover from "@/assets/emirates/abu-dhabi.jpg";
-import dubaiCover from "@/assets/emirates/dubai.jpg";
-import rakCover from "@/assets/emirates/ras-al-khaimah.jpg";
-import sharjahCover from "@/assets/emirates/sharjah.jpg";
+import abuDhabiCover from "@/assets/blog/abu-dhabi-satellite.webp";
+import dubaiCover from "@/assets/blog/dubai-towers.webp";
+import rakCover from "@/assets/blog/northern-emirates-satellite.webp";
+import sharjahCover from "@/assets/blog/sharjah-satellite.webp";
 import ifzaCover from "@/assets/blog/ifza-complete.png";
 import ifzaOrRakezCover from "@/assets/blog/ifzaorrakez.png";
 import costuaeCover from "@/assets/blog/costuae.webp";
@@ -1609,7 +1608,7 @@ const ARTICLE_COVERS: Record<string, string> = {
   "ifza-dubai-complete-setup-guide-2026": ifzaCover,
   "ifza-vs-shams-vs-rakez-2026": ifzaOrRakezCover,
   "best-free-zones-dubai-startups-2026": dubaiFreeZonesCover,
-  "ifza-vs-meydan-dubai-free-zone": ifzaRecognitionCover,
+  "ifza-vs-meydan-dubai-free-zone": dubaiCover,
   "open-uae-company-remotely-2026": uaeRemoteCompanyCover,
   "uae-corporate-bank-account-guide": bankingDocumentsCover,
   "uae-mainland-vs-free-zone": abuDhabiCover,

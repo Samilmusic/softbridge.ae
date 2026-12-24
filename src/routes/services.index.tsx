@@ -11,7 +11,7 @@ export const Route = createFileRoute("/services/")({
   }),
   component: () => (
     <PageShell>
-      <PageHero eyebrow="Corporate services" crumbs={[{ label: "Services" }]} title="One team for the whole life of your company" lead={`${ALL_SERVICES.length} services across formation, residency, government work, banking, tax and operations. Each one states plainly whether our team does the work, a licensed partner does, or an authority decides.`}>
+      <PageHero still="dubai-towers" eyebrow="Corporate services" crumbs={[{ label: "Services" }]} title="One team for the whole life of your company" lead={`${ALL_SERVICES.length} services across formation, residency, government work, banking, tax and operations. Each one states plainly whether our team does the work, a licensed partner does, or an authority decides.`}>
         <a href="/book-consultation" className="sb-btn">Book a consultation</a>
         <a href="/pricing" className="sb-btn-outline">Pricing & payment terms</a>
       </PageHero>

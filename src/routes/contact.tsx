@@ -20,7 +20,7 @@ function Page() {
   const { topic } = Route.useSearch();
   return (
     <PageShell>
-      <PageHero eyebrow="Contact" crumbs={[{ label: "Contact" }]} title="Tell us what you are setting up" lead="A consultant replies within one working day. If you already know what you need, book a time directly." />
+      <PageHero still="dubai-burj" eyebrow="Contact" crumbs={[{ label: "Contact" }]} title="Tell us what you are setting up" lead="A consultant replies within one working day. If you already know what you need, book a time directly." />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <EnquiryForm kind="contact" interest={topic} title="Send us a message" submitLabel="Send message" messageLabel="How can we help?" />

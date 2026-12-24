@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about")({
 function Page() {
   return (
     <PageShell>
-      <PageHero crumbs={[{ label: "About" }]} title="An independent guide to setting up in the UAE"
+      <PageHero still="dubai-towers" crumbs={[{ label: "About" }]} title="An independent guide to setting up in the UAE"
         lead="Soft Bridge helps founders and companies choose where and how to incorporate in the United Arab Emirates, then handles the licence, visas and the paperwork that follows." photo={PHOTOS.downtown} />
 
       <Section title="How we work">

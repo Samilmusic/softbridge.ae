@@ -2,23 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Building2, Check } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
-import { AnswerCard } from "@/components/home/AnswerCard";
+import { HomeOpening } from "@/components/home/AnswerCard";
 import { AuthorityBand } from "@/components/home/AuthorityBand";
 import { ZoneLogo, ZONES_WITH_LOGO } from "@/components/platform/ZoneLogo";
 import { WorkGrid } from "@/components/home/WorkGrid";
-import { EMIRATES, FREE_ZONES } from "@/data";
+import { FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
-import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
-import { PACKS, aed } from "@/data/packages";
+import { PACKS, type Pack } from "@/data/packages";
 import { OFFICE, SITE, WA_LINK, TRACK_RECORD } from "@/lib/site";
 
 const ASKED = [
   "Can a foreigner own 100% of a UAE company?",
   "Can I set up a company without travelling to the UAE?",
-  "What documents are needed?",
   "How long does it take?",
-  "Is there corporate tax in the UAE?",
   "Can you guarantee a bank account?",
 ];
 const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) => x.q === q)).filter((x) => !!x);
@@ -40,180 +37,130 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-/** The lines every quotation carries. No amounts here: they depend on the case. */
-const LINES: [string, string, boolean][] = [
-  ["Licence and registration", "Paid to the authority", true],
-  ["Government fees", "Paid to the authority", false],
-  ["Visas, per person", "Paid to the authority", false],
-  ["Office or desk", "Paid to the landlord or zone", true],
-  ["Our service charge", "Paid to Soft Bridge", false],
-  ["VAT", "Where it applies", false],
-];
-/** Real records, copied from the authorities' published lists (see /activities). */
-const RECORDS: [string, string, string][] = [
-  ["7220010", "Artificial Intelligence Developing Service", "Dubai Silicon Oasis"],
-  ["5219-04", "General Trading", "DMCC"],
-  ["743004", "Advertising Agency", "Jafza"],
-];
-const STEPS: [string, string, string][] = [
-  ["Plan", "Tell us the business, who owns it and how many visas you need.", "We name the licence, the authority and the full price in writing."],
-  ["Apply", "Send passport copies and three company names. Sign what we prepare.", "We file the application and follow every approval."],
-  ["Licence", "Pay the authority's fees shown in your quotation.", "We collect the licence and company documents for you."],
-  ["Run", "Attend the medical test, Emirates ID and bank appointments.", "We handle visas, tax registration, the bank file and renewals."],
-];
-const COMPARE: [string, string, string][] = [
-  ["Sell to", "Anyone in the UAE", "The zone and abroad; the mainland usually through a distributor, branch or permit"],
-  ["Premises", "Your own office, shop or warehouse for most activities", "Often a shared desk or office in the zone"],
-  ["Foreign ownership", "100% for most activities", "100%"],
-  ["Good for", "Shops, restaurants, clinics, contracting", "Consulting, online business, trading, holding"],
+/** The few things people ask about first. The full list per package is on /pricing. */
+const HIGHLIGHTS: Record<Pack["slug"], string[]> = {
+  starter: ["Trade licence", "Professional website", "Tax registration support"],
+  remote: ["Everything in the first", "Sign from abroad", "Bank file prepared"],
+  "all-inclusive": ["Trade licence and website", "One residence visa, Emirates ID", "Bank application support"],
+};
+const STEPS: [string, string][] = [
+  ["Tell us the business", "You get the licence, the authority and the price in writing."],
+  ["Send your passport copy", "We prepare the papers. You sign."],
+  ["Get your licence", "We file, follow every approval and collect it."],
+  ["Start working", "Visas, tax, bank file and renewals stay with us."],
 ];
 
 function Home() {
   return (
     <PageShell home>
-      <section className="sb-container grid gap-9 pb-14 pt-8 lg:grid-cols-[1fr_minmax(0,540px)] lg:items-start lg:gap-14 lg:pb-16 lg:pt-14">
-        <div className="sb-hero-in lg:pt-8">
-          <h1 className="sb-display !text-[clamp(2.45rem,4.5vw,4.15rem)]">The right UAE licence, and the full cost before you pay</h1>
-          <p className="mt-5 max-w-[31em] text-[18px] leading-relaxed text-[#2F374E] lg:mt-6 lg:text-[21px] lg:leading-[1.5]">Tell us your business. We find the mainland or free zone that fits it, and write down this year's price and next year's renewal.</p>
-          <div className="mt-6 max-w-[500px] rounded-[26px] bg-white/60 p-5 shadow-[0_18px_50px_-34px_rgb(16_22_43/0.55)] ring-1 ring-white/80 backdrop-blur-md sm:p-6 lg:mt-8">
-            <p className="flex flex-wrap items-baseline gap-x-3"><span className="text-[17px]">Company setup from</span><span className="text-[40px] font-medium leading-none tracking-[-0.045em] tabular-nums sm:text-[48px]">{aed(PACKS[0].from)}</span></p>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#2F374E]">Includes the trade licence, a professional website and tax registration support. For eligible activities, without a visa. <a href="/pricing#packages" className="sb-link">What the packages cover</a></p>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <a href="/book-consultation" className="sb-btn">Meet a consultant</a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp us</a>
-          </div>
-          <ul className="mt-7 space-y-2.5 text-[16px] text-[#2F374E] lg:mt-8 lg:text-[17px]">
-            {[TRACK_RECORD.headline, "We stay on after the licence: visas, tax registration, bank file and renewals", "Consultations in English, Filipino and Urdu"].map((x) => <li key={x} className="flex gap-3"><Check className="mt-1 h-[18px] w-[18px] shrink-0" aria-hidden />{x}</li>)}
-          </ul>
-        </div>
-        <AnswerCard />
-      </section>
+      <HomeOpening />
 
       <AuthorityBand />
 
-      <section className="px-2 md:px-4" id="work">
-        <div className="sb-panel py-14 lg:py-24">
-          <div className="sb-container">
-            <h2 className="sb-h2 max-w-[17em]">What we do, from first form to yearly renewal</h2>
-            <WorkGrid />
+      <section className="px-2 md:px-4" id="why">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-[var(--night)] text-white md:rounded-[36px]">
+          <img src="/media/dubai-skyline.webp" alt="Towers along Sheikh Zayed Road in Dubai at sunset" loading="lazy" width={1600} height={978} className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_40%]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_22_43/0)_0%,rgb(24_34_90/0.35)_38%,rgb(16_22_43/0.9)_100%)]" />
+          <div className="sb-container pb-8 pt-[230px] md:pb-14 md:pt-[330px]">
+            <h2 className="max-w-[9em] text-[46px] font-medium leading-[0.98] tracking-[-0.05em] !text-white md:text-[84px]">{TRACK_RECORD.headline}</h2>
+            <ul className="mt-8 grid grid-cols-2 gap-2.5 md:mt-12 lg:grid-cols-4 lg:gap-4" aria-label="Where we register most often">
+              {TRACK_RECORD.most.map((m) => { const slug = m.to.split("/").pop()!; return (
+                <li key={m.name}><a href={m.to} className="group flex h-full flex-col rounded-[24px] bg-white p-3 text-foreground md:p-4">
+                  <span className="grid h-[76px] place-items-center px-1.5 md:h-[96px] [&_img]:h-auto [&_img]:max-w-full">{ZONES_WITH_LOGO.includes(slug) ? <ZoneLogo slug={slug} name={m.name} size="md" decorative flush /> : <Building2 className="h-10 w-10 text-primary" strokeWidth={1.4} aria-hidden />}</span>
+                  <span className="mt-1 flex items-center justify-between gap-2 text-[16px] font-medium leading-tight md:text-[18px]">{m.name}<ArrowRight className="h-4 w-4 shrink-0 text-foreground/35 transition-transform group-hover:translate-x-1" aria-hidden /></span>
+                </a></li>); })}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-28" id="why">
+      <section className="py-16 lg:py-28" id="prices">
         <div className="sb-container">
-          <h2 className="sb-h2">Why Soft Bridge</h2>
-          <div className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
-            <article className="sb-card grid gap-7 p-6 sm:p-8 lg:col-span-12 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-14 lg:p-10">
-              <div>
-                <h3 className="max-w-[12em] text-[32px] font-medium leading-[1.08] tracking-[-0.04em] lg:text-[42px]">{TRACK_RECORD.headline}</h3>
-                <p className="mt-3 max-w-[28em] text-[17px] leading-relaxed text-muted-foreground">These are the four places we register most often. Your activity decides whether one of them suits you.</p>
-              </div>
-              <ol className="grid gap-2 sm:grid-cols-2">
-                {TRACK_RECORD.most.map((m, i) => (
-                  <li key={m.name}><a href={m.to} className="sb-soft group block h-full !rounded-[24px] p-3 transition-colors hover:bg-[#E9EDF6]">
-                    <span className="flex items-start justify-between">
-                      {ZONES_WITH_LOGO.includes(m.to.split("/").pop()!)
-                        ? <ZoneLogo slug={m.to.split("/").pop()!} name={m.name} size="sm" decorative />
-                        : <span className="grid h-14 w-28 place-items-center rounded-[18px] bg-white text-primary"><Building2 className="h-6 w-6" strokeWidth={1.6} aria-hidden /></span>}
-                      <ArrowRight className="mr-2 mt-2 h-4 w-4 text-foreground/35 transition-transform group-hover:translate-x-1" aria-hidden />
-                    </span>
-                    <span className="block px-2 pb-1 pt-3 text-[18px] font-medium leading-snug">{i + 1}. {m.name}</span><span className="block px-2 pb-1 text-[15px] text-muted-foreground">{m.place}</span>
-                  </a></li>
-                ))}
-              </ol>
-            </article>
-            <article className="sb-card p-6 sm:p-8 lg:col-span-7">
-              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">You see where every dirham goes</h3>
-              <p className="mt-2.5 max-w-[34em] text-[17px] leading-relaxed text-muted-foreground">Our quotation separates the authority's fees from our own charge and marks what you pay again next year.</p>
-              <ul className="sb-soft mt-6 px-4 sm:px-5" aria-label="How a quotation is laid out">
-                {LINES.map(([a, b, again], i) => (
-                  <li key={a} className={`grid grid-cols-[1fr_auto] items-center gap-x-4 py-3 text-[16px] sm:grid-cols-[1.1fr_1.2fr_auto] ${i ? "border-t border-foreground/8" : ""}`}>
-                    <span className="font-medium">{a}</span>
-                    <span className={`col-start-1 text-[15px] sm:col-start-auto ${b === "Paid to Soft Bridge" ? "font-medium text-primary" : "text-muted-foreground"}`}>{b}</span>
-                    <span className="col-start-2 row-span-2 row-start-1 w-[88px] text-right text-[14px] text-muted-foreground sm:col-start-3 sm:row-span-1">{again ? "Every year" : ""}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="sb-card flex flex-col p-6 sm:p-8 lg:col-span-5">
-              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">We check your activity first</h3>
-              <p className="mt-2.5 text-[17px] leading-relaxed text-muted-foreground">A licence only covers the activities written on it. We look yours up in the authority's own list before you pay: {TOTAL_ACTIVITIES.toLocaleString("en")} activities from {ACTIVITY_SOURCES.length} published lists.</p>
-              <ul className="mt-6 space-y-2">
-                {RECORDS.map(([c, n, z]) => <li key={c} className="sb-soft !rounded-[18px] px-4 py-3"><span className="block text-[16px] font-medium leading-snug">{n}</span><span className="mt-0.5 block text-[14px] text-muted-foreground"><span className="tabular-nums">{c}</span>, {z}</span></li>)}
-              </ul>
-              <a href="/activities" className="sb-btn-outline mt-6 self-start">Search the lists</a>
-            </article>
-
-            <article className="sb-dark rounded-[28px] p-6 sm:p-8 lg:col-span-5">
-              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">We say no when it is no</h3>
-              <p className="mt-4 text-[19px] leading-relaxed">If a cheaper free zone will not let you do the work, we tell you. If anyone promises you a bank account, be careful: only the bank decides. We make sure your file is ready for it.</p>
-            </article>
-
-            <article className="sb-card p-6 sm:p-8 lg:col-span-7">
-              <h3 className="text-[25px] font-medium leading-tight tracking-[-0.035em]">You know who has your file</h3>
-              <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-                {TEAM.map((p) => <li key={p.name}><img src={p.photo} alt="" loading="lazy" className="aspect-square w-full rounded-[22px] object-cover object-top" /><span className="mt-3 block text-[17px] font-medium leading-tight">{p.name}</span><span className="block text-[15px] text-muted-foreground">{p.role}</span></li>)}
-              </ul>
-            </article>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <h2 className="sb-h2">Three starting prices</h2>
+            <a href="/pricing#estimate" className="sb-btn">Work out my price</a>
           </div>
+          <ul className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-5">
+            {PACKS.map((p, i) => { const on = i === 2; return (
+              <li key={p.slug} className={`flex flex-col rounded-[28px] p-7 lg:p-9 ${on ? "sb-dark" : "bg-white shadow-[var(--panel-shadow)]"}`}>
+                <h3 className="text-[20px] font-medium tracking-[-0.02em]">{["Company only", "From abroad", "Company and your visa"][i]}</h3>
+                <p className="mt-6 text-[16px]">from AED</p>
+                <p className="text-[64px] font-medium leading-[0.95] tracking-[-0.06em] tabular-nums lg:text-[72px]">{p.from.toLocaleString("en-US")}</p>
+                <ul className="mt-7 space-y-2.5 text-[17px]">{HIGHLIGHTS[p.slug].map((x) => <li key={x} className="flex items-center gap-2.5"><Check className={`h-[18px] w-[18px] shrink-0 ${on ? "" : "text-primary"}`} aria-hidden />{x}</li>)}</ul>
+              </li>); })}
+          </ul>
+          <p className="mt-5 text-[16px] text-muted-foreground">For eligible activities and jurisdictions. <a href="/pricing#packages" className="sb-link">What each one covers</a></p>
         </div>
       </section>
 
-      <section className="px-2 md:px-4" id="steps">
+      <section className="px-2 md:px-4" id="team">
         <div className="sb-panel py-14 lg:py-24">
           <div className="sb-container">
-            <h2 className="sb-h2">Four steps. Your part is small.</h2>
-            <div className="mt-9 lg:mt-12">
-              <div className="hidden grid-cols-[180px_1fr_1fr] gap-10 pb-3 text-[16px] text-muted-foreground md:grid"><span /><span>You</span><span>Soft Bridge</span></div>
-              <ol>
-                {STEPS.map(([t, you, we], i) => (
-                  <li key={t} className="grid gap-3 border-t border-foreground/10 py-6 md:grid-cols-[180px_1fr_1fr] md:gap-10 md:py-7">
-                    <span className="text-[25px] font-medium leading-tight tracking-[-0.035em]">{i + 1}. {t}</span>
-                    <span className="text-[17px] leading-relaxed text-muted-foreground"><span className="mr-1.5 font-medium text-foreground md:hidden">You:</span>{you}</span>
-                    <span className="text-[17px] leading-relaxed"><span className="mr-1.5 font-medium md:hidden">Us:</span>{we}</span>
-                  </li>
-                ))}
-              </ol>
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <h2 className="sb-h2">The people on your file</h2>
+              <a href="/book-consultation" className="sb-btn">Book a meeting</a>
             </div>
+            <ul className="mt-9 grid grid-cols-2 gap-3 lg:mt-12 lg:grid-cols-4 lg:gap-5">
+              {TEAM.map((p) => (
+                <li key={p.name}>
+                  <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-top lg:rounded-[28px]" />
+                  <p className="mt-3.5 text-[22px] font-medium leading-tight tracking-[-0.03em] lg:text-[26px]">{p.name}</p>
+                  <p className="text-[16px] text-muted-foreground">{p.role}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-[18px]">{OFFICE.line1}, {OFFICE.area}, or by video. In English, Filipino and Urdu.</p>
           </div>
         </div>
       </section>
 
-      <section id="choose" className="scroll-mt-20 py-16 lg:py-28">
+      <section className="py-16 lg:py-28" id="work">
         <div className="sb-container">
-          <h2 className="sb-h2">Mainland or free zone?</h2>
-          <div className="mt-9 grid gap-4 md:grid-cols-2 lg:mt-12 lg:gap-5">
-            {([["Mainland", 1, "/mainland", "Mainland by emirate"], ["Free zone", 2, "/free-zones", `See all ${FREE_ZONES.length}`]] as const).map(([t, col, href, cta]) => (
-              <article key={t} className="sb-card flex flex-col p-6 sm:p-8">
-                <h3 className="text-[28px] font-medium tracking-[-0.035em]">{t}</h3>
-                <dl className="mt-5 flex-1 space-y-4">
-                  {COMPARE.map((r) => <div key={r[0]}><dt className="text-[15px] text-muted-foreground">{r[0]}</dt><dd className="mt-0.5 text-[17px] leading-snug">{r[col]}</dd></div>)}
-                </dl>
-                <a href={href} className="sb-btn-outline mt-7 self-start">{cta}</a>
-              </article>
-            ))}
+          <h2 className="sb-h2 max-w-[17em]">What we take care of</h2>
+          <WorkGrid />
+        </div>
+      </section>
+
+      <section className="px-2 md:px-4" id="choose">
+        <a href="/atlas" className="group relative isolate block overflow-hidden rounded-[32px] text-white md:rounded-[36px]">
+          <img src="/media/dubai-satellite.webp" alt="Satellite picture of the Dubai coast" loading="lazy" width={1500} height={890} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(8_30_60/0.78)_0%,rgb(8_30_60/0.35)_55%,rgb(8_30_60/0)_100%)]" />
+          <div className="sb-container flex min-h-[440px] flex-col justify-between py-10 md:min-h-[600px] md:py-16">
+            <h2 className="sb-h2 max-w-[10em] !text-white md:!text-[64px] md:!leading-none">{FREE_ZONES.length} free zones and registries on one real map</h2>
+            <span className="sb-btn-light self-start !bg-white">Open the map<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></span>
           </div>
-          <p className="mt-5 max-w-[44em] text-[16px] leading-relaxed text-muted-foreground">This is the general rule. Your exact activity can change it, so we confirm it with the authority.</p>
+        </a>
+      </section>
+
+      <section className="py-16 lg:py-28" id="steps">
+        <div className="sb-container">
+          <h2 className="sb-h2">Four steps. Your part is small.</h2>
+          <ol className="mt-9 grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <span aria-hidden className="block text-[68px] font-medium leading-none tracking-[-0.06em] text-primary lg:text-[88px]">{i + 1}</span>
+                <h3 className="mt-4 text-[22px] font-medium leading-tight tracking-[-0.03em]">{t}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-muted-foreground">{d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section id="quote" className="scroll-mt-20 px-2 md:px-4">
-        <div className="sb-dark rounded-[36px] py-10 lg:py-20">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-[var(--night)] py-10 text-white md:rounded-[36px] lg:py-20">
+          <img src="/media/dubai-interchange.webp" alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,rgb(16_22_43/0.88)_0%,rgb(50_70_165/0.72)_60%,rgb(16_22_43/0.5)_100%)]" />
           <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-14">
             <div>
-              <h2 className="sb-h2">Get your price in writing</h2>
-              <p className="mt-4 max-w-[30em] text-[18px] leading-relaxed lg:text-[20px]">Leave a phone number or an email. A consultant replies within one working day with the right licence and an itemised quotation. It costs nothing.</p>
+              <h2 className="sb-h2 !text-white md:!text-[60px] md:!leading-none">Get your price in writing</h2>
+              <p className="mt-5 max-w-[24em] text-[19px] leading-relaxed lg:text-[21px]">Free, itemised, within one working day.</p>
               <div className="mt-7 flex flex-wrap gap-2.5">
-                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light">WhatsApp</a>
-                <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light">{SITE.phone}</a>
-                <a href="/book-consultation" className="sb-btn-light">Meet a consultant</a>
+                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light !bg-white">WhatsApp</a>
+                <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light !bg-white">{SITE.phone}</a>
               </div>
-              <p className="mt-7 text-[17px] leading-relaxed">{OFFICE.line1}, {OFFICE.area}, {OFFICE.city}<br />{SITE.hours.replace("Mon–Fri: ", "Monday to Friday, ")}</p>
             </div>
-            <EnquiryForm title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" />
+            <div className="text-foreground"><EnquiryForm title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" /></div>
           </div>
         </div>
       </section>

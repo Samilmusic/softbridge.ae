@@ -47,7 +47,7 @@ function Page() {
 
   return (
     <PageShell>
-      <PageHero
+      <PageHero still="dubai-satellite"
         eyebrow="Free zone directory"
         crumbs={[{ label: "Free zones" }]}
         title={<>Every active UAE free zone, in one place</>}

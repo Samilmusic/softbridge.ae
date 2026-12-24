@@ -11,7 +11,7 @@ export const Route = createFileRoute("/industries/")({
   }),
   component: () => (
     <PageShell>
-      <PageHero eyebrow="Industry directory" crumbs={[{ label: "Industries" }]} title="Whatever you plan to open, start with the right licence" lead="A café, a trading company and a software studio follow three different paths. Each guide below sets out the licence type, the approvals involved, where the business can be based and what the premises must provide.">
+      <PageHero still="dubai-interchange" eyebrow="Industry directory" crumbs={[{ label: "Industries" }]} title="Whatever you plan to open, start with the right licence" lead="A café, a trading company and a software studio follow three different paths. Each guide below sets out the licence type, the approvals involved, where the business can be based and what the premises must provide.">
         <a href="/book-consultation" className="sb-btn">Discuss my business</a>
         <a href="/calculator" className="sb-btn-outline">Calculate setup cost</a>
       </PageHero>

@@ -78,7 +78,7 @@ function RemoteCompanySetup() {
     <PageShell>
       <OnboardingDialog open={onboarding} onOpenChange={setOnboarding} />
       <BookingDialog open={booking} onOpenChange={setBooking} />
-      <PageHero title="Open your UAE company without flying in" lead="We incorporate it in IFZA or Meydan while you stay where you are. You sign online, and we file, follow up and send you the licence." crumbs={[{ label: "Remote setup" }]}>
+      <PageHero still="dubai-interchange" title="Open your UAE company without flying in" lead="We incorporate it in IFZA or Meydan while you stay where you are. You sign online, and we file, follow up and send you the licence." crumbs={[{ label: "Remote setup" }]}>
         <button type="button" onClick={() => setOnboarding(true)} className="sb-btn">Start my remote setup</button>
         <button type="button" onClick={() => setBooking(true)} className="sb-btn-outline">Speak to a consultant</button>
       </PageHero>

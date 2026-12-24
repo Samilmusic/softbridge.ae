@@ -9,8 +9,17 @@ const ROWS = [zones.filter((_, i) => i % 2 === 0), zones.filter((_, i) => i % 2 
 /** Free zones as a slow moving band of logos. Each one opens its profile on this site. */
 export function AuthorityBand() {
   const [paused, setPaused] = React.useState(false);
+  const band = React.useRef<HTMLDivElement>(null);
+  // Out of sight, the band stands still.
+  React.useEffect(() => {
+    const el = band.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) delete el.dataset.offscreen; else el.dataset.offscreen = ""; });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section aria-label="Free zones" className="pb-14 lg:pb-20">
+    <section aria-label="Free zones" className="py-12 lg:py-16">
       <div className="sb-container mb-5 flex items-center justify-between gap-4">
         <h2 className="text-[22px] font-medium tracking-[-0.03em] lg:text-[28px]">Which free zone fits you?</h2>
         <div className="flex shrink-0 items-center gap-3">
@@ -18,7 +27,7 @@ export function AuthorityBand() {
           <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Move the list" : "Pause the list"} className="sb-band-toggle grid h-11 w-11 place-items-center rounded-full bg-white">{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</button>
         </div>
       </div>
-      <div data-paused={paused ? "" : undefined}>
+      <div ref={band} data-paused={paused ? "" : undefined}>
         {ROWS.map((row, r) => (
           <div key={r} className="sb-band">
             <div className="sb-band-track" data-reverse={r ? "" : undefined}>
@@ -33,7 +42,7 @@ export function AuthorityBand() {
           </div>
         ))}
       </div>
-      <p className="sb-container mt-1 text-[14px] text-muted-foreground">Logos belong to their owners and only identify each free zone. They do not mean partnership or endorsement.</p>
+      <p className="sb-container mt-1 text-[14px] text-muted-foreground">Logos identify each free zone. They do not mean partnership.</p>
     </section>
   );
 }

@@ -43,12 +43,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-export function PageHero({ eyebrow, title, lead, crumbs, children, aside, photo }: { eyebrow?: string; title: React.ReactNode; lead?: React.ReactNode; crumbs?: Crumb[]; children?: React.ReactNode; aside?: React.ReactNode; photo?: PhotoInfo }) {
+export function PageHero({ eyebrow, title, lead, crumbs, children, aside, photo, still }: { eyebrow?: string; title: React.ReactNode; lead?: React.ReactNode; crumbs?: Crumb[]; children?: React.ReactNode; aside?: React.ReactNode; photo?: PhotoInfo; still?: string }) {
   return (
     <section>
       <div className="sb-container pb-10 pt-7 md:pb-14 md:pt-10">
         {crumbs && <Breadcrumbs items={crumbs} />}
-        <div className={`mt-8 grid gap-10 md:mt-12 ${aside || photo ? "lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16" : ""}`}>
+        <div className={`mt-8 grid gap-10 md:mt-12 ${aside || photo || still ? "lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16" : ""}`}>
           <div className="max-w-3xl">
             {eyebrow && <p className="sb-eyebrow">{eyebrow}</p>}
             <h1 className={`sb-h1 ${eyebrow ? "mt-3" : ""}`}>{title}</h1>
@@ -56,7 +56,8 @@ export function PageHero({ eyebrow, title, lead, crumbs, children, aside, photo 
             {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
           </div>
           {aside}
-          {!aside && photo && <Photo photo={photo} className="aspect-[4/3] w-full rounded-[36px]" sizes="(min-width:1024px) 40vw, 100vw" eager />}
+          {!aside && still && <img src={`/media/${still}.webp`} alt="" fetchPriority="high" className="aspect-[16/10] w-full rounded-[32px] object-cover lg:aspect-[4/3]" />}
+          {!aside && !still && photo && <Photo photo={photo} className="aspect-[4/3] w-full rounded-[36px]" sizes="(min-width:1024px) 40vw, 100vw" eager />}
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/mainland/")({
   }),
   component: () => (
     <PageShell>
-      <PageHero eyebrow="Mainland company formation" crumbs={[{ label: "Mainland" }]} title="Mainland companies in all seven emirates" lead="A mainland licence lets you trade anywhere in the UAE: open a shop, serve walk-in customers, hire at scale and work with government. Each emirate has its own licensing authority, premises rules and approvals.">
+      <PageHero still="dubai-sunset" eyebrow="Mainland company formation" crumbs={[{ label: "Mainland" }]} title="Mainland companies in all seven emirates" lead="A mainland licence lets you trade anywhere in the UAE: open a shop, serve walk-in customers, hire at scale and work with government. Each emirate has its own licensing authority, premises rules and approvals.">
         <a href="/book-consultation?topic=Mainland%20company%20formation" className="sb-btn">Book a consultation</a>
         <a href="/calculator" className="sb-btn-outline">Mainland or free zone?</a>
       </PageHero>

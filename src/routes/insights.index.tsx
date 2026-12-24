@@ -31,7 +31,7 @@ function InsightsPage() {
 
   return (
     <PageShell>
-      <PageHero title="Guides to setting up in the UAE" lead="Free zones, mainland, bank accounts, visas and tax. Rules and fees change, so check the date on each guide and confirm your case with us." crumbs={[{ label: "Guides" }]} />
+      <PageHero still="dubai-sunset" title="Guides to setting up in the UAE" lead="Free zones, mainland, bank accounts, visas and tax. Rules and fees change, so check the date on each guide and confirm your case with us." crumbs={[{ label: "Guides" }]} />
       <section className="sb-container pb-16 md:pb-24">
         <label htmlFor="guide-q" className="sr-only">Search the guides</label>
         <input id="guide-q" type="search" className="sb-input max-w-xl" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the guides" />

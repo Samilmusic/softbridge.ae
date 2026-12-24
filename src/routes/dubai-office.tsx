@@ -30,7 +30,7 @@ export const Route = createFileRoute("/dubai-office")({
 function Page() {
   return (
     <PageShell>
-      <PageHero eyebrow="Dubai office" crumbs={[{ label: "Dubai office" }]} title="Park Lane Tower, Business Bay" lead="Consultations, client onboarding, document signing and partner meetings, by appointment. Online consultations are available too.">
+      <PageHero still="dubai-burj" eyebrow="Dubai office" crumbs={[{ label: "Dubai office" }]} title="Park Lane Tower, Business Bay" lead="Consultations, client onboarding, document signing and partner meetings, by appointment. Online consultations are available too.">
         <a href="/book-consultation?topic=Office%20visit" className="sb-btn">Book a visit</a>
         <a href={OFFICE.directionsUrl} target="_blank" rel="noopener noreferrer" className="sb-btn-outline">Get directions</a>
       </PageHero>

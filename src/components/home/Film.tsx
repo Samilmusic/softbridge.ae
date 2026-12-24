@@ -10,10 +10,17 @@ export function Film({ className = "" }: { className?: string }) {
     const v = ref.current;
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (!v || saver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    v.src = matchMedia("(max-width: 760px)").matches ? "/media/dubai-dusk.mp4" : "/media/dubai-road.mp4";
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !v.ended) v.play().catch(() => {}); else v.pause(); });
+    const file = matchMedia("(max-width: 760px)").matches ? "/media/dubai-dusk.mp4" : "/media/dubai-road.mp4";
+    const stop = new AbortController();
+    let url = "", seen = true;
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!v.src || v.ended) return; if (seen) v.play().catch(() => {}); else v.pause(); });
     io.observe(v);
-    return () => io.disconnect();
+    // Safari only streams from servers that answer byte ranges, which ours does not. Loading the file whole works everywhere.
+    fetch(file, { signal: stop.signal }).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((film) => {
+      url = URL.createObjectURL(film); v.src = url;
+      if (seen) v.play().catch(() => {});
+    }).catch(() => { /* the still picture stays */ });
+    return () => { stop.abort(); io.disconnect(); if (url) URL.revokeObjectURL(url); };
   }, []);
   return (
     <div aria-hidden className={`absolute inset-0 overflow-hidden bg-[var(--night)] ${className}`}>

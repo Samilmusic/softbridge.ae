@@ -2,7 +2,6 @@
 // Every line comes from the same rules and official lists as the setup finder and the price page.
 import * as React from "react";
 import { ArrowRight, Building2, Search } from "lucide-react";
-import { Film } from "@/components/home/Film";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { FollowUp } from "@/components/plan/FollowUp";
 import { PACKS, aed } from "@/data/packages";
@@ -51,10 +50,16 @@ export function HomeOpening() {
   return (
     <>
       <section className="px-2 md:px-4">
-        <div className="sb-hero relative isolate flex min-h-[min(780px,calc(100svh-84px))] flex-col justify-end overflow-hidden rounded-[32px] text-white md:justify-center md:rounded-[36px]">
-          <Film className="-z-10" />
-          <div className="sb-container sb-hero-in py-8 md:py-14">
-            <h1 className="sb-display max-w-[12.5em] !text-white !text-[clamp(2.5rem,5.2vw,4.9rem)]">Your UAE company, with the full price first</h1>
+        <div className="sb-hero relative isolate flex min-h-[min(780px,calc(100svh-84px))] flex-col justify-end overflow-hidden rounded-[32px] text-white md:rounded-[36px]">
+          <picture>
+            <source media="(max-width: 760px)" srcSet="/media/hero-dubai-tall.webp" />
+            <img src="/media/hero-dubai.webp" srcSet="/media/hero-dubai-1600.webp 1600w, /media/hero-dubai.webp 2400w" sizes="100vw" alt="Dubai under a low sun, with the Burj Khalifa above Sheikh Zayed Road" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]" />
+          </picture>
+          {/* The shade is tied to the words, so the headline stays readable on short screens too. */}
+          <div className="relative">
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -top-32" style={{ background: "linear-gradient(90deg, rgb(18 25 58 / 0.8), rgb(18 25 58 / 0.7) 640px, rgb(18 25 58 / 0.12) 1300px)", maskImage: "linear-gradient(transparent, #000 170px)", WebkitMaskImage: "linear-gradient(transparent, #000 170px)" }} />
+          <div className="sb-container sb-hero-in relative py-8 md:py-14">
+            <h1 className="sb-display max-w-[12.5em] !text-white !text-[clamp(2.4rem,min(5.2vw,9svh),4.9rem)]">Your UAE company, with the full price first</h1>
             <p className="mt-5 text-[19px] leading-snug text-white md:text-[24px]">Company setup from <strong className="whitespace-nowrap font-medium">{aed(PACKS[0].from)}</strong>, website included. <a href="/pricing#packages" className="whitespace-nowrap underline decoration-white/50 underline-offset-4 hover:decoration-white">See conditions</a></p>
             {/* Pressed before the page has finished loading, the browser sends the words to the setup finder by itself. */}
             <form onSubmit={submit} action="/calculator" className="mt-7 max-w-[620px] md:mt-9">
@@ -65,8 +70,9 @@ export function HomeOpening() {
               </div>
             </form>
             <div className="sb-scroll-x -mx-5 mt-3.5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Examples">
-              {EXAMPLES.map((x) => <button key={x} type="button" aria-pressed={plan.text === x} className="min-h-[42px] shrink-0 rounded-full border border-white/35 bg-[rgb(16_22_43/0.35)] px-4 text-[15px] text-white transition-colors hover:bg-white hover:text-foreground aria-pressed:bg-white aria-pressed:text-foreground" onClick={() => { setText(x); go(x); }}>{x}</button>)}
+              {EXAMPLES.map((x) => <button key={x} type="button" aria-pressed={plan.text === x} className="min-h-[42px] shrink-0 rounded-full border border-white/35 px-4 text-[15px] text-white transition-colors hover:bg-white hover:text-foreground aria-pressed:bg-white aria-pressed:text-foreground bg-[rgb(18_25_58/0.62)]" onClick={() => { setText(x); go(x); }}>{x}</button>)}
             </div>
+          </div>
           </div>
         </div>
       </section>

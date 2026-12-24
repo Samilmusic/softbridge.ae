@@ -59,8 +59,11 @@ function Home() {
 
       <section className="px-2 md:px-4" id="why">
         <div className="relative isolate overflow-hidden rounded-[32px] bg-[var(--night)] text-white md:rounded-[36px]">
-          <img src="/media/dubai-skyline.webp" alt="Towers along Sheikh Zayed Road in Dubai at sunset" loading="lazy" width={1600} height={978} className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_40%]" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_22_43/0)_0%,rgb(24_34_90/0.35)_38%,rgb(16_22_43/0.9)_100%)]" />
+          <picture>
+            <source media="(max-width: 760px)" srcSet="/media/dubai-night-tall.webp" />
+            <img src="/media/dubai-night.webp" srcSet="/media/dubai-night-1400.webp 1400w, /media/dubai-night.webp 2800w" sizes="100vw" alt="Sheikh Zayed Road in Dubai at night, with the Burj Khalifa behind" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+          </picture>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_22_43/0)_0%,rgb(16_22_43/0.3)_45%,rgb(16_22_43/0.88)_100%)]" />
           <div className="sb-container pb-8 pt-[230px] md:pb-14 md:pt-[330px]">
             <h2 className="max-w-[9em] text-[46px] font-medium leading-[0.98] tracking-[-0.05em] !text-white md:text-[84px]">{TRACK_RECORD.headline}</h2>
             <ul className="mt-8 grid grid-cols-2 gap-2.5 md:mt-12 lg:grid-cols-4 lg:gap-4" aria-label="Where we register most often">
@@ -100,11 +103,11 @@ function Home() {
               <h2 className="sb-h2">The people on your file</h2>
               <a href="/book-consultation" className="sb-btn">Book a meeting</a>
             </div>
-            <ul className="mt-9 grid grid-cols-2 gap-3 lg:mt-12 lg:grid-cols-4 lg:gap-5">
+            <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 text-center lg:mt-14 lg:grid-cols-4 lg:gap-x-10">
               {TEAM.map((p) => (
                 <li key={p.name}>
-                  <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-top lg:rounded-[28px]" />
-                  <p className="mt-3.5 text-[22px] font-medium leading-tight tracking-[-0.03em] lg:text-[26px]">{p.name}</p>
+                  <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" width={800} height={800} className="aspect-square h-auto w-full rounded-full object-cover" />
+                  <p className="mt-5 text-[22px] font-medium leading-tight tracking-[-0.03em] lg:text-[26px]">{p.name}</p>
                   <p className="text-[16px] text-muted-foreground">{p.role}</p>
                 </li>
               ))}

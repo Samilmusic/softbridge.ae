@@ -1,7 +1,7 @@
-import aliImg from "@/assets/team/ali.webp";
-import samilImg from "@/assets/team/samil.webp";
-import chaiImg from "@/assets/team/chai.webp";
-import mahiImg from "@/assets/team/mahi.webp";
+import aliImg from "@/assets/team/ali-round.webp";
+import samilImg from "@/assets/team/samil-round.webp";
+import chaiImg from "@/assets/team/chai-round.webp";
+import mahiImg from "@/assets/team/mahi-round.webp";
 
 /** `languages` is filled only where the owner confirmed it. `meets` means clients can book a consultation with them. */
 export interface TeamMember { photo: string; name: string; role: string; text: string; does: string[]; languages?: string[]; meets?: boolean }

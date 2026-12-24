@@ -44,7 +44,7 @@ function Page() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((p) => (
             <li key={p.name} className="sb-card flex flex-col p-3">
-              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" className="aspect-[4/5] w-full rounded-[20px] object-cover object-top" />
+              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" width={800} height={800} className="mx-auto mt-3 aspect-square h-auto w-[82%] rounded-full object-cover" />
               <div className="flex flex-1 flex-col px-2.5 pb-3 pt-4">
                 <h3 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">{p.name}</h3>
                 <p className="mt-0.5 text-[16px] text-primary">{p.role}</p>

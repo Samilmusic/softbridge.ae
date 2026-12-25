@@ -49,7 +49,7 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const articleEntries: SitemapEntry[] = ARTICLES.map((a) => ({
           path: `/insights/${a.slug}`,
-          lastmod: a.publishedAt,
+          lastmod: a.updatedAt,
           changefreq: "monthly",
           priority: "0.7",
         }));

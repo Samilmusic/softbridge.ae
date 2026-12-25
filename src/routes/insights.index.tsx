@@ -49,7 +49,7 @@ function InsightsPage() {
                 <span className="flex min-h-[190px] flex-1 flex-col p-6">
                   <span className="text-[14px] text-muted-foreground">{a.category}</span>
                   <span className="mt-1.5 text-[20px] font-medium leading-snug tracking-tight">{a.title}</span>
-                  <span className="mt-auto pt-4 text-[14px] text-muted-foreground">{formatDate(a.publishedAt)}, {a.readingMinutes} min read</span>
+                  <span className="mt-auto pt-4 text-[14px] text-muted-foreground">Updated {formatDate(a.updatedAt)}</span>
                 </span>
               </Link>
             ))}

@@ -9,6 +9,7 @@ export const Route = createFileRoute("/terms")({
       { title: "Terms & Conditions — Soft Bridge FZE LLC" },
       { name: "description", content: "Soft Bridge FZE LLC Terms & Conditions. Read the terms governing our website, consultation services, quotation systems, and client portal." },
     ],
+    links: [{ rel: "canonical", href: "https://softbridge.ae/terms" }],
   }),
   component: TermsPage,
 });

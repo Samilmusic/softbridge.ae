@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { FaqList, Notice, PageHero, PageShell, Section, Steps } from "@/components/platform/ui";
 
@@ -40,6 +41,7 @@ export function ServicePageLayout({ config }: { config: ServicePageConfig }) {
         </div>
       </section>
       <Section title="Questions" className="!pt-0"><FaqList items={config.faqs} /></Section>
+      <GuideLinks />
     </PageShell>
   );
 }

@@ -9,6 +9,7 @@ export const Route = createFileRoute("/privacy-policy")({
       { title: "Privacy Policy — Soft Bridge FZE LLC" },
       { name: "description", content: "Soft Bridge FZE LLC Privacy Policy. Learn how we collect, use, store, and protect your personal and business information." },
     ],
+    links: [{ rel: "canonical", href: "https://softbridge.ae/privacy-policy" }],
   }),
   component: PrivacyPolicyPage,
 });

@@ -1,3 +1,5 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
+import { zoneServiceJsonLd } from "@/lib/entity";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
@@ -48,7 +50,7 @@ export const Route = createFileRoute("/free-zones/$slug")({
       title: `${z.shortName || z.name} Company Formation — Licence, Visas & Setup Process | Soft Bridge`,
       description: `${n} in ${z.emirate}: licence types, permitted activities, office options, visa rules, shareholder requirements, setup steps and limitations. Request an itemised quotation.`.slice(0, 300),
       path: `/free-zones/${z.slug}`,
-      extraScripts: [breadcrumbJsonLd([{ name: "Free zones", path: "/free-zones" }, { name: z.shortName || z.name, path: `/free-zones/${z.slug}` }]), faqJsonLd(faqs(z))],
+      extraScripts: [breadcrumbJsonLd([{ name: "Free zones", path: "/free-zones" }, { name: z.shortName || z.name, path: `/free-zones/${z.slug}` }]), faqJsonLd(faqs(z)), zoneServiceJsonLd(z)],
     });
   },
   component: Page,
@@ -154,6 +156,7 @@ function Page() {
           <ArrowLink to={`/atlas?emirate=${encodeURIComponent(z.emirate)}`}>See {z.emirate} on the Atlas</ArrowLink>
         </div>
       </Section>
+      <GuideLinks fallback={["uae-mainland-vs-free-zone", "uae-corporate-tax-free-zone-companies", "uae-company-setup-real-cost-2026"]} />
       <CtaBand context={`${n} company formation`} />
     </PageShell>
   );

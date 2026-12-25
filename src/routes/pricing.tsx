@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, CheckList, FaqList, CtaBand, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
@@ -139,6 +140,7 @@ function Page() {
       </Section>
 
       <Section className="!pt-0" title="Pricing questions"><FaqList items={FAQS} /></Section>
+      <GuideLinks />
       <CtaBand context="Pricing" />
     </PageShell>
   );

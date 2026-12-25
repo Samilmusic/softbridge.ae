@@ -12,6 +12,7 @@ import { AuthProvider } from "@/lib/auth-context";
 import { BookingProvider } from "@/lib/booking-context";
 import { ThemeProvider } from "@/lib/theme";
 
+import { organizationJsonLd } from "@/lib/entity";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -84,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preload", href: "/host-grotesk.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
     scripts: [
+  organizationJsonLd(),
   { src: "https://www.googletagmanager.com/gtag/js?id=AW-17068071714", async: true },
   {
     children:

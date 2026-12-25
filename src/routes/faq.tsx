@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FaqList, CtaBand, GuidanceNotice, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { FAQ_GROUPS as GROUPS } from "@/data/faqs";
@@ -36,6 +37,7 @@ function Page() {
           </div>
         </div>
       </Section>
+      <GuideLinks title="Longer answers" fallback={["uae-mainland-vs-free-zone", "uae-corporate-tax-free-zone-companies", "uae-visa-process-explained"]} />
       <CtaBand />
     </PageShell>
   );

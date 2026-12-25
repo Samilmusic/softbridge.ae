@@ -1,11 +1,11 @@
 // Turns a visitor's configuration into an honest instant estimate: a confirmed price where we have one for that
 // place and number of visas, and a clear list of what has to be quoted. No amount is ever calculated from an assumption.
-import { MAINLAND_FROM, ZONE_PRICES, aed, quoteForZone, zonePrice, type Quote } from "@/data/packages";
+import { MAINLAND_FROM, VAT_NOTE, ZONE_PRICES, aed, quoteForZone, zonePrice, type Quote } from "@/data/packages";
 import { recommend, type Recommendation } from "@/lib/calculator";
 import { intentToInput, type Intent } from "@/lib/intent";
 import { mainlandWork, needsPremises, needsWorkshop, profileBySlug } from "@/lib/kinds";
 
-export type LineState = "included" | "quoted" | "none";
+export type LineState = "included" | "quoted" | "none" | "free";
 export interface SheetLine { group: string; what: string; state: LineState; yearly: string }
 export interface Estimate {
   /** The lowest confirmed price for this case. Null when it has to be quoted. */
@@ -65,7 +65,8 @@ export function estimateFor(i: Intent): Estimate {
     { group: "Office costs", what: { none: "No office, where the authority allows it", flexi: "Shared desk", office: "Private office", retail: "Shop or outlet lease", warehouse: "Workshop or warehouse lease" }[office], state: office === "none" ? "none" : "quoted", yearly: office === "none" ? "" : "Every year" },
     { group: "Soft Bridge fees", what: "Advice, documents, applications and follow-up", state: inc(true), yearly: "Renewal service, if you want it" },
     { group: "Tax registration", what: "Registering the company with the tax authority", state: inc(has(/tax/i)), yearly: "" },
-    { group: "VAT", what: "5% on the lines where it applies, shown separately", state: "quoted", yearly: "" },
+    { group: "Website", what: "Professional website for your company", state: "included", yearly: "" },
+    abroad ? { group: "VAT", what: VAT_NOTE.replace(/\.$/, ""), state: "free", yearly: "" } : { group: "VAT", what: "5% on the lines where it applies, shown separately", state: "quoted", yearly: "" },
   ];
   return { pack, priceAt, why, lines, rec };
 }

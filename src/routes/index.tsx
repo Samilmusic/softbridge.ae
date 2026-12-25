@@ -86,7 +86,7 @@ function Home() {
                 <dl className="mt-7 space-y-2.5 text-[17px]">{p.rows.map(([k, v]) => <div key={k} className="flex items-baseline justify-between gap-3"><dt>{k}</dt><dd className="whitespace-nowrap font-medium tabular-nums">{v}</dd></div>)}</dl>
               </li>); })}
           </ul>
-          <p className="mt-5 text-[16px] text-muted-foreground">For eligible activities. IFZA and Meydan cost less if you are outside the UAE. <a href="/pricing#packages" className="sb-link">All prices, and what they cover</a></p>
+          <p className="mt-5 text-[16px] text-muted-foreground">For eligible activities, with a free website. IFZA and Meydan cost less if you are outside the UAE. <a href="/pricing#packages" className="sb-link">All prices, and what they cover</a></p>
         </div>
       </section>
 

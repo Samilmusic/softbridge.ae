@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
-import { MAINLAND_FROM, PRICE_CONDITIONS, ZONE_PRICES, aed, zonePrice } from "@/data/packages";
+import { MAINLAND_FROM, PRICE_CONDITIONS, VAT_NOTE, ZONE_PRICES, aed, zonePrice } from "@/data/packages";
 
 function PriceRow({ label, price, abroad }: { label: string; price: number; abroad?: number }) {
   return (
@@ -37,7 +37,7 @@ export function PriceList() {
         <div><h3 className="text-[22px] font-medium tracking-[-0.02em]">Mainland company</h3><p className="mt-1 text-[16px]">The activity sets the price.</p></div>
         <p className="text-[32px] font-medium leading-none tracking-[-0.04em] tabular-nums">From {aed(MAINLAND_FROM)}</p>
       </article>
-      <p className="mt-5 max-w-[48em] text-[16px] leading-relaxed text-muted-foreground">{PRICE_CONDITIONS} Extra visas, office rent, outside approvals and VAT, where it applies, are separate lines. The bank alone decides whether to open an account.</p>
+      <p className="mt-5 max-w-[48em] text-[16px] leading-relaxed text-muted-foreground">A professional website is free with every price here. {PRICE_CONDITIONS} Extra visas, office rent, outside approvals and VAT, where it applies, are separate lines. {VAT_NOTE} The bank alone decides whether to open an account.</p>
     </div>
   );
 }
@@ -48,7 +48,7 @@ const SAMPLE: [string, string, string, string][] = [
   ["Residence visa and Emirates ID, one person", "Immigration authority", "In the price", "Free renewal for one person"],
   ["Shared desk", "Free zone authority", "Amount confirmed on your quotation", "Yes"],
   ["Soft Bridge service charge", "Soft Bridge FZE LLC", "In the price", "Only if we renew for you"],
-  ["Tax registration", "Soft Bridge FZE LLC", "In the price", "No"],
+  ["Tax registration and professional website", "Soft Bridge FZE LLC", "In the price", "No"],
   ["VAT, on the lines where it applies", "Shown separately", "Amount confirmed on your quotation", ""],
 ];
 /** The layout of a real quotation, using only the confirmed IFZA price. */

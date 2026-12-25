@@ -15,10 +15,10 @@ export interface ZonePrice {
   includes: string[];
   note?: string;
 }
-const DUBAI_INCLUDES = ["Trade licence and company registration", "Establishment card", "Residence visa and Emirates ID", "Tax registration", "Change of status, if you are in the UAE", "Bank account application, if you are in the UAE"];
+const DUBAI_INCLUDES = ["Trade licence and company registration", "Establishment card", "Residence visa and Emirates ID", "Tax registration", "Change of status, if you are in the UAE", "Bank account application, if you are in the UAE", "Professional website"];
 export const ZONE_PRICES: ZonePrice[] = [
-  { slug: "ajman-nuventures-centre-free-zone", name: "Ajman NuVentures", emirate: "Ajman", licence: 5555, one: 13000, includes: ["Trade licence and company registration", "Residence visa for one person"] },
-  { slug: "spc-free-zone", name: "SPC Free Zone", emirate: "Sharjah", licence: 5800, one: 15300, includes: ["Trade licence and company registration", "Establishment card", "Residence visa and Emirates ID"] },
+  { slug: "ajman-nuventures-centre-free-zone", name: "Ajman NuVentures", emirate: "Ajman", licence: 5555, one: 13000, includes: ["Trade licence and company registration", "Residence visa for one person", "Professional website"] },
+  { slug: "spc-free-zone", name: "SPC Free Zone", emirate: "Sharjah", licence: 5800, one: 15300, includes: ["Trade licence and company registration", "Establishment card", "Residence visa and Emirates ID", "Professional website"] },
   { slug: "ifza", name: "IFZA", emirate: "Dubai", licenceFromAbroad: 13900, one: 18999, oneAbroad: 18099, two: 26750, twoAbroad: 25250, includes: DUBAI_INCLUDES, note: "Visa renewal for one person is free for life." },
   { slug: "meydan-free-zone", name: "Meydan Free Zone", emirate: "Dubai", licenceFromAbroad: 15900, one: 20999, oneAbroad: 20099, two: 28750, twoAbroad: 27250, includes: DUBAI_INCLUDES },
 ];
@@ -41,6 +41,7 @@ export const STARTING_POINTS: StartingPoint[] = [
   { scope: "mainland", name: "Mainland company", from: MAINLAND_FROM, forWhom: "You want to trade anywhere in the UAE or open premises to the public.",
     rows: [["Your activity", "sets the price"]] },
 ];
+export const VAT_NOTE = "We do not charge VAT to customers outside the UAE.";
 export const PRICE_CONDITIONS = "Prices are for an eligible activity. Your written quotation confirms the exact total before you pay.";
 
 export interface Quote { name: string; from: number; scope: Scope }

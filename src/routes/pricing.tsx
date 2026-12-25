@@ -12,7 +12,7 @@ import { freeZoneBySlug, mainlandBySlug } from "@/data";
 const FAQS = [
   { q: "Why is there no single price for a UAE company?", a: "The cost depends on the jurisdiction, the licensed activity, the number of shareholders and visas, and the premises you need. Authority fees differ between free zones and between emirates, so we quote in writing for your exact case instead of publishing one number that would be wrong for most people." },
   { q: "What is included in a starting price?", a: "Each free zone on this page lists what its price covers. A price marked “licence only” has no visa in it. IFZA and Meydan cost less if you are outside the UAE, because you need no change of status. Your quotation states exactly which authority fees and which services are included, and lists anything that is not." },
-  { q: "Do you charge VAT?", a: "UAE VAT at 5% applies to our service charge and to some authority and third-party fees. Each quotation shows VAT as its own line." },
+  { q: "Do you charge VAT?", a: "UAE VAT at 5% applies to our service charge and to some authority and third-party fees. Each quotation shows VAT as its own line. We do not charge VAT to customers outside the UAE." },
   { q: "What will I pay again every year?", a: "Licence renewal, any lease or flexi-desk renewal, and establishment card renewal recur annually. Visa renewals recur at the end of each visa's validity. Your quotation marks recurring items so the second-year cost is visible before you start." },
   { q: "Can I pay in instalments?", a: "Payment terms are agreed in your quotation. We only advertise an instalment plan on this page once it is approved and operational; if none is listed below, ask your consultant what can be arranged for your case." },
   { q: "Are authority fees refundable?", a: "Fees paid to authorities, free zones and other third parties are governed by their own rules and are generally not refundable once submitted. Our quotation sets out which amounts are pass-through fees and which are our own charge." },
@@ -37,7 +37,7 @@ const CATEGORIES: { name: string; body: string }[] = [
   { name: "Office or facility costs", body: "Flexi desk, office lease or warehouse. Required by most licences and often the largest recurring item." },
   { name: "Third-party fees", body: "Translation, attestation, notary, courier, bank or approval-body charges, where they apply." },
   { name: "Soft Bridge service charge", body: "Our own fee for advice, document preparation, submissions and follow-up. Always shown as its own line." },
-  { name: "VAT", body: "5% where applicable, shown separately." },
+  { name: "VAT", body: "5% where applicable, shown separately. Not charged to customers outside the UAE." },
   { name: "Optional services", body: "Anything you did not ask for is listed as optional and excluded from the total until you add it." },
   { name: "Annual renewal", body: "What you should expect to pay again in year two, marked on the quotation." },
 ];
@@ -109,7 +109,7 @@ function Page() {
       ) : (
         <Section className="!pt-0" title="Which prices are fixed, and which are quoted">
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Known today</h3><div className="mt-4"><CheckList items={[...ZONE_PRICES.map((z) => `${z.name}: ${z.licence ? `licence ${aed(z.licence)}, ` : ""}with one visa ${aed(z.one)}`), `Mainland: from ${aed(MAINLAND_FROM)}`, "The first consultation and the written quotation: free"]} /></div></div>
+            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Known today</h3><div className="mt-4"><CheckList items={[...ZONE_PRICES.map((z) => `${z.name}: ${z.licence ? `licence ${aed(z.licence)}, ` : ""}with one visa ${aed(z.one)}`), `Mainland: from ${aed(MAINLAND_FROM)}`, "Professional website: free with every price", "The first consultation and the written quotation: free"]} /></div></div>
             <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Quoted for your case</h3><p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">Authorities change their fees, so we confirm the current amount with them instead of printing an old one. To do that we need:</p><div className="mt-4"><CheckList items={["What the business does and where it will be", "How many shareholders and visas", "The workspace or premises you want"]} /></div><a href="#estimate" className="sb-btn-outline mt-6">Enter these above</a></div>
           </div>
         </Section>

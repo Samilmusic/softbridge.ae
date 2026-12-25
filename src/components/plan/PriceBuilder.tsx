@@ -12,7 +12,7 @@ import { intentToInput, readIntent, type Answers, type Office } from "@/lib/inte
 import { needsPremises } from "@/lib/kinds";
 
 const OFFICES: [Office, string][] = [["none", "No office"], ["flexi", "Shared desk"], ["office", "Private office"], ["warehouse", "Warehouse or workshop"]];
-const STATE: Record<LineState, string> = { included: "In the price", quoted: "Quoted for you", none: "Not needed" };
+const STATE: Record<LineState, string> = { included: "In the price", quoted: "Quoted for you", none: "Not needed", free: "Not charged" };
 
 function Stepper({ label, hint, value, min, max, onChange }: { label: string; hint: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   const b = "grid h-11 w-11 place-items-center rounded-full bg-white shadow-sm disabled:opacity-35";

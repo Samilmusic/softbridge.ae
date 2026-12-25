@@ -4,7 +4,7 @@ import * as React from "react";
 import { ArrowRight, Building2, Search } from "lucide-react";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { FollowUp } from "@/components/plan/FollowUp";
-import { PACKS, aed } from "@/data/packages";
+import { LICENCE_FROM, aed } from "@/data/packages";
 import { briefFrom, briefWhatsApp, saveBrief } from "@/lib/brief";
 import { estimateFor } from "@/lib/estimate";
 import { readIntent, type Answers } from "@/lib/intent";
@@ -22,13 +22,13 @@ export function HomeOpening() {
   const unclear = i.confidence === "low";
   const options = unclear ? [] : rec.shortlist.slice(0, 3);
   const q = i.questions[0];
-  const price = est.fits ? `${est.pack.name}, from ${aed(est.pack.from)}` : "";
+  const price = est.pack ? `${est.pack.name}, from ${aed(est.pack.from)}` : "";
   const brief = briefFrom(i, plan.answers, { options: options.map((o) => o.name), price });
 
   const go = (t: string, answers: Answers = {}) => {
     const next = { text: t, answers }; setPlan(next);
     const n = readIntent(t, answers), e = estimateFor(n);
-    saveBrief(briefFrom(n, answers, { options: n.confidence === "low" ? [] : e.rec.shortlist.slice(0, 3).map((o) => o.name), price: e.fits ? `${e.pack.name}, from ${aed(e.pack.from)}` : "" }));
+    saveBrief(briefFrom(n, answers, { options: n.confidence === "low" ? [] : e.rec.shortlist.slice(0, 3).map((o) => o.name), price: e.pack ? `${e.pack.name}, from ${aed(e.pack.from)}` : "" }));
   };
   // Bring a new answer into view; follow-up questions update it in place.
   React.useEffect(() => {
@@ -60,7 +60,7 @@ export function HomeOpening() {
           <div aria-hidden className="absolute inset-x-0 bottom-0 -top-32" style={{ background: "linear-gradient(90deg, rgb(18 25 58 / 0.8), rgb(18 25 58 / 0.7) 640px, rgb(18 25 58 / 0.12) 1300px)", maskImage: "linear-gradient(transparent, #000 170px)", WebkitMaskImage: "linear-gradient(transparent, #000 170px)" }} />
           <div className="sb-container sb-hero-in relative py-8 md:py-14">
             <h1 className="sb-display max-w-[12.5em] !text-white !text-[clamp(2.4rem,min(5.2vw,9svh),4.9rem)]">Your UAE company, with the full price first</h1>
-            <p className="mt-5 text-[19px] leading-snug text-white md:text-[24px]">Company setup from <strong className="whitespace-nowrap font-medium">{aed(PACKS[0].from)}</strong>, website included. <a href="/pricing#packages" className="whitespace-nowrap underline decoration-white/50 underline-offset-4 hover:decoration-white">See conditions</a></p>
+            <p className="mt-5 text-[19px] leading-snug text-white md:text-[24px]">Company setup from <strong className="whitespace-nowrap font-medium">{aed(LICENCE_FROM)}</strong>, licence only. <a href="/pricing#packages" className="whitespace-nowrap underline decoration-white/50 underline-offset-4 hover:decoration-white">See all prices</a></p>
             {/* Pressed before the page has finished loading, the browser sends the words to the setup finder by itself. */}
             <form onSubmit={submit} action="/calculator" className="mt-7 max-w-[620px] md:mt-9">
               <label htmlFor="home-idea" className="sr-only">What do you want to open?</label>

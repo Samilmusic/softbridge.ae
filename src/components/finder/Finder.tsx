@@ -329,7 +329,7 @@ function ResultView({ s, i, setS, result, answers, onEdit, onRestart, headingRef
     : result.route === "free_zone"
       ? { ok: false, text: "Only inside the free zone's own area. A free zone licence does not by itself allow a shop or branch on the mainland; trading with mainland customers normally goes through a distributor, a branch or a mainland permit where the authority offers one." }
       : { ok: null, text: "On the mainland, yes. From a free zone you can work with UAE companies in many service activities, but you cannot open public premises outside the zone." };
-  const brief = briefFrom(i, s.answers, { options: result.shortlist.map((x) => x.name), activity: chosen ? `${chosen.name}${chosen.code ? ` (${chosen.code})` : ""}, ${chosen.authority}` : "", price: est.fits ? `${est.pack.name}, from ${aed(est.pack.from)}` : "" });
+  const brief = briefFrom(i, s.answers, { options: result.shortlist.map((x) => x.name), activity: chosen ? `${chosen.name}${chosen.code ? ` (${chosen.code})` : ""}, ${chosen.authority}` : "", price: est.pack ? `${est.pack.name}, from ${aed(est.pack.from)}` : "" });
   const briefKey = JSON.stringify(brief);
   React.useEffect(() => { saveBrief(brief);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -427,6 +427,7 @@ const CERTAINTY: Record<PricedShortlistItem["evidence"], string> = {
 function OptionRow({ o, rank, query, term, est, chosen, setChosen, onShow, inCompare, toggleCompare }: { o: PricedShortlistItem; rank: number; query: string; est: ReturnType<typeof estimateFor>; term: ReturnType<typeof termFor>; chosen: ChosenActivity | null; setChosen: (c: ChosenActivity | null) => void; onShow: () => void; inCompare: boolean; toggleCompare: () => void }) {
   const zone = o.type === "free_zone" ? freeZoneBySlug(o.key) : null;
   const ml = o.type === "mainland" ? MAINLAND.find((m) => m.emirate === o.emirate) : null;
+  const price = est.priceAt(o.key);
   const renewal = zone?.renewalNote ?? ml?.renewalNote;
   return (
     <article className="grid gap-6 py-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
@@ -464,7 +465,7 @@ function OptionRow({ o, rank, query, term, est, chosen, setChosen, onShow, inCom
               <p className="mt-1 text-[13px] text-muted-foreground">Only the verified items listed. Premises, external approvals and medical tests can add to this.</p>
             </div>
           ) : (
-            <p className="mt-1.5 text-[15.5px] leading-relaxed">{est.fits ? <>Our packages start at {aed(est.pack.from)} in selected jurisdictions. Whether {o.name} is one of them, and its exact amount, is confirmed in your written quotation.</> : <>This case needs more than a starting package covers. The amount for {o.name} is confirmed in your written quotation.</>} <a className="sb-link" href="/pricing?resume=1#estimate">See your price, line by line</a>.</p>
+            <p className="mt-1.5 text-[15.5px] leading-relaxed">{price ? <><span className="font-medium">{price.name}: {price.scope === "mainland" ? "from " : ""}{aed(price.from)}.</span> Your written quotation confirms the exact total.</> : <>We quote {o.name} for your case. The amount is confirmed in your written quotation.</>} <a className="sb-link" href="/pricing?resume=1#estimate">See your price, line by line</a>.</p>
           )}
         </div>
         {renewal && <div><h4 className="text-[14.5px] text-muted-foreground">Renewal</h4><p className="mt-1.5 text-[15.5px] leading-relaxed">{renewal}</p></div>}

@@ -52,7 +52,7 @@ const ZONE_WORDS: [string, RegExp][] = [
   ["dubai-commercity", /commercity/], ["jafza", /\bjafza\b|jebel ali free/], ["dubai-internet-city", /internet city/], ["dubai-media-city", /dubai media city/], ["dubai-knowledge-park", /knowledge park/], ["dubai-design-district", /design district|\bd3\b/],
   ["dubai-science-park", /science park/], ["dubai-production-city", /production city/], ["dubai-studio-city", /studio city/], ["difc", /\bdifc\b/], ["dubai-healthcare-city", /dubai healthcare city|\bdhcc\b/], ["expo-city-dubai", /expo city/],
   ["adgm", /\badgm\b/], ["kezad", /\bkezad\b/], ["masdar-city-free-zone", /\bmasdar\b/], ["twofour54", /twofour54/], ["spc-free-zone", /\bspc\b|publishing city/], ["shams-sharjah-media-city", /\bshams\b|sharjah media city/], ["saif-zone", /\bsaif\b/],
-  ["hamriyah-free-zone", /hamriyah/], ["srtip", /\bsrtip?\b/], ["ajman-free-zone", /ajman free ?zone/], ["ajman-media-city-free-zone", /ajman media city/], ["rakez", /\brakez\b/], ["rak-icc", /rak ?icc/], ["innovation-city-rak", /innovation city/],
+  ["hamriyah-free-zone", /hamriyah/], ["srtip", /\bsrtip?\b/], ["ajman-nuventures-centre-free-zone", /nuventures|\bancfz\b/], ["ajman-free-zone", /ajman free ?zone/], ["ajman-media-city-free-zone", /ajman media city/], ["rakez", /\brakez\b/], ["rak-icc", /rak ?icc/], ["innovation-city-rak", /innovation city/],
   ["uaq-free-trade-zone", /(uaq|quwain) free/], ["fujairah-free-zone", /fujairah free/], ["creative-city-fujairah", /creative city/],
 ].filter(([slug]) => FREE_ZONES.some((z) => z.slug === slug)) as [string, RegExp][];
 

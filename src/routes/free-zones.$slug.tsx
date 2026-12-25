@@ -4,8 +4,16 @@ import { ExternalLink } from "lucide-react";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
+import { aed, zonePrice } from "@/data/packages";
 import { freeZoneBySlug, zonesIn, type FreeZone } from "@/data";
 
+/** Our confirmed prices for this zone, in one or two sentences. */
+function priceText(slug: string) {
+  const p = zonePrice(slug);
+  if (!p) return null;
+  const at = (n: number, abroad?: number) => `${aed(n)}${abroad ? ` if you are in the UAE, ${aed(abroad)} if you are abroad` : ""}`;
+  return [p.licence && `Licence only: ${aed(p.licence)}.`, `One person with a visa: ${at(p.one, p.oneAbroad)}.`, p.two && `Two people with visas: ${at(p.two, p.twoAbroad)}.`, p.note].filter(Boolean).join(" ");
+}
 function faqs(z: FreeZone) {
   const n = z.shortName || z.name;
   const out: { q: string; a: string }[] = [];
@@ -17,7 +25,7 @@ function faqs(z: FreeZone) {
     if (z.visaNotes) out.push({ q: `How many visas can a company in ${n} get?`, a: z.visaNotes });
     if (z.officeOptions.length) out.push({ q: `Do I need a physical office in ${n}?`, a: `Workspace options at this zone include: ${z.officeOptions.join("; ")}. The option you choose usually determines your visa quota.` });
   }
-  out.push({ q: `How much does a licence in ${n} cost?`, a: "Authority fees depend on the activities, number of visas and workspace you choose, and they are revised by the authority from time to time. We send a written quotation that lists the authority's fees and our service charge as separate lines before you commit to anything." });
+  out.push({ q: `How much does a licence in ${n} cost?`, a: priceText(z.slug) ? `${priceText(z.slug)} Your activity, extra visas and workspace can change the total, so we confirm it in a written quotation before you pay.` : "Authority fees depend on the activities, number of visas and workspace you choose, and they are revised by the authority from time to time. We send a written quotation that lists the authority's fees and our service charge as separate lines before you commit to anything." });
   if (z.renewalNote) out.push({ q: `What happens at renewal?`, a: z.renewalNote });
   if (z.processingTime) out.push({ q: `How long does setup take?`, a: `${z.processingTime} Timelines depend on the authority and on any external approvals your activity needs.` });
   return out;
@@ -89,7 +97,7 @@ function Page() {
                 { label: "Visas", value: z.visaNotes },
                 { label: "Shareholders and legal forms", value: z.shareholderNotes },
                 { label: "Processing time", value: z.processingTime ?? "Depends on activity and approvals; confirmed with your quotation." },
-                { label: "Setup cost", value: <>We publish only fees we have verified against the authority's schedule. For your exact activities, visas and workspace, <a className="sb-link" href="#quote">ask for a confirmed quotation</a>: authority fees and our charge on separate lines.</> },
+                { label: "Setup cost", value: priceText(z.slug) ? <>{priceText(z.slug)} <a className="sb-link" href="#quote">Get it confirmed in writing</a>.</> : <>We publish only fees we have verified against the authority's schedule. For your exact activities, visas and workspace, <a className="sb-link" href="#quote">ask for a confirmed quotation</a>: authority fees and our charge on separate lines.</> },
                 { label: "Renewal", value: z.renewalNote },
                 { label: "Mainland business", value: z.dualLicenseOrMainlandNote },
               ]} />

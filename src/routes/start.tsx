@@ -8,20 +8,20 @@ import { CountrySelect } from "@/components/ui/country-select";
 import { CtaBand, FaqList, Notice, PageShell, Section, Steps, faqJsonLd, seo } from "@/components/platform/ui";
 import { submitLead } from "@/lib/lead.functions";
 import { WA_LINK } from "@/lib/site";
-import { PACKS, aed } from "@/data/packages";
+import { LICENCE_FROM, STARTING_POINTS, aed } from "@/data/packages";
 
 const FAQS = [
   { q: "Can I open the company without flying in?", a: "Often, yes. Several free zones accept remote applications. You need to travel for visa biometrics and the medical test if you want UAE residence." },
   { q: "What tax will the company pay?", a: "UAE corporate tax is 0% on taxable income up to AED 375,000 and 9% above it. There is no personal income tax on salaries. Your home country may still tax you, so speak to an adviser there before you move anything." },
   { q: "Can you guarantee a bank account?", a: "No. We prepare the file and introduce you to suitable banks. The bank alone decides." },
-  { q: "What do the starting prices include?", a: "Each package lists its contents on the pricing page. Your activity, the authority, visas and premises change the total, so you get an itemised quotation before you pay." },
+  { q: "What do the starting prices include?", a: "The pricing page lists what each price covers. Your activity, the authority, visas and premises change the total, so you get an itemised quotation before you pay." },
 ];
 
-const PACKAGES = PACKS.map((p) => ({ name: p.name, price: `From ${aed(p.from)}`, text: p.forWhom }));
+const PACKAGES = STARTING_POINTS.map((p) => ({ name: p.name, price: `From ${aed(p.from)}`, text: p.forWhom }));
 
 export const Route = createFileRoute("/start")({
   head: () => seo({
-    title: "Start your UAE company from AED 4,999 | Soft Bridge",
+    title: `Start your UAE company from ${aed(LICENCE_FROM)} | Soft Bridge`,
     description: "Licence, visa, tax registration and bank file handled by one team in Dubai. Leave your details and get an itemised price in writing.",
     path: "/start",
     extraScripts: [faqJsonLd(FAQS)],
@@ -35,7 +35,7 @@ function LandingPage() {
       <section className="sb-container grid gap-10 pb-12 pt-10 md:pb-20 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14">
         <div>
           <h1 className="sb-display">Open a UAE company from abroad</h1>
-          <p className="sb-lead mt-5">One team in Dubai handles the licence, visa, tax registration and bank file. Setup starts from AED 4,999, and you see the full price in writing before you pay.</p>
+          <p className="sb-lead mt-5">One team in Dubai handles the licence, visa, tax registration and bank file. A licence starts from {aed(LICENCE_FROM)}, and you see the full price in writing before you pay.</p>
           <ul className="mt-7 space-y-3">
             {["100% foreign ownership for most businesses", "Remote application where the authority allows it", "English, Filipino and Urdu"].map((t) => (
               <li key={t} className="flex gap-3 text-[17px]"><Check className="mt-1 h-4 w-4 shrink-0" aria-hidden />{t}</li>
@@ -45,7 +45,7 @@ function LandingPage() {
         </div>
         <LeadForm source="start-hero" />
       </section>
-      <Section title="Where prices start" lead="These are the lowest prices for each package. Your quotation shows every line.">
+      <Section title="Where prices start" lead="Your quotation shows every line.">
         <div className="grid gap-4 md:grid-cols-3">
           {PACKAGES.map((p) => (
             <div key={p.name} className="sb-card p-6 md:p-7">
@@ -55,7 +55,7 @@ function LandingPage() {
             </div>
           ))}
         </div>
-        <a href="/pricing" className="sb-btn-outline mt-6">See what each package includes</a>
+        <a href="/pricing" className="sb-btn-outline mt-6">See all prices</a>
       </Section>
       <Section title="How it goes" className="!pt-0">
         <Steps items={["You tell us the business, the owners and how many visas you need.", "You get the right licence and an itemised price in writing.", "You send passport copies and sign. We file the application.", "We collect the licence, then handle visas, tax registration and the bank file."]} />

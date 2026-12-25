@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { LocatorMap, CompareButton, ActivitiesSection } from "@/components/platform/JurisdictionBlocks";
+import { MAINLAND_FROM, aed } from "@/data/packages";
 import { mainlandBySlug, zonesIn, type MainlandEmirate } from "@/data";
 
 const short = (m: MainlandEmirate) => m.licensingAuthority.split(/,| acting| through/)[0].trim();
@@ -12,7 +13,7 @@ function faqs(m: MainlandEmirate) {
   if (m.ownershipNote) out.push({ q: `Can a foreigner fully own a mainland company in ${m.emirate}?`, a: m.ownershipNote });
   if (m.premisesNote) out.push({ q: `Is an office required for a ${m.emirate} mainland licence?`, a: m.premisesNote });
   if (m.renewalNote) out.push({ q: "How does licence renewal work?", a: m.renewalNote });
-  out.push({ q: `What does a ${m.emirate} mainland licence cost?`, a: "The total depends on legal form, activities, premises and any external approvals. We provide a written quotation with government fees, third-party costs and our service charge shown separately, so you can see exactly what is paid to whom." });
+  out.push({ q: `What does a ${m.emirate} mainland licence cost?`, a: `Mainland setup with us starts from ${aed(MAINLAND_FROM)}. The activity sets the price; legal form, premises and external approvals can add to it. We confirm the exact total in a written quotation.` });
   return out;
 }
 
@@ -71,7 +72,7 @@ function Page() {
             { label: "Commercial premises", value: m.premisesNote },
             { label: "Government and external approvals", value: m.approvalsNote },
             { label: "After the licence", value: "Establishment card, immigration file and labour (MOHRE) registration, followed by visas, Emirates ID and corporate tax registration." },
-            { label: "Cost", value: <>We publish only fees we have verified. For your legal form, activities and premises, <a className="sb-link" href="#quote">ask for a confirmed quotation</a>: government fees, third-party costs and our charge on separate lines.</> },
+            { label: "Cost", value: <>From {aed(MAINLAND_FROM)}, depending on the activity. For your legal form, activities and premises, <a className="sb-link" href="#quote">ask for a confirmed quotation</a>: government fees, third-party costs and our charge on separate lines.</> },
             { label: "Renewal", value: m.renewalNote },
             { label: "Good to know", value: m.notes },
           ]} />

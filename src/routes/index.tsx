@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Building2, Check } from "lucide-react";
+import { ArrowRight, Building2 } from "lucide-react";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { HomeOpening } from "@/components/home/AnswerCard";
@@ -9,7 +9,7 @@ import { WorkGrid } from "@/components/home/WorkGrid";
 import { FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 import { TEAM } from "@/data/team";
-import { PACKS, type Pack } from "@/data/packages";
+import { STARTING_POINTS } from "@/data/packages";
 import { OFFICE, SITE, WA_LINK, TRACK_RECORD } from "@/lib/site";
 
 const ASKED = [
@@ -37,12 +37,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-/** The few things people ask about first. The full list per package is on /pricing. */
-const HIGHLIGHTS: Record<Pack["slug"], string[]> = {
-  starter: ["Trade licence", "Professional website", "Tax registration support"],
-  remote: ["Everything in the first", "Sign from abroad", "Bank file prepared"],
-  "all-inclusive": ["Trade licence and website", "One residence visa, Emirates ID", "Bank application support"],
-};
 const STEPS: [string, string][] = [
   ["Tell us the business", "You get the licence, the authority and the price in writing."],
   ["Send your passport copy", "We prepare the papers. You sign."],
@@ -84,15 +78,15 @@ function Home() {
             <a href="/pricing#estimate" className="sb-btn">Work out my price</a>
           </div>
           <ul className="mt-9 grid gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-5">
-            {PACKS.map((p, i) => { const on = i === 2; return (
-              <li key={p.slug} className={`flex flex-col rounded-[28px] p-7 lg:p-9 ${on ? "sb-dark" : "bg-white shadow-[var(--panel-shadow)]"}`}>
-                <h3 className="text-[20px] font-medium tracking-[-0.02em]">{["Company only", "From abroad", "Company and your visa"][i]}</h3>
+            {STARTING_POINTS.map((p) => { const on = p.scope === "one"; return (
+              <li key={p.scope} className={`flex flex-col rounded-[28px] p-7 lg:p-9 ${on ? "sb-dark" : "bg-white shadow-[var(--panel-shadow)]"}`}>
+                <h3 className="text-[20px] font-medium tracking-[-0.02em]">{p.name}</h3>
                 <p className="mt-6 text-[16px]">from AED</p>
                 <p className="text-[64px] font-medium leading-[0.95] tracking-[-0.06em] tabular-nums lg:text-[72px]">{p.from.toLocaleString("en-US")}</p>
-                <ul className="mt-7 space-y-2.5 text-[17px]">{HIGHLIGHTS[p.slug].map((x) => <li key={x} className="flex items-center gap-2.5"><Check className={`h-[18px] w-[18px] shrink-0 ${on ? "" : "text-primary"}`} aria-hidden />{x}</li>)}</ul>
+                <dl className="mt-7 space-y-2.5 text-[17px]">{p.rows.map(([k, v]) => <div key={k} className="flex items-baseline justify-between gap-3"><dt>{k}</dt><dd className="whitespace-nowrap font-medium tabular-nums">{v}</dd></div>)}</dl>
               </li>); })}
           </ul>
-          <p className="mt-5 text-[16px] text-muted-foreground">For eligible activities and jurisdictions. <a href="/pricing#packages" className="sb-link">What each one covers</a></p>
+          <p className="mt-5 text-[16px] text-muted-foreground">For eligible activities, with a free website. IFZA and Meydan cost less if you are outside the UAE. <a href="/pricing#packages" className="sb-link">All prices, and what they cover</a></p>
         </div>
       </section>
 

@@ -12,7 +12,7 @@ import { intentToInput, readIntent, type Answers, type Office } from "@/lib/inte
 import { needsPremises } from "@/lib/kinds";
 
 const OFFICES: [Office, string][] = [["none", "No office"], ["flexi", "Shared desk"], ["office", "Private office"], ["warehouse", "Warehouse or workshop"]];
-const STATE: Record<LineState, string> = { included: "In the starting price", quoted: "Quoted for you", none: "Not needed" };
+const STATE: Record<LineState, string> = { included: "In the price", quoted: "Quoted for you", none: "Not needed", free: "Not charged" };
 
 function Stepper({ label, hint, value, min, max, onChange }: { label: string; hint: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   const b = "grid h-11 w-11 place-items-center rounded-full bg-white shadow-sm disabled:opacity-35";
@@ -42,7 +42,7 @@ export function PriceBuilder({ items }: { items: PublicPricingItem[] }) {
   const premises = !!i.kind && needsPremises(i.kind);
   const office = i.office ?? "flexi";
   const options = i.confidence === "low" ? [] : est.rec.shortlist.map((o) => o.name);
-  const brief = briefFrom({ ...i, visas, shareholders: owners, office: i.kind || answers.office ? office : i.office }, answers, { options, price: est.fits && text ? `${est.pack.name}, from ${aed(est.pack.from)}` : "" });
+  const brief = briefFrom({ ...i, visas, shareholders: owners, office: i.kind || answers.office ? office : i.office }, answers, { options, price: est.pack && text ? `${est.pack.name}, from ${aed(est.pack.from)}` : "" });
   const briefKey = JSON.stringify(brief);
   React.useEffect(() => { if (text.trim().length > 1) saveBrief(brief);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -75,13 +75,13 @@ export function PriceBuilder({ items }: { items: PublicPricingItem[] }) {
             <div className="mt-2.5 flex flex-wrap gap-1.5">{OFFICES.map(([v, t]) => <button key={v} type="button" aria-pressed={office === v} className="sb-chip !min-h-[44px] !px-4" onClick={() => set({ office: v })}>{t}</button>)}</div>
           )}
         </fieldset>
-        <label className="flex items-start gap-3 text-[16px] leading-snug"><input type="checkbox" className="mt-0.5 h-5 w-5 accent-[var(--night)]" checked={!!i.remote} onChange={(e) => set({ remote: e.target.checked })} />I want to set up without travelling to the UAE</label>
+        <label className="flex items-start gap-3 text-[16px] leading-snug"><input type="checkbox" className="mt-0.5 h-5 w-5 accent-[var(--night)]" checked={!!i.remote} onChange={(e) => set({ remote: e.target.checked })} />I am outside the UAE</label>
       </div>
 
       <div className="sb-card overflow-hidden lg:sticky lg:top-24" aria-live="polite">
         <div className="sb-dark p-5 sm:p-7">
           <p className="text-[15px] text-white/90">Instant estimate. Not a quotation.</p>
-          {est.fits ? (
+          {est.pack ? (
             <><p className="mt-2 text-[17px]">{est.pack.name}, from</p><p className="text-[44px] font-medium leading-none tracking-[-0.045em] tabular-nums sm:text-[56px]">{aed(est.pack.from)}</p></>
           ) : <p className="mt-2 text-[30px] font-medium leading-tight tracking-[-0.035em] sm:text-[36px]">This needs a written quotation</p>}
           <p className="mt-3 text-[16px] leading-relaxed">{est.why}</p>

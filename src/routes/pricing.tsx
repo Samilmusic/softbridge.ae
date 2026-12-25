@@ -4,15 +4,15 @@ import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { getPublicPricing } from "@/lib/enquiry.functions";
 import { CATEGORY_LABEL, formatAed } from "@/lib/calculator";
 import { PriceBuilder } from "@/components/plan/PriceBuilder";
-import { PackageTable, SampleQuotation } from "@/components/plan/Packages";
-import { PACKS, aed } from "@/data/packages";
+import { PriceList, SampleQuotation } from "@/components/plan/Packages";
+import { LICENCE_FROM, MAINLAND_FROM, ZONE_PRICES, aed } from "@/data/packages";
 import { SITE } from "@/lib/site";
 import { freeZoneBySlug, mainlandBySlug } from "@/data";
 
 const FAQS = [
   { q: "Why is there no single price for a UAE company?", a: "The cost depends on the jurisdiction, the licensed activity, the number of shareholders and visas, and the premises you need. Authority fees differ between free zones and between emirates, so we quote in writing for your exact case instead of publishing one number that would be wrong for most people." },
-  { q: "What is included in a starting price?", a: "A starting price is the lowest cost at which that package can be delivered, normally for one shareholder, one activity group and no visa. Your quotation states exactly which authority fees and which services are included, and lists anything that is not." },
-  { q: "Do you charge VAT?", a: "UAE VAT at 5% applies to our service charge and to some authority and third-party fees. Each quotation shows VAT as its own line." },
+  { q: "What is included in a starting price?", a: "Each free zone on this page lists what its price covers. A price marked “licence only” has no visa in it. IFZA and Meydan cost less if you are outside the UAE, because you need no change of status. Your quotation states exactly which authority fees and which services are included, and lists anything that is not." },
+  { q: "Do you charge VAT?", a: "UAE VAT at 5% applies to our service charge and to some authority and third-party fees. Each quotation shows VAT as its own line. We do not charge VAT to customers outside the UAE." },
   { q: "What will I pay again every year?", a: "Licence renewal, any lease or flexi-desk renewal, and establishment card renewal recur annually. Visa renewals recur at the end of each visa's validity. Your quotation marks recurring items so the second-year cost is visible before you start." },
   { q: "Can I pay in instalments?", a: "Payment terms are agreed in your quotation. We only advertise an instalment plan on this page once it is approved and operational; if none is listed below, ask your consultant what can be arranged for your case." },
   { q: "Are authority fees refundable?", a: "Fees paid to authorities, free zones and other third parties are governed by their own rules and are generally not refundable once submitted. Our quotation sets out which amounts are pass-through fees and which are our own charge." },
@@ -22,8 +22,8 @@ export const Route = createFileRoute("/pricing")({
   // The packages and the estimate do not depend on the database, so the page still works if it is slow or down.
   loader: () => getPublicPricing().catch((): Awaited<ReturnType<typeof getPublicPricing>> => ({ items: [], packages: [], plans: [] })),
   head: () => seo({
-    title: "UAE company setup cost, from AED 4,999 | Soft Bridge",
-    description: "See what your UAE company setup costs: packages from AED 4,999, an instant estimate for your business, visas and office, and what you pay again each year.",
+    title: `UAE company setup cost, from ${aed(LICENCE_FROM)} | Soft Bridge`,
+    description: `See what your UAE company setup costs: licences from ${aed(LICENCE_FROM)}, prices with a visa in IFZA, Meydan, SPC and Ajman, and mainland from ${aed(MAINLAND_FROM)}.`,
     path: "/pricing",
     extraScripts: [breadcrumbJsonLd([{ name: "Pricing", path: "/pricing" }]), faqJsonLd(FAQS)],
   }),
@@ -37,7 +37,7 @@ const CATEGORIES: { name: string; body: string }[] = [
   { name: "Office or facility costs", body: "Flexi desk, office lease or warehouse. Required by most licences and often the largest recurring item." },
   { name: "Third-party fees", body: "Translation, attestation, notary, courier, bank or approval-body charges, where they apply." },
   { name: "Soft Bridge service charge", body: "Our own fee for advice, document preparation, submissions and follow-up. Always shown as its own line." },
-  { name: "VAT", body: "5% where applicable, shown separately." },
+  { name: "VAT", body: "5% where applicable, shown separately. Not charged to customers outside the UAE." },
   { name: "Optional services", body: "Anything you did not ask for is listed as optional and excluded from the total until you add it." },
   { name: "Annual renewal", body: "What you should expect to pay again in year two, marked on the quotation." },
 ];
@@ -54,7 +54,7 @@ function Page() {
 
   return (
     <PageShell>
-      <PageHero crumbs={[{ label: "Pricing" }]} title="See your price before you give us your number" lead={`Set up your company from ${aed(PACKS[0].from)}. Describe your business, choose visas and workspace, and see what a package covers and what has to be quoted.`} />
+      <PageHero crumbs={[{ label: "Pricing" }]} title="See your price before you give us your number" lead={`A licence starts from ${aed(LICENCE_FROM)}. Describe your business, choose visas and workspace, and see what the price covers and what has to be quoted.`} />
 
       <section id="estimate" className="scroll-mt-20 pb-14 md:pb-20"><div className="sb-container"><h2 className="sr-only">Your estimate</h2><PriceBuilder items={items} /></div></section>
 
@@ -63,7 +63,7 @@ function Page() {
           <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-14">
             <div>
               <h2 className="sb-h2">Get the exact price in writing</h2>
-              <p className="mt-4 max-w-[30em] text-[18px] leading-relaxed lg:text-[20px]">The estimate shows where our packages start. The quotation is the formal document: every line in dirhams, the total for this year and the renewal for next year. It is free, and a consultant replies within one working day.</p>
+              <p className="mt-4 max-w-[30em] text-[18px] leading-relaxed lg:text-[20px]">The estimate shows where our prices start. The quotation is the formal document: every line in dirhams, the total for this year and the renewal for next year. It is free, and a consultant replies within one working day.</p>
               <p className="mt-5 max-w-[30em] text-[17px] leading-relaxed">Your answers above go with the request, so you do not have to repeat them.</p>
             </div>
             <EnquiryForm title="Your written quotation" submitLabel="Send me the quotation" interest="Itemised quotation" messageLabel="Anything to add? (optional)" />
@@ -71,9 +71,9 @@ function Page() {
         </div>
       </section>
 
-      <Section id="packages" title="Three packages, three situations" lead="The difference is what you need besides the licence: nothing more, a remote setup, or your own residence visa.">
-        <PackageTable />
-        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Setting up from abroad in one particular zone? <a className="sb-link" href="/remote-company-setup">See remote setup with IFZA and Meydan</a>.</p>
+      <Section id="packages" title="Prices by free zone and mainland" lead="Choose the place, then whether you need a visa.">
+        <PriceList />
+        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Setting up from abroad without a visa? <a className="sb-link" href="/remote-company-setup">See remote setup with IFZA and Meydan</a>.</p>
       </Section>
 
       <Section className="!pt-0" title="What your quotation looks like" lead="Authority fees and our own charge never share a line, and every yearly cost is marked.">
@@ -109,7 +109,7 @@ function Page() {
       ) : (
         <Section className="!pt-0" title="Which prices are fixed, and which are quoted">
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Known today</h3><div className="mt-4"><CheckList items={[...PACKS.map((p) => `${p.name}: from ${aed(p.from)}`), "Professional website and tax registration support: included in all three", "The first consultation and the written quotation: free"]} /></div></div>
+            <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Known today</h3><div className="mt-4"><CheckList items={[...ZONE_PRICES.map((z) => `${z.name}: ${z.licence ? `licence ${aed(z.licence)}, ` : ""}with one visa ${aed(z.one)}`), `Mainland: from ${aed(MAINLAND_FROM)}`, "Professional website: free with every price", "The first consultation and the written quotation: free"]} /></div></div>
             <div className="sb-card p-6 sm:p-8"><h3 className="text-[22px] font-medium tracking-[-0.03em]">Quoted for your case</h3><p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">Authorities change their fees, so we confirm the current amount with them instead of printing an old one. To do that we need:</p><div className="mt-4"><CheckList items={["What the business does and where it will be", "How many shareholders and visas", "The workspace or premises you want"]} /></div><a href="#estimate" className="sb-btn-outline mt-6">Enter these above</a></div>
           </div>
         </Section>

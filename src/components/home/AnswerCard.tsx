@@ -3,19 +3,23 @@
 import * as React from "react";
 import { ArrowRight, Building2, Search } from "lucide-react";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
+import { EngravedField, LicencePreview, useExampleTour } from "@/components/home/LicencePreview";
 import { FollowUp } from "@/components/plan/FollowUp";
 import { LICENCE_FROM, aed } from "@/data/packages";
 import { briefFrom, briefWhatsApp, saveBrief } from "@/lib/brief";
 import { estimateFor } from "@/lib/estimate";
 import { readIntent, type Answers } from "@/lib/intent";
 
-const EXAMPLES = ["Restaurant in Dubai Marina", "Consultancy for clients abroad", "Online clothing store", "Barbershop in Sharjah"];
+const EXAMPLES = ["Consultancy for clients abroad", "Restaurant in Dubai Marina", "Online clothing store", "Barbershop in Sharjah"];
 
 export function HomeOpening() {
   const [text, setText] = React.useState("");
   const [plan, setPlan] = React.useState<{ text: string; answers: Answers }>({ text: "", answers: {} });
   const panel = React.useRef<HTMLDivElement>(null);
   const asked = plan.text !== "";
+  const [focused, setFocused] = React.useState(false);
+  const typed = text.trim();
+  const tour = useExampleTour(EXAMPLES.length, focused || typed !== "");
   const i = React.useMemo(() => readIntent(plan.text, plan.answers), [plan]);
   const est = React.useMemo(() => estimateFor(i), [i]);
   const { rec } = est;
@@ -50,29 +54,25 @@ export function HomeOpening() {
   return (
     <>
       <section className="px-2 md:px-4">
-        <div className="sb-hero relative isolate flex min-h-[min(780px,calc(100svh-84px))] flex-col justify-end overflow-hidden rounded-[32px] text-white md:rounded-[36px]">
-          <picture>
-            <source media="(max-width: 760px)" srcSet="/media/hero-dubai-tall.webp" />
-            <img src="/media/hero-dubai.webp" srcSet="/media/hero-dubai-1600.webp 1600w, /media/hero-dubai.webp 2400w" sizes="100vw" alt="Dubai under a low sun, with the Burj Khalifa above Sheikh Zayed Road" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_35%]" />
-          </picture>
-          {/* The shade is tied to the words, so the headline stays readable on short screens too. */}
-          <div className="relative">
-          <div aria-hidden className="absolute inset-x-0 bottom-0 -top-32" style={{ background: "linear-gradient(90deg, rgb(18 25 58 / 0.8), rgb(18 25 58 / 0.7) 640px, rgb(18 25 58 / 0.12) 1300px)", maskImage: "linear-gradient(transparent, #000 170px)", WebkitMaskImage: "linear-gradient(transparent, #000 170px)" }} />
-          <div className="sb-container sb-hero-in relative py-8 md:py-14">
-            <h1 className="sb-display max-w-[12.5em] !text-white !text-[clamp(2.4rem,min(5.2vw,9svh),4.9rem)]">Your UAE company, with the full price first</h1>
+        <div className="sb-hero">
+          <EngravedField />
+          <div className="sb-container sb-hero-grid">
+            <LicencePreview business={typed || EXAMPLES[tour.at]} touring={!typed} paused={tour.paused} onPause={tour.setPaused} stageRef={tour.ref} />
+            <div className="sb-hero-in min-w-0">
+            <h1 className="sb-display !text-white !text-[clamp(2.3rem,min(5vw,9svh),4.6rem)]">Your UAE company, with the full price first</h1>
             <p className="mt-5 text-[19px] leading-snug text-white md:text-[24px]">Company setup from <strong className="whitespace-nowrap font-medium">{aed(LICENCE_FROM)}</strong>, website included. <a href="/pricing#packages" className="whitespace-nowrap underline decoration-white/50 underline-offset-4 hover:decoration-white">See all prices</a></p>
             {/* Pressed before the page has finished loading, the browser sends the words to the setup finder by itself. */}
             <form onSubmit={submit} action="/calculator" className="mt-7 max-w-[620px] md:mt-9">
               <label htmlFor="home-idea" className="sr-only">What do you want to open?</label>
               <div className="flex items-center rounded-full bg-white p-1.5 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)] focus-within:ring-4 focus-within:ring-white/35">
-                <input id="home-idea" name="q" className="h-[52px] min-w-0 flex-1 rounded-full bg-transparent pl-5 pr-2 text-[17px] text-foreground outline-none placeholder:text-[#5A6277] md:text-[19px]" maxLength={500} autoComplete="off" enterKeyHint="go" placeholder="What do you want to open?" value={text} onChange={(e) => setText(e.target.value)} />
+                <input id="home-idea" name="q" className="h-[52px] min-w-0 flex-1 rounded-full bg-transparent pl-5 pr-2 text-[17px] text-foreground outline-none placeholder:text-[#5A6277] md:text-[19px]" maxLength={500} autoComplete="off" enterKeyHint="go" placeholder="What do you want to open?" value={text} onChange={(e) => setText(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
                 <button type="submit" className="sb-btn shrink-0 max-sm:!w-[52px] max-sm:!p-0"><Search className="h-5 w-5 sm:hidden" aria-hidden /><span className="max-sm:sr-only">Find my licence</span></button>
               </div>
             </form>
             <div className="sb-scroll-x -mx-5 mt-3.5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Examples">
-              {EXAMPLES.map((x) => <button key={x} type="button" aria-pressed={plan.text === x} className="min-h-[42px] shrink-0 rounded-full border border-white/35 px-4 text-[15px] text-white transition-colors hover:bg-white hover:text-foreground aria-pressed:bg-white aria-pressed:text-foreground bg-[rgb(18_25_58/0.62)]" onClick={() => { setText(x); go(x); }}>{x}</button>)}
+              {EXAMPLES.map((x) => <button key={x} type="button" aria-pressed={plan.text === x} className="min-h-[42px] shrink-0 rounded-full border border-white/40 px-4 text-[15px] text-white transition-colors hover:bg-white hover:text-foreground aria-pressed:bg-white aria-pressed:text-foreground" onClick={() => { setText(x); go(x); }}>{x}</button>)}
             </div>
-          </div>
+            </div>
           </div>
         </div>
       </section>

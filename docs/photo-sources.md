@@ -4,7 +4,6 @@ Photographs in `public/media/` that are not the owner's own footage come from Un
 
 | File | Unsplash photo id |
 | --- | --- |
-| hero-dubai* | 1512453979798-5ea266f8880c |
 | dubai-night* | 1526495124232-a04e1849168c |
 | service-company-formation | 1580674684081-7617fbf3d745 |
 | service-visa-residency | 1436491865332-7a61a109cc05 |

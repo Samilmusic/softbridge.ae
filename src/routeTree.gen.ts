@@ -21,6 +21,7 @@ import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as FujairahCompanyFormationRouteImport } from './routes/fujairah-company-formation'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -126,6 +127,11 @@ const PricingRoute = PricingRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InsightsRoute = InsightsRouteImport.update({
@@ -386,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/insights': typeof InsightsRouteWithChildren
+  '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -444,6 +451,7 @@ export interface FileRoutesByTo {
   '/dubai-office': typeof DubaiOfficeRoute
   '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -505,6 +513,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/insights': typeof InsightsRouteWithChildren
+  '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -566,6 +575,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fujairah-company-formation'
     | '/insights'
+    | '/llms.txt'
     | '/login'
     | '/pricing'
     | '/privacy-policy'
@@ -624,6 +634,7 @@ export interface FileRouteTypes {
     | '/dubai-office'
     | '/faq'
     | '/fujairah-company-formation'
+    | '/llms.txt'
     | '/login'
     | '/pricing'
     | '/privacy-policy'
@@ -684,6 +695,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fujairah-company-formation'
     | '/insights'
+    | '/llms.txt'
     | '/login'
     | '/pricing'
     | '/privacy-policy'
@@ -745,6 +757,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FujairahCompanyFormationRoute: typeof FujairahCompanyFormationRoute
   InsightsRoute: typeof InsightsRouteWithChildren
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -863,6 +876,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/insights': {
@@ -1245,6 +1265,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FujairahCompanyFormationRoute: FujairahCompanyFormationRoute,
   InsightsRoute: InsightsRouteWithChildren,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,

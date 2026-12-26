@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { ZoneLogo } from "@/components/platform/ZoneLogo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -108,6 +109,7 @@ function Page() {
 
         <GuidanceNotice />
       </Section>
+      <GuideLinks />
       <CtaBand context="Free zone company formation" />
     </PageShell>
   );

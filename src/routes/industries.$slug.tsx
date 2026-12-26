@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ShieldAlert } from "lucide-react";
 import { PageShell, PageHero, Section, FactList, CheckList, FaqList, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
@@ -113,6 +114,7 @@ function Page() {
           </div>
         )}
       </Section>
+      <GuideLinks fallback={["uae-mainland-vs-free-zone", "uae-company-setup-real-cost-2026", "uae-corporate-bank-account-guide"]} />
       <CtaBand context={`${i.name} business setup`} />
     </PageShell>
   );

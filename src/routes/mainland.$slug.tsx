@@ -1,3 +1,5 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
+import { mainlandServiceJsonLd } from "@/lib/entity";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, FactList, CheckList, Steps, FaqList, Monogram, CtaBand, GuidanceNotice, ArrowLink, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
@@ -30,7 +32,7 @@ export const Route = createFileRoute("/mainland/$slug")({
       title: `${m.emirate} Mainland Company Formation — Licences, Ownership & Process | Soft Bridge`,
       description: `Set up a mainland company in ${m.emirate}: commercial, professional and industrial licences, legal forms, foreign ownership, premises requirements, approvals, process and renewal.`,
       path: `/mainland/${m.slug}`,
-      extraScripts: [breadcrumbJsonLd([{ name: "Mainland", path: "/mainland" }, { name: m.emirate, path: `/mainland/${m.slug}` }]), faqJsonLd(faqs(m))],
+      extraScripts: [breadcrumbJsonLd([{ name: "Mainland", path: "/mainland" }, { name: m.emirate, path: `/mainland/${m.slug}` }]), faqJsonLd(faqs(m)), mainlandServiceJsonLd(m, MAINLAND_FROM)],
     });
   },
   component: Page,
@@ -106,6 +108,7 @@ function Page() {
           </div>
         </Section>
       )}
+      <GuideLinks fallback={["uae-mainland-vs-free-zone", "uae-company-setup-real-cost-2026", "uae-trade-licence-renewal"]} />
       <CtaBand context={`${m.emirate} mainland company formation`} />
     </PageShell>
   );

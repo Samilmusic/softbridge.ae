@@ -1,3 +1,5 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
+import { ORG_REF } from "@/lib/entity";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, CheckList, Steps, CtaBand, Notice, ArrowLink, seo, breadcrumbJsonLd } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
@@ -18,12 +20,22 @@ export const Route = createFileRoute("/services/$slug")({
       path: `/services/${svc.slug}`,
       extraScripts: [
         breadcrumbJsonLd([{ name: "Services", path: "/services" }, { name: svc.name, path: `/services/${svc.slug}` }]),
-        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Service", name: svc.name, description: svc.summary, serviceType: svc.category.name, areaServed: { "@type": "Country", name: "United Arab Emirates" }, provider: { "@type": "ProfessionalService", name: "Soft Bridge FZE LLC", url: "https://softbridge.ae" } }) },
+        { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "Service", name: svc.name, description: svc.summary, serviceType: svc.category.name, areaServed: { "@type": "Country", name: "United Arab Emirates" }, provider: ORG_REF }) },
       ],
     });
   },
   component: Page,
 });
+
+/** Shown when a service has fewer than three guides of its own. */
+const CATEGORY_GUIDES: Record<string, string[]> = {
+  "company-formation": ["uae-mainland-vs-free-zone", "uae-company-setup-real-cost-2026"],
+  "visa-residency": ["uae-visa-process-explained", "uae-golden-visa-business-owners"],
+  "pro-government": ["uae-trade-licence-renewal", "uae-visa-process-explained"],
+  "banking-finance": ["uae-corporate-bank-account-guide", "uae-banking-compliance-guide"],
+  "accounting-tax": ["uae-corporate-tax-free-zone-companies", "uae-e-invoicing-2027"],
+  "business-infrastructure": ["uae-mainland-vs-free-zone", "uae-trade-licence-renewal"],
+};
 
 function Page() {
   const { slug } = Route.useLoaderData();
@@ -66,9 +78,10 @@ function Page() {
       </Section>
       <Section className="border-t border-border bg-muted/40" eyebrow={c.name} title="Related services">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {others.slice(0, 9).map((o) => <li key={o.slug}><a href={`/services/${o.slug}`} className="sb-card block h-full p-4 text-sm font-medium hover:border-foreground/30">{o.name}</a></li>)}
+          {others.map((o) => <li key={o.slug}><a href={`/services/${o.slug}`} className="sb-card block h-full p-4 text-sm font-medium hover:border-foreground/30">{o.name}</a></li>)}
         </ul>
       </Section>
+      <GuideLinks fallback={CATEGORY_GUIDES[c.slug]} />
       <CtaBand context={svc.name} />
     </PageShell>
   );

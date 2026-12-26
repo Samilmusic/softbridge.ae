@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero, Section, CheckList, FaqList, CtaBand, GuidanceNotice, seo, breadcrumbJsonLd, faqJsonLd } from "@/components/platform/ui";
 import { MAINLAND, zonesIn } from "@/data";
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/mainland/")({
         <FaqList items={FAQ} />
         <div className="mt-8"><GuidanceNotice /></div>
       </Section>
+      <GuideLinks fallback={["uae-mainland-vs-free-zone", "uae-company-setup-real-cost-2026", "uae-trade-licence-renewal"]} />
       <CtaBand context="Mainland company formation" />
     </PageShell>
   ),

@@ -1,3 +1,5 @@
+import { GuideLinks } from "@/components/platform/GuideLinks";
+import { ORG_REF } from "@/lib/entity";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookingDialog } from "@/components/site/BookingDialog";
@@ -23,7 +25,7 @@ export const Route = createFileRoute("/remote-company-setup")({
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
-      { property: "og:type", content: "product" },
+      { property: "og:type", content: "website" },
       { property: "og:url", content: CANONICAL },
       { property: "twitter:title", content: TITLE },
       { property: "twitter:description", content: DESC },
@@ -36,7 +38,7 @@ export const Route = createFileRoute("/remote-company-setup")({
           "@context": "https://schema.org",
           "@type": "Service",
           name: "Remote UAE company setup",
-          provider: { "@type": "Organization", name: "Soft Bridge FZE LLC" },
+          provider: ORG_REF,
           areaServed: "United Arab Emirates",
           description: DESC,
           offers: [
@@ -114,6 +116,7 @@ function RemoteCompanySetup() {
         <Steps items={["You confirm your email and answer a few questions about the business.", "We check the activity and send you the itemised price.", "You upload passport copies and sign online.", "We file the application and send you the licence and company documents.", "We prepare the bank file and introduce you to suitable banks."]} />
       </Section>
       <Section title="Questions" className="!pt-0"><FaqList items={FAQS} /></Section>
+      <GuideLinks />
       <CtaBand context="Remote company setup" />
     </PageShell>
   );

@@ -25,14 +25,7 @@ export const Route = createFileRoute("/")({
     title: "Soft Bridge | Company formation in Dubai and the UAE",
     description: `We open your company in the UAE: trade licence, residence visas, tax registration and bank file. Mainland or ${FREE_ZONES.length} free zones and registries, with a written, itemised price before you pay.`,
     path: "/",
-    extraScripts: [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org", "@type": "ProfessionalService", name: SITE.name, url: SITE.website, telephone: SITE.phone, email: SITE.email,
-        address: { "@type": "PostalAddress", streetAddress: OFFICE.line1, addressLocality: `${OFFICE.area}, ${OFFICE.city}`, addressCountry: "AE" },
-        areaServed: "AE",
-      }),
-    }, faqJsonLd(QUESTIONS)],
+    extraScripts: [faqJsonLd(QUESTIONS)],
   }),
   component: Home,
 });
@@ -166,7 +159,7 @@ function Home() {
         <div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <h2 className="sb-h2">Questions we hear most</h2>
-            <a href="/faq" className="sb-btn-outline mt-6">All questions</a>
+            <div className="mt-6 flex flex-wrap gap-2.5"><a href="/faq" className="sb-btn-outline">All questions</a><a href="/insights" className="sb-btn-outline">Guides</a></div>
           </div>
           <FaqList items={QUESTIONS} />
         </div>

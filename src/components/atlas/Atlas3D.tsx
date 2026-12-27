@@ -13,6 +13,7 @@ import insetAbuDhabi from "@/assets/atlas/inset-abudhabi.webp";
 import { GEO, SCENES, PLACES, placeByKey, type LngLat } from "@/data/geo";
 import type { AtlasViewProps } from "./types";
 import { MarkerLayer, type MarkerLayerHandle } from "./MarkerLayer";
+import { DUSK, DUSK_GRADE, GlassPass } from "./dusk";
 import { LANDMARK_MODELS, landmarkMaterials } from "./landmarks";
 
 const LON0 = 54.0, LAT0 = 24.4;
@@ -28,10 +29,14 @@ const INSETS = [
   { url: insetAbuDhabi, box: [54.15, 54.85, 24.2, 24.76] },
 ];
 
-const VOID = new THREE.Color(0x8fa8c2); // haze space beyond the mapped area
+const DAY_VOID = 0x8fa8c2; // haze space beyond the mapped area
 
 interface Cam { x: number; z: number; dist: number; tilt: number; bearing: number }
-function sceneCam(name: string, aspect: number): Cam {
+function sceneCam(name: string, aspect: number, overview?: AtlasViewProps["overview"]): Cam {
+  if (name === "UAE" && overview) {
+    const half = Math.atan(Math.tan((FOV * Math.PI) / 360) * aspect);
+    return { x: toX(overview.center[0]), z: toZ(overview.center[1]), dist: (overview.span * KX) / 2 / Math.tan(half), tilt: overview.tilt, bearing: overview.bearing };
+  }
   const s = SCENES[name] ?? SCENES.UAE;
   const hfov = 2 * Math.atan(Math.tan((FOV * Math.PI) / 360) * aspect);
   // On tall screens the coast from Abu Dhabi to Ras Al Khaimah runs up the screen, so the land fills it.
@@ -58,9 +63,11 @@ async function loadBin(url: string) {
   return new DataView(await r.arrayBuffer());
 }
 
-export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace, onReady, onFail, focus, travel }: AtlasViewProps) {
+export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace, onReady, onFail, focus, travel, overview, dusk, glassRoot }: AtlasViewProps) {
   const focusRef = React.useRef(focus);
   focusRef.current = focus;
+  const overviewRef = React.useRef(overview);
+  overviewRef.current = overview;
   const wrap = React.useRef<HTMLDivElement>(null);
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const markers = React.useRef<MarkerLayerHandle>(null);
@@ -80,7 +87,10 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
     } catch { onFail?.(); return; }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = window.matchMedia("(max-width: 768px)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2));
+    const VOID = new THREE.Color(dusk ? DUSK.void : DAY_VOID);
+    // The evening map also holds a second copy of the picture for the glass, so its size is capped on large screens.
+    const ratio = (w: number, h: number) => { const d = window.devicePixelRatio || 1; return dusk ? Math.min(d, 2, Math.max(1, Math.sqrt(4.2e6 / Math.max(1, w * h)))) : Math.min(d, small ? 1.5 : 2); };
+    renderer.setPixelRatio(ratio(el.clientWidth, el.clientHeight));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;
@@ -92,18 +102,20 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
     scene.fog = new THREE.Fog(VOID.getHex(), 500, 1500);
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.5, 4000);
     // Daylight: blue sky light, a low warm sun for long shadows, and a cool rim from behind.
-    scene.add(new THREE.HemisphereLight(0xdfeaf7, 0xa8937a, 1.75));
-    const sun = new THREE.DirectionalLight(0xfff0dc, 2.3);
+    scene.add(dusk ? new THREE.HemisphereLight(DUSK.sky, DUSK.ground, 0.55) : new THREE.HemisphereLight(0xdfeaf7, 0xa8937a, 1.75));
+    const sun = new THREE.DirectionalLight(dusk ? DUSK.key : 0xfff0dc, dusk ? 3.4 : 2.3);
     sun.castShadow = true;
     sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
     sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5;
     scene.add(sun, sun.target);
-    const rim = new THREE.DirectionalLight(0xbfd4ee, 0.35);
+    const rim = new THREE.DirectionalLight(dusk ? DUSK.rim : 0xbfd4ee, dusk ? 1.5 : 0.35);
     rim.position.set(300, 160, -260);
     scene.add(rim);
 
     let disposed = false, raf = 0, dirty = true, shadowDirty = true;
-    const cam: Cam = sceneCam(emirateRef.current ?? "UAE", 1.6);
+    const scenic = (name: string, aspect: number) => sceneCam(name, aspect, overviewRef.current);
+    const glass = glassRoot?.current ? new GlassPass(renderer, cv, glassRoot.current, () => invalidate()) : null;
+    const cam: Cam = scenic(emirateRef.current ?? "UAE", 1.6);
     let tween: { from: Cam; to: Cam; t0: number; dur: number } | null = null;
     let chaseAt = 0;
     let chase: Cam | null = null; // scroll-driven target the camera eases towards
@@ -124,16 +136,18 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
     const selCanvas = document.createElement("canvas"); selCanvas.width = SW; selCanvas.height = SH;
     const selCtx = selCanvas.getContext("2d")!;
     const selTex = new THREE.CanvasTexture(selCanvas);
-    const uniforms = { uSel: { value: selTex }, uSurface: { value: null as THREE.Texture | null }, uDim: { value: 0.62 },
+    const uniforms = { uSel: { value: selTex }, uSurface: { value: null as THREE.Texture | null }, uDim: { value: dusk ? 0.36 : 0.62 }, uPick: { value: 0 },
       uIn0: { value: null as THREE.Texture | null }, uIn1: { value: null as THREE.Texture | null }, uBox0: { value: new THREE.Vector4(2, 3, 2, 3) }, uBox1: { value: new THREE.Vector4(2, 3, 2, 3) } };
     const recolor = (sel: string | null) => {
       selCtx.filter = "none";
-      selCtx.fillStyle = sel ? "#000" : "#fff";
+      // In the evening the whole country stands out from its neighbours, not only a chosen emirate.
+      const lit = sel ? GEO.emirates.filter((x) => x.name === sel) : dusk ? GEO.emirates : [];
+      uniforms.uPick.value = sel ? 1 : 0;
+      selCtx.fillStyle = lit.length ? "#000" : "#fff";
       selCtx.fillRect(0, 0, SW, SH);
-      if (sel) {
-        const e = GEO.emirates.find((x) => x.name === sel);
-        selCtx.filter = "blur(1.5px)"; selCtx.fillStyle = "#fff"; selCtx.strokeStyle = "#fff"; selCtx.lineWidth = 9; selCtx.lineJoin = "round";
-        for (const ring of e?.rings ?? []) {
+      for (const e of lit) {
+        selCtx.filter = dusk ? "blur(5px)" : "blur(1.5px)"; selCtx.fillStyle = "#fff"; selCtx.strokeStyle = "#fff"; selCtx.lineWidth = 9; selCtx.lineJoin = "round";
+        for (const ring of e.rings) {
           selCtx.beginPath();
           ring.forEach(([lon, lat], i) => { const x = ((lon - B.w) / (B.e - B.w)) * SW, y = ((B.n - lat) / (B.n - B.s)) * SH; if (i) selCtx.lineTo(x, y); else selCtx.moveTo(x, y); });
           selCtx.closePath(); selCtx.fill(); selCtx.stroke();
@@ -159,7 +173,7 @@ export default function Atlas3D({ emirate, selectedKey, highlight, onSelectEmira
       mat.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, uniforms);
         sh.fragmentShader = `uniform sampler2D uSel; uniform sampler2D uSurface; uniform sampler2D uIn0; uniform sampler2D uIn1;
-uniform vec4 uBox0; uniform vec4 uBox1; uniform float uDim;
+uniform vec4 uBox0; uniform vec4 uBox1; uniform float uDim; uniform float uPick;
 ` + sh.fragmentShader
           .replace("#include <map_pars_fragment>", `#include <map_pars_fragment>
 vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
@@ -172,12 +186,15 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
   vec4 sbSurf = texture2D(uSurface, vMapUv);
   diffuseColor.rgb = sbInset(diffuseColor.rgb, uIn0, uBox0);
   diffuseColor.rgb = sbInset(diffuseColor.rgb, uIn1, uBox1);
+${dusk ? DUSK_GRADE : ""}
   float sbLit = mix(uDim, 1.0, texture2D(uSel, vMapUv).r);
   diffuseColor.rgb *= mix(1.0, sbLit, smoothstep(0.3, 0.7, sbSurf.r));`)
+          .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+  totalEmissiveRadiance += vec3(0.022, 0.018, 0.075) * uPick * texture2D(uSel, vMapUv).r * smoothstep(0.3, 0.7, sbSurf.r);`)
           // Water reflects more sky at grazing angles, so the sea reads as water rather than a flat fill.
           // The mapped area dissolves into open space instead of ending in a hard rectangle.
           .replace("#include <opaque_fragment>", `  float sbFres = pow(1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 3.0);
-  outgoingLight += (1.0 - sbSurf.r) * sbFres * vec3(0.55, 0.72, 0.9) * 0.18;
+  outgoingLight += (1.0 - sbSurf.r) * sbFres * ${dusk ? "vec3(0.10, 0.10, 0.22) * 0.3; outgoingLight = mix(outgoingLight, dot(outgoingLight, vec3(0.3, 0.55, 0.15)) * vec3(1.15, 1.25, 2.4), (1.0 - sbSurf.r) * 0.75)" : "vec3(0.55, 0.72, 0.9) * 0.18"};
 #include <opaque_fragment>`)
           // After tone mapping and fog, so the faded edge is exactly the colour of the space around it.
           .replace("#include <fog_fragment>", `#include <fog_fragment>
@@ -189,7 +206,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       scene.add(terrain);
       // Beyond the mapped area: open water / distant land in the same tones.
       // Sky: haze at the horizon rising to clear blue, so the ground meets it without an edge.
-      const sg = new THREE.SphereGeometry(3000, 24, 32), sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), hi = new THREE.Color(0x2f6296), sco = new THREE.Color();
+      const sg = new THREE.SphereGeometry(3000, 24, 32), sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), hi = new THREE.Color(dusk ? DUSK.zenith : 0x2f6296), sco = new THREE.Color();
       for (let i = 0; i < sp.count; i++) { const h = Math.max(0, sp.getY(i) / 3000); sco.copy(VOID).lerp(hi, Math.min(1, h * 2.2)); sc.set([sco.r, sco.g, sco.b], i * 3); }
       sg.setAttribute("color", new THREE.BufferAttribute(sc, 3));
       sky = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false }));
@@ -199,7 +216,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       scene.add(apron);
 
       for (const e of GEO.emirates) {
-        const m = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false });
+        const m = new THREE.LineBasicMaterial({ color: dusk ? DUSK.border : 0xffffff, transparent: true, opacity: 0.55, depthWrite: false });
         borderMats.set(e.name, m);
         for (const ring of e.rings) {
           const pts = ring.map(([lon, lat]) => new THREE.Vector3(toX(lon), groundY(lon, lat) + 0.14, toZ(lat)));
@@ -212,7 +229,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     let roadMat: THREE.LineBasicMaterial | null = null;
     const buildRoads = (d: DataView) => {
       const pos: number[] = [], col: number[] = [];
-      const cols = [[1, 0.97, 0.9], [0.95, 0.9, 0.82], [0.85, 0.8, 0.72]];
+      const cols = dusk ? [[1, 0.95, 1], [0.55, 0.5, 0.75], [0.3, 0.27, 0.45]] : [[1, 0.97, 0.9], [0.95, 0.9, 0.82], [0.85, 0.8, 0.72]];
       let o = 0;
       while (o < d.byteLength) {
         const cls = d.getUint8(o), n = d.getUint8(o + 1); let x = d.getInt32(o + 2, true), z = d.getInt32(o + 6, true); o += 10;
@@ -227,7 +244,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
       g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      roadMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false });
+      roadMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false, blending: dusk ? THREE.AdditiveBlending : THREE.NormalBlending });
       scene.add(new THREE.LineSegments(g, roadMat));
       dirty = true; loop();
     };
@@ -246,7 +263,9 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
   float sbFy = fwidth(vSb.y) / 4.0, sbFu = fwidth(sbU) / 6.0;
   float sbBand = smoothstep(0.3, 0.42, abs(fract(vSb.y / 4.0) - 0.5)) , sbBay = smoothstep(0.36, 0.46, abs(fract(sbU / 6.0) - 0.5));
   float sbGlass = (1.0 - max(sbBand * 1.0, sbBay)) * (1.0 - smoothstep(0.25, 0.7, max(sbFy, sbFu)));
-  diffuseColor.rgb *= 1.0 - 0.42 * sbGlass * sbWall;`);
+  diffuseColor.rgb *= 1.0 - 0.42 * sbGlass * sbWall;`)
+        .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+  ${dusk ? "vec2 sbCell = floor(vec2(sbU / 6.0, vSb.y / 4.0)); totalEmissiveRadiance += vec3(0.95, 0.86, 1.0) * sbGlass * sbWall * step(0.62, fract(sin(dot(sbCell, vec2(12.9898, 78.233))) * 43758.5453)) * 0.75;" : ""}`);
     };
     const clearSpots = LANDMARK_MODELS.map((l) => ({ x: toX(l.point[0]) * 1000, z: toZ(l.point[1]) * 1000, r2: l.clear * l.clear }));
     const buildBuildings = (d: DataView, lowRise: boolean) => {
@@ -309,6 +328,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       landmarkGroups.forEach((g) => g.scale.setScalar(k));
     };
 
+    let detail: (() => void) | null = null;
     const start = async () => {
       try {
         const [hImg, rImg, sImg] = await Promise.all([loadImage(heightUrl), loadImage(small ? relief2k : relief4k), loadImage(surfaceUrl)]);
@@ -326,10 +346,17 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
         resize();
         const sel = selRef.current && placeByKey(selRef.current);
         if (sel) Object.assign(cam, placeCam(sel.point));
+        else if (dusk && !reduce && !emirateRef.current) {
+          // One slow arrival over the country, then the map is still.
+          const to = { ...cam };
+          Object.assign(cam, { dist: to.dist * 1.28, tilt: to.tilt + 13, bearing: to.bearing - 9 });
+          tween = { from: { ...cam }, to, t0: performance.now(), dur: 2800 };
+        }
         dirty = true;
         loop();
         onReady?.();
         // Real buildings and roads arrive after the first frame; low-rise blocks only on larger screens.
+        detail = () => { detail = null;
         INSETS.forEach((n, i) => loadImage(n.url).then((img) => {
           if (disposed) return;
           const [w, e, so, no] = n.box, u = (lon: number) => (lon - B.w) / (B.e - B.w), v2 = (lat: number) => (lat - B.s) / (B.n - B.s);
@@ -338,8 +365,11 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
           invalidate();
         }).catch(() => {}));
         loadBin("/data/atlas/towers.bin").then((d) => !disposed && buildBuildings(d, false)).catch(() => {});
-        loadBin("/data/atlas/roads.bin").then((d) => !disposed && buildRoads(d)).catch(() => {});
         if (!small) loadBin("/data/atlas/blocks.bin").then((d) => !disposed && buildBuildings(d, true)).catch(() => {});
+        };
+        // On the homepage the city models are fetched only when someone flies to a city.
+        if (!dusk || emirateRef.current || selRef.current) detail();
+        loadBin("/data/atlas/roads.bin").then((d) => !disposed && buildRoads(d)).catch(() => {});
       } catch { if (!disposed) onFail?.(); }
     };
 
@@ -365,12 +395,12 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       const f = scene.fog as THREE.Fog; f.near = cam.dist * 1.3; f.far = cam.dist * 5 + 60;
       // The sun and its shadow frustum follow the area in view.
       const sd = Math.max(6, cam.dist * 0.75);
-      sun.target.position.set(cam.x, 0, cam.z); sun.position.set(cam.x - sd * 1.5, sd * 1.15, cam.z + sd * 0.9);
+      sun.target.position.set(cam.x, 0, cam.z); sun.position.set(cam.x - sd * 1.5, sd * (dusk ? 0.62 : 1.15), cam.z + sd * (dusk ? -0.5 : 0.9));
       const sc = sun.shadow.camera; sc.left = -sd; sc.right = sd; sc.top = sd; sc.bottom = -sd; sc.near = sd * 0.1; sc.far = sd * 5; sc.updateProjectionMatrix();
       // Emirate outlines are country-scale data: they fade out close up, where the surveyed coast takes over.
       const bf = Math.max(0, Math.min(1, (cam.dist - 90) / 120));
-      borderMats.forEach((m) => { m.opacity = (m.userData.o ?? 0.5) * bf; m.visible = bf > 0; });
-      if (roadMat) roadMat.opacity = Math.max(0.12, Math.min(0.7, 60 / cam.dist));
+      borderMats.forEach((m) => { m.opacity = (m.userData.o ?? 0.5) * bf * (dusk ? 0.6 : 1); m.visible = bf > 0; });
+      if (roadMat) roadMat.opacity = dusk ? Math.max(0.13, Math.min(0.3, 60 / cam.dist)) : Math.max(0.12, Math.min(0.7, 60 / cam.dist));
       renderer.shadowMap.needsUpdate = true;
     };
     const frame = () => {
@@ -397,7 +427,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       dirty = false;
       applyScale();
       place();
-      renderer.render(scene, camera);
+      if (glass) { if (glass.render(scene, camera)) dirty = true; } else renderer.render(scene, camera);
       markers.current?.layout(project, cam.dist);
       return true;
     };
@@ -411,13 +441,16 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
+      if (dusk) renderer.setPixelRatio(ratio(w, h));
       renderer.setSize(w, h, false);
+      glass?.resize(w, h, renderer.getPixelRatio());
       camera.aspect = w / h;
       const f = focusRef.current;
       if (f) camera.setViewOffset(w, h, (0.5 - f.x) * w, (0.5 - f.y) * h, w, h); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
-      if (travelRef.current && !selRef.current) { if (heights) api.current?.follow(travelRef.current.scenes, travelRef.current.t); else Object.assign(cam, sceneCam(travelRef.current.scenes[Math.round(travelRef.current.t)], camera.aspect)); }
-      else if (!tween && !userMoved) Object.assign(cam, sceneCam(emirateRef.current ?? "UAE", camera.aspect));
+      if (travelRef.current && !selRef.current) { if (heights) api.current?.follow(travelRef.current.scenes, travelRef.current.t); else Object.assign(cam, scenic(travelRef.current.scenes[Math.round(travelRef.current.t)], camera.aspect)); }
+      else if (!tween && !userMoved) Object.assign(cam, scenic(emirateRef.current ?? "UAE", camera.aspect));
+      if (dusk && heights) { dirty = true; frame(); } // same frame, so a resize never shows an empty canvas
       invalidate();
     };
     let userMoved = false;
@@ -473,7 +506,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
       },
       follow: (scenes, t) => {
         const i = Math.max(0, Math.min(scenes.length - 1, Math.floor(t))), j = Math.min(scenes.length - 1, i + 1), f = Math.max(0, Math.min(1, t - i));
-        const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, a = sceneCam(scenes[i], camera.aspect || 1.6), b = sceneCam(scenes[j], camera.aspect || 1.6);
+        const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, a = scenic(scenes[i], camera.aspect || 1.6), b = scenic(scenes[j], camera.aspect || 1.6);
         const to = mix(a, b, e);
         // Long hops rise and come back down, like a flight between cities.
         to.dist *= 1 + Math.sin(Math.PI * f) * Math.min(0.9, Math.hypot(b.x - a.x, b.z - a.z) / 260);
@@ -481,12 +514,12 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
         invalidate();
       },
       fly: (name) => {
-        const to = sceneCam(name, camera.aspect || 1.6);
+        const to = scenic(name, camera.aspect || 1.6);
         userMoved = false; chase = null;
         if (reduce) { Object.assign(cam, to); tween = null; } else tween = { from: { ...cam }, to, t0: performance.now(), dur: 1500 };
         invalidate();
       },
-      recolor,
+      recolor: (e) => { recolor(e); if (e) detail?.(); },
       zoom: (f) => { tween = null; chase = null; userMoved = true; cam.dist *= f; clampCam(); invalidate(); },
       reset: () => api.current?.fly(emirateRef.current ?? "UAE"),
       render: invalidate,
@@ -496,7 +529,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
     void start();
 
     return () => {
-      disposed = true; cancelAnimationFrame(raf); ro.disconnect();
+      disposed = true; cancelAnimationFrame(raf); ro.disconnect(); glass?.dispose();
       cv.removeEventListener("pointerdown", down); cv.removeEventListener("pointermove", move); cv.removeEventListener("pointerup", up); cv.removeEventListener("pointercancel", up);
       cv.removeEventListener("wheel", wheel); cv.removeEventListener("keydown", key); cv.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose?.(); const mat = m.material as THREE.Material | THREE.Material[] | undefined; (Array.isArray(mat) ? mat : mat ? [mat] : []).forEach((x) => x.dispose()); });
@@ -526,7 +559,7 @@ vec3 sbInset(vec3 base, sampler2D t, vec4 box) {
         ref={canvas} tabIndex={0} aria-label="3D map of the United Arab Emirates. Use the arrow keys to move and plus or minus to zoom. All locations are also listed beside the map."
         className="absolute inset-0 h-full w-full cursor-grab touch-pan-y outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       />
-      <MarkerLayer ref={markers} places={PLACES} emirate={emirate} selectedKey={selectedKey} highlight={highlight} onSelectEmirate={onSelectEmirate} onSelectPlace={onSelectPlace} />
+      <MarkerLayer ref={markers} places={PLACES} emirate={emirate} selectedKey={selectedKey} highlight={highlight} onSelectEmirate={onSelectEmirate} onSelectPlace={onSelectPlace} keepClear={glassRoot} />
       <div className={`absolute bottom-4 right-4 z-10 flex-col ${travel || selectedKey ? "hidden lg:flex" : "flex"} overflow-hidden sb-glass-dark !rounded-2xl text-white`}>
         <button type="button" aria-label="Zoom in" className="grid h-10 w-10 place-items-center text-lg hover:bg-white/10" onClick={() => api.current?.zoom(0.72)}>+</button>
         <button type="button" aria-label="Zoom out" className="grid h-10 w-10 place-items-center border-t border-white/15 text-lg hover:bg-white/10" onClick={() => api.current?.zoom(1.38)}>−</button>

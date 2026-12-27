@@ -5,7 +5,8 @@ import { Logo } from "@/components/site/Logo";
 import { NAV_MAIN, NAV_MORE } from "@/components/site/nav";
 import { WA_LINK, SITE } from "@/lib/site";
 
-export function Header() {
+/** `overMap`: white on the homepage map until the page is scrolled. */
+export function Header({ overMap = false }: { overMap?: boolean }) {
   const [more, setMore] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +35,7 @@ export function Header() {
 
   const link = "relative whitespace-nowrap px-3.5 py-2.5 text-[16px] transition-colors";
   return (
-    <div ref={ref} className="fixed inset-x-0 top-0 z-50">
+    <div ref={ref} className="fixed inset-x-0 top-0 z-50" data-over-map={(overMap && !scrolled) || undefined}>
       <header className={`transition-[background,box-shadow] duration-300 ${scrolled ? "bg-white/95 shadow-[0_1px_0_rgb(16_22_43/0.08)]" : ""}`}>
         <div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">

@@ -122,8 +122,8 @@ export function BusinessSimulator() {
           <div className="sim-dock sim-start">
             {/* Pressed before the page has finished loading, the browser sends the words to the setup finder by itself. */}
             <form action="/calculator" onSubmit={(e) => { e.preventDefault(); begin(draft); }} className="sim-glass sim-field" data-glass="3.2,0.34">
-              <label htmlFor="sim-idea" className="sr-only">What business do you want to open?</label>
-              <input ref={input} id="sim-idea" name="q" maxLength={500} autoComplete="off" enterKeyHint="go" placeholder="What business do you want to open?" value={draft} onChange={(e) => setDraft(e.target.value)} />
+              <label htmlFor="sim-idea" className="sr-only">What business do you want to build?</label>
+              <input ref={input} id="sim-idea" name="q" maxLength={500} autoComplete="off" enterKeyHint="go" placeholder="What business do you want to build?" value={draft} onChange={(e) => setDraft(e.target.value)} />
               <button type="submit" className="sim-go" aria-label="Start"><span>Start</span><ArrowRight aria-hidden /></button>
             </form>
             <div className="sim-examples" role="group" aria-label="Examples">{EXAMPLES.map(([t, q, Icon]) => <button key={t} type="button" onClick={() => begin(q)}><Icon aria-hidden />{t}</button>)}</div>

@@ -103,13 +103,13 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   interface Cam extends Shot { ox: number; oy: number; sw: number; sh: number }
   const goal = (): Cam => {
     const r = safeR, frame = { ox: r.x + r.w / 2, oy: r.y + r.h / 2, sw: r.w, sh: r.h }, tall = r.h > r.w * 0.9;
-    if (!want.business) return { ...(tall || o.small ? HOME_SMALL : HOME), ox: W / 2, oy: H * (tall || o.small ? 0.5 : 0.58), sw: W * 0.97, sh: H * 0.5 };
+    if (!want.business) return { ...(tall || o.small ? HOME_SMALL : HOME), ox: W / 2, oy: H * (tall || o.small ? 0.5 : 0.535), sw: W * 0.97, sh: H * 0.5 };
     const b = SHOT[want.business], c = { ...b, ...frame }, side = b.az < 0 ? 1 : -1, d = DOOR[want.business];
     switch (want.at) {
       case "jurisdiction": return { ...c, el: 0.5, az: b.az * 0.7, hw: b.hw * 1.75, hh: b.hh * 1.45 };
-      case "licence": return { ...c, x: (b.x + d[0]) / 2, y: want.business === "office" ? 8 : 3.4, z: (b.z + d[2]) / 2, az: want.business === "office" ? 0.86 : b.az + side * 0.16, el: 0.13, hw: b.hw * 0.78, hh: want.business === "office" ? 9 : b.hh * 0.82 };
+      case "licence": return { ...c, x: (b.x + d[0]) / 2, y: want.business === "office" ? 8 : 3.4, z: (b.z + d[2]) / 2, az: want.business === "office" ? 0.6 : b.az + side * 0.16, el: 0.13, hw: b.hw * 0.78, hh: want.business === "office" ? 9 : b.hh * 0.82 };
       case "approvals": return { ...c, az: b.az + side * 0.34, el: 0.3, hw: b.hw * 1.04, hh: b.hh * 1.12 };
-      case "visas": return { ...c, x: d[0], y: 2.2, z: d[2], az: want.business === "office" ? 0.92 : b.az * 0.72, el: want.business === "office" ? 0.2 : 0.14, hw: Math.max(8, b.hw * 0.62), hh: 4.6 };
+      case "visas": return { ...c, x: d[0], y: 2.2, z: d[2], az: want.business === "office" ? 0.6 : b.az * 0.72, el: want.business === "office" ? 0.2 : 0.14, hw: Math.max(8, b.hw * 0.62), hh: 4.6 };
       case "launch": return { ...c, y: b.y + b.hh * 0.12, az: b.az * 1.12, el: b.el * 0.86, hw: b.hw * 1.16, hh: b.hh * 1.2 };
       default: return c;
     }
@@ -121,7 +121,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
     const f = H / 2 / Math.tan((FOV * Math.PI) / 360), rise = io(clamp(mapT * 2)), dist0 = f * Math.max(cam.hw / (cam.sw / 2), cam.hh / (cam.sh / 2));
     const idle = o.calm ? 0 : Math.sin(now * 0.11) * (want.business ? 0.035 : 0.05), az = cam.az + drag.az + idle + ptr.sx * 0.035, el = Math.min(1.35, Math.max(0.075, cam.el + drag.el - ptr.sy * 0.012 + (1.25 - cam.el) * rise)), dist = Math.max(16, dist0) * (1 + 3.2 * rise * rise);
     camera.position.set(cam.x + Math.sin(az) * Math.cos(el) * dist, Math.max(2.2, cam.y + Math.sin(el) * dist), cam.z + Math.cos(az) * Math.cos(el) * dist); camera.lookAt(cam.x, cam.y, cam.z);
-    u.uNear.value = want.business && mapT === 0 ? dist * (want.at === "launch" || want.at === "jurisdiction" ? 0.42 : want.at === "licence" || want.at === "visas" ? 0.82 : 0.66) : 0; camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
+    u.uNear.value = want.business && mapT === 0 ? dist * (want.at === "launch" || want.at === "jurisdiction" ? (W < 760 ? 0.86 : 0.42) : W < 760 ? 0.89 : 0.82) : 0; camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
     lens.focus.set(dist * 1.35 + 25, dist * 2.6 + 170, 2.6); (u.uAir.value as THREE.Vector2).set(dist * 0.9 + 60, dist + 560);
     // The map: seen whole, or from just above the emirate while arriving and leaving.
     const k = io(clamp((mapT - 0.5) * 2)), r = safeR, aspect = r.w / r.h, narrow = W < 760, whole = narrow ? Math.max(54 / aspect, 38) : Math.max(40, 74 / aspect), d2 = whole * (0.20 + 0.80 * k), tilt = 0.98 - 0.14 * (1 - k);
@@ -147,7 +147,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
     mapT = near(mapT, toward(mapT, want.map ? 1 : 0, dt * 0.42 * fast)); if (want.emirate) mapFrom.lerp(emiratePoint(want.emirate), o.calm ? 1 : ease(3)); if (mapT > 0.4) { aerial.paint(want.emirate, hover); if (aerial.step(!!(want.emirate ?? hover), ease(5))) move = true; }
     veilLens.v = 1 - THREE.MathUtils.smoothstep(Math.abs(mapT - 0.5), 0.015, 0.2);
     const showDim = want.business && !(want.plan && want.at === "launch") ? 1 : 0; dim = near(dim, toward(dim, showDim, dt * 0.8 * fast)); u.uDim.value = io(dim);
-    eve = near(eve, toward(eve, want.at === "launch" ? 1 : 0, dt * 0.36 * fast)); const e = io(eve); (u.uDay.value as THREE.Vector3).set(1 - 0.90 * e, 1 - 0.875 * e, 1 - 0.80 * e); u.uLamp.value = e; (u.uHaze.value as THREE.Color).copy(HAZE).lerp(evening, e); renderer.toneMappingExposure = 1 + 0.55 * e;
+    eve = near(eve, toward(eve, want.at === "launch" ? 1 : 0, dt * 0.36 * fast)); const e = io(eve); (u.uDay.value as THREE.Vector3).set(1 - 0.90 * e, 1 - 0.875 * e, 1 - 0.80 * e); u.uLamp.value = e; (u.uHaze.value as THREE.Color).copy(HAZE).lerp(evening, e); renderer.toneMappingExposure = 1.16 + 0.5 * e;
     // the plot
     if (want.business) focusOn(want.business); const drawLine = want.business && want.at && want.at !== "activity" && mapT < 0.35 ? 1 : 0; lineT = near(lineT, toward(lineT, drawLine, dt * (drawLine ? 0.55 : 1.6) * fast)); line.visible = lineT > 0; lineMat.uniforms.uDraw.value = io(lineT) * (1 - 0.0) ;
     signs.signs.forEach((q, f) => { q.draw(f === want.business ? want.brand : null); q.set(f === want.business && want.brand ? Math.max(e, 0.85) : e * 0.9, f === want.business || !want.business ? 0 : io(dim)); });

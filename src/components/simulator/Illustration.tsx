@@ -1,5 +1,5 @@
-// Path-traced pictures of the same district: seen for the first moments, and instead of the live scene where WebGL is missing.
-// They are drawn by scripts/simulator/district/stills.py from the models the live scene uses.
+// Pictures of the same district: seen for the first moments, and instead of the live scene where WebGL is missing.
+// scripts/simulator/stills.cjs takes them from the live scene itself.
 import * as React from "react";
 import type { Family } from "@/lib/simulator";
 import relief from "@/assets/atlas/relief-2k.webp";
@@ -16,6 +16,6 @@ function FlatMap({ emirate, onEmirate }: { emirate: string | null; onEmirate: (e
 export function Illustration({ family, evening, map, emirate, onEmirate, base, flat }: { family: Family | null; evening: boolean; map: boolean; emirate: string | null; onEmirate: (e: string) => void; base: string; flat: boolean }) {
   const m = `${base}media/district/still-`;
   if (flat && map) return <div className="sim-still"><img src={relief} alt="" className="sim-around" /><FlatMap emirate={emirate} onEmirate={onEmirate} /></div>;
-  if (flat && family) return <div className="sim-still"><picture key={`${family}${evening}`} className="sim-shot"><source media="(max-width: 1023px)" srcSet={`${m}${family}${evening ? "-evening" : ""}-tall.webp`} /><img src={`${m}${family}${evening ? "-evening" : ""}.webp`} alt="" width={1920} height={1200} /></picture></div>;
-  return <div className="sim-still"><picture><source media="(max-width: 1023px) and (orientation: portrait)" srcSet={`${m}open-tall.webp`} /><img src={`${m}open.webp`} alt="" width={2400} height={1350} fetchPriority="high" /></picture></div>;
+  if (flat && family) return <div className="sim-still"><picture key={`${family}${evening}`} className="sim-shot"><source media="(max-width: 1023px)" srcSet={`${m}${family}${evening ? "-evening" : ""}-tall.webp`} /><img src={`${m}${family}${evening ? "-evening" : ""}.webp`} alt="" width={2400} height={1500} /></picture></div>;
+  return <div className="sim-still"><picture><source media="(max-width: 1023px) and (orientation: portrait)" srcSet={`${m}open-tall.webp`} /><img src={`${m}open.webp`} alt="" width={2560} height={1440} fetchPriority="high" /></picture></div>;
 }

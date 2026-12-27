@@ -6,7 +6,7 @@
 .sim-ground { position: absolute; inset: 0 0 auto; z-index: -1; height: 100svh; min-height: 620px; }
 /* A shade for the words at the top. The menu brings its own dark ground (src/styles.css). */
 .sim-ground::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(12 14 30 / 0.5), rgb(12 14 30 / 0)); pointer-events: none; }
-.sim[data-phase="open"] .sim-ground::after { height: 64%; background: linear-gradient(rgb(12 14 30 / 0.66), rgb(12 14 30 / 0.52) 50%, rgb(12 14 30 / 0)); }
+.sim[data-phase="open"] .sim-ground::after { height: 64%; background: linear-gradient(rgb(12 14 30 / 0.62), rgb(12 14 30 / 0.46) 50%, rgb(12 14 30 / 0)); }
 .sim-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; opacity: 0; transition: opacity 1.1s ease; }
 .sim[data-live] .sim-canvas { opacity: 1; cursor: grab; }
 .sim[data-live] .sim-canvas:active { cursor: grabbing; }
@@ -102,7 +102,7 @@
 .sim-labels > * { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; white-space: nowrap; }
 .sim-labels > button span { display: block; translate: 9px -50%; padding: 3px 9px; border-radius: 999px; background: rgb(10 12 26 / 0.62); font-size: 13.5px; } .sim-labels > button::before { content: ""; position: absolute; left: 0; top: 0; width: 8px; height: 8px; translate: -4px -4px; border-radius: 50%; background: #fff; }
 .sim-labels > button[data-on] span { background: #fff; color: var(--night); font-weight: 500; } .sim-labels > button:is([data-e="Dubai"], [data-e="Ajman"], [data-e="Abu Dhabi"]) span { translate: calc(-100% - 9px) -50%; }
-@media (max-width: 759px) { .sim-labels > button:is([data-e="Fujairah"], [data-e="Ras Al Khaimah"], [data-e="Umm Al Quwain"]) span { translate: calc(-100% - 9px) -50%; } .sim-labels > button[data-e="Abu Dhabi"] span { translate: 9px -50%; } .sim-labels > button[data-e="Ajman"] span { translate: calc(-100% - 9px) -74%; } .sim-labels > button[data-e="Dubai"] span { translate: calc(-100% - 9px) -20%; } }
+@media (max-width: 759px) { .sim-labels > button span { padding: 1px 8px; font-size: 12.5px; } .sim-labels > button:is([data-e="Fujairah"], [data-e="Ras Al Khaimah"], [data-e="Umm Al Quwain"]) span { translate: calc(-100% - 9px) -85%; } .sim-labels > button[data-e="Fujairah"] span { translate: calc(-100% - 9px) -30%; } .sim-labels > button[data-e="Abu Dhabi"] span { translate: 9px -50%; } .sim-labels > button[data-e="Ajman"] span { translate: calc(-100% - 9px) -42%; } .sim-labels > button[data-e="Dubai"] span { translate: calc(-100% - 9px) 0; } }
 .sim[data-map] .sim-labels > button { pointer-events: auto; }
 .sim-tag { transition: opacity 0.5s; } .sim-tag i { position: absolute; width: 1.5px; height: 44px; translate: -0.75px -44px; background: linear-gradient(#fff, rgb(255 255 255 / 0.35)); } .sim-tag i::after { content: ""; position: absolute; bottom: -4px; left: -3.25px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgb(124 98 255 / 0.55); } .sim-tag b { position: absolute; translate: -50% calc(-100% - 43px); padding: 6px 12px; border-radius: 999px; background: rgb(14 16 30 / 0.84); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); font-size: 14px; font-weight: 500; }
 

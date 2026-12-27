@@ -95,9 +95,24 @@ def truck(cab="car_white", load="box_blue", trailer=True):
     for x in (1.55, -0.6):
         for y in (-1, 1): wheel(x, y * 1.0, 0.5, 0.34, y)
     if trailer:
-        box(-12.6, -0.9, -1.0, 1.0, 1.0, 1.28, "gunmetal", **V); container(load, -12.5, -0.5, 1.28)
+        box(-12.6, -0.9, -1.0, 1.0, 1.0, 1.28, "gunmetal", **V); load_box(load, -12.5, -0.5, 1.28)
         for x in (-9.2, -10.5, -11.8):
             for y in (-1, 1): wheel(x, y * 1.0, 0.5, 0.34, y)
+
+
+def load_box(mat, x0, x1, z, y=1.22, h=2.6, n=48):
+    """The trailer's box. Its light is kept at the corners, so the walls are cut into ribs."""
+    X = np.linspace(x0 + .12, x1 - .12, n + 1); a, b = z + .14, z + h - .12
+    for i in range(n):
+        d0, d1 = [(0, .035, .035, 0)[(i + q) % 4] for q in (0, 1)]
+        face([(X[i], -y + d0, a), (X[i + 1], -y + d1, a), (X[i + 1], -y + d1, b), (X[i], -y + d0, b)], mat, kind="vertex", keep=True); face([(X[i + 1], y - d1, a), (X[i], y - d0, a), (X[i], y - d0, b), (X[i + 1], y - d1, b)], mat, kind="vertex", keep=True)
+        if i % 4 == 0: j = i + 4; face([(X[i], -y + .06, z + h), (X[j], -y + .06, z + h), (X[j], y - .06, z + h), (X[i], y - .06, z + h)], mat, kind="vertex", keep=True)
+    for x, s_ in ((x0, -1), (x1, 1)): q = [(x, -y + .08, a), (x, y - .08, a), (x, y - .08, b), (x, -y + .08, b)]; face(q if s_ > 0 else q[::-1], mat, kind="vertex", keep=True)
+    for c in (x0, x1):
+        for b_ in (-y, y): box(c - .05, c + .05, b_ - .05, b_ + .05, z, z + h, mat, **V)
+    for b_ in (-y, y):
+        for c in (z, z + h - .1): box(x0, x1, b_ - .04, b_ + .04, c, c + .12, mat, **V)
+    for k in (-0.62, -0.2, 0.2, 0.62): rod((x0 - .05, k, z + .1), (x0 - .05, k, z + h - .1), 0.025, "steel", 5)
 
 
 def container(mat, x0=-6.05, x1=6.05, z=0.0, kind="atlas"):

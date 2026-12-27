@@ -26,7 +26,7 @@ export function HomeOpening() {
   const [emirate, setEmirate] = React.useState<string | null>(null);
   const [place, setPlace] = React.useState<string | null>(null);
   const [panel, setPanel] = React.useState(false);
-  const root = React.useRef<HTMLElement>(null), form = React.useRef<HTMLFormElement>(null), bar = React.useRef<HTMLDivElement>(null);
+  const root = React.useRef<HTMLElement>(null), form = React.useRef<HTMLFormElement>(null);
   const asked = plan.text !== "";
   const i = React.useMemo(() => readIntent(plan.text, plan.answers), [plan]);
   const est = React.useMemo(() => estimateFor(i), [i]);
@@ -60,18 +60,20 @@ export function HomeOpening() {
   };
 
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // A new answer appears under the search box; on small screens the box moves up so both are in view.
-  React.useEffect(() => {
-    if (!plan.text || !form.current) return;
-    const tray = root.current?.querySelector(".hm-tray");
-    if (innerWidth < 1024) form.current.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
-    else tray?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
-  }, [plan.text]);
-  React.useEffect(() => { if (panel && innerWidth < 1024) bar.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "end" }); }, [panel, emirate]);
+  /** Moves the page only as far as needed, and never puts `top` under the fixed header. */
+  const reveal = (top: string, bottom: string) => {
+    const a = root.current?.querySelector(top)?.getBoundingClientRect(), b = root.current?.querySelector(bottom)?.getBoundingClientRect();
+    if (!a || !b) return;
+    const room = a.top - (innerWidth < 1024 ? 80 : 96), by = innerWidth < 1024 ? room : Math.min(room, Math.max(0, b.bottom - innerHeight + 16));
+    if (Math.abs(by) > 2) scrollBy({ top: by, behavior: calm() ? "auto" : "smooth" });
+  };
+  // The answer opens right under the search box, with the box still in view.
+  React.useEffect(() => { if (plan.text) reveal(".hm-field", ".hm-tray"); }, [plan.text]);
+  // On phones the options open under the map: the chosen emirate stays on screen above them.
+  React.useEffect(() => { if (panel && innerWidth < 1024) reveal(".hm-map", ".hm-options"); }, [panel, emirate]);
 
   return (
-    <section ref={root} className="hm" data-asked={asked || undefined} data-panel={panel || undefined} aria-label="Find your licence">
-      <HomeMap glassRoot={root} panelOpen={panel} emirate={emirate} selectedKey={place} highlight={highlight} onSelectEmirate={chooseEmirate} onSelectPlace={choosePlace} />
+    <section ref={root} className="hm" data-asked={asked || undefined} data-panel={panel || undefined} data-close={emirate ? "" : undefined} aria-label="Find your licence">
       <div className="sb-container hm-stage">
         <div className="hm-first">
         <div className="hm-words">
@@ -98,7 +100,9 @@ export function HomeOpening() {
           {asked && <Tray key={plan.text} i={i} est={est} options={options} plan={plan} onAnswer={answer} onKeep={() => saveBrief(briefOf(i, plan.answers, options))} />}
         </div>
 
-        <div ref={bar} className="hm-emirates">
+        <HomeMap glassRoot={root} emirate={emirate} selectedKey={place} highlight={highlight} onSelectEmirate={chooseEmirate} onSelectPlace={choosePlace} />
+
+        <div className="hm-emirates">
           <div className="hm-glass hm-bar" data-glass="2.6,0.34" role="group" aria-label="Choose an emirate">
             <div className="sb-scroll-x hm-bar-in">
               <button type="button" aria-pressed={!emirate} onClick={() => chooseEmirate(null)}>All UAE</button>

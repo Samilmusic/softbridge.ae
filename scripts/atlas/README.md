@@ -8,4 +8,6 @@ Scripts that produced `src/assets/atlas/*` and `public/data/atlas/*`. Run from t
 
 4. Natural-colour textures (these replace the ones `bake_relief.py` draws): `satellite_list.py` finds clear Sentinel-2 scenes, `satellite_composite.py full|dubai|abudhabi` takes the median of several dates, `satellite_textures.py` writes `src/assets/atlas/relief-*.webp` and `inset-*.webp`. The list also needs the 39Q/39R "Z" column.
 
+5. `bake_dusk_2d.py` writes the evening pictures for the flat homepage map (`dusk-*.webp`), and `evening_stills.cjs` the homepage stills. Run both after changing the evening light in `src/components/atlas/dusk.ts`.
+
 Sources: modified Copernicus Sentinel data 2026, Overture Maps release 2026-12-16.0 (OpenStreetMap contributors, ODbL), Mapzen/AWS Terrain Tiles, Natural Earth.

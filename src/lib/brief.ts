@@ -5,29 +5,33 @@ import type { Answers, Intent } from "@/lib/intent";
 import { goodsByKey } from "@/lib/kinds";
 import { waLink } from "@/lib/site";
 
+/** The name the visitor would like, and the look of its logo (src/components/simulator/artwork.ts). */
+export interface Brand { name: string; style: number; color: number }
 export interface Brief {
   text: string; label: string; place: string; market: string; premises: string; sells: string;
   visas: number | null; shareholders: number | null; remote: boolean;
   options: string[]; activity: string; price: string;
+  /** Undefined until the visitor was asked; an empty name means they have none yet. */
+  brand?: Brand;
   /** Follow-up answers, so another page can pick up exactly where the visitor stopped. */
   answers: Answers;
 }
 export const MARKET_LABEL: Record<string, string> = { uae_public: "The public in the UAE", uae_b2b: "Companies in the UAE", uae_online: "Shoppers online in the UAE", international: "Clients outside the UAE", online: "Online customers abroad" };
 export const OFFICE_LABEL: Record<string, string> = { none: "No office", flexi: "Shared desk", office: "Private office", retail: "Shop or outlet", warehouse: "Warehouse or workshop" };
 
-export function briefFrom(i: Intent, answers: Answers = {}, more: { options?: string[]; activity?: string; price?: string } = {}): Brief {
+export function briefFrom(i: Intent, answers: Answers = {}, more: { options?: string[]; activity?: string; price?: string; brand?: Brand } = {}): Brief {
   return {
     text: i.text, label: i.label || i.reserved || "",
     place: i.emirateIsMarket ? `Customers in ${i.emirate}, office not decided` : i.emirate ? (i.area && i.area !== i.emirate ? `${i.area}, ${i.emirate}` : i.emirate) : i.anyEmirate ? "Not decided" : "",
     market: i.market ? MARKET_LABEL[i.market] ?? "" : "", premises: i.office ? OFFICE_LABEL[i.office] : "", sells: goodsByKey(i.detail)?.label ?? "",
     visas: i.visas, shareholders: i.shareholders, remote: !!i.remote,
-    options: more.options ?? [], activity: more.activity ?? "", price: more.price ?? "", answers,
+    options: more.options ?? [], activity: more.activity ?? "", price: more.price ?? "", answers, brand: more.brand,
   };
 }
 export function briefLines(b: Brief): [string, string][] {
   const same = b.text.trim().toLowerCase() === b.label.toLowerCase();
   return ([
-    ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
+    ["Company name (proposed)", b.brand?.name ?? ""], ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
     ["Visas", b.visas === null ? "" : String(b.visas)], ["Shareholders", b.shareholders === null ? "" : String(b.shareholders)], ["Setting up from abroad", b.remote ? "Yes" : ""],
     ["Options shown", b.options.join(", ")], ["Official activity chosen", b.activity], ["Price shown", b.price],
   ] as [string, string][]).filter(([, v]) => v);
@@ -39,6 +43,8 @@ export const briefBooking = (b: Brief, mode?: "in_person" | "online") => `/book-
 
 const KEY = "sb-brief", EVENT = "sb-brief";
 export function saveBrief(b: Brief | null) {
+  // Pages that do not ask for the name keep the one already given for the same business.
+  if (b && !b.brand) { const old = loadBrief(); if (old?.brand && old.text === b.text) b = { ...b, brand: old.brand }; }
   try { if (b) sessionStorage.setItem(KEY, JSON.stringify(b)); else sessionStorage.removeItem(KEY); window.dispatchEvent(new Event(EVENT)); } catch { /* storage blocked: links still carry the brief */ }
 }
 export function loadBrief(): Brief | null {

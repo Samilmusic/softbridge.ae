@@ -36,7 +36,7 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
   const link = "relative whitespace-nowrap px-3.5 py-2.5 text-[16px] transition-colors";
   return (
     <div ref={ref} className="fixed inset-x-0 top-0 z-50" data-over-map={(overMap && !scrolled) || undefined}>
-      <header className={`transition-[background,box-shadow] duration-300 ${scrolled ? "bg-white/95 shadow-[0_1px_0_rgb(16_22_43/0.08)]" : ""}`}>
+      <header className={`${scrolled ? "bg-white/95 shadow-[0_1px_0_rgb(16_22_43/0.08)]" : ""}`}>
         <div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">
             <Logo size={46} />

@@ -1,205 +1,207 @@
-// The studio of the Business Simulator: platform, light, city, camera, and the assembly of the chosen business.
+// The live district of the Business Simulator: loads the baked city, moves its traffic and people, and takes the camera
+// along the steps of a company formation, from the chosen business up to the emirate and back down to its plot.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import type { Family } from "@/lib/simulator";
-import { createMaterials } from "./materials";
-import { Lens } from "./lens";
-import { brandScreen, createSign } from "./sign";
+import type { Family, StageId } from "@/lib/simulator";
 import type { Brand } from "@/lib/brief";
-import { createTable, emiratePoint } from "./table";
-import { disposeCity, loadCity, riseCity, type City } from "./city";
+import { Lens } from "./lens";
+import { HAZE, materials, shared } from "./light";
+import { createSigns } from "./sign";
+import { createAerial, emiratePoint } from "./aerial";
+import { createTraffic, type Mover } from "./traffic";
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export interface Scene { room: Family | null; /** 0 shell, 1 fixtures, 2 furniture, 3 lights on. -1 empty platform. */ layer: number; tags: string[]; map: boolean; emirate: string | null; pins: string[]; view: "open" | "build" | "plan"; /** Name and logo on the sign. */ brand: Brand | null }
+export interface Scene { business: Family | null; at: StageId | null; map: boolean; emirate: string | null; pins: string[]; /** Residence visas asked for. */ team: number; brand: Brand | null; plan: boolean }
 export interface StageOptions { base: string; small: boolean; calm: boolean; onReady: () => void; onFail: () => void; onEmirate: (e: string) => void; labels: () => Map<string, HTMLElement> }
 export interface Stage { set: (s: Scene) => void; safe: (r: Rect) => void; dispose: () => void; /** For tests and still pictures: advance by seconds and draw once. */ step: (dt: number, draw?: boolean) => void; settled: () => boolean }
 
-interface Piece { node: THREE.Object3D; layer: number; mode: string; tag: string; home: THREE.Vector3; h: number; t: number; delay: number }
-interface Room { top: number; group: THREE.Group; pieces: Piece[]; floor: { value: number }; slab: THREE.Mesh }
-
-const TOP = 0, GROUND = -0.95, FOV = 25;
-const out = (t: number) => 1 - Math.pow(1 - t, 3.4), io = (t: number) => t * t * (3 - 2 * t);
-const HAZE = 0x565080, DEEP = 0x0c0f26;
+const FOV = 29, io = (t: number) => t * t * (3 - 2 * t), clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+/** Aim x, y, z; the side and height the camera looks from; half width and height that must be seen; door x, z. */
+interface Shot { x: number; y: number; z: number; az: number; el: number; hw: number; hh: number }
+const HOME: Shot = { x: 4, y: 9, z: -20, az: -0.44, el: 0.235, hw: 60, hh: 25 }, HOME_SMALL: Shot = { x: -6, y: 13, z: -18, az: -0.5, el: 0.25, hw: 31, hh: 31 };
+const SHOT: Record<Family, Shot> = {
+  restaurant: { x: -22.8, y: 3.7, z: -5, az: -0.52, el: 0.2, hw: 14.2, hh: 6.6 }, shop: { x: 18.6, y: 4.3, z: -3, az: -0.42, el: 0.17, hw: 10.4, hh: 6.2 }, salon: { x: 33.4, y: 4.3, z: -3, az: 0.36, el: 0.17, hw: 10.4, hh: 6.2 },
+  office: { x: -21.5, y: 20.5, z: -50, az: 0.42, el: 0.2, hw: 17, hh: 21 }, logistics: { x: 43, y: 4.6, z: -47, az: 0.3, el: 0.3, hw: 24, hh: 10.5 },
+};
+const DOOR: Record<Family, [x: number, y: number, z: number, wide: number]> = { restaurant: [-24.7, 0.3, 2.2, 5], shop: [18.8, 0.17, 1.4, 5], salon: [33.8, 0.17, 1.4, 5], office: [-22.5, 0.17, -40.4, 9], logistics: [44, 0.03, -42.5, 7] };
+/** Places on a building an approval can point at. */
+const POINT: Record<Family, [number, number, number][]> = { restaurant: [[-17.6, 7.4, -14.5], [-24.8, 3.2, -2.9], [-13, 2.6, -3]], shop: [[14, 10.4, -11], [18.8, 3.2, -1.8], [24, 3.4, -1.8]], salon: [[37, 10, -9], [33.8, 3.2, -1.8], [29, 3.4, -1.8]], office: [[-28, 30, -45.6], [-22.5, 4.2, -43], [-14, 16, -45.6]], logistics: [[31, 13, -58], [38.1, 4.4, -49.6], [65, 5, -46.8]] };
 
 export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOptions): Stage | null {
   let renderer: THREE.WebGLRenderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: "high-performance" }); } catch { return null; }
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 4, 220), mats = createMaterials(renderer.capabilities.getMaxAnisotropy());
-  scene.fog = new THREE.Fog(HAZE, 52, 118); scene.background = new THREE.Color(HAZE);
-  let dead = false, raf = 0, last = 0, now = 0, dirty = true, visible = true, ratio = 1, slow = 0;
+  renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 3, 1600), u = shared(), make = materials(u), base = `${o.base}media/district/`, s = o.small ? "-s" : "";
+  let dead = false, raf = 0, last = 0, now = 0, dirty = true, visible = true, ratio = 1, slow = 0, ready = false;
+  const owned: { dispose: () => void }[] = [], own = <T extends { dispose: () => void }>(x: T) => { owned.push(x); return x; };
 
-  /* ---- light: a large soft box, a violet edge light, and one warm sun that casts the shadows ---- */
-  { const s = new THREE.Scene(), add = (c: number, p: number, w: number, h: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(p), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(30, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }", fragmentShader: "varying vec3 p; void main(){ float h = normalize(p).y; gl_FragColor = vec4(mix(vec3(0.36,0.31,0.62), mix(vec3(0.62,0.54,0.88), vec3(0.17,0.16,0.40), smoothstep(0.0,0.8,h)), smoothstep(-0.25,0.05,h)), 1.0); }" })); s.add(dome);
-    add(0xffffff, 9, 14, 8, -7, 15, 8); add(0xfff0e2, 5, 5, 12, 16, 7, 8); add(0xa595ff, 6, 18, 4, 0, 6, -20); add(0xffffff, 6, 3, 10, -18, 6, -3);
-    const pm = new THREE.PMREMGenerator(renderer), rt = pm.fromScene(s, 0.02, 0.1, 100); scene.environment = rt.texture; scene.environmentIntensity = 0.62; pm.dispose(); s.traverse((m) => (m as THREE.Mesh).geometry?.dispose()); }
-  const sun = new THREE.DirectionalLight(0xfff0de, 2.5); sun.position.set(-9, 19, 13); sun.castShadow = true; sun.shadow.mapSize.setScalar(o.small ? 1536 : 2048); sun.shadow.radius = 4.5; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.07;
-  { const c = sun.shadow.camera; c.left = -11.5; c.right = 11.5; c.top = 11; c.bottom = -11; c.near = 4; c.far = 46; } scene.add(sun);
-  const edge = new THREE.DirectionalLight(0x8a72ff, 1.5); edge.position.set(12, 9, -16); scene.add(edge);
+  /* ---- pictures ---- */
+  const black = own(new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1)); black.needsUpdate = true;
+  const images = new THREE.TextureLoader(), picture = (name: string) => images.loadAsync(`${base}${name}.webp`).then((t) => { own(t); t.flipY = true; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.colorSpace = THREE.NoColorSpace; if (dead) t.dispose(); return t; });
+  const env = (t: THREE.Texture) => { t.wrapS = THREE.RepeatWrapping; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
+  u.uEnv.value = u.uEnvNight.value = black;
 
-  /* ---- backdrop, ground, platform ---- */
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 32, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new THREE.Color(HAZE) }, b: { value: new THREE.Color(DEEP) }, w: { value: new THREE.Color(0xe0a08c) } },
-    vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-    fragmentShader: "uniform vec3 a; uniform vec3 b; uniform vec3 w; varying vec3 p; void main(){ vec3 d = normalize(p); float h = d.y; vec3 c = mix(a, b, 1.0 - exp(-max(0.0, h) * 9.5)); c = mix(c, w, 0.42 * smoothstep(0.0, 0.03, h) * exp(-max(0.0, h) * 16.0) * smoothstep(-0.5, 0.6, d.x)); gl_FragColor = vec4(c, 1.0); }" })); sky.renderOrder = -2; scene.add(sky);
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(150, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x181932, roughness: 0.5, metalness: 0, envMapIntensity: 0.5 })); ground.position.y = GROUND; ground.receiveShadow = true;
-  // The ground darkens softly around the platform, as it would under a real plinth.
-  (ground.material as THREE.MeshStandardMaterial).onBeforeCompile = (sh) => { sh.vertexShader = "varying vec3 vG;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vG = position;"); sh.fragmentShader = "varying vec3 vG;\n" + sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n float sbD = length(vG.xz); diffuseColor.rgb *= mix(0.38, 1.0, smoothstep(9.4, 15.0, sbD)); vec2 sbN = abs(fract(vG.xz / 2.3) - 0.5); float sbLine = 1.0 - smoothstep(0.0, 0.018, 0.5 - max(sbN.x, sbN.y)); diffuseColor.rgb *= 1.0 - 0.16 * sbLine * (1.0 - smoothstep(20.0, 60.0, sbD));").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(0.26, 0.19, 0.95) * exp(-max(0.0, sbD - 9.4) * 1.1) * 0.55;"); };
-  scene.add(ground);
-  const R = 9.4, platform = new THREE.Group(), stone = new THREE.MeshStandardMaterial({ color: 0xcfc8dc, roughness: 0.3, envMapIntensity: 0.6 });
-  const disc = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [R - 0.16, 0], [R - 0.05, -0.03], [R, -0.12], [R, -0.62], [R - 0.12, -0.72], [R - 0.5, -0.76]].map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 160), stone); disc.receiveShadow = disc.castShadow = true;
-  stone.onBeforeCompile = (sh) => { sh.vertexShader = "varying vec3 vP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vP = position;"); sh.uniforms.uEmpty = empty; sh.uniforms.uWarm = warm; sh.fragmentShader = "varying vec3 vP; uniform float uEmpty; uniform float uWarm;\n" + sh.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
- float sbR = length(vP.xz), sbUp = step(-0.02, vP.y), sbA = atan(vP.z, vP.x);
- float sbTick = (1.0 - smoothstep(0.006, 0.012, abs(fract(sbA * 57.29578 / 3.0) - 0.5) * 0.05236 * sbR)) * step(8.72, sbR) * step(sbR, 8.72 + 0.18 + 0.14 * step(0.9, fract(floor(sbA * 57.29578 / 3.0) / 10.0 + 0.95)));
- float sbRing = 1.0 - smoothstep(0.010, 0.022, abs(sbR - 8.62)); diffuseColor.rgb *= 1.0 - 0.34 * max(sbTick, sbRing) * sbUp; diffuseColor.rgb *= mix(1.0, mix(1.06, 0.40, smoothstep(2.0, 9.6, sbR)), 0.35 + 0.65 * uEmpty);`).replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
- // The outline of a room still to come, drawn in light on the empty platform.
- vec2 sbQ = abs(vP.xz) - vec2(5.68, 3.98); float sbE = max(sbQ.x, sbQ.y), sbPlan = (1.0 - smoothstep(0.012, 0.035, abs(sbE))) + 0.35 * exp(-abs(sbE) * 5.0); totalEmissiveRadiance += vec3(0.42, 0.30, 1.0) * sbPlan * uEmpty * sbUp;
- // Lamp light falling out of the finished room.
- totalEmissiveRadiance += vec3(0.50, 0.30, 0.15) * exp(-max(sbE, 0.0) * 0.95) * smoothstep(-6.0, 5.0, vP.x + vP.z) * uWarm * sbUp * 0.55;`); };
-  const empty = { value: 1 }, warm = { value: 0 };
-  const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x8b74ff).multiplyScalar(2.2) }), ring = new THREE.Mesh(new THREE.TorusGeometry(R - 0.34, 0.035, 10, 200).rotateX(Math.PI / 2), ringMat); ring.position.y = -0.8; platform.add(disc, ring);
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.7, R - 0.7, 0.3, 120), new THREE.MeshStandardMaterial({ color: 0x3a3468, roughness: 0.7 })); foot.position.y = GROUND + 0.1; platform.add(foot); platform.position.y = TOP - 0.18; scene.add(platform);
+  /* ---- the city ---- */
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), signs = createSigns(); scene.add(signs.group);
+  const later: { name: string; mat: THREE.ShaderMaterial }[] = [], counts = new Map<string, { mesh: THREE.InstancedMesh; lit: THREE.InstancedBufferAttribute }[]>();
+  interface Inst { inst: [string, number, number, number, number, number, number, number][]; plots: Record<Family, [number, number, number, number]> }
+  let data: Inst | null = null; const props = new Map<string, THREE.BufferGeometry>(), propMat = make.prop();
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), Z = new THREE.Vector3();
+  const pose = (x: number, y: number, z: number, turn: number, k: number) => M.compose(P.set(x, y, z), Q.setFromAxisAngle(UP, (turn * Math.PI) / 180), Z.setScalar(k));
+  /** One draw call for all copies of a thing. */
+  const many = (name: string, n: number) => { const g = props.get(name); if (!g || !n) return null; const c = g.clone(), lit = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); c.setAttribute("aLit", lit); const m = new THREE.InstancedMesh(c, propMat, n); m.frustumCulled = false; own(c); own(m); scene.add(m); counts.set(name, [...(counts.get(name) ?? []), { mesh: m, lit }]); return { mesh: m, lit }; };
 
-  /* ---- things that come and go ---- */
-  const table = createTable(); table.group.visible = false; scene.add(table.group);
-  const holder = new THREE.Group(); scene.add(holder);
-  const sign = createSign(); let signT = 0, signed = "", screenArt: THREE.Texture | null = null, plainArt: THREE.Texture | null = null;
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), rooms = new Map<string, Promise<Room>>();
-  let want: Scene = { room: null, layer: -1, tags: [], map: false, emirate: null, pins: [], view: "open", brand: null }, room: Room | null = null, roomName: Family | null = null, city: City | null = null, cityName = "", cityAsked = "", cityWant = "Dubai", cityT = 0, mapT = 0, lampT = 0, shownE: string | null = null, hover: string | null = null;
-  const landing = new THREE.Vector3(0, 2.4, 0);
-  const load = (name: Family) => {
-    let r = rooms.get(name);
-    if (!r) rooms.set(name, (r = loader.loadAsync(`${o.base}media/simulator/${name}.glb`).then((g) => {
-      const group = new THREE.Group(), info = (g.scene.userData ?? {}) as { w: number; d: number; floor: string }, pieces: Piece[] = [], order = [0, 0, 0, 0], w = info.w ?? 11, d = info.d ?? 7.6;
-      for (const node of [...g.scene.children]) {
-        const [, l, , mode, tag] = (node.userData.name ?? node.name).split("|"), layer = +l, bb = new THREE.Box3().setFromObject(node);
-        node.traverse((q) => { const m = q as THREE.Mesh; if (!m.isMesh) return; const name2 = (m.material as THREE.Material).name; m.material = mats.get(name2); const see = /^(pane|glass|sheer|contact|glow|strip|screen)$/.test(name2) || /^glow|^strip/.test(name2); m.castShadow = !see; m.receiveShadow = !see && name2 !== "metalPanel"; /* ribs finer than the shadow map */ if (/^(pane|glass|sheer|contact)$/.test(name2)) m.renderOrder = name2 === "contact" ? 1 : 3; });
-        pieces.push({ node, layer, mode, tag, home: node.position.clone(), h: bb.max.y - bb.min.y, t: 0, delay: order[layer]++ }); group.add(node); node.visible = false;
-      }
-      const f = mats.floor(info.floor ?? "oak", name, w, d), slab = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), f.material); slab.receiveShadow = true; slab.position.y = 0.001; slab.visible = false; group.add(slab);
-      return { top: Math.max(...pieces.filter((p) => p.layer === 0).map((p) => p.home.y + p.h)), group, pieces, floor: f.stage, slab };
-    }).catch((e) => { rooms.delete(name); throw e; })));
-    return r;
+  const traffic = createTraffic(o.small), live: { of: ReturnType<typeof many>; k: number; m: Mover }[] = []; let shades: THREE.InstancedMesh | null = null, team: { of: NonNullable<ReturnType<typeof many>>; k: number; i: number }[] = [], spots: THREE.InstancedMesh | null = null, train: THREE.InstancedMesh | null = null;
+  const TEAM = ["man_suit", "woman_b", "man_kandura", "woman_abaya", "man_b", "woman_a"], LONG: Record<string, number> = { car: 2.6, suv: 2.7, van: 3.2 };
+  const build = (city: THREE.Group, things: THREE.Group, day: Map<string, THREE.Texture>) => {
+    const corner = make.corner(), glass = { glass: make.glass(0.05), glass_tower: make.glass(0.17) } as Record<string, THREE.ShaderMaterial>; own(corner); Object.values(glass).forEach(own);
+    city.updateMatrixWorld(true);
+    for (const node of [...city.children]) { const m = node as THREE.Mesh, [g, kind] = (node.userData.name ?? node.name).split("|"); if (!m.isMesh) continue;
+      if (kind === "atlas") { const mat = own(make.atlas(day.get(g)!, black)); m.material = mat; later.push({ name: g, mat }); } else if (kind === "corner") m.material = corner; else { m.material = glass[kind]; m.renderOrder = 3; }
+      m.frustumCulled = g !== "ground"; scene.add(m); }
+    things.updateMatrixWorld(true);
+    for (const node of things.children) { const m = node as THREE.Mesh; if (!m.isMesh) continue; const g = m.geometry.clone(); /* undo the packing of the positions */ const p = g.attributes.position, f = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { P.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); P.toArray(f, i * 3); } g.setAttribute("position", new THREE.BufferAttribute(f, 3)); props.set((node.userData.name ?? node.name).split("|")[0].slice(5), own(g)); }
+    const by = new Map<string, Inst["inst"]>(); for (const i of data!.inst) by.set(i[0], [...(by.get(i[0]) ?? []), i]);
+    by.forEach((list, name) => { const x = many(name, list.length); if (x) list.forEach(([, px, py, pz, turn, k, sun, sky], i) => { x.mesh.setMatrixAt(i, pose(px, py, pz, turn, k)); x.lit.setXYZW(i, sun, sky, 0, 0); }); });
+    // what moves
+    const names = new Map<string, Mover[]>(); for (const m of traffic.movers) names.set(m.prop, [...(names.get(m.prop) ?? []), m]); names.forEach((list, name) => { const x = many(name, list.length); if (x) list.forEach((m, k) => live.push({ of: x, k, m })); });
+    const quad = own(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2)); quad.setAttribute("aSun", new THREE.InstancedBufferAttribute(new Float32Array(live.length + 12).fill(1), 1)); shades = own(new THREE.InstancedMesh(quad, own(make.shade()), live.length + 12)); shades.frustumCulled = false; shades.renderOrder = 1; scene.add(shades);
+    TEAM.forEach((n, j) => { const x = many(n, 2); if (x) for (const k of [0, 1]) team.push({ of: x, k, i: j + k * TEAM.length }); }); spots = own(new THREE.InstancedMesh(quad, own(make.spot()), 12)); spots.frustumCulled = false; spots.renderOrder = 2; scene.add(spots);
+    const tr = many("train", 5); if (tr) { train = tr.mesh; for (let i = 0; i < 5; i++) tr.lit.setXYZW(i, 1, 1, 0, 0); }
+    const flag = new THREE.Mesh(own(new THREE.PlaneGeometry(3.4, 1.7, 18, 4).translate(1.75, 0, 0)), own(make.flag())); flag.position.set(-9.6, 12.4, -39.2); scene.add(flag);
+    counts.forEach((l) => l.forEach((x) => { x.mesh.instanceMatrix.needsUpdate = true; x.lit.needsUpdate = true; }));
   };
-  const show = (name: Family) => load(name).then((r) => { if (dead || want.room !== name) return; if (room && room !== r) return; room = r; roomName = name; holder.add(r.group); wake(); }).catch(() => { if (!dead && !rooms.has(name)) o.onFail(); });
-  const fetchCity = (name: string) => { cityAsked = name; return loadCity(name, o.base, o.small).then((c) => { if (dead || cityWant !== name) { disposeCity(c); return; } if (city) disposeCity(city); city = c; cityName = name; cityT = 0; riseCity(c, 0); scene.add(c.group); wake(); }).catch(() => {}); };
+
+  /* ---- the line around the plot ---- */
+  const lineMat = own(make.line()), line = new THREE.Mesh(new THREE.BufferGeometry(), lineMat); line.renderOrder = 5; line.frustumCulled = false; line.visible = false; scene.add(line);
+  const outline = (f: Family) => {
+    const [x0, x1, y0, y1] = data!.plots[f], c = [[x0, -y0], [x0, -y1], [x1, -y1], [x1, -y0], [x0, -y0]], pos: number[] = [], at: number[] = [], ix: number[] = []; let run = 0; const long = 2 * (x1 - x0 + y1 - y0), w = 0.16;
+    for (let i = 0; i < 4; i++) { const [ax, az] = c[i], [bx, bz] = c[i + 1], l = Math.hypot(bx - ax, bz - az), nx = ((bz - az) / l) * w, nz = (-(bx - ax) / l) * w, a = run / long, b = (run + l) / long, k = pos.length / 3; run += l;
+      pos.push(ax - nx, 0.21, az - nz, ax + nx, 0.21, az + nz, bx + nx, 0.21, bz + nz, bx - nx, 0.21, bz - nz, ax, 0.2, az, bx, 0.2, bz, bx, 3.4, bz, ax, 3.4, az); at.push(a, -1, a, -1, b, -1, b, -1, a, 0, b, 0, b, 1, a, 1); ix.push(k, k + 1, k + 2, k, k + 2, k + 3, k + 4, k + 5, k + 6, k + 4, k + 6, k + 7); }
+    line.geometry.dispose(); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("aAt", new THREE.Float32BufferAttribute(at, 2)); g.setIndex(ix); line.geometry = g;
+    (u.uPlot.value as THREE.Vector4).set((x0 + x1) / 2, -(y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2);
+  };
+
+  const aerial = own(createAerial(o.small, () => wake())), veilLens = { v: 0 };
+  Promise.all([loader.loadAsync(`${base}district.glb`), loader.loadAsync(`${base}props.glb`), fetch(`${base}district.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Inst>; }), Promise.all([...["ground", "restaurant", "shop", "office", "logistics", "around"].map((g) => `${g}-day${s}`), `sky-day${s}`, "reflect-day"].map(picture))]).then(([city, things, d, pics]) => {
+    if (dead) return; data = d; const day = new Map(["ground", "restaurant", "shop", "office", "logistics", "around"].map((g, i) => [g, pics[i]] as const)); u.uEnv.value = env(pics[7]);
+    const skyTex = env(pics[6]), skyMat = own(make.sky(skyTex, black)), sky = new THREE.Mesh(own(new THREE.SphereGeometry(10, 48, 32)), skyMat); sky.frustumCulled = false; sky.renderOrder = -1; scene.add(sky);
+    build(city.scene, things.scene, day); ready = true; if (want.business) focusOn(want.business); renderer.compile(scene, camera); o.onReady(); wake();
+    // The evening comes later; nobody waits for it.
+    const quiet = () => { for (const l of later) picture(`${l.name}-night${s}`).then((t) => { l.mat.uniforms.tNight.value = t; wake(); }).catch(() => {}); picture(`sky-night${s}`).then((t) => { skyMat.uniforms.tNight.value = env(t); wake(); }).catch(() => {}); picture("reflect-night").then((t) => { u.uEnvNight.value = env(t); }).catch(() => {}); };
+    window.setTimeout(quiet, 400);
+  }).catch(() => { if (!dead) o.onFail(); });
+
+  /* ---- wishes ---- */
+  let want: Scene = { business: null, at: null, map: false, emirate: null, pins: [], team: 0, brand: null, plan: false }, focus: Family | null = null, dim = 0, mapT = 0, eve = 0, lineT = 0, teamT = 0, pinKey = "", hover: string | null = null, mapFrom: THREE.Vector3 = new THREE.Vector3(1.5, 0, 1);
+  const focusOn = (f: Family) => { if (!data || focus === f) return; focus = f; outline(f); lineT = 0; };
 
   /* ---- camera ---- */
   let safeR: Rect = { x: 0, y: 0, w: 1, h: 1 }, W = 1, H = 1;
-  interface Cam { az: number; el: number; hw: number; hh: number; y: number; ox: number; oy: number; sw: number; sh: number }
-  const goal = (): Cam => { const s = safeR, base = { ox: s.x + s.w / 2, oy: s.y + s.h / 2, sw: s.w, sh: s.h };
-    if (want.map) return { az: 0.05, el: 0.86, hw: o.small ? 8.3 : 7.4, hh: 6.3, y: 0.4, ...base };
-    if (want.view === "open") return { az: 0.44, el: o.small ? 0.24 : 0.175, hw: o.small ? 9.9 : 12.4, hh: o.small ? 4.4 : 3.3, y: o.small ? 0.8 : 1.1, ...base };
-    return { az: want.view === "plan" ? 0.62 : 0.52, el: want.view === "plan" ? 0.44 : 0.5, hw: 7.7, hh: (want.room === "logistics" ? 5.5 : 5.1) + (want.brand ? 0.65 : 0), y: want.brand ? 1.85 : 1.25, ...base }; };
-  const cam: Cam = goal(); let first = true;
-  const drag = { az: 0, el: 0, on: false, x: 0, y: 0, moved: 0, vx: 0 }, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
-  const place = () => {
-    const f = H / 2 / Math.tan((FOV * Math.PI) / 360), dist = Math.max(17, f * Math.max(cam.hw / (cam.sw / 2), cam.hh / (cam.sh / 2)));
-    const idle = o.calm ? 0 : Math.sin(now * 0.16) * 0.045, az = cam.az + drag.az + idle + ptr.sx * 0.05, el = Math.min(1.2, Math.max(0.12, cam.el + drag.el - ptr.sy * 0.025));
-    camera.position.set(Math.sin(az) * Math.cos(el) * dist, cam.y + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist); camera.lookAt(0, cam.y, 0);
-    camera.near = Math.max(1, dist * 0.22); camera.far = dist + 190; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
-    lens.focus.set(dist + 9, dist + 42, 5.5 + 1.5 * mapT); (scene.fog as THREE.Fog).near = dist + 12; (scene.fog as THREE.Fog).far = dist + 74;
+  interface Cam extends Shot { ox: number; oy: number; sw: number; sh: number }
+  const goal = (): Cam => {
+    const r = safeR, frame = { ox: r.x + r.w / 2, oy: r.y + r.h / 2, sw: r.w, sh: r.h }, tall = r.h > r.w * 0.9;
+    if (!want.business) return { ...(tall || o.small ? HOME_SMALL : HOME), ...frame };
+    const b = SHOT[want.business], c = { ...b, ...frame }, side = b.az < 0 ? 1 : -1, d = DOOR[want.business];
+    switch (want.at) {
+      case "jurisdiction": return { ...c, el: 0.5, az: b.az * 0.7, hw: b.hw * 1.75, hh: b.hh * 1.45 };
+      case "licence": return { ...c, x: (b.x + d[0]) / 2, y: want.business === "office" ? 8 : 3.4, z: (b.z + d[2]) / 2, az: b.az + side * 0.16, el: 0.13, hw: b.hw * 0.78, hh: want.business === "office" ? 9 : b.hh * 0.82 };
+      case "approvals": return { ...c, az: b.az + side * 0.34, el: 0.3, hw: b.hw * 1.04, hh: b.hh * 1.12 };
+      case "visas": return { ...c, x: d[0], y: 2.2, z: d[2], az: b.az * 0.72, el: 0.14, hw: Math.max(8, b.hw * 0.62), hh: 4.6 };
+      case "launch": return { ...c, y: b.y + b.hh * 0.12, az: b.az * 1.12, el: b.el * 0.86, hw: b.hw * 1.16, hh: b.hh * 1.2 };
+      default: return c;
+    }
   };
-  const lens = new Lens(renderer, cv, root, () => wake(), o.small ? 2 : 4);
+  let cam: Cam = goal(), first = true; const vel: Record<string, number> = {};
+  const drag = { az: 0, el: 0, on: false, x: 0, y: 0, moved: 0, vx: 0 }, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+  const lens = own(new Lens(renderer, cv, root, () => wake(), o.small ? 2 : 4)), mapCam = new THREE.PerspectiveCamera(30, 1, 0.5, 400), look = new THREE.Vector3();
+  const place = () => {
+    const f = H / 2 / Math.tan((FOV * Math.PI) / 360), rise = io(clamp(mapT * 2)), dist0 = f * Math.max(cam.hw / (cam.sw / 2), cam.hh / (cam.sh / 2));
+    const idle = o.calm ? 0 : Math.sin(now * 0.11) * (want.business ? 0.035 : 0.05), az = cam.az + drag.az + idle + ptr.sx * 0.035, el = Math.min(1.35, Math.max(0.075, cam.el + drag.el - ptr.sy * 0.012 + (1.25 - cam.el) * rise)), dist = Math.max(16, dist0) * (1 + 3.2 * rise * rise);
+    camera.position.set(cam.x + Math.sin(az) * Math.cos(el) * dist, Math.max(2.2, cam.y + Math.sin(el) * dist), cam.z + Math.cos(az) * Math.cos(el) * dist); camera.lookAt(cam.x, cam.y, cam.z);
+    camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
+    lens.focus.set(dist * 1.35 + 25, dist * 2.6 + 170, 2.6); (u.uAir.value as THREE.Vector2).set(dist * 0.9 + 60, dist + 560);
+    // The map: seen whole, or from just above the emirate while arriving and leaving.
+    const k = io(clamp((mapT - 0.5) * 2)), r = safeR, aspect = r.w / r.h, whole = Math.max(o.small || aspect < 1 ? 27.5 / Math.max(0.6, aspect) : 40, 40), d2 = whole * (0.20 + 0.80 * k), tilt = 0.98 - 0.14 * (1 - k);
+    look.set(0.9, 0, 0.6).lerp(mapFrom, 1 - k); const c2 = Math.sin(now * 0.09) * 0.03 * (o.calm ? 0 : 1) + ptr.sx * 0.03; mapCam.position.set(look.x + Math.sin(c2) * Math.cos(tilt) * d2, Math.sin(tilt) * d2, look.z + Math.cos(c2) * Math.cos(tilt) * d2); mapCam.lookAt(look); mapCam.aspect = W / H; mapCam.fov = (2 * Math.atan(Math.tan((30 * Math.PI) / 360) * (H / Math.max(200, r.h)) * 0.94) * 180) / Math.PI; mapCam.setViewOffset(W, H, W / 2 - (r.x + r.w / 2), H / 2 - (r.y + r.h / 2), W, H); mapCam.updateMatrixWorld();
+  };
   const resize = () => {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; W = w; H = h;
-    const cap = o.small ? 2.2e6 : 3.4e6; ratio = Math.min(devicePixelRatio || 1, 2, Math.max(0.8, Math.sqrt((cap * (1 - slow * 0.28)) / (w * h))));
-    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); lens.resize(w, h, ratio); camera.aspect = w / h; wake();
+    // Never more pixels than the device can move: fewer on phones, and fewer again when frames arrive late.
+    const cap = o.small ? 1.9e6 : 3.6e6; ratio = Math.min(devicePixelRatio || 1, 2, Math.max(0.75, Math.sqrt((cap * (1 - slow * 0.24)) / (w * h))));
+    renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); lens.resize(w, h, ratio); wake();
   };
   const ro = new ResizeObserver(resize); ro.observe(cv);
 
   /* ---- one moment ---- */
-  const v = new THREE.Vector3(), project = (x: number, y: number, z: number): [number, number] => { v.set(x, y, z).project(camera); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
+  const v = new THREE.Vector3(), project = (p: THREE.Vector3, c: THREE.Camera): [number, number] => { v.copy(p).project(c); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
   let still = false;
+  const toward = (x: number, to: number, by: number) => (Math.abs(to - x) <= by ? to : x + Math.sign(to - x) * by);
   const advance = (dt: number) => {
-    now += dt; let move = false; const ease = (k: number) => 1 - Math.exp(-dt * k);
-    // rooms
-    const leaving = room && roomName !== want.room;
-    if (room) {
-      let any = false, stageGoal = Math.max(0, Math.min(3, want.layer)), arrived = -1; const spd = o.calm ? 99 : leaving ? 2.6 : 1;
-      for (const p of room.pieces) {
-        const on = !leaving && p.layer <= want.layer && (!p.tag || want.tags.includes(p.tag)), lead = o.calm ? 0 : leaving ? 0 : p.delay * (p.layer === 0 ? 0.16 : p.layer === 1 ? 0.13 : p.layer === 2 ? 0.055 : 0.07), len = p.layer === 0 ? 1.25 : 0.95, span = lead + len, was = p.t;
-        p.t = Math.max(0, Math.min(span, p.t + (on ? dt : -dt * 2.4) * spd)); if (!on && p.t > len && p.t < span) p.t = Math.min(p.t, len + 0.0);
-        if (p.t !== was) { move = true; shadow = true; }
-        const u = out(Math.max(0, Math.min(1, (p.t - lead * (on ? 1 : 0)) / len))); if (on && u > 0.9) arrived = Math.max(arrived, p.layer);
-        p.node.visible = u > 0.004; if (!p.node.visible) continue; any = true; p.node.position.copy(p.home); p.node.scale.setScalar(1);
-        if (p.mode === "up") p.node.position.y -= (1 - u) * (p.h + 0.4 - Math.min(0, p.home.y)); else if (p.mode === "down") { p.node.position.y += (1 - u) * 2.6; p.node.scale.setScalar(0.35 + 0.65 * u); if (u < 0.35) p.node.scale.multiplyScalar(u / 0.35); } else if (p.mode === "grow") p.node.scale.setScalar(Math.max(0.001, u)); else if (p.mode === "slide") { p.node.position.z += (1 - u) * 7; p.node.scale.setScalar(Math.max(0.001, Math.min(1, u * 1.5))); }
-      }
-      const shell = room.pieces[0].t; room.slab.visible = shell > 0.12; room.slab.position.y = room.pieces[0].node.position.y - room.pieces[0].home.y + 0.001; if (!room.pieces[0].node.visible) room.slab.visible = false;
-      stageGoal = Math.min(stageGoal, 2); const fs = room.floor.value; if (Math.abs(stageGoal - fs) > 0.002) { room.floor.value = fs + (stageGoal - fs) * ease(2.6); move = true; }
-      if (leaving && !any) { holder.remove(room.group); room = null; roomName = null; if (want.room) show(want.room); move = true; }
+    now += dt; u.uTime.value = now; const fast = o.calm ? 99 : 1; let move = false; const ease = (k: number) => 1 - Math.exp(-dt * k), near = (a: number, b: number) => { if (a !== b) move = true; return b; };
+    if (!ready) { still = false; return false; }
+    // Camera: a spring without overshoot, so that every move starts and ends softly.
+    const g = goal(); for (const key of Object.keys(g) as (keyof Cam)[]) { if (first || o.calm) { cam[key] = g[key]; vel[key] = 0; continue; } const w = key === "ox" || key === "oy" || key === "sw" || key === "sh" ? 3.4 : 1.75, x = cam[key] - g[key], q = ((vel[key] ?? 0) + w * x) * dt, e = Math.exp(-w * dt); vel[key] = ((vel[key] ?? 0) - w * q) * e; cam[key] = g[key] + (x + q) * e; if (Math.abs(x) > 0.002) move = true; } first = false;
+    mapT = near(mapT, toward(mapT, want.map ? 1 : 0, dt * 0.42 * fast)); if (want.emirate) mapFrom.lerp(emiratePoint(want.emirate), o.calm ? 1 : ease(3)); if (mapT > 0.4) { aerial.paint(want.emirate, hover); if (aerial.step(!!(want.emirate ?? hover), ease(5))) move = true; }
+    veilLens.v = 1 - THREE.MathUtils.smoothstep(Math.abs(mapT - 0.5), 0.015, 0.2);
+    const showDim = want.business && !(want.plan && want.at === "launch") ? 1 : 0; dim = near(dim, toward(dim, showDim, dt * 0.8 * fast)); u.uDim.value = io(dim);
+    eve = near(eve, toward(eve, want.at === "launch" ? 1 : 0, dt * 0.36 * fast)); const e = io(eve); (u.uDay.value as THREE.Vector3).set(1 - 0.90 * e, 1 - 0.875 * e, 1 - 0.80 * e); u.uLamp.value = e; (u.uHaze.value as THREE.Color).copy(HAZE).lerp(evening, e); renderer.toneMappingExposure = 1 + 0.55 * e;
+    // the plot
+    if (want.business) focusOn(want.business); const drawLine = want.business && want.at && want.at !== "activity" && mapT < 0.35 ? 1 : 0; lineT = near(lineT, toward(lineT, drawLine, dt * (drawLine ? 0.55 : 1.6) * fast)); line.visible = lineT > 0; lineMat.uniforms.uDraw.value = io(lineT) * (1 - 0.0) ;
+    signs.signs.forEach((q, f) => { q.draw(f === want.business ? want.brand : null); q.set(f === want.business && want.brand ? Math.max(e, 0.85) : e * 0.9, f === want.business || !want.business ? 0 : io(dim)); });
+    // streets
+    if (mapT < 0.55) {
+      const run = o.calm ? 0 : dt; traffic.step(run); for (const l of live) { const m = l.m; if (!l.of) continue; const car = LONG[m.prop.split("_")[0]]; l.of.mesh.setMatrixAt(l.k, pose(m.x, car ? 0 : 0.15, m.z, m.turn, 1)); l.of.lit.setXYZW(l.k, 1, 1, m.phase, m.walk); } live.forEach((l, i) => { const L = LONG[l.m.prop.split("_")[0]], a = (l.m.turn * Math.PI) / 180; if (L) { M.makeRotationY(a).scale(Z.set(L, 1, 1.12)).setPosition(l.m.x + 0.25, 0.03, l.m.z - 0.18); } else M.makeRotationY(-0.9).scale(Z.set(0.95, 1, 0.3)).setPosition(l.m.x + 0.75, 0.175, l.m.z - 0.6); shades!.setMatrixAt(i, M); });
+      // the team in front of its own door, one person for every visa
+      const n = want.business && (want.at === "visas" || (want.plan && want.at === "launch")) ? Math.min(12, want.team) : 0; teamT = o.calm ? n : n > teamT ? Math.min(n, teamT + dt * 3.2) : Math.max(n, teamT - dt * 7); const f = focus ?? "restaurant", [dx, dy, dz, wide] = DOOR[f], total = Math.max(1, Math.min(12, want.team));
+      for (const t of team) { const k = clamp(teamT - t.i), row = Math.floor(t.i / 6), cols = Math.min(6, total - row * 6), x = dx + (cols > 1 ? ((t.i % 6) / (cols - 1) - 0.5) * Math.min(wide, cols * 1.15) : 0) + row * 0.3, z = dz + row * 1.1 + 0.12 * (t.i % 2); t.of.mesh.setMatrixAt(t.k, pose(x, dy, z, ((t.i * 23) % 50) - 25, k <= 0 ? 0 : 0.6 + 0.4 * io(k))); t.of.lit.setXYZW(t.k, 0.75, 1, 0, 0); spots!.setMatrixAt(t.i, M.makeScale(0.62 * io(k), 1, 0.62 * io(k)).setPosition(x, dy + 0.03, z)); shades!.setMatrixAt(live.length + t.i, M.makeRotationY(-0.9).scale(Z.set(0.9 * k, 1, 0.3 * k)).setPosition(x + 0.7, dy + 0.02, z - 0.55)); }
+      shades!.count = live.length + team.length; shades!.instanceMatrix.needsUpdate = true; spots!.instanceMatrix.needsUpdate = true; spots!.visible = teamT > 0.01;
+      if (train) for (let i = 0; i < 5; i++) train.setMatrixAt(i, pose(traffic.train() - i * 17.4, 10.75, -87.5, i === 4 ? 180 : 0, 1));
+      counts.forEach((l) => l.forEach((x) => { if (x.mesh.userData.live ?? (x.mesh.userData.live = x.mesh === train || live.some((q) => q.of?.mesh === x.mesh) || team.some((q) => q.of.mesh === x.mesh))) { x.mesh.instanceMatrix.needsUpdate = true; x.lit.needsUpdate = true; } }));
     }
-    const lampGoal = want.layer >= 3 && room && !leaving && room.pieces.every((p) => p.layer !== 3 || (p.tag && !want.tags.includes(p.tag)) || p.t > 0.5) ? 1 : 0; if (Math.abs(lampGoal - lampT) > 0.001) { lampT += Math.sign(lampGoal - lampT) * Math.min(Math.abs(lampGoal - lampT), dt * (o.calm ? 99 : 0.75)); mats.lamps(io(lampT)); move = true; }
-    // sign
-    const signKey = want.brand && want.room ? JSON.stringify([want.brand, want.room]) : "", signGoal = signKey && room && !leaving && room.pieces[0].t > 1 ? 1 : 0;
-    if (signKey && signKey !== signed && !leaving) { signed = signKey; sign.draw(want.brand!, want.room!); if (want.room === "office") { const m = mats.get("screenWall") as THREE.MeshBasicMaterial; plainArt ??= m.map; screenArt?.dispose(); m.map = screenArt = brandScreen(want.brand!, "office"); } move = true; }
-    else if (!signKey && signed) { signed = ""; if (plainArt) (mats.get("screenWall") as THREE.MeshBasicMaterial).map = plainArt; move = true; }
-    if (Math.abs(signGoal - signT) > 0.001) { signT += Math.sign(signGoal - signT) * Math.min(Math.abs(signGoal - signT), dt * (o.calm ? 99 : 1.3)); move = true; }
-    if (room) { if (sign.group.parent !== room.group) room.group.add(sign.group); sign.group.position.set(0, room.top - 0.02, -3.8); } sign.set(out(signT), io(lampT));
-    // As the lamps come on the studio dims a little, so the room becomes the brightest thing in it.
-    const dusk = io(lampT); sun.intensity = 2.5 - 1.45 * dusk; mats.uniforms.uAmb.value = 0.92 + 0.62 * dusk; warm.value = dusk; renderer.toneMappingExposure = 1.05; scene.environmentIntensity = 0.62 - 0.16 * dusk;
-    const eg = room && !leaving ? 0 : want.map ? 0 : 1; if (Math.abs(eg - empty.value) > 0.004) { empty.value += (eg - empty.value) * ease(3); move = true; }
-    // map
-    const mg = want.map ? 1 : 0; if (Math.abs(mg - mapT) > 0.0005) { mapT += Math.sign(mg - mapT) * Math.min(Math.abs(mg - mapT), dt * (o.calm ? 99 : 0.85)); move = shadow = true; }
-    const m = io(mapT); table.group.visible = m > 0.002; if (table.group.visible) { table.group.scale.set(Math.max(0.001, 0.3 + 0.7 * out(m)), Math.max(0.001, m), Math.max(0.001, 0.3 + 0.7 * out(m))); table.group.position.y = 0.0 - 0.18 * (1 - m) - 0.15; if (table.step(want.emirate, hover, ease(7))) move = shadow = true; }
-    // The business itself becomes a small model held over the map, then comes down on the emirate that was chosen.
-    if (want.emirate && want.map) landing.lerp(emiratePoint(want.emirate).add(v.set(0, 0.35, 0)), ease(4)); else if (want.map) landing.lerp(v.set(-4.1, 1.5, -2.6), ease(3));
-    holder.scale.setScalar(1 - 0.82 * m); holder.position.copy(landing).multiplyScalar(m); if (m > 0.02) holder.position.y += Math.sin(now * 1.3) * 0.05 * m; holder.rotation.y = m * (0.5 + (o.calm ? 0 : now * 0.12) % 6.283);
-    if (want.map) shadow = true;
-    // city
-    if (city && cityName !== cityWant) { cityT = Math.max(0, cityT - dt * (o.calm ? 99 : 1.5)); riseCity(city, cityT); move = true; if (!cityT) { disposeCity(city); city = null; } }
-    else if (city && cityT < 1) { cityT = Math.min(1, cityT + dt * (o.calm ? 99 : 0.42)); riseCity(city, cityT); move = true; }
-    if (!city && cityAsked !== cityWant) fetchCity(cityWant);
-    // camera
-    const g = goal(), k = first || o.calm ? 1 : ease(1.9); first = false; for (const key of Object.keys(g) as (keyof Cam)[]) { const d = g[key] - cam[key]; if (Math.abs(d) > 0.0008 * Math.max(1, Math.abs(g[key]))) { cam[key] += d * k; move = true; } else cam[key] = g[key]; }
-    if (!drag.on) { drag.az += drag.vx * dt; drag.vx *= Math.exp(-dt * 3); if (want.view === "open" || want.map) { drag.az *= Math.exp(-dt * 0.8); } drag.el *= Math.exp(-dt * 0.6); if (Math.abs(drag.vx) > 0.002) move = true; }
-    ptr.sx += (ptr.x - ptr.sx) * ease(2.5); ptr.sy += (ptr.y - ptr.sy) * ease(2.5);
-    still = !move; return move;
+    if (!drag.on) { drag.az += drag.vx * dt; drag.vx *= Math.exp(-dt * 3); drag.az *= Math.exp(-dt * 0.35); drag.el *= Math.exp(-dt * 0.5); if (Math.abs(drag.vx) > 0.002) move = true; }
+    ptr.sx += (ptr.x - ptr.sx) * ease(2.5); ptr.sy += (ptr.y - ptr.sy) * ease(2.5); still = !move; return move;
   };
-  let shadow = true;
+  const evening = new THREE.Color(0.10, 0.095, 0.16), tip = new THREE.Vector3();
   const draw = () => {
-    place(); if (shadow) { renderer.shadowMap.needsUpdate = true; shadow = false; }
-    lens.render(scene, camera, now);
-    const ls = o.labels(); if (ls.size) for (const l of table.lands) { const el = ls.get(l.name); if (!el) continue; const p = emiratePoint(l.name), [x, y] = project(p.x, table.group.position.y + 0.5 + l.lift * 0.3, p.z); el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.opacity = String(Math.max(0, mapT * 2 - 1)); }
+    if (!ready) return; place(); const up = mapT > 0.5; lens.veil = veilLens.v; lens.dusk = io(eve); lens.sharp = up;
+    lens.render(up ? aerial.scene : scene, up ? mapCam : camera, now);
+    const ls = o.labels(); ls.forEach((el, key) => {
+      let on = 0, at: [number, number] | null = null;
+      if (key[0] === "@") { const f = want.business, p = f && POINT[f][+key.slice(1)]; if (p) { at = project(tip.set(...p), camera); on = want.at === "approvals" && mapT < 0.1 ? 1 : 0; } }
+      else { at = project(emiratePoint(key), mapCam); on = clamp((mapT - 0.8) * 6); }
+      if (at) { el.style.transform = `translate(${at[0].toFixed(1)}px,${at[1].toFixed(1)}px)`; el.style.opacity = String(on); }
+    });
   };
   let acc = 0, frames = 0, spent = 0;
   const tick = (t: number) => {
     raf = 0; if (dead || !visible) return; const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t; acc += dt;
-    if (frames++ > 20) { spent += dt; if (frames === 80) { if (spent / 59 > 0.034 && slow < 2) { slow++; resize(); } frames = 0; spent = 0; } }
-    const move = advance(dt); // when nothing changes the slow drift is drawn at half rate
-    if (move || dirty || acc > 0.03) { acc = 0; dirty = false; draw(); }
+    if (ready && frames++ > 20) { spent += dt; if (frames === 80) { if (spent / 59 > 0.03 && slow < 3) { slow++; resize(); } frames = 0; spent = 0; } }
+    const move = advance(dt); if (move || dirty || (!o.calm && acc > 0.015)) { acc = 0; dirty = false; draw(); }
     if (move || !o.calm) raf = requestAnimationFrame(tick);
   };
-  const wake = () => { dirty = true; if (!raf && !dead && visible && !manual) { last = 0; raf = requestAnimationFrame(tick); } };
   let manual = false;
+  const wake = () => { dirty = true; if (!raf && !dead && visible && !manual) { last = 0; raf = requestAnimationFrame(tick); } };
 
   /* ---- hands ---- */
-  const ray = new THREE.Raycaster(), hit = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); return (ray.intersectObjects(table.lands.map((l) => l.mesh), true)[0]?.object.userData.emirate as string) ?? null; };
+  const ray = new THREE.Raycaster(), hit = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), mapCam); return aerial.at(ray.ray); }, onMap = () => want.map && mapT > 0.85;
   const down = (e: PointerEvent) => { drag.on = true; drag.x = e.clientX; drag.y = e.clientY; drag.moved = 0; drag.vx = 0; };
   const mv = (e: PointerEvent) => {
     if (e.pointerType === "mouse") { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; }
-    if (drag.on) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; const lim = want.room && !want.map ? 0.75 : 0.35; drag.az = Math.max(-lim, Math.min(lim, drag.az - dx * 0.0045)); drag.vx = -dx * 0.05; if (e.pointerType === "mouse") drag.el = Math.max(-0.25, Math.min(0.35, drag.el + dy * 0.003)); wake(); }
-    else if (want.map && e.target === cv) { const h = hit(e); if (h !== hover) { hover = h; cv.style.cursor = h ? "pointer" : ""; wake(); } }
+    if (drag.on) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; const lim = want.business ? 0.42 : 0.3; drag.az = clamp(drag.az - dx * 0.003, -lim, lim); drag.vx = -dx * 0.03; if (e.pointerType === "mouse") drag.el = clamp(drag.el + dy * 0.002, -0.1, 0.3); wake(); }
+    else if (e.target === cv) { const h = onMap() ? hit(e) : null; if (h !== hover) { hover = h; cv.style.cursor = h ? "pointer" : ""; wake(); } }
   };
-  const up = (e: PointerEvent) => { if (drag.on && drag.moved < 7 && want.map && e.target === cv) { const h = hit(e); if (h) o.onEmirate(h); } drag.on = false; };
+  const up = (e: PointerEvent) => { if (drag.on && drag.moved < 7 && onMap() && e.target === cv) { const h = hit(e); if (h) o.onEmirate(h); } drag.on = false; };
   cv.addEventListener("pointerdown", down); addEventListener("pointermove", mv, { passive: true }); addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  const io2 = new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; if (visible) wake(); }); io2.observe(cv);
-  const vis = () => { visible = !document.hidden; if (visible) wake(); }; document.addEventListener("visibilitychange", vis);
+  let inView = true; const see = () => { visible = inView && !document.hidden; if (visible) wake(); }, io2 = new IntersectionObserver(([e]) => { inView = e.isIntersecting; see(); }); io2.observe(cv); document.addEventListener("visibilitychange", see);
   const lost = (e: Event) => { e.preventDefault(); o.onFail(); }; cv.addEventListener("webglcontextlost", lost);
-
-  resize(); fetchCity("Dubai").finally(() => { if (dead) return; o.onReady(); }); wake();
+  resize();
   return {
-    set(s) {
-      want = s; if (s.room && s.room !== roomName) { load(s.room).catch(() => {}); if (!room) show(s.room); }
-      if (s.emirate && s.emirate !== cityWant) { cityWant = s.emirate; }
-      if (shownE !== s.pins.join()) { shownE = s.pins.join(); table.pins(s.pins); }
-      if (!s.map) { hover = null; cv.style.cursor = ""; } wake();
-    },
+    set(q) { want = q; const k = q.pins.join(); if (k !== pinKey) { pinKey = k; aerial.pins(q.pins); } if (!q.map) { hover = null; cv.style.cursor = ""; } wake(); },
     safe(r) { safeR = r; wake(); },
     step(dt, d = true) { manual = true; cancelAnimationFrame(raf); raf = 0; for (let t = 0; t < dt; t += 0.05) advance(0.05); if (d) draw(); },
-    settled: () => still,
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", vis); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); lens.dispose(); table.dispose(); sign.dispose(); screenArt?.dispose(); if (city) disposeCity(city); rooms.forEach((r) => r.then((x) => x.group.traverse((q) => (q as THREE.Mesh).geometry?.dispose())).catch(() => {})); mats.dispose(); scene.environment?.dispose(); renderer.dispose(); },
+    settled: () => ready && still,
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", see); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); signs.dispose(); line.geometry.dispose(); propMat.dispose(); owned.forEach((x) => x.dispose()); scene.traverse((q) => (q as THREE.Mesh).geometry?.dispose()); renderer.dispose(); },
   };
 }

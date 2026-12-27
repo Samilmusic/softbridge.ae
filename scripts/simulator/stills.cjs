@@ -1,21 +1,21 @@
-// node stills.cjs <address of the preview build>  →  public/media/simulator/still-*.webp
-// Pictures of the live studio, used for the first moments and where WebGL is missing.
+// node stills.cjs <address of the preview build>  →  public/media/district/still-*.webp
+// Pictures of the live district at twice the resolution, for the first moments and for browsers without WebGL.
+// They come from the same scene and light, so the change to the live district is not noticed. Needs Playwright and sharp.
 const path = require("node:path"), sharp = require("sharp"), { chromium } = require("playwright");
-const OUT = path.join(__dirname, "../../public/media/simulator"), url = process.argv[2] ?? "http://localhost:5188/";
-const HIDE = ".sim-ui > *, .sim-labels, header { visibility: hidden !important } .sim-ground::after { display: none !important }";
-const TAGS = { logistics: ["v2", "uae"], restaurant: ["v2"], salon: ["v2", "v3"], office: ["v2", "v3"], shop: ["v2"] };
-async function open(w, h, dpr) {
-  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] }), p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr });
-  await p.goto(url); await p.waitForFunction(() => window.__stage, null, { timeout: 30000 }); await p.addStyleTag({ content: HIDE });
-  await p.evaluate(() => { document.querySelectorAll("[data-glass]").forEach((e) => e.removeAttribute("data-glass")); document.querySelector(".sim").append(document.createElement("i")); window.__stage.step(0.05, false); }); await p.waitForSelector("[data-live]", { timeout: 30000 }); await p.waitForLoadState("networkidle");
-  const save = async (name, width, quality) => { await p.evaluate(() => { window.__stage.step(9, false); window.__stage.step(0.05, true); }); await p.waitForTimeout(1200); await p.evaluate(() => window.__stage.step(0.05, true)); await sharp(await p.screenshot({ timeout: 60000 })).resize(width).webp({ quality }).toFile(path.join(OUT, `still-${name}.webp`)); };
-  return { b, p, save };
+const OUT = path.join(__dirname, "../../public/media/district"), url = process.argv[2] ?? "http://localhost:5191/", only = process.argv[3];
+const HIDE = ".sim-ui, .sim-ui *, .sim-labels, header, header * { visibility: hidden !important } .sim-ground::after { display: none !important }";
+/** Where the subject stands in the picture, as shares: left, top, width, height. */
+const WIDE = [0.05, 0.2, 0.62, 0.6], TALL = [0.03, 0.13, 0.94, 0.36], FAMILIES = ["restaurant", "shop", "salon", "office", "logistics"];
+async function shoot(w, h, tag, frame, list) {
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+  await p.goto(url); await p.waitForFunction(() => window.__stage, null, { timeout: 30000 }); await p.evaluate(() => window.__stage.step(0.05, false)); await p.waitForSelector("[data-live]", { timeout: 60000 }); await p.addStyleTag({ content: HIDE });
+  await p.evaluate(() => { document.querySelectorAll("[data-glass]").forEach((e) => e.removeAttribute("data-glass")); document.querySelector(".sim").append(document.createElement("i")); }); await p.waitForLoadState("networkidle"); await p.waitForTimeout(900);
+  for (const [name, business, at] of list) {
+    await p.evaluate(([business, at, f]) => { const s = window.__stage; s.set({ business, at, map: false, emirate: null, pins: [], team: 0, brand: null, plan: at === "launch" }); s.safe({ x: innerWidth * f[0], y: innerHeight * f[1], w: innerWidth * f[2], h: innerHeight * f[3] }); for (let i = 0; i < 40; i++) s.step(0.2, false); s.step(0.05, true); s.step(0.05, true); }, [business, at, frame]);
+    await p.waitForTimeout(200); await sharp(await p.screenshot({ timeout: 60000 })).webp({ quality: 74 }).toFile(path.join(OUT, `still-${name}${tag}.webp`));
+  }
+  await b.close();
 }
-(async () => {
-  const jobs = [
-    async () => { const s = await open(1600, 1000, 1); await s.save("empty", 1600, 62); await s.b.close(); },
-    async () => { const s = await open(390, 844, 2); await s.save("empty-tall", 780, 62); await s.b.close(); },
-    async () => { const s = await open(1200, 900, 1); for (const [room, tags] of Object.entries(TAGS)) for (const layer of [1, 3]) { await s.p.evaluate(([room, tags, layer]) => { window.__stage.set({ room, layer, tags, map: false, emirate: null, pins: [], view: layer === 3 ? "plan" : "build" }); window.__stage.safe({ x: 90, y: 100, w: 1020, h: 720 }); window.__stage.step(2, false); }, [room, tags, layer]); await s.p.waitForLoadState("networkidle"); await s.p.waitForTimeout(900); await s.save(room + (layer === 3 ? "" : "-build"), 1200, 66); } await s.b.close(); },
-  ];
-  await Promise.all(jobs.map((j) => j()));
-})();
+const all = (tag) => FAMILIES.flatMap((f) => [[f, f, "activity"], [`${f}-evening`, f, "launch"]]);
+const jobs = { wide: () => shoot(1200, 750, "", WIDE, all()), tall: () => shoot(450, 900, "-tall", TALL, all()), open: () => shoot(1280, 720, "", WIDE, [["open", null, null]]).then(() => shoot(450, 900, "-tall", TALL, [["open", null, null]])) };
+(only ? jobs[only]() : Promise.all(Object.values(jobs).map((j) => j()))).catch((e) => { console.error(e); process.exit(1); });

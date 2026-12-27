@@ -545,10 +545,11 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 @media (prefers-reduced-motion: reduce) { .sb-orb { animation: none; } }
 
 /* ---------- The menu over the homepage opening (src/components/simulator) ---------- */
-[data-over-map] > header { color: #fff; }
-[data-over-map] > header nav :is(a, button) { color: rgb(255 255 255 / 0.86); }
-[data-over-map] > header nav :is(a, button):hover { color: #fff; }
-[data-over-map] > header nav ul a, [data-over-map] > header nav ul a:hover { color: var(--foreground); }
+/* The dark ground belongs to the menu itself, so its words keep their contrast over sky, haze and map alike. */
+[data-over-map] > header { position: relative; color: #fff; background: rgb(12 14 30 / 0.58); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); box-shadow: 0 1px 0 rgb(255 255 255 / 0.12); }
+[data-over-map] > header nav :is(a, button) { color: #fff; }
+[data-over-map] > header nav :is(a, button):hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+[data-over-map] > header nav ul a, [data-over-map] > header nav ul a:hover { color: var(--foreground); text-decoration: none; }
 [data-over-map] > header .sb-btn { color: var(--night); background: #fff; }
 [data-over-map] > header .sb-btn-light { color: #fff; background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.28); }
 [data-over-map] > header .sb-btn-light:hover { background: rgb(255 255 255 / 0.2); }

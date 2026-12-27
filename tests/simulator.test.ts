@@ -6,7 +6,7 @@ import { officialMatches } from "../src/lib/calculator";
 import { freeZoneBySlug } from "../src/data";
 import { briefFrom, briefLines } from "../src/lib/brief";
 import { initials } from "../src/components/simulator/artwork";
-import { factsFor, familyOf, stepsFor } from "../src/lib/simulator";
+import { STAGES, factsFor, familyOf, stepsFor, verifiedActivity } from "../src/lib/simulator";
 
 /** Answers every question with the chosen option (first one by default) until none is left. */
 function walk(text: string, pick: Record<string, string> = {}) {
@@ -34,14 +34,27 @@ describe("panels", () => {
     for (const t of texts) for (const emirate of emirates) for (const visas of ["No visa yet", "Just me", "2 people"]) {
       const w = walk(t, { emirate, visas });
       for (const p of w.places) {
-        const f = factsFor(w.i, w.est, p), q = w.est.priceAt(p.key), code = /^Code (\S+)\. /.exec(f.activity.note)?.[1];
+        const f = factsFor(w.i, w.est, p), q = w.est.priceAt(p.key), code = /^Activity code (\S+)$/.exec(f.activity.note)?.[1];
         expect(f.cost.quote).toEqual(q); if (!q) expect(f.cost.value).toBe("Quoted in writing");
         if (code) expect(officialMatches(p.key, w.i.kind!, w.i.detail)!.map((x) => x.c)).toContain(code);
         expect(f.where.value).toBe(p.emirate); if (p.type !== "mainland") expect(freeZoneBySlug(p.key)?.emirate).toBe(p.emirate);
+        // Shown as identified only with a code and a link to the authority's own document.
+        expect(!!code).toBe(!!f.activity.source); expect(!!code).toBe(!!verifiedActivity(p.key, w.i.kind!, w.i.detail));
+        if (code) expect(f.activity.source!.href).toMatch(/^https:\/\//); else expect(f.activity.note).toBe("Exact activity and code to be agreed with the authority");
+        expect(f.approvals.bodies.every((b) => w.est.rec.approvalBodies.includes(b))).toBe(true);
         if (f.cost.includes.length) expect(q && /one|two/.test(q.scope)).toBe(true);
       }
     }
   });
+});
+
+describe("formation", () => {
+  test("has its seven stages in order", () => expect(STAGES.map(([id]) => id)).toEqual(["activity", "jurisdiction", "licence", "approvals", "visas", "cost", "launch"]));
+  test("only a verified activity reaches the consultant as one", () => {
+    const i = readIntent("Beauty salon in Dubai", {}), row = (activity: string) => briefLines(briefFrom(i, {}, { options: [], activity, price: "" })).map(([k]) => k);
+    expect(row("9602.00 Ladies salon")).toContain("Activity on the authority's list"); expect(row("")).not.toContain("Activity on the authority's list");
+  });
+  test("something is verified, and something is not", () => { const seen = new Set<boolean>(); for (const [t] of JOURNEYS) for (const emirate of ["Dubai", "Sharjah", "Ajman", "Umm Al Quwain"]) for (const p of walk(t, { emirate }).places) seen.add(!!verifiedActivity(p.key, readIntent(t).kind!, null)); expect([...seen].sort()).toEqual([false, true]); });
 });
 
 describe("company name", () => {

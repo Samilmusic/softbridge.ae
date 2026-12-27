@@ -33,7 +33,7 @@ export function briefLines(b: Brief): [string, string][] {
   return ([
     ["Company name (proposed)", b.brand?.name ?? ""], ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
     ["Visas", b.visas === null ? "" : String(b.visas)], ["Shareholders", b.shareholders === null ? "" : String(b.shareholders)], ["Setting up from abroad", b.remote ? "Yes" : ""],
-    ["Options shown", b.options.join(", ")], ["Official activity chosen", b.activity], ["Price shown", b.price],
+    ["Options shown", b.options.join(", ")], [/^[\d][\w.-]* /.test(b.activity) || /\(\d[\w.-]*\)/.test(b.activity) ? "Activity on the authority's list" : "Activity to be confirmed", b.activity], ["Price shown", b.price],
   ] as [string, string][]).filter(([, v]) => v);
 }
 export const briefText = (b: Brief) => briefLines(b).map(([k, v]) => `${k}: ${v}`).join("\n");

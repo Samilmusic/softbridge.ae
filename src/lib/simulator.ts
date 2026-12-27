@@ -7,8 +7,9 @@ import { officialMatches, type ShortlistItem } from "@/lib/calculator";
 import { estimateFor, type Estimate } from "@/lib/estimate";
 import type { Answers, Intent, Office } from "@/lib/intent";
 import { kindBySlug, needsPremises, profileBySlug } from "@/lib/kinds";
+import { sourcesFor } from "@/lib/activities";
 
-/** The interiors that exist as 3D models. */
+/** The businesses that stand in the 3D district. */
 export type Family = "restaurant" | "salon" | "office" | "logistics" | "shop";
 const FAMILY: Record<string, Family> = {
   restaurant: "restaurant", cafe: "restaurant", bakery: "restaurant", "cloud-kitchen": "restaurant",
@@ -18,7 +19,11 @@ const FAMILY: Record<string, Family> = {
 };
 /** Everything that is run from desks is shown as an office. Null while the business is not understood. */
 export const familyOf = (i: Intent): Family | null => (!i.kind || (i.confidence === "low" && !i.reserved) ? null : FAMILY[i.kind] ?? "office");
-export const FAMILY_NAME: Record<Family, string> = { restaurant: "restaurant", salon: "salon", office: "office", logistics: "logistics workspace", shop: "shop" };
+export const FAMILY_NAME: Record<Family, string> = { restaurant: "restaurant", salon: "salon", office: "company office", logistics: "logistics facility", shop: "shop" };
+
+/** The formation of a company, in the order it happens. */
+export const STAGES = [["activity", "Activity"], ["jurisdiction", "Jurisdiction"], ["licence", "Licence"], ["approvals", "Approvals"], ["visas", "Visas"], ["cost", "Cost"], ["launch", "Launch"]] as const;
+export type StageId = (typeof STAGES)[number][0];
 
 export type StepId = "kind" | "emirate" | "market" | "detail" | "office" | "visas" | "remote";
 export interface Step { id: StepId; ask: string; why: string; options: { label: string; set: Answers }[] }
@@ -49,13 +54,20 @@ function remoteMatters(i: Intent) {
   return away.rec.shortlist.slice(0, 3).some((p) => { const a = away.priceAt(p.key), b = here.priceAt(p.key); return !!a && a.from !== b?.from; });
 }
 
-export interface Fact { value: string; note: string; more?: string[] }
-export interface PlanFacts { place: ShortlistItem; where: Fact; activity: Fact; licence: Fact; visas: Fact; cost: Fact & { quote: Quote | null; includes: string[] } }
+export interface Fact { value: string; note: string; more?: string[]; /** The published document a code was read from. */ source?: { label: string; href: string; read: string } }
+export interface PlanFacts { place: ShortlistItem; where: Fact; activity: Fact; licence: Fact; approvals: Fact & { bodies: string[] }; visas: Fact; cost: Fact & { quote: Quote | null; includes: string[] } }
+
+/** An activity counts as identified only with a code, read from a document of the authority that we can link to, and an
+ *  exact match. A similar wording, or a list without codes, is never shown as the activity itself. */
+export function verifiedActivity(placeKey: string, kind: string, detail?: string | null) {
+  const hit = officialMatches(placeKey, kind, detail)?.[0], source = sourcesFor(placeKey).find((x) => x.hasCodes && x.sourceUrl);
+  return hit?.c && source && !kindBySlug(kind)?.nearest ? { code: hit.c, name: hit.n, source: { label: `${source.authority}, ${source.document}`, href: source.sourceUrl, read: source.retrieved } } : null;
+}
 
 /** What the panels say about one recommended place. Every line is traceable to the data of that same place. */
 export function factsFor(i: Intent, est: Estimate, place: ShortlistItem): PlanFacts {
   const mainland = place.type === "mainland", zone = mainland ? undefined : freeZoneBySlug(place.key), ml = mainland ? MAINLAND.find((m) => m.emirate === place.emirate) : undefined;
-  const kind = kindBySlug(i.kind ?? ""), profile = profileBySlug(i.kind ?? ""), official = officialMatches(place.key, i.kind ?? "", i.detail)?.[0], quote = est.priceAt(place.key), n = i.visas;
+  const kind = kindBySlug(i.kind ?? ""), profile = profileBySlug(i.kind ?? ""), official = officialMatches(place.key, i.kind ?? "", i.detail)?.[0], verified = verifiedActivity(place.key, i.kind ?? "", i.detail), quote = est.priceAt(place.key), n = i.visas;
   const authority = (mainland ? ml?.licensingAuthority : zone?.authority ?? zone?.name)?.split(/,| \(named/)[0].trim() ?? place.name;
   const pending = place.limits.find((l) => /activit|list/i.test(l) && !/lease/i.test(l));
   const type = profile?.licenseType && profile.licenseType !== "varies" ? profile.licenseType : "Set by the activity";
@@ -66,21 +78,14 @@ export function factsFor(i: Intent, est: Estimate, place: ShortlistItem): PlanFa
   return {
     place,
     where: { value: place.emirate, note: mainland ? "Mainland" : `${place.name}, free zone`, more: [authority, est.rec.routeReason] },
-    activity: official
-      ? { value: official.n, note: kind?.nearest ? "Closest activity on the published list" : `${official.c ? `Code ${official.c}. ` : ""}On the published list`, more: pending ? [pending] : [] }
-      : { value: i.label || kind?.label || "To be classified", note: "Exact activity confirmed with the authority", more: pending ? [pending] : [] },
-    licence: { value: /licen[cs]e/i.test(type) || type.length > 24 ? type : `${type} licence`, note: bodies.length ? `Approvals usually needed: ${bodies.length}` : "No extra approval in our records", more: [...bodies, ...(mainland ? (lease ? [lease] : []) : zone?.officeOptions.slice(0, 2) ?? [])] },
+    activity: verified
+      ? { value: verified.name, note: `Activity code ${verified.code}`, more: pending ? [pending] : [], source: verified.source }
+      : { value: i.label || kind?.label || "To be classified", note: "Exact activity and code to be agreed with the authority", more: [...(official ? [`Similar wording on a published list: ${official.n}`] : []), ...(pending ? [pending] : [])] },
+    licence: { value: /licen[cs]e/i.test(type) || type.length > 24 ? type : `${type} licence`, note: `Issued by ${authority}`, more: mainland ? (lease ? [lease] : []) : zone?.officeOptions.slice(0, 2) ?? [] },
+    approvals: { value: bodies.length ? `${bodies.length} usually needed` : "None in our records", note: bodies.length ? "Besides the licence itself" : "The authority confirms whether any are needed", more: bodies, bodies },
     visas: { value: people || "To be decided", note: !n ? "You can add visas later" : covered >= n ? "Inside the price shown" : mainland ? "Allowance follows your leased space" : "Allowance follows your package or office", more: zone?.visaNotes && n ? [zone.visaNotes] : est.rec.notes.filter((x) => /visa/i.test(x)).slice(0, 1) },
     cost: quote
       ? { value: `From ${aed(quote.from)}`, note: { licence: "Licence only", one: "With one residence visa", two: "With two residence visas", mainland: "The activity sets the exact price" }[quote.scope], quote, includes: price && covered ? price.includes.filter((x) => !(i.remote && /if you are in the UAE/i.test(x))) : [], more: [...(price?.note && covered ? [price.note] : []), ...(i.remote ? [VAT_NOTE] : [])] }
       : { value: "Quoted in writing", note: est.pack ? "No fixed price for this place yet" : "Every line shown before you pay", quote: null, includes: [], more: est.pack ? [] : [est.why] },
   };
-}
-
-/** Parts of the model that only appear for some answers. */
-export function tagsOf(i: Intent): string[] {
-  const n = i.visas ?? 1, tags: string[] = [];
-  if (n >= 2) tags.push("v2"); if (n >= 3) tags.push("v3"); if (n >= 5) tags.push("v5");
-  if (i.market === "international" || i.market === "online") tags.push("abroad"); else if (i.market) tags.push("uae");
-  return tags;
 }

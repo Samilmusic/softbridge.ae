@@ -29,7 +29,7 @@ export function drawLogo({ name, style, color }: Brand, family: Family, h: numbe
   const el = document.createElement("canvas"), c = el.getContext("2d")!, text = name.trim() || " ", latin = !/[^\s!-\u024f]/.test(text), pad = h * 0.08, box = h - pad * 2;
   const font = style === 1 ? `600 ${box * 0.66}px ${SERIF}` : style === 2 ? `700 ${box * 0.74}px ${SANS}` : `500 ${box * 0.7}px ${SANS}`;
   const type = () => { c.font = font; c.textBaseline = "alphabetic"; if (latin && "letterSpacing" in c) c.letterSpacing = `${(style === 1 ? 0.01 : -0.045) * box * 0.7}px`; };
-  type(); const m = c.measureText(text), mark = style === 2 ? 0 : box, gap = mark ? box * 0.26 : 0;
+  type(); const m = c.measureText(text), mark = style >= 2 ? 0 : box, gap = mark ? box * 0.26 : 0;
   el.width = Math.ceil(pad * 2 + mark + gap + m.width + box * 0.04); el.height = Math.round(h); type();
   c.fillStyle = c.strokeStyle = ink; c.lineCap = "round";
   if (mark) {

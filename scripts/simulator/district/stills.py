@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, world
 
 OUT, SAMPLES, NIGHT = sys.argv[1] + "/", int(sys.argv[2]), sys.argv[3] == "night"; ONLY = sys.argv[4:]
-SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/components/simulator/stage.ts")).read()
+SRC = open(os.environ.get("STAGE") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../src/components/simulator/stage.ts")).read()
 def shot(name):
     m = re.search(name + r"(?:: Shot =|:) \{ x: ([-\d.]+), y: ([-\d.]+), z: ([-\d.]+), az: ([-\d.]+), el: ([-\d.]+), hw: ([-\d.]+), hh: ([-\d.]+)", SRC); return [float(q) for q in m.groups()]
 

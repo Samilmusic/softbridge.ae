@@ -5,22 +5,47 @@
 // over the map, a lens of that exact shape bends, softens and disperses what is behind it. It is done here and not
 // with CSS because Safari cannot refract through backdrop-filter.
 import * as THREE from "three";
+import { GEO } from "@/data/geo";
 
 export const DUSK = {
-  void: 0x20213f, zenith: 0x060818,
-  sky: 0x97a0d8, ground: 0x1c1838, key: 0xd9cff5, rim: 0x7a68f0,
+  // Comes out as #0B0D26, the night of the page around it, once the picture has been tone mapped.
+  void: 0x1d1f38, zenith: 0x060818,
+  sky: 0xb4c4e6, ground: 0x2c2734, key: 0xfff0dc, rim: 0x8872ff,
   border: 0xc9c2ff,
 };
 
-/** Runs after the satellite colour has been read: luminance is kept, hue moves to indigo and violet. */
+/** Runs after the satellite colour has been read. Ground and water keep their own colours, only darker: violet comes from the rim light. */
 export const DUSK_GRADE = `
-  float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-  vec3 sbLandC = mix(vec3(0.012, 0.012, 0.035), vec3(0.35, 0.33, 0.43), smoothstep(0.12, 0.66, sbL));
-  sbLandC = mix(sbLandC, diffuseColor.rgb * vec3(0.44, 0.39, 0.46), 0.55);
-  vec3 sbSeaC = vec3(0.010, 0.011, 0.034) + vec3(0.17, 0.23, 0.46) * pow(sbL, 1.5) * 1.3;
   float sbIsLand = smoothstep(0.3, 0.7, sbSurf.r);
+  float sbL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+  vec3 sbLandC = mix(vec3(sbL), diffuseColor.rgb, 0.80) * vec3(0.72, 0.69, 0.73);
+  vec3 sbSeaC = diffuseColor.rgb * vec3(0.34, 0.42, 0.62) + vec3(0.002, 0.003, 0.014);
   diffuseColor.rgb = mix(sbSeaC, sbLandC, sbIsLand);
 `;
+
+/** How much of the picture remains at each point: all of it over the country and its waters, none 80 km further out. Same rule in scripts/atlas/bake_dusk_2d.py. */
+export function duskReach() {
+  const w = 256, h = 200, B = GEO.bounds, KX = 101.4, KZ = 110.57, data = new Uint8Array(w * h * 4);
+  const pts = GEO.emirates.flatMap((e) => e.rings.flat()).map(([a, b]): [number, number] => [a * KX, b * KZ]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (list: [number, number][]) => { const o: [number, number][] = []; for (const p of list) { while (o.length > 1 && (o[o.length - 1][0] - o[o.length - 2][0]) * (p[1] - o[o.length - 2][1]) - (o[o.length - 1][1] - o[o.length - 2][1]) * (p[0] - o[o.length - 2][0]) <= 0) o.pop(); o.push(p); } return o.slice(0, -1); };
+  const hull = [...half(pts), ...half([...pts].reverse())]; // counter-clockwise
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const px = (B.w + ((x + 0.5) / w) * (B.e - B.w)) * KX, py = (B.s + ((y + 0.5) / h) * (B.n - B.s)) * KZ;
+    let inside = true, d = Infinity;
+    for (let i = 0; i < hull.length; i++) {
+      const [ax, ay] = hull[i], [bx, by] = hull[(i + 1) % hull.length], ex = bx - ax, ey = by - ay;
+      if (ex * (py - ay) - ey * (px - ax) < 0) inside = false;
+      const t = Math.max(0, Math.min(1, ((px - ax) * ex + (py - ay) * ey) / (ex * ex + ey * ey)));
+      d = Math.min(d, Math.hypot(px - ax - ex * t, py - ay - ey * t));
+    }
+    const u = inside ? 1 : Math.max(0, 1 - d / 80);
+    data[(y * w + x) * 4] = Math.round(u * u * (3 - 2 * u) * 255);
+  }
+  const t = new THREE.DataTexture(data, w, h);
+  t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  const at = (lon: number, lat: number) => data[(Math.max(0, Math.min(h - 1, Math.floor(((lat - B.s) / (B.n - B.s)) * h))) * w + Math.max(0, Math.min(w - 1, Math.floor(((lon - B.w) / (B.e - B.w)) * w)))) * 4] / 255;
+  return { texture: t, at };
+}
 
 const MAX = 6;
 const FRAG = `
@@ -41,7 +66,6 @@ void main() {
   vec3 col = texture2D(uScene, vUv).rgb;
   // City lights and the lit coast bloom a little, as they do through evening haze.
   col += max(textureLod(uScene, vUv, 4.0).rgb - 0.10, 0.0) * 0.16 + max(textureLod(uScene, vUv, 6.0).rgb - 0.08, 0.0) * 0.16;
-  col *= mix(1.0, 0.42, smoothstep(0.62, 1.0, vUv.y));
   for (int i = 0; i < ${MAX}; i++) {
     if (i >= uCount) break;
     vec2 c = uRect[i].xy, b = uRect[i].zw, p = px - c; float r = min(uGlass[i].x, min(b.x, b.y)), on = uGlass[i].w;
@@ -62,7 +86,7 @@ void main() {
     // Light from the upper left catches the rim, and leaves again at the opposite corner.
     float rim = smoothstep(-2.0 * uDpr, -0.4 * uDpr, d), inner = pow(t, 7.0), facing = dot(n, normalize(vec2(-0.55, 0.83)));
     g += vec3(0.80, 0.78, 1.0) * (rim * (0.10 + 0.62 * pow(abs(facing), 2.5)) + inner * 0.10 * max(facing, 0.0) + inner * 0.05 * max(-facing, 0.0));
-    col = mix(col, g, on * smoothstep(0.0, -1.0 * uDpr, d));
+    col = mix(col, g, on * (1.0 - smoothstep(-1.0 * uDpr, 0.0, d)));
   }
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
@@ -116,9 +140,12 @@ export class GlassPass {
     const c = this.canvas.getBoundingClientRect();
     let n = 0, moving = false;
     for (const el of this.seen.keys()) {
-      if (n >= MAX) break;
+      if (n >= MAX) { el.removeAttribute("data-lens"); continue; }
       const r = el.getBoundingClientRect();
-      if (!r.width || r.top > c.bottom || r.bottom < c.top) continue;
+      // The shader can only draw glass that lies wholly on the canvas. Anything else keeps the CSS surface.
+      const whole = r.width > 0 && r.left >= c.left - 1 && r.right <= c.right + 1 && r.top >= c.top - 1 && r.bottom <= c.bottom + 1;
+      if (whole !== el.hasAttribute("data-lens")) el.toggleAttribute("data-lens", whole);
+      if (!whole) { this.born.delete(el); continue; }
       if (!this.born.has(el)) this.born.set(el, now);
       const on = Math.min(1, (now - this.born.get(el)!) / 320);
       if (on < 1) moving = true;
@@ -134,5 +161,5 @@ export class GlassPass {
     this.renderer.render(this.scene, this.cam);
     return moving;
   }
-  dispose() { this.ro.disconnect(); this.mo.disconnect(); this.rt.dispose(); this.mat.dispose(); this.quad.geometry.dispose(); }
+  dispose() { for (const el of this.seen.keys()) el.removeAttribute("data-lens"); this.ro.disconnect(); this.mo.disconnect(); this.rt.dispose(); this.mat.dispose(); this.quad.geometry.dispose(); }
 }

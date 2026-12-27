@@ -12,6 +12,8 @@ const priceLine = (slug: string): [string, string] | null => {
 };
 const listed = (key: string) => sourcesFor(key).reduce((a, s) => a + s.count, 0);
 
+const SHORT = 6;
+
 export function EmirateOptions({ emirate, open, onOpen, onClose }: { emirate: string; open: string | null; onOpen: (key: string | null) => void; onClose: () => void }) {
   const ml = MAINLAND.find((m) => m.emirate === emirate);
   const zones = React.useMemo(() => [...zonesIn(emirate)].sort((a, b) => Number(!!zonePrice(b.slug)) - Number(!!zonePrice(a.slug)) || Number(a.kind === "offshore") - Number(b.kind === "offshore")), [emirate]);
@@ -22,17 +24,20 @@ export function EmirateOptions({ emirate, open, onOpen, onClose }: { emirate: st
     const box = list.current, row = open ? box?.querySelector<HTMLElement>(`[data-key="${open}"]`) : null;
     if (box && row) box.scrollTo({ top: row.offsetTop - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [open]);
+  // Phones show the first options and a button for the rest, so the page does not become one long list.
+  const [all, setAll] = React.useState(false);
+  const more = zones.length > SHORT && !all && !zones.slice(SHORT).some((z) => z.slug === open);
   const mlKey = ml ? `mainland-${ml.slug}` : "";
   return (
     <div className="hm-options-in">
-      <div className="flex items-start justify-between gap-3 px-5 pt-5">
+      <div className="hm-options-head">
         <div>
           <h2 className="text-[26px] leading-none !text-white">{emirate}</h2>
           <p className="mt-2 text-[14.5px] text-white/75">Mainland, {free} free zone{free === 1 ? "" : "s"}{off ? ` and ${off} offshore registry` : ""}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label={`Close ${emirate}`} className="hm-round -mr-1.5 -mt-1.5"><X className="h-[18px] w-[18px]" aria-hidden /></button>
+        <button type="button" onClick={onClose} aria-label={`Close ${emirate}`} className="hm-close"><X className="h-[18px] w-[18px]" aria-hidden />Close</button>
       </div>
-      <div ref={list} className="hm-options-list">
+      <div ref={list} className="hm-options-list" data-short={more || undefined}>
         {ml && (
           <Row k={mlKey} name={`${emirate} mainland`} sub={ml.licensingAuthority.split(/,| \(named/)[0]} price={["Mainland from", aed(MAINLAND_FROM)]} open={open === mlKey} onOpen={onOpen}
             facts={[["Lets you", `Trade anywhere in the UAE and open premises to the public in ${emirate}`], ["Licences", ml.licenseTypes.map((l) => l.name).join(", ")], ["Price", "Your activity sets the exact amount"]]}
@@ -44,6 +49,7 @@ export function EmirateOptions({ emirate, open, onOpen, onClose }: { emirate: st
             count={listed(z.slug)} href={`/free-zones/${z.slug}`} />
         ))}
       </div>
+      {more && <button type="button" onClick={() => setAll(true)} className="hm-more">Show all {zones.length + (ml ? 1 : 0)} options</button>}
       <p className="border-t border-white/15 px-5 py-3 text-[13px] leading-snug text-white/70">Where no price is shown, we quote that place in writing.</p>
     </div>
   );

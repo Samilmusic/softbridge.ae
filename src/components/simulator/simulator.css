@@ -70,6 +70,18 @@
 
 .sim-atlas { display: inline-flex; min-height: 44px; margin: 4px 0 -12px; align-items: center; font-size: 15px; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.45); text-underline-offset: 4px; } .sim-atlas:hover { text-decoration-color: #fff; }
 .sim-wide { display: none; }
+/* Name and logo */
+.sim-name-field { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 12px; padding: 5px; border-radius: 999px; background: rgb(18 14 52 / 0.42); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26); }
+.sim-name-field:focus-within { box-shadow: inset 0 0 0 2px #fff; }
+.sim .sim-name-field input { min-width: 0; height: 46px; padding: 0 6px 0 16px; background: none; color: #fff; font-size: 18px; outline: none; } .sim-name-field input::placeholder { color: rgb(255 255 255 / 0.78); opacity: 1; }
+.sim-name-field .sim-go { width: 46px; height: 46px; } .sim-skip { min-height: 46px; padding: 0 16px; border-radius: 999px; background: rgb(255 255 255 / 0.18); font-size: 16px; }
+.sim-logos { display: grid; gap: 8px; margin-top: 10px; } .sim-logos > div:first-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sim-logos > div:first-child button { display: grid; height: 58px; min-width: 0; padding: 0 10px; place-items: center; border-radius: 17px; background: rgb(18 14 52 / 0.34); } .sim-logos > div:first-child button[aria-checked="true"] { box-shadow: inset 0 0 0 2px #fff; background: rgb(18 14 52 / 0.6); }
+.sim-logos canvas { max-width: 100%; max-height: 32px; object-fit: contain; }
+.sim-inks { display: flex; justify-content: center; gap: 2px; margin-bottom: -6px; } .sim-inks button { display: grid; width: 44px; height: 44px; place-items: center; } .sim-inks i { width: 22px; height: 22px; border-radius: 50%; } .sim-inks button[aria-checked="true"] i { outline: 2px solid #fff; outline-offset: 3px; }
+.sim-of { margin-top: 6px; font-size: 18px; color: rgb(255 255 255 / 0.9); }
+.sim-plan h2 { overflow-wrap: anywhere; }
+.sim-logo canvas { display: block; max-width: 100%; max-height: 38px; } .sim-logo > span { display: block; margin-top: 6px; font-size: 14.5px; color: rgb(255 255 255 / 0.84); } .sim-logo button { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; margin-bottom: -10px; font-size: 15px; } .sim-logo button svg { width: 16px; height: 16px; } .sim-logo button:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* The business plan */
 .sim-plan { animation: sim-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .sim-plan-in { padding: 20px 20px 22px; }
@@ -111,6 +123,10 @@
 
 /* Without WebGL: the same scenes as pictures */
 .sim-scene { position: absolute; left: 50%; top: 40px; width: max(124vw, 480px); max-width: none; height: auto; transform: translateX(-50%); -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); animation: sim-in 0.9s ease; }
+.sim-scene img { display: block; width: 100%; height: auto; }
+/* The sign stands on the back wall of the picture; the numbers follow scripts/simulator/stills.cjs. */
+.sim-sign { position: absolute; left: 63.5%; top: 29%; max-width: 38%; padding: 1% 1.6%; border-radius: 3px; background: #121026; transform-origin: 50% 100%; transform: translate(-50%, -100%) skewY(12.8deg); } .sim-sign[data-room="logistics"] { top: 24.7%; transform: translate(-50%, -100%) skewY(11.3deg); }
+.sim-sign canvas { display: block; max-width: 100%; height: auto; max-height: clamp(18px, 4.4vw, 54px); }
 .sim-flatmap { position: absolute; left: 50%; top: 76px; width: min(92vw, 640px); transform: translateX(-50%); animation: sim-in 0.6s ease; }
 .sim-flatmap path { fill: #cfc6f2; stroke: #4b3bab; stroke-width: 2; cursor: pointer; transition: fill 0.2s; pointer-events: auto; } .sim-flatmap path:hover { fill: #fff; } .sim-flatmap path[data-on] { fill: #6f58d9; } .sim-flatmap circle { fill: #2a2162; pointer-events: none; }
 
@@ -128,7 +144,9 @@
   .sim h1 { font-size: min(6.1rem, 6.6vw, 11.4svh); }
   .sim-words p { max-width: none; margin-top: 18px; font-size: clamp(19px, 1.5vw, 23px); }
   .sim-start { max-width: 720px; }
-  .sim-wide { display: inline; } .sim-progress i { width: 16px; }
+  .sim-wide { display: inline; }
+  .sim-name-field { max-width: 560px; margin-inline: auto; } .sim .sim-name-field input { height: 52px; font-size: 20px; } .sim-name-field .sim-go { width: auto; height: 52px; padding: 0 24px; font-size: 17px; } .sim-skip { min-height: 52px; padding: 0 22px; }
+  .sim-logos { max-width: 640px; margin: 14px auto 0; grid-template-columns: 1fr auto; align-items: center; } .sim-inks { display: grid; grid-template-columns: 1fr 1fr; margin: 0; } .sim-inks button { width: 36px; height: 34px; } .sim-logos > div:first-child button { height: 66px; } .sim-progress i { width: 16px; }
   .sim-field { padding: 9px; } .sim .sim-field input { height: 62px; padding-left: 28px; font-size: 22px; } .sim-field input::placeholder { font-size: inherit; }
   .sim-go { width: auto; height: 62px; gap: 10px; padding: 0 30px; font-size: 19px; } .sim-go span { display: inline; }
   .sim-examples { gap: 28px; margin-top: 8px; } .sim-examples button { font-size: 16px; }

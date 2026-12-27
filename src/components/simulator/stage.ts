@@ -5,16 +5,18 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import type { Family } from "@/lib/simulator";
 import { createMaterials } from "./materials";
 import { Lens } from "./lens";
+import { brandScreen, createSign } from "./sign";
+import type { Brand } from "@/lib/brief";
 import { createTable, emiratePoint } from "./table";
 import { disposeCity, loadCity, riseCity, type City } from "./city";
 
 export interface Rect { x: number; y: number; w: number; h: number }
-export interface Scene { room: Family | null; /** 0 shell, 1 fixtures, 2 furniture, 3 lights on. -1 empty platform. */ layer: number; tags: string[]; map: boolean; emirate: string | null; pins: string[]; view: "open" | "build" | "plan" }
+export interface Scene { room: Family | null; /** 0 shell, 1 fixtures, 2 furniture, 3 lights on. -1 empty platform. */ layer: number; tags: string[]; map: boolean; emirate: string | null; pins: string[]; view: "open" | "build" | "plan"; /** Name and logo on the sign. */ brand: Brand | null }
 export interface StageOptions { base: string; small: boolean; calm: boolean; onReady: () => void; onFail: () => void; onEmirate: (e: string) => void; labels: () => Map<string, HTMLElement> }
 export interface Stage { set: (s: Scene) => void; safe: (r: Rect) => void; dispose: () => void; /** For tests and still pictures: advance by seconds and draw once. */ step: (dt: number, draw?: boolean) => void; settled: () => boolean }
 
 interface Piece { node: THREE.Object3D; layer: number; mode: string; tag: string; home: THREE.Vector3; h: number; t: number; delay: number }
-interface Room { group: THREE.Group; pieces: Piece[]; floor: { value: number }; slab: THREE.Mesh }
+interface Room { top: number; group: THREE.Group; pieces: Piece[]; floor: { value: number }; slab: THREE.Mesh }
 
 const TOP = 0, GROUND = -0.95, FOV = 25;
 const out = (t: number) => 1 - Math.pow(1 - t, 3.4), io = (t: number) => t * t * (3 - 2 * t);
@@ -63,8 +65,9 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   /* ---- things that come and go ---- */
   const table = createTable(); table.group.visible = false; scene.add(table.group);
   const holder = new THREE.Group(); scene.add(holder);
+  const sign = createSign(); let signT = 0, signed = "", screenArt: THREE.Texture | null = null, plainArt: THREE.Texture | null = null;
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), rooms = new Map<string, Promise<Room>>();
-  let want: Scene = { room: null, layer: -1, tags: [], map: false, emirate: null, pins: [], view: "open" }, room: Room | null = null, roomName: Family | null = null, city: City | null = null, cityName = "", cityAsked = "", cityWant = "Dubai", cityT = 0, mapT = 0, lampT = 0, shownE: string | null = null, hover: string | null = null;
+  let want: Scene = { room: null, layer: -1, tags: [], map: false, emirate: null, pins: [], view: "open", brand: null }, room: Room | null = null, roomName: Family | null = null, city: City | null = null, cityName = "", cityAsked = "", cityWant = "Dubai", cityT = 0, mapT = 0, lampT = 0, shownE: string | null = null, hover: string | null = null;
   const landing = new THREE.Vector3(0, 2.4, 0);
   const load = (name: Family) => {
     let r = rooms.get(name);
@@ -76,7 +79,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
         pieces.push({ node, layer, mode, tag, home: node.position.clone(), h: bb.max.y - bb.min.y, t: 0, delay: order[layer]++ }); group.add(node); node.visible = false;
       }
       const f = mats.floor(info.floor ?? "oak", name, w, d), slab = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), f.material); slab.receiveShadow = true; slab.position.y = 0.001; slab.visible = false; group.add(slab);
-      return { group, pieces, floor: f.stage, slab };
+      return { top: Math.max(...pieces.filter((p) => p.layer === 0).map((p) => p.home.y + p.h)), group, pieces, floor: f.stage, slab };
     }).catch((e) => { rooms.delete(name); throw e; })));
     return r;
   };
@@ -89,7 +92,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   const goal = (): Cam => { const s = safeR, base = { ox: s.x + s.w / 2, oy: s.y + s.h / 2, sw: s.w, sh: s.h };
     if (want.map) return { az: 0.05, el: 0.86, hw: o.small ? 8.3 : 7.4, hh: 6.3, y: 0.4, ...base };
     if (want.view === "open") return { az: 0.44, el: o.small ? 0.24 : 0.175, hw: o.small ? 9.9 : 12.4, hh: o.small ? 4.4 : 3.3, y: o.small ? 0.8 : 1.1, ...base };
-    return { az: want.view === "plan" ? 0.62 : 0.52, el: want.view === "plan" ? 0.44 : 0.5, hw: 7.7, hh: want.room === "logistics" ? 5.5 : 5.1, y: 1.25, ...base }; };
+    return { az: want.view === "plan" ? 0.62 : 0.52, el: want.view === "plan" ? 0.44 : 0.5, hw: 7.7, hh: (want.room === "logistics" ? 5.5 : 5.1) + (want.brand ? 0.65 : 0), y: want.brand ? 1.85 : 1.25, ...base }; };
   const cam: Cam = goal(); let first = true;
   const drag = { az: 0, el: 0, on: false, x: 0, y: 0, moved: 0, vx: 0 }, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   const place = () => {
@@ -129,6 +132,12 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
       if (leaving && !any) { holder.remove(room.group); room = null; roomName = null; if (want.room) show(want.room); move = true; }
     }
     const lampGoal = want.layer >= 3 && room && !leaving && room.pieces.every((p) => p.layer !== 3 || (p.tag && !want.tags.includes(p.tag)) || p.t > 0.5) ? 1 : 0; if (Math.abs(lampGoal - lampT) > 0.001) { lampT += Math.sign(lampGoal - lampT) * Math.min(Math.abs(lampGoal - lampT), dt * (o.calm ? 99 : 0.75)); mats.lamps(io(lampT)); move = true; }
+    // sign
+    const signKey = want.brand && want.room ? JSON.stringify([want.brand, want.room]) : "", signGoal = signKey && room && !leaving && room.pieces[0].t > 1 ? 1 : 0;
+    if (signKey && signKey !== signed && !leaving) { signed = signKey; sign.draw(want.brand!, want.room!); if (want.room === "office") { const m = mats.get("screenWall") as THREE.MeshBasicMaterial; plainArt ??= m.map; screenArt?.dispose(); m.map = screenArt = brandScreen(want.brand!, "office"); } move = true; }
+    else if (!signKey && signed) { signed = ""; if (plainArt) (mats.get("screenWall") as THREE.MeshBasicMaterial).map = plainArt; move = true; }
+    if (Math.abs(signGoal - signT) > 0.001) { signT += Math.sign(signGoal - signT) * Math.min(Math.abs(signGoal - signT), dt * (o.calm ? 99 : 1.3)); move = true; }
+    if (room) { if (sign.group.parent !== room.group) room.group.add(sign.group); sign.group.position.set(0, room.top - 0.02, -3.8); } sign.set(out(signT), io(lampT));
     // As the lamps come on the studio dims a little, so the room becomes the brightest thing in it.
     const dusk = io(lampT); sun.intensity = 2.5 - 1.45 * dusk; mats.uniforms.uAmb.value = 0.92 + 0.62 * dusk; warm.value = dusk; renderer.toneMappingExposure = 1.05; scene.environmentIntensity = 0.62 - 0.16 * dusk;
     const eg = room && !leaving ? 0 : want.map ? 0 : 1; if (Math.abs(eg - empty.value) > 0.004) { empty.value += (eg - empty.value) * ease(3); move = true; }
@@ -191,6 +200,6 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
     safe(r) { safeR = r; wake(); },
     step(dt, d = true) { manual = true; cancelAnimationFrame(raf); raf = 0; for (let t = 0; t < dt; t += 0.05) advance(0.05); if (d) draw(); },
     settled: () => still,
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", vis); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); lens.dispose(); table.dispose(); if (city) disposeCity(city); rooms.forEach((r) => r.then((x) => x.group.traverse((q) => (q as THREE.Mesh).geometry?.dispose())).catch(() => {})); mats.dispose(); scene.environment?.dispose(); renderer.dispose(); },
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", vis); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); lens.dispose(); table.dispose(); sign.dispose(); screenArt?.dispose(); if (city) disposeCity(city); rooms.forEach((r) => r.then((x) => x.group.traverse((q) => (q as THREE.Mesh).geometry?.dispose())).catch(() => {})); mats.dispose(); scene.environment?.dispose(); renderer.dispose(); },
   };
 }

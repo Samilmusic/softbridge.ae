@@ -4,6 +4,8 @@ import { readIntent, type Answers } from "../src/lib/intent";
 import { estimateFor } from "../src/lib/estimate";
 import { officialMatches } from "../src/lib/calculator";
 import { freeZoneBySlug } from "../src/data";
+import { briefFrom, briefLines } from "../src/lib/brief";
+import { initials } from "../src/components/simulator/artwork";
 import { factsFor, familyOf, stepsFor } from "../src/lib/simulator";
 
 /** Answers every question with the chosen option (first one by default) until none is left. */
@@ -40,4 +42,14 @@ describe("panels", () => {
       }
     }
   });
+});
+
+describe("company name", () => {
+  const i = readIntent("Beauty salon in Dubai", {}), base = { options: [], activity: "", price: "" };
+  const line = (b: ReturnType<typeof briefFrom>) => briefLines(b).find(([k]) => k === "Company name (proposed)")?.[1];
+  test("goes with the request as a proposal, and is left out when there is none", () => {
+    expect(line(briefFrom(i, {}, { ...base, brand: { name: "Noor", style: 1, color: 2 } }))).toBe("Noor");
+    expect(line(briefFrom(i, {}, { ...base, brand: { name: "", style: 0, color: 0 } }))).toBeUndefined(); expect(line(briefFrom(i, {}, base))).toBeUndefined();
+  });
+  test("initials", () => { expect(["Saffron & Sea", "thread", "Northwind Trading & Logistics", "النور", "بيت النور"].map(initials)).toEqual(["SS", "T", "NL", "ن", "ب"]); });
 });

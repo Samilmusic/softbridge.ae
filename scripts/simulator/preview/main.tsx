@@ -6,6 +6,17 @@ import { BusinessSimulator } from "@/components/simulator/BusinessSimulator";
 import { briefLines, useBrief } from "@/lib/brief";
 import "@/styles.css";
 
+// Some hosts of this preview only serve text and pictures, so its models can lie beside it as <name>.json with base64 inside.
+if (document.querySelector('meta[name="models"][content="json"]')) {
+  const plain = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (!/\.(glb|bin)$/.test(url)) return plain(input, init);
+    const r = await plain(`${url}.json`); if (!r.ok) return r;
+    return new Response(Uint8Array.from(atob((await r.json()).data), (c) => c.charCodeAt(0)));
+  };
+}
+
 const LIVE = "https://softbridge.ae";
 /** Links of the site lead to the live site in a new tab; the answers travel in the address. */
 function useLiveLinks() { React.useEffect(() => { const f = (e: MouseEvent) => { const a = (e.target as Element).closest?.("a"); const h = a?.getAttribute("href"); if (a && h?.startsWith("/")) { a.href = LIVE + h; a.target = "_blank"; a.rel = "noopener"; } }; document.addEventListener("click", f, true); return () => document.removeEventListener("click", f, true); }, []); }

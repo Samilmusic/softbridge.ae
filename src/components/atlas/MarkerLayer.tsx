@@ -14,9 +14,12 @@ interface Props {
   highlight: string[];
   onSelectEmirate: (e: string | null) => void;
   onSelectPlace: (key: string) => void;
+  /** Page elements inside this one marked [data-glass] or [data-clear] cover the map: nothing is placed under them. */
+  keepClear?: React.RefObject<HTMLElement | null>;
 }
 
-export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function MarkerLayer({ places, emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace }, ref) {
+export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function MarkerLayer({ places, emirate, selectedKey, highlight, onSelectEmirate, onSelectPlace, keepClear }, ref) {
+  const host = React.useRef<HTMLDivElement>(null);
   const els = React.useRef(new Map<string, HTMLElement>());
   const shown = React.useMemo(() => (emirate ? places.filter((p) => p.emirate === emirate) : []), [places, emirate]);
   const hl = React.useMemo(() => new Set(highlight), [highlight]);
@@ -24,14 +27,18 @@ export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function M
   React.useImperativeHandle(ref, () => ({
     layout(project) {
       const boxes: [number, number, number, number][] = [];
+      const o = keepClear?.current && host.current?.getBoundingClientRect();
+      const covers = o ? [...keepClear.current!.querySelectorAll("[data-glass], [data-clear]")].map((el) => el.getBoundingClientRect()).filter((r) => r.width).map((r): [number, number, number, number] => [r.left - o.left - 4, r.top - o.top - 4, r.right - o.left + 4, r.bottom - o.top + 4]) : [];
+      boxes.push(...covers);
+      const covered = (x: number, y: number) => covers.some((b) => x > b[0] - 6 && x < b[2] + 6 && y > b[1] - 6 && y < b[3] + 6);
       const order = [...els.current.entries()].sort(([a], [b]) => rank(b) - rank(a));
       function rank(k: string) { return (k === selectedKey ? 8 : 0) + (hl.has(k) ? 4 : 0) + (k.startsWith("mainland-") || k.startsWith("e:") ? 2 : 0) + (k === "e:Dubai" ? 1 : 0); }
       // Every dot is an obstacle, so a label never sits on top of a neighbouring location.
-      const dots = order.flatMap(([key, el]) => { const [x, y, vis] = project(el.dataset.pt!.split(",").map(Number) as LngLat); return vis ? [{ key, x, y }] : []; });
+      const dots = order.flatMap(([key, el]) => { const [x, y, vis] = project(el.dataset.pt!.split(",").map(Number) as LngLat); return vis && !covered(x, y) ? [{ key, x, y }] : []; });
       for (const [key, el] of order) {
         const pt = el.dataset.pt!.split(",").map(Number) as LngLat;
         const [x, y, vis] = project(pt);
-        if (!vis) { el.style.display = "none"; continue; }
+        if (!vis || covered(x, y)) { el.style.display = "none"; continue; }
         el.style.display = "";
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
         const w = Number(el.dataset.w), pw = el.parentElement?.clientWidth ?? 0;
@@ -48,12 +55,12 @@ export const MarkerLayer = React.forwardRef<MarkerLayerHandle, Props>(function M
         boxes.push(hit && !force ? [x - 8, y - 8, x + 8, y + 8] : box);
       }
     },
-  }), [selectedKey, hl]);
+  }), [selectedKey, hl, keepClear]);
 
   const reg = (key: string) => (el: HTMLElement | null) => { if (el) els.current.set(key, el); else els.current.delete(key); };
 
   return (
-    <div className="sb-markers pointer-events-none absolute inset-0 overflow-hidden">
+    <div ref={host} className="sb-markers pointer-events-none absolute inset-0 overflow-hidden">
       {!emirate && EMIRATES.map((e) => {
         const all = places.filter((p) => p.emirate === e && p.type !== "mainland");
         const matches = places.filter((p) => p.emirate === e && hl.has(p.key)).length;

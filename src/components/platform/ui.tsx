@@ -17,8 +17,8 @@ export function PageShell({ children, home = false }: { children: React.ReactNod
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white">
         Skip to content
       </a>
-      <Header />
-      <main id="main" className="flex-1 pt-[68px] lg:pt-[80px]">{children}</main>
+      <Header overMap={home} />
+      <main id="main" className={home ? "flex-1" : "flex-1 pt-[68px] lg:pt-[80px]"}>{children}</main>
       <Footer />
       <FloatingActions />
     </div>

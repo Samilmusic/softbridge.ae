@@ -24,7 +24,7 @@ export function createSigns() {
         const s = Math.min(tall * (b ? 1 : 0.8), (wide * h) / w); g.scale.set((s * w) / h, s, 1); ink = new THREE.Color(b ? LOGO_COLORS[b.color]?.[1] ?? "#fff" : "#fff1df");
       },
       /** `lit`: 0 by day, 1 in the evening. `dim`: another business is in focus. */
-      set(lit: number, dim: number) { face.color.setRGB(0.055, 0.042, 0.034).lerp(ink, lit).multiplyScalar((1 + 0.7 * lit) * (1 - 0.55 * dim)); side.color.setRGB(0.09, 0.07, 0.055).multiplyScalar((1 - 0.55 * lit) * (1 - 0.5 * dim)); },
+      set(lit: number, dim: number) { (f === "shop" || f === "salon" ? face.color.setRGB(0.055, 0.042, 0.034) : face.color.setRGB(0.72, 0.68, 0.64)).lerp(ink, lit).multiplyScalar((1 + 0.7 * lit) * (1 - 0.55 * dim)); side.color.setRGB(0.09, 0.07, 0.055).multiplyScalar(f === "shop" || f === "salon" ? 1 : 3).multiplyScalar((1 - 0.55 * lit) * (1 - 0.5 * dim)); },
       dispose() { tex?.dispose(); face.dispose(); side.dispose(); },
     };
   }

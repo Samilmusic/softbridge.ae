@@ -338,7 +338,8 @@ def around():
         # the elevated metro line behind the district
         for x in range(-150, 170, 22): box(x - .9, x + .9, 86.6, 88.4, 0, 8.6, "concrete", skip="tb"); box(x - 2.6, x + 2.6, 85.4, 89.6, 8.6, 9.6, "concrete")
         box(-160, 170, 84.6, 90.4, 9.6, 10.7, "white"); flat(-160, 170, 85, 90, 10.72, "gravel"); box(-160, 170, 84.5, 84.7, 10.7, 11.9, "white")
-        flat(-190, 200, 98, 210, -.02, "sand"); flat(-190, -78, -80, 98, -.02, "sand"); flat(104, 200, -80, 98, -.02, "sand"); flat(-78, 104, -80, -46, -.02, "sand")
+        flat(-190, 200, 98, 210, -.02, "sand"); flat(-190, -78, -80, 98, -.02, "sand"); flat(104, 200, -80, 98, -.02, "sand"); flat(-78, 104, -84, -46, -.01, "grass"); flat(-420, 430, -330, -84, -.03, "sand"); flat(-420, -190, -84, 330, -.03, "sand"); flat(200, 430, -84, 330, -.03, "sand"); [flat(x, x + 3, -84, -46, .0, "paving") for x in (-44, 0, 52)]; flat(-78, 104, -66, -63, .005, "paving")
+        for x in range(-74, 102, 11): [put("palm_a" if (x // 11 + k) % 3 == 0 else "tree_a" if k else "tree_b", x + (k * 5) % 7, y, 0, x * 31 + k * 90, r.uniform(1.0, 1.5)) for k, y in enumerate((-55, -73)) if min(abs(x + (k * 5) % 7 - c) for c in (-42, 1.5, 53)) > 3]
         for x0, x1, y0, y1 in ((-190, -78, -26, -12), (104, 200, -26, -12), (-190, -78, 26, 35), (104, 200, 26, 35), (-6, 8, 98, 210), (-190, 200, 144, 154)): flat(x0, x1, y0, y1, 0, "asphalt")
     for k in range(60):
         x, y = r.uniform(-150, 160), r.choice([74, 80, 96, 142, 158]) + r.uniform(-2, 2)

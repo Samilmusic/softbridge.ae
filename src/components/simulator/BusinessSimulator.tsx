@@ -100,7 +100,8 @@ export function BusinessSimulator() {
 
   const label = i.label || i.reserved || (j.text.length > 40 ? `${j.text.slice(0, 40)}…` : j.text), tag = (key: string) => (el: HTMLElement | null) => { if (el) labels.current.set(key, el); else labels.current.delete(key); };
   /** How far the formation is known. */
-  const known: Record<StageId, string | null> = { activity: family ? label : null, jurisdiction: facts && knowsPlace ? facts.where.value + (facts.place.type === "mainland" ? " Mainland" : "") : null, licence: facts && knowsPlace ? facts.licence.value : null, approvals: facts && knowsPlace ? facts.approvals.value : null, visas: i.visas !== null && facts ? facts.visas.value : null, cost: facts && phase === "plan" ? facts.cost.value : null, launch: null };
+  const open = new Set(steps.map((q) => q.id)), settled = !!facts && !(["kind", "emirate", "detail", "market", "office"] as StepId[]).some((q) => open.has(q));
+  const known: Record<StageId, string | null> = { activity: family ? label : null, jurisdiction: settled && facts ? (facts.place.type === "mainland" ? `${facts.where.value} Mainland` : facts.place.name) : chosen, licence: settled && facts ? facts.licence.value : null, approvals: settled && facts ? facts.approvals.value : null, visas: i.visas !== null && facts ? facts.visas.value : null, cost: facts && phase === "plan" ? facts.cost.value : null, launch: null };
   return (
     <section ref={root} className="sim" data-phase={phase} data-mode={mode} data-live={ready || undefined} data-map={map || undefined} data-at={family ? at : undefined} aria-label="Company formation simulator">
       <div className="sim-ground" aria-hidden={!map || undefined}>

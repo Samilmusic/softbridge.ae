@@ -9,7 +9,7 @@ const xz = ([lon, lat]: LngLat): [number, number] => [(lon - C[0]) * K * U, -(la
 export const emiratePoint = (e: string) => { const [x, z] = xz(MAINLAND_POINT[e]); return new THREE.Vector3(x, 0, z); };
 
 export function createAerial(small: boolean, changed: () => void) {
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0.02, 0.05, 0.1);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0.055, 0.085, 0.13);
   const tex = new THREE.TextureLoader().load(small ? relief2 : relief4, changed); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const W = 1536, H = Math.round((W * (B.n - B.s)) / ((B.e - B.w) * K)), px = ([lon, lat]: LngLat): [number, number] => [((lon - B.w) / (B.e - B.w)) * W, ((B.n - lat) / (B.n - B.s)) * H];
   const draw = (c: CanvasRenderingContext2D, names: string[] | null) => { c.beginPath(); for (const e of GEO.emirates) if (!names || names.includes(e.name)) for (const r of e.rings) { r.forEach((p, i) => { const [x, y] = px(p); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.closePath(); } };
@@ -32,7 +32,7 @@ export function createAerial(small: boolean, changed: () => void) {
         float near = 0.0; for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; near += texture2D(tMark, vU + vec2(cos(a), sin(a)) * uPx * 7.0).b; } near /= 12.0;
         float rim = k.b * (1.0 - near), halo = (1.0 - k.b) * near; col += vec3(1.0, 0.98, 1.0) * k.g * 0.16; col += vec3(0.62, 0.50, 1.0) * (rim * 1.5 + halo * 0.7) * uSel; col *= 1.0 + 0.28 * k.b * uSel;
         // The edge of the picture dissolves into haze.
-        vec2 e = min(vU, 1.0 - vU); float edge = smoothstep(0.0, 0.10, min(e.x, e.y)); col = mix(vec3(0.055, 0.085, 0.13), col, edge); gl_FragColor = vec4(col, 1.0); }` });
+        vec2 e = min(vU, 1.0 - vU); float edge = smoothstep(0.0, 0.16, min(e.x, e.y)); col = mix(vec3(0.055, 0.085, 0.13), col, edge); gl_FragColor = vec4(col, 1.0); }` });
   const plane = new THREE.Mesh(new THREE.PlaneGeometry((B.e - B.w) * K * U, (B.n - B.s) * U).rotateX(-Math.PI / 2), mat); const [mx, mz] = xz([(B.w + B.e) / 2, (B.s + B.n) / 2]); plane.position.set(mx, 0, mz); scene.add(plane);
   const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, vertexShader: "varying float h; void main(){ h = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying float h; void main(){ gl_FragColor = vec4(vec3(0.85, 0.80, 1.0) * pow(1.0 - h, 1.7) * 1.7, 1.0); }" }), beamGeo = new THREE.CylinderGeometry(0.05, 0.08, 3.4, 12, 1, true).translate(0, 1.7, 0), beams: THREE.Mesh[] = [];
   let sel = 0;

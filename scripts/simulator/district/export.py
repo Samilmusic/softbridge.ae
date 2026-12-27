@@ -28,6 +28,18 @@ def add(node, kind, **arrays):
     parts.append(rec)
 
 
+def soft(faces, *colours):
+    """Corners that meet on a curved surface share their light, so that domes and car bodies look round."""
+    n = []; pts = np.concatenate([f[0] for f in faces])
+    for f in faces: q = f[0]; k = np.cross(q[1] - q[0], q[2] - q[0]) + (np.cross(q[2] - q[0], q[3] - q[0]) if len(q) > 3 else 0); n += [k / (np.linalg.norm(k) + 1e-12)] * len(q)
+    n = np.array(n); _, key = np.unique(np.round(pts, 3), axis=0, return_inverse=True); key = key.ravel(); order = np.argsort(key, kind="stable"); cut = np.flatnonzero(np.diff(key[order])) + 1; out = [np.array(c, np.float32) for c in colours]
+    for g in np.split(order, cut):
+        if len(g) < 2 or len(g) > 64: continue
+        m = (n[g] @ n[g].T > .86).astype(np.float32); m /= m.sum(1, keepdims=True)
+        for c, o in zip(colours, out): o[g] = m @ c[g]
+    return out
+
+
 def shine(faces): return np.concatenate([np.full(len(p), SHINE.get(m, 110 if m.startswith("car_") else 0), np.uint8) for p, m, _ in faces])
 
 
@@ -36,14 +48,14 @@ for g in GROUPS:
     F = kit.FACES[g]; by = {k: [f for f in F if f[2] == k] for k in ("atlas", "vertex", "glass")}
     if by["atlas"]: add(g, "atlas", index=tris(by["atlas"]), position=swap(np.concatenate([f[0] for f in by["atlas"]])), uv=np.load(OUT + g + "_uv.npy").astype(np.float32))
     if by["vertex"]:
-        f = by["vertex"]; d, n = enc(np.load(OUT + g + "_vertex_day.npy")), enc(np.load(OUT + g + "_vertex_night.npy")); s = shine(f)
+        f = by["vertex"]; d, n = map(enc, soft(f, np.load(OUT + g + "_vertex_day.npy"), np.load(OUT + g + "_vertex_night.npy"))); s = shine(f)
         add(g, "corner", index=tris(f), position=swap(np.concatenate([q[0] for q in f])), day=np.column_stack([d, s]), night=np.column_stack([n, s * 0 + 255]))
     for m in ("glass", "glass_tower"):
         f = [q for q in by["glass"] if q[1] == m]
         if f: add(g, m, index=tris(f), position=swap(np.concatenate([q[0] for q in f])))
 D, N = np.load(OUT + "props_day.npz"), np.load(OUT + "props_night.npz")
 for n in scene.PROPS:
-    F = [f for k in ("vertex", "atlas") for f in kit.FACES["prop:" + n] if f[2] == k]; ks = [k for k in ("vertex", "atlas") if any(f[2] == k for f in F)]; get = lambda z, p: enc(np.concatenate([z[f"{n}|{k}|{p}"] for k in ks])); s = shine(F)
+    F = [f for k in ("vertex", "atlas") for f in kit.FACES["prop:" + n] if f[2] == k]; ks = [k for k in ("vertex", "atlas") if any(f[2] == k for f in F)]; get = lambda z, p: enc(soft(F, np.concatenate([z[f"{n}|{k}|{p}"] for k in ks]))[0]) if n.split("_")[0] not in ("palm", "tree") else enc(np.concatenate([z[f"{n}|{k}|{p}"] for k in ks])); s = shine(F)
     add("prop:" + n, "prop", index=tris(F), position=swap(np.concatenate([f[0] for f in F])), day=np.column_stack([get(D, "sun"), s]), sky=np.column_stack([get(D, "sky"), s * 0 + 255]), night=np.column_stack([get(N, "night"), s * 0 + 255]))
 
 # How much sun and sky reaches every object that is drawn many times.
@@ -67,7 +79,7 @@ for o in S.collection.objects:
 inst = []
 for i, (n, x, y, z, turn, s) in enumerate(scene.PLACES):
     for o in own.get(i, []): o.hide_viewport = True
-    dg.update() if False else bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tall = {"palm": 6, "tree": 3.2, "lamp": 4, "truck": 2.6}.get(n.split("_")[0][:5].rstrip("p") if n.startswith("lamp") else n.split("_")[0], 1.1)
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); tall = {"palm": 6, "tree": 3.2, "lamp": 4, "truck": 2.6}.get(n.split("_")[0][:5].rstrip("p") if n.startswith("lamp") else n.split("_")[0], 1.1)
     P = [Vector((x + dx, y + dy, z + tall * k)) for k in (.45, 1.05) for dx, dy in ((0, 0), (.35, .1), (-.35, -.1))]; lit = sum(free(p, sun) for p in P) / len(P); up = sum(free(P[3], d) for d in dome) / len(dome)
     for o in own.get(i, []): o.hide_viewport = False
     inst.append([n, round(x, 2), round(z, 2), round(-y, 2), round(turn % 360, 1), round(s, 3), round(lit, 2), round(up, 2)])

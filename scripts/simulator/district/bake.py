@@ -79,17 +79,23 @@ def main():
         res = {}; s = bpy.context.scene
         for o in list(s.collection.objects):
             if o.type == "MESH": s.collection.objects.unlink(o)
-        g = world.mesh("floor", [(np.array([(-90, -90, -.01), (900, -90, -.01), (900, 90, -.01), (-90, 90, -.01)], float), "paving", "atlas")]); s.collection.objects.link(g); objs = []
+        g = world.mesh("floor", [(np.array([(-90, -90, -.01), (1100, -90, -.01), (1100, 150, -.01), (-90, 150, -.01)], float), "paving", "atlas")]); s.collection.objects.link(g); objs = []
         for i, n in enumerate(scene.PROPS):
             for k in ("vertex", "atlas"):
                 o = made.get(("prop:" + n, k))
                 if o: o.location = (i * 22, 0, 0); s.collection.objects.link(o); corners(o); objs.append((n, k, o))
+                if o and n.split("_")[0] in ("palm", "tree"):  # leaves let light through: they are lit from both sides
+                    b = world.mesh("back" + n + k, [(f[0][::-1], f[1], f[2]) for f in kit.FACES["prop:" + n] if f[2] == k]); b.location = (i * 22, 60, 0); s.collection.objects.link(b); corners(b); objs.append((n, k + "~", b))
         for part in (("night",) if night else ("sun", "sky")):
             for l in bpy.data.objects:
                 if l.type == "LIGHT": l.hide_render = part != "sun"
             bg = next(q for q in s.world.node_tree.nodes if q.type == "BACKGROUND"); bg.inputs[1].default_value = 0 if part != "sky" else .13
             bake([o for *_, o in objs], "COMBINED", "VERTEX_COLORS", samples)
-            for n, k, o in objs: res[f"{n}|{k}|{part}"] = read(o.data.color_attributes["light"])
+            for n, k, o in objs:
+                a = read(o.data.color_attributes["light"])
+                if k[-1] == "~":
+                    k = k[:-1]; f = [len(q[0]) for q in kit.FACES["prop:" + n] if q[2] == k]; e = np.cumsum(f); a = np.concatenate([a[j - m:j][::-1] for j, m in zip(e, f)]); a = np.maximum(a, res[f"{n}|{k}|{part}"]) * 1.25
+                res[f"{n}|{k}|{part}"] = a
             say(part)
         np.savez_compressed(OUT + f"props_{tag}.npz", **res); return
     if GROUP == "sky":
@@ -100,7 +106,7 @@ def main():
     a, v = made.get((GROUP, "atlas")), made.get((GROUP, "vertex"))
     if v: corners(v); bake([v], "COMBINED", "VERTEX_COLORS", samples * 6); np.save(OUT + f"{GROUP}_vertex_{tag}.npy", read(v.data.color_attributes["light"])); say("corners", len(v.data.loops))
     if a:
-        uv, d = pack([f for f in kit.FACES[GROUP] if f[2] == "atlas"], size); l = a.data.uv_layers.new(name="uv"); l.data.foreach_set("uv", uv.astype(np.float32).ravel()); np.save(OUT + f"{GROUP}_uv.npy", uv); say("packed", len(a.data.polygons), "faces at", round(100 / d, 1), "cm per pixel")
+        uv, d = pack([f for f in kit.FACES[GROUP] if f[2] == "atlas"], 4096 if GROUP == "ground" else 2048); l = a.data.uv_layers.new(name="uv"); l.data.foreach_set("uv", uv.astype(np.float32).ravel()); np.save(OUT + f"{GROUP}_uv.npy", uv); say("packed", len(a.data.polygons), "faces at", round(100 / d, 1), "cm per pixel")
         im = target_image("t", size); bake([a], "COMBINED", "IMAGE_TEXTURES", samples); rgb = pixels(im)[..., :3].copy(); say("light")
         bake([a], "DIFFUSE", "IMAGE_TEXTURES", 4, passes={"COLOR"}); alb = pixels(im)[..., :3].copy(); say("colour"); np.save(OUT + f"{GROUP}_{tag}.npy", denoise(rgb, alb).astype(np.float16)); say("done")
 

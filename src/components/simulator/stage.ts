@@ -19,7 +19,7 @@ export interface Stage { set: (s: Scene) => void; safe: (r: Rect) => void; dispo
 const FOV = 29, io = (t: number) => t * t * (3 - 2 * t), clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /** Aim x, y, z; the side and height the camera looks from; half width and height that must be seen; door x, z. */
 interface Shot { x: number; y: number; z: number; az: number; el: number; hw: number; hh: number }
-const HOME: Shot = { x: 4, y: 9, z: -20, az: -0.44, el: 0.235, hw: 60, hh: 25 }, HOME_SMALL: Shot = { x: -6, y: 13, z: -18, az: -0.5, el: 0.25, hw: 31, hh: 31 };
+const HOME: Shot = { x: 4, y: 9, z: -20, az: -0.44, el: 0.235, hw: 50, hh: 20 }, HOME_SMALL: Shot = { x: -6, y: 13, z: -18, az: -0.5, el: 0.25, hw: 31, hh: 31 };
 const SHOT: Record<Family, Shot> = {
   restaurant: { x: -22.8, y: 3.7, z: -5, az: -0.52, el: 0.2, hw: 14.2, hh: 6.6 }, shop: { x: 18.6, y: 4.3, z: -3, az: -0.42, el: 0.17, hw: 10.4, hh: 6.2 }, salon: { x: 33.4, y: 4.3, z: -3, az: 0.36, el: 0.17, hw: 10.4, hh: 6.2 },
   office: { x: -21.5, y: 20.5, z: -50, az: 0.42, el: 0.2, hw: 17, hh: 21 }, logistics: { x: 43, y: 4.6, z: -47, az: 0.3, el: 0.3, hw: 24, hh: 10.5 },
@@ -52,7 +52,8 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   /** One draw call for all copies of a thing. */
   const many = (name: string, n: number) => { const g = props.get(name); if (!g || !n) return null; const c = g.clone(), lit = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); c.setAttribute("aLit", lit); const m = new THREE.InstancedMesh(c, propMat, n); m.frustumCulled = false; own(c); own(m); scene.add(m); counts.set(name, [...(counts.get(name) ?? []), { mesh: m, lit }]); return { mesh: m, lit }; };
 
-  const traffic = createTraffic(o.small), live: { of: ReturnType<typeof many>; k: number; m: Mover }[] = []; let shades: THREE.InstancedMesh | null = null, team: { of: NonNullable<ReturnType<typeof many>>; k: number; i: number }[] = [], spots: THREE.InstancedMesh | null = null, train: THREE.InstancedMesh | null = null;
+  const traffic = createTraffic(o.small), live: { of: ReturnType<typeof many>; k: number; m: Mover }[] = []; let shades: THREE.InstancedMesh | null = null;
+  const team: { of: NonNullable<ReturnType<typeof many>>; k: number; i: number }[] = []; let spots: THREE.InstancedMesh | null = null, train: THREE.InstancedMesh | null = null;
   const TEAM = ["man_suit", "woman_b", "man_kandura", "woman_abaya", "man_b", "woman_a"], LONG: Record<string, number> = { car: 2.6, suv: 2.7, van: 3.2 };
   const build = (city: THREE.Group, things: THREE.Group, day: Map<string, THREE.Texture>) => {
     const corner = make.corner(), glass = { glass: make.glass(0.05), glass_tower: make.glass(0.17) } as Record<string, THREE.ShaderMaterial>; own(corner); Object.values(glass).forEach(own);
@@ -94,7 +95,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   }).catch(() => { if (!dead) o.onFail(); });
 
   /* ---- wishes ---- */
-  let want: Scene = { business: null, at: null, map: false, emirate: null, pins: [], team: 0, brand: null, plan: false }, focus: Family | null = null, dim = 0, mapT = 0, eve = 0, lineT = 0, teamT = 0, pinKey = "", hover: string | null = null, mapFrom: THREE.Vector3 = new THREE.Vector3(1.5, 0, 1);
+  let want: Scene = { business: null, at: null, map: false, emirate: null, pins: [], team: 0, brand: null, plan: false }, focus: Family | null = null, dim = 0, mapT = 0, eve = 0, lineT = 0, teamT = 0, pinKey = "", hover: string | null = null; const mapFrom = new THREE.Vector3(1.5, 0, 1);
   const focusOn = (f: Family) => { if (!data || focus === f) return; focus = f; outline(f); lineT = 0; };
 
   /* ---- camera ---- */
@@ -102,29 +103,29 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   interface Cam extends Shot { ox: number; oy: number; sw: number; sh: number }
   const goal = (): Cam => {
     const r = safeR, frame = { ox: r.x + r.w / 2, oy: r.y + r.h / 2, sw: r.w, sh: r.h }, tall = r.h > r.w * 0.9;
-    if (!want.business) return { ...(tall || o.small ? HOME_SMALL : HOME), ...frame };
+    if (!want.business) return { ...(tall || o.small ? HOME_SMALL : HOME), ox: W / 2, oy: H * (tall || o.small ? 0.5 : 0.58), sw: W * 0.97, sh: H * 0.5 };
     const b = SHOT[want.business], c = { ...b, ...frame }, side = b.az < 0 ? 1 : -1, d = DOOR[want.business];
     switch (want.at) {
       case "jurisdiction": return { ...c, el: 0.5, az: b.az * 0.7, hw: b.hw * 1.75, hh: b.hh * 1.45 };
-      case "licence": return { ...c, x: (b.x + d[0]) / 2, y: want.business === "office" ? 8 : 3.4, z: (b.z + d[2]) / 2, az: b.az + side * 0.16, el: 0.13, hw: b.hw * 0.78, hh: want.business === "office" ? 9 : b.hh * 0.82 };
+      case "licence": return { ...c, x: (b.x + d[0]) / 2, y: want.business === "office" ? 8 : 3.4, z: (b.z + d[2]) / 2, az: want.business === "office" ? 0.86 : b.az + side * 0.16, el: 0.13, hw: b.hw * 0.78, hh: want.business === "office" ? 9 : b.hh * 0.82 };
       case "approvals": return { ...c, az: b.az + side * 0.34, el: 0.3, hw: b.hw * 1.04, hh: b.hh * 1.12 };
-      case "visas": return { ...c, x: d[0], y: 2.2, z: d[2], az: b.az * 0.72, el: 0.14, hw: Math.max(8, b.hw * 0.62), hh: 4.6 };
+      case "visas": return { ...c, x: d[0], y: 2.2, z: d[2], az: want.business === "office" ? 0.92 : b.az * 0.72, el: want.business === "office" ? 0.2 : 0.14, hw: Math.max(8, b.hw * 0.62), hh: 4.6 };
       case "launch": return { ...c, y: b.y + b.hh * 0.12, az: b.az * 1.12, el: b.el * 0.86, hw: b.hw * 1.16, hh: b.hh * 1.2 };
       default: return c;
     }
   };
-  let cam: Cam = goal(), first = true; const vel: Record<string, number> = {};
+  const cam: Cam = goal(); let first = true; const vel: Record<string, number> = {};
   const drag = { az: 0, el: 0, on: false, x: 0, y: 0, moved: 0, vx: 0 }, ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   const lens = own(new Lens(renderer, cv, root, () => wake(), o.small ? 2 : 4)), mapCam = new THREE.PerspectiveCamera(30, 1, 0.5, 400), look = new THREE.Vector3();
   const place = () => {
     const f = H / 2 / Math.tan((FOV * Math.PI) / 360), rise = io(clamp(mapT * 2)), dist0 = f * Math.max(cam.hw / (cam.sw / 2), cam.hh / (cam.sh / 2));
     const idle = o.calm ? 0 : Math.sin(now * 0.11) * (want.business ? 0.035 : 0.05), az = cam.az + drag.az + idle + ptr.sx * 0.035, el = Math.min(1.35, Math.max(0.075, cam.el + drag.el - ptr.sy * 0.012 + (1.25 - cam.el) * rise)), dist = Math.max(16, dist0) * (1 + 3.2 * rise * rise);
     camera.position.set(cam.x + Math.sin(az) * Math.cos(el) * dist, Math.max(2.2, cam.y + Math.sin(el) * dist), cam.z + Math.cos(az) * Math.cos(el) * dist); camera.lookAt(cam.x, cam.y, cam.z);
-    camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
+    u.uNear.value = want.business && mapT === 0 ? dist * (want.at === "launch" || want.at === "jurisdiction" ? 0.42 : want.at === "licence" || want.at === "visas" ? 0.82 : 0.66) : 0; camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 - cam.oy, W, H); camera.updateMatrixWorld();
     lens.focus.set(dist * 1.35 + 25, dist * 2.6 + 170, 2.6); (u.uAir.value as THREE.Vector2).set(dist * 0.9 + 60, dist + 560);
     // The map: seen whole, or from just above the emirate while arriving and leaving.
     const k = io(clamp((mapT - 0.5) * 2)), r = safeR, aspect = r.w / r.h, whole = Math.max(o.small || aspect < 1 ? 27.5 / Math.max(0.6, aspect) : 40, 40), d2 = whole * (0.20 + 0.80 * k), tilt = 0.98 - 0.14 * (1 - k);
-    look.set(0.9, 0, 0.6).lerp(mapFrom, 1 - k); const c2 = Math.sin(now * 0.09) * 0.03 * (o.calm ? 0 : 1) + ptr.sx * 0.03; mapCam.position.set(look.x + Math.sin(c2) * Math.cos(tilt) * d2, Math.sin(tilt) * d2, look.z + Math.cos(c2) * Math.cos(tilt) * d2); mapCam.lookAt(look); mapCam.aspect = W / H; mapCam.fov = (2 * Math.atan(Math.tan((30 * Math.PI) / 360) * (H / Math.max(200, r.h)) * 0.94) * 180) / Math.PI; mapCam.setViewOffset(W, H, W / 2 - (r.x + r.w / 2), H / 2 - (r.y + r.h / 2), W, H); mapCam.updateMatrixWorld();
+    look.set(0.9, 0, -0.6).lerp(mapFrom, 1 - k); const c2 = Math.sin(now * 0.09) * 0.03 * (o.calm ? 0 : 1) + ptr.sx * 0.03; mapCam.position.set(look.x + Math.sin(c2) * Math.cos(tilt) * d2, Math.sin(tilt) * d2, look.z + Math.cos(c2) * Math.cos(tilt) * d2); mapCam.lookAt(look); mapCam.aspect = W / H; mapCam.fov = (2 * Math.atan(Math.tan((30 * Math.PI) / 360) * (H / Math.max(200, r.h)) * 0.94) * 180) / Math.PI; mapCam.setViewOffset(W, H, W / 2 - (r.x + r.w / 2), H / 2 - (r.y + r.h / 2), W, H); mapCam.updateMatrixWorld();
   };
   const resize = () => {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; W = w; H = h;

@@ -1,7 +1,6 @@
 // "Help me choose": which of the three countries suits a business. Rule based, from the same facts as the country pages.
 // A rule that settles the matter (premises, a residence visa) comes before a preference (customers). Where no rule decides,
 // the answer says so and a consultant confirms it.
-import { DATA_REVIEWED } from "@/data";
 import { COUNTRIES, PACKAGE, PRICE, SOURCES, US_COVERED, type SourceId } from "@/data/global";
 import { LICENCE_FROM, MAINLAND_FROM, VISA_FROM, aed } from "@/data/packages";
 import { SANCTIONS, isLocalWork, readCountry, readKind, readState, type Replies } from "@/lib/global";
@@ -97,8 +96,8 @@ export function advise(c: Choices): Advice {
   const needs: Record<Place, Need[]> = {
     uae: [
       { t: "A licence for your exact activity", d: "Issued by a free zone or by the emirate.", href: "/activities", label: "Official activity lists" },
-      visa ? { t: "Time in the UAE for the visa", d: "Biometrics and, as a rule, a medical test are done in person.", href: "/faq#visas-banking", label: "Visa questions" } : { t: "No local partner in most cases", d: "Free zones and most mainland activities allow full foreign ownership.", href: "/faq", label: "Ownership questions" },
-      { t: "Corporate tax registration", d: "Every company registers and files, even with no tax to pay.", href: "/faq", label: "Tax questions" },
+      visa ? { t: "Time in the UAE for the visa", d: "The medical test, from the age of 18, and the Emirates ID biometrics are done in person.", source: "uaevisa" } : { t: "No local partner in most cases", d: "Free zones and most mainland activities allow full foreign ownership.", source: "uaeown" },
+      { t: "Corporate tax registration", d: "Companies register and file returns. Taxable income up to AED 375,000 is taxed at 0%.", source: "uaetax" },
     ],
     usa: [
       { t: "A registered agent in the state", d: uncovered ? "Every LLC needs one, in the state where it is formed." : "Every LLC needs one. The first year is in the price.", source: "sba" },
@@ -112,7 +111,7 @@ export function advise(c: Choices): Advice {
     ],
   };
   const dates = needs[place].map((n) => n.source && (SOURCES[n.source] as { checked?: string }).checked);
-  return { place, why, checks, also, price, priceNote, needs: needs[place], read: place === "uae" ? `Reviewed ${DATA_REVIEWED}` : `Official pages last checked ${dates.find(Boolean)}` };
+  return { place, why, checks, also, price, priceNote, needs: needs[place], read: `Official pages last checked ${dates.find(Boolean)}` };
 }
 
 const QUESTION: Record<ChooseId, string> = { idea: "Business", base: "Office, staff or stock", visa: "Wants to live in the UAE", customers: "Customers", home: "Lives in" };

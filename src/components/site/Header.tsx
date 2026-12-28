@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { ArrowRight, Menu, X, ChevronDown, Phone } from "lucide-react";
+import { Equal, Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { NAV_DESK, NAV_GLOBAL, NAV_MAIN, NAV_MORE } from "@/components/site/nav";
 import { WA_LINK, SITE } from "@/lib/site";
@@ -89,9 +89,9 @@ export function Header({ overMap = false, desk = false }: { overMap?: boolean; d
             </div>
           </nav>}
           <div className="flex shrink-0 items-center gap-2">
-            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} title={SITE.phone} className={`sb-btn-light !min-h-[46px] !px-4 ${desk ? "lg:hidden" : ""}`}><Phone className="h-[18px] w-[18px]" aria-hidden /></a>
-            {desk ? <a href="#desk" className="hd-start hidden sm:inline-flex">Start Your Company<ArrowRight className="h-[18px] w-[18px]" aria-hidden /></a> : <a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a>}
-            <button ref={opener} type="button" className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu"><Menu className="h-5 w-5" aria-hidden /></button>
+            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} title={SITE.phone} className={`sb-btn-light !min-h-[46px] !px-4 ${desk ? "!hidden" : ""}`}><Phone className="h-[18px] w-[18px]" aria-hidden /></a>
+            {desk ? <a href="#desk" className="hd-start hidden sm:inline-flex">Start Your Company</a> : <a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a>}
+            <button ref={opener} type="button" className={desk ? "hd-menu lg:hidden" : "sb-btn-light !min-h-[46px] !px-3.5 lg:hidden"} onClick={() => setMobile(true)} aria-label="Open menu">{desk ? <Equal className="h-6 w-6" strokeWidth={1.7} aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}</button>
           </div>
         </div>
       </header>

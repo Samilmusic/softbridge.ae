@@ -1,5 +1,6 @@
-// The opening of the homepage: a glass Earth and one panel. A visitor writes what the business does, says what they want
-// (start in the UAE, expand abroad, or help with the choice) and gets a recommendation with the confirmed price.
+// The opening of the homepage, built from the approved Figma design: a crystal Earth, one field for the business idea and
+// three destinations. The sentence decides the goal; when it does not say, that is the first question. Then comes a
+// recommendation with the confirmed price.
 import * as React from "react";
 import { useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, FileText, Globe2, ShoppingBag, Building2 } from "lucide-react";
@@ -10,44 +11,47 @@ import { PLACE_NAME, readChoice, tripReplies, type ChooseId, type Place } from "
 import { GOALS, deskAsks, deskLines, readGoal, setup, type Desk, type Goal } from "@/lib/desk";
 import { readIntent } from "@/lib/intent";
 import { saveTrip } from "@/lib/told";
-import { Globe } from "./Globe";
+import { Globe, plain } from "./Globe";
 import "./desk.css";
 
 export const HREF: Record<Place, string> = { uae: "/uae-company-formation", usa: PATH.usa, uk: PATH.uk };
-const OFFERS: { id: Place; name: string; from?: boolean; price: string; what: string; why: string }[] = [
-  { id: "uae", name: "UAE", from: true, price: aed(LICENCE_FROM), what: "Licence only", why: "Establish your business locally." },
-  { id: "usa", name: "USA", price: PRICE.usa.text, what: "LLC, EIN and banking assistance", why: "Build a US business presence and reach American customers." },
-  { id: "uk", name: "UK", price: PRICE.uk.text, what: "Company formation", why: "Establish a British company and grow internationally." },
-];
+const OFFERS: Record<Place, { name: string; from?: boolean; price: string; what: string }> = {
+  uae: { name: "United Arab Emirates", from: true, price: aed(LICENCE_FROM), what: "Licence only" },
+  usa: { name: "United States", price: PRICE.usa.text, what: "LLC, EIN and banking assistance" },
+  uk: { name: "United Kingdom", price: PRICE.uk.text, what: "Company formation package" },
+};
 const SAYS: Record<Place, string> = { uae: `UAE: start a company, licence from ${aed(LICENCE_FROM)}`, usa: `USA: form an LLC, ${PRICE.usa.text}`, uk: `UK: form a limited company, ${PRICE.uk.text}` };
-const EXAMPLE: Record<Goal, string> = { start: "I want to start a software company", expand: "My Dubai store sells online to American customers", choose: "I design furniture and sell it online" };
+const GROUPS: { title: string; places: Place[] }[] = [{ title: "Start in the UAE", places: ["uae"] }, { title: "Expand from the UAE and GCC", places: ["usa", "uk"] }];
 const KEEP = "sb-desk";
-const EMPTY: Desk = { idea: "", goal: "start", place: "uae", said: {} };
+const EMPTY: Desk = { idea: "", goal: "start", place: null, said: {} };
 type Go = (href: string) => Promise<unknown> | void;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** `onGo` replaces the site's own navigation, for the isolated preview. */
 export function WorldDesk({ onGo }: { onGo?: Go }) {
-  const router = useRouter({ warn: false }), [d, setD] = React.useState<Desk>(EMPTY), [asked, setAsked] = React.useState(false), [chosen, setChosen] = React.useState(false), [past, setPast] = React.useState<Desk[]>([]), [miss, setMiss] = React.useState(false), [bound, setBound] = React.useState<Place | null>(null);
+  const router = useRouter({ warn: false }), [d, setD] = React.useState<Desk>(EMPTY), [asked, setAsked] = React.useState(false), [unsure, setUnsure] = React.useState(false), [past, setPast] = React.useState<Desk[]>([]), [miss, setMiss] = React.useState(false);
+  /** Set by "Plan my expansion": the visitor has said what they want before writing. */
+  const [abroad, setAbroad] = React.useState(false);
   const field = React.useRef<HTMLTextAreaElement>(null), id = React.useId();
   // Coming back from a country page finds the panel as it was left.
-  React.useEffect(() => { try { const k = JSON.parse(sessionStorage.getItem(KEEP) || "null"); if (k?.d?.idea) { setD(k.d); setChosen(true); setAsked(!!k.asked); } } catch { /* storage blocked */ } }, []);
-  React.useEffect(() => { try { if (d.idea.trim()) sessionStorage.setItem(KEEP, JSON.stringify({ d, asked })); } catch { /* storage blocked */ } }, [d, asked]);
+  React.useEffect(() => { try { const k = JSON.parse(sessionStorage.getItem(KEEP) || "null"); if (k?.d?.idea) { setD(k.d); setAsked(!!k.asked); setUnsure(!!k.unsure); } } catch { /* storage blocked */ } }, []);
+  React.useEffect(() => { try { if (d.idea.trim()) sessionStorage.setItem(KEEP, JSON.stringify({ d, asked, unsure })); } catch { /* storage blocked */ } }, [d, asked, unsure]);
   React.useEffect(() => { const e = field.current; if (e) { e.style.height = "auto"; e.style.height = `${Math.min(e.scrollHeight, 132)}px`; } }, [d.idea, asked]);
 
   const go: Go = onGo ?? ((href) => { const [to, hash] = href.split("#"); return router.navigate({ to, hash }); });
   const near = (p: Place) => { if (!onGo) router.preloadRoute({ to: HREF[p] }).catch(() => {}); };
-  /** The Earth turns to the country, then its own journey opens. */
-  const open = (p: Place, href = HREF[p]) => { near(p); if (calm()) { void go(href); return; } setBound(p); setTimeout(() => { void Promise.resolve(go(href)).finally(() => setBound(null)); }, 520); };
+  const open = (p: Place, href = HREF[p]) => { near(p); void go(href); };
 
-  const q = asked ? deskAsks(d)[0] ?? null : null, s = asked && !q ? setup(d) : null;
-  const pickGoal = (goal: Goal) => { setChosen(true); setD((o) => ({ ...o, goal, place: goal === "start" ? "uae" : goal === "expand" && o.place !== "uae" ? o.place : null })); };
-  const pickPlace = (place: Place) => { setChosen(true); setD((o) => ({ ...o, place, goal: place === "uae" ? "start" : "expand" })); };
-  const write = (idea: string) => { setMiss(false); setD((o) => { const g = chosen ? null : readGoal(idea); return { ...o, idea, ...(g ?? (chosen ? {} : { goal: EMPTY.goal, place: EMPTY.place })) }; }); };
-  const submit = (e?: React.FormEvent) => { e?.preventDefault(); if (d.idea.trim().length < 3) { setMiss(true); field.current?.focus(); return; } setPast([]); setD((o) => ({ ...o, idea: o.idea.trim(), said: {} })); setAsked(true); };
+  const q = asked && !unsure ? deskAsks(d)[0] ?? null : null, s = asked && !unsure && !q ? setup(d) : null;
+  const pickGoal = (goal: Goal) => { setUnsure(false); setD({ ...d, goal, place: goal === "start" ? "uae" : null }); };
+  const submit = (e?: React.FormEvent) => {
+    e?.preventDefault(); const idea = d.idea.trim(); if (idea.length < 3) { setMiss(true); field.current?.focus(); return; }
+    const read = readGoal(idea), aim = abroad && read?.goal !== "expand" ? { goal: "expand" as const, place: null } : read;
+    setPast([]); setUnsure(!aim); setD({ idea, goal: aim?.goal ?? "start", place: aim?.place ?? null, said: {} }); setAsked(true);
+  };
   const say = (k: ChooseId, text: string, key?: string) => { setPast([...past, d]); setD({ ...d, said: { ...d.said, [k]: { text, key: key ?? readChoice(k, text) } } }); };
   const back = () => { const p = past[past.length - 1]; if (!p) { setAsked(false); setD({ ...d, said: {} }); return; } setD(p); setPast(past.slice(0, -1)); };
-  const reset = () => { setAsked(false); setPast([]); setD({ ...d, said: {} }); };
+  const reset = () => { setAsked(false); setAbroad(false); setPast([]); setD({ ...d, said: {} }); };
   /** Take the answers along, so the country's own journey goes on where this one stopped. */
   const start = (p: Place) => {
     if (s) { const v = s.choices.visa?.key, a = v === "yes" ? { visas: 1 } : v === "no" ? { visas: 0 } : {}; if (p === "uae") saveBrief(briefFrom(readIntent(d.idea, a), a)); else saveTrip(p, { country: p, replies: tripReplies(s.choices) }); }
@@ -57,36 +61,46 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
     const f = () => { if (location.hash === "#desk") { document.getElementById("desk")?.scrollIntoView({ block: "center" }); field.current?.focus({ preventScroll: true }); } };
     f(); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f);
   }, []);
-  const plan = (e: React.MouseEvent) => { e.preventDefault(); reset(); pickGoal("expand"); document.getElementById("desk")?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); };
+  const plan = (e: React.MouseEvent) => { e.preventDefault(); reset(); setAbroad(true); document.getElementById("desk")?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); requestAnimationFrame(() => field.current?.focus({ preventScroll: true })); };
 
-  const may: Place[] = s ? [s.place] : d.place ? [d.place] : d.goal === "expand" ? ["usa", "uk"] : [], focus = bound ?? s?.place ?? (chosen ? d.place : null);
   return (
     <>
-      <section className="wd" aria-label="Start or expand your company" data-stage={s ? "setup" : q ? "ask" : "open"}>
-        <div className="wd-words"><h1>Build locally. <span>Expand globally.</span></h1><p>Start your company in the UAE or expand your business to the US and UK, with one team guiding you.</p></div>
+      <section className="wd" aria-label="Start or expand your company" data-stage={asked ? "step" : "open"}>
         <div className="wd-in">
-          <Globe focus={focus} lit={bound ? [bound] : may} href={HREF} says={SAYS} onOpen={(p) => open(p)} onNear={near} />
-          <div className="wd-panel" id="desk">
-            {!asked && (
-              <form onSubmit={submit} noValidate>
-                <h2><label htmlFor={id}>Tell us your business idea</label></h2>
-                <div className="wd-field" data-miss={miss || undefined}><textarea ref={field} id={id} rows={1} value={d.idea} maxLength={400} placeholder={EXAMPLE[d.goal]} aria-invalid={miss || undefined} aria-describedby={miss ? `${id}-m` : undefined} enterKeyHint="go" onChange={(e) => write(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e); }} /></div>
-                {miss && <p className="wd-miss" id={`${id}-m`} role="alert">Write a few words about the business first.</p>}
-                <fieldset className="wd-goals"><legend className="sr-only">What would you like to do?</legend>{GOALS.map((g) => <label key={g.id}><input type="radio" name={`${id}-g`} checked={d.goal === g.id} onChange={() => pickGoal(g.id)} /><span>{g.label}</span></label>)}</fieldset>
-                <button type="submit" className="wd-btn">Find my best setup<ArrowRight aria-hidden /></button>
-                <fieldset className="wd-offers"><legend className="sr-only">Or choose a country</legend>
-                  {OFFERS.map((o) => (
-                    <label key={o.id} data-may={(d.goal === "expand" && !d.place && o.id !== "uae") || undefined}><input type="radio" name={`${id}-p`} checked={d.place === o.id} onChange={() => pickPlace(o.id)} />
-                      <strong>{o.name}</strong><b>{o.from && <small>From </small>}{o.price}</b><em>{o.what}</em><span>{o.why}</span></label>
-                  ))}
-                </fieldset>
-              </form>
-            )}
-            {q && <Question key={q.id} q={q} d={d} back={back} say={say} />}
-            {s && <Result d={d} s={s} back={back} reset={reset} start={start} />}
-          </div>
+          <Globe on={s?.place ?? null} href={HREF} says={SAYS} onOpen={open} onNear={near} />
+          <div className="wd-words"><h1>Build locally. <span>Expand globally.</span></h1><p>Start your company in the UAE, or take your UAE or GCC company into the American and British markets.</p></div>
+          {!asked && (
+            <form id="desk" className="wd-ask" onSubmit={submit} noValidate>
+              <div className="wd-field" data-miss={miss || undefined}>
+                <label className="sr-only" htmlFor={id}>Describe your business idea</label>
+                <textarea ref={field} id={id} rows={1} value={d.idea} maxLength={400} placeholder={abroad ? "What does your company do?" : "Describe your business idea"} aria-invalid={miss || undefined} aria-describedby={miss ? `${id}-m` : undefined} enterKeyHint="go" onChange={(e) => { setMiss(false); setD({ ...d, idea: e.target.value }); }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e); }} />
+                <button type="submit" className="wd-go">Find my business setup<ArrowRight aria-hidden /></button>
+              </div>
+              {miss && <p className="wd-miss" id={`${id}-m`} role="alert">Write a few words about the business first.</p>}
+            </form>
+          )}
+          {!asked && (
+            <div className="wd-to">
+              {GROUPS.map((g) => (
+                <div key={g.title} className="wd-group"><h2>{g.title}</h2>
+                  <ul>{g.places.map((p) => { const o = OFFERS[p]; return (
+                    <li key={p}><a href={HREF[p]} onPointerEnter={() => near(p)} onFocus={() => near(p)} onClick={(e) => { if (plain(e)) { e.preventDefault(); open(p); } }}>
+                      <img src={`${import.meta.env.BASE_URL}media/desk/${p}.webp`} width={240} height={240} alt="" decoding="async" />
+                      <strong><span className="wd-long">{o.name}</span><span className="wd-short">{p.toUpperCase()}</span></strong>
+                      <b>{o.from && <small>From </small>}{o.price}</b><em>{o.what}</em><ArrowRight aria-hidden />
+                    </a></li>); })}</ul></div>
+              ))}
+              <p className="wd-terms">US and UK prices cover the first year. {PRICE.usa.text} is for Wyoming or Delaware. Banks make their own decisions.</p>
+            </div>
+          )}
+          {asked && (
+            <div className="wd-panel" id="desk">
+              {unsure && <GoalStep back={reset} pick={pickGoal} />}
+              {q && <Question key={q.id} q={q} d={d} back={back} say={say} />}
+              {s && <Result d={d} s={s} back={back} reset={reset} start={start} />}
+            </div>
+          )}
         </div>
-        <p className="wd-terms">US and UK prices cover the first year. {PRICE.usa.text} is for Wyoming or Delaware. Banks make their own decisions.</p>
       </section>
       <section className="wd-abroad" aria-labelledby={`${id}-a`}>
         <div className="wd-abroad-in">
@@ -105,6 +119,17 @@ function useHeading(k: unknown) {
   const h = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => { const e = h.current; if (!e) return; e.focus({ preventScroll: true }); const top = e.getBoundingClientRect().top; if (top < 90 || top > innerHeight * 0.75) e.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" }); }, [k]);
   return h;
+}
+/** The first question, only when the sentence leaves the goal open. */
+function GoalStep({ back, pick }: { back: () => void; pick: (g: Goal) => void }) {
+  const h = useHeading("goal");
+  return (
+    <div className="wd-step">
+      <div className="wd-bar"><button type="button" onClick={back} aria-label="Back"><ArrowLeft aria-hidden /></button><p>First question</p></div>
+      <h2 ref={h} tabIndex={-1}>What would you like to do?</h2><p className="wd-why">Your answer decides which countries we compare.</p>
+      <div className="wd-chips" role="group" aria-label="What would you like to do?">{GOALS.map((g) => <button key={g.id} type="button" onClick={() => pick(g.id)}>{g.label}</button>)}</div>
+    </div>
+  );
 }
 function Question({ q, d, back, say }: { q: NonNullable<ReturnType<typeof deskAsks>[0]>; d: Desk; back: () => void; say: (k: ChooseId, text: string, key?: string) => void }) {
   const [draft, setDraft] = React.useState(""), h = useHeading(q.id), id = React.useId(), n = Object.keys(d.said).length + 1, of = n - 1 + deskAsks(d).length;

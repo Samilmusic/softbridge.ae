@@ -86,3 +86,19 @@ export async function recordPaid(s: CheckoutSession): Promise<boolean> {
   for (const r of sent) if (r.status === "rejected") console.error("[stripe] email failed", r.reason);
   return true;
 }
+
+/** Safety net, run every 15 minutes: finds orders paid in the last two days that the webhook did not report. */
+export async function findMissedPayments(now = Date.now()): Promise<number> {
+  if (!cardsOn()) return 0;
+  const since = Math.floor(now / 1000) - 2 * 86_400;
+  let found = 0, after = "";
+  for (let page = 0; page < 10; page++) {
+    const list = await stripe<{ data: CheckoutSession[]; has_more: boolean }>(`checkout/sessions?limit=100&status=complete&created[gte]=${since}${after ? `&starting_after=${after}` : ""}`);
+    for (const s of list.data) {
+      try { if (await recordPaid(s)) found++; } catch (e) { console.error("[stripe] could not record", s.id, e); }
+    }
+    if (!list.has_more || !list.data.length) break;
+    after = list.data[list.data.length - 1].id;
+  }
+  return found;
+}

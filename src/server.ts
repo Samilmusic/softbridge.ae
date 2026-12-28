@@ -112,7 +112,17 @@ export default {
        console.error("[reminders] failed", error);
      }
    })();
-   if (ctx?.waitUntil) ctx.waitUntil(run);
-   await run;
+   const payments = (async () => {
+     try {
+       const { findMissedPayments } = await import("./lib/stripe.server");
+       const found = await findMissedPayments();
+       if (found) console.log("[stripe] payments found without the webhook:", found);
+     } catch (error) {
+       console.error("[stripe] payment check failed", error);
+     }
+   })();
+   const all = Promise.all([run, payments]);
+   if (ctx?.waitUntil) ctx.waitUntil(all);
+   await all;
  },
 };

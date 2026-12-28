@@ -17,7 +17,7 @@ export function SetupOptions() {
   return (
     <section id="prices" className="pb-16 lg:pb-24">
       <div className="sb-container">
-        <div className="sb-panel p-6 sm:p-9 lg:p-14">
+        <div className="sb-panel p-6 max-[359px]:px-4 sm:p-9 lg:p-14">
           <h2 className="sb-h2">Three ways to set up</h2>
           <ul className="mt-8 grid lg:mt-12 lg:grid-cols-3">
             {OPTIONS.map((o) => (
@@ -35,7 +35,7 @@ export function SetupOptions() {
           </ul>
 
           <div className="mt-6 border-t border-foreground/10 pt-8 lg:mt-14 lg:pt-10">
-            <table className="w-full text-left text-[16px] lg:text-[17px]">
+            <table className="w-full text-left text-[16px] max-[359px]:text-[14px] lg:text-[17px]">
               <caption className="mb-4 text-left text-[20px] font-medium tracking-[-0.02em]">Confirmed prices by free zone</caption>
               <thead className="text-[14px] text-muted-foreground lg:text-[15px]"><tr><th scope="col" className="pb-2 font-normal">Free zone</th><th scope="col" className="hidden pb-2 font-normal sm:table-cell">Emirate</th><th scope="col" className="pb-2 text-right font-normal">Licence only</th><th scope="col" className="pb-2 text-right font-normal">With your visa</th></tr></thead>
               <tbody>

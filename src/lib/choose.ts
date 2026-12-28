@@ -91,7 +91,7 @@ export function advise(c: Choices): Advice {
   const [price, priceNote] = place === "uae"
     ? base === "uae" && isLocalWork(kind) ? [`From ${aed(MAINLAND_FROM)}`, `Mainland company, open to the public. Your activity sets the price.${visa ? " Your visa is quoted with it." : ""}`] : visa ? [`From ${aed(VISA_FROM)}`, "Company, licence and one residence visa"] : [`From ${aed(LICENCE_FROM)}`, "Licence only, no visa"]
     : place === "uk" ? [PRICE.uk.text, `${PACKAGE.uk.name}, first year`]
-    : uncovered ? ["On quotation", `${PRICE.usa.text} covers ${US_COVERED.join(" and ")}. We quote ${state ?? "the state you work in"} in writing.`] : [PRICE.usa.text, `LLC, EIN and banking assistance, first year, in ${US_COVERED.join(" or ")}`];
+    : uncovered ? ["On quotation", `${PRICE.usa.text} covers ${US_COVERED.join(" and ")}. ${state ? `We quote ${state} in writing.` : "You get a written quotation for your state."}`] : [PRICE.usa.text, `LLC, EIN and banking assistance, first year, in ${US_COVERED.join(" or ")}`];
 
   const needs: Record<Place, Need[]> = {
     uae: [

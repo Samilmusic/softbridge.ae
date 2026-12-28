@@ -15,7 +15,7 @@ export function AuthorityStrip() {
             <li key={slug}><a href={`/free-zones/${slug}`} aria-label={z.name} title={z.name}><ZoneLogo slug={slug} name={z.shortName} size="sm" decorative flush /></a></li>
           ); })}
         </ul>
-        <a href="/free-zones" className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 text-[16px] font-medium hover:text-primary">All {FREE_ZONES.length}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></a>
+        <a href="/free-zones" className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 text-[16px] font-medium hover:text-primary">All {FREE_ZONES.length} authorities<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></a>
       </div>
       <p className="mt-3 text-[14px] text-muted-foreground">Logos identify each authority. They do not mean partnership.</p>
     </section>

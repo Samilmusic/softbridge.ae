@@ -449,10 +449,11 @@
   .sb-rule { @apply border-t border-border; }
   .sb-input {
     @apply w-full text-foreground outline-none transition-shadow;
-    min-height: 52px; padding: 0.75rem 1.15rem; font-size: 1rem; border-radius: 18px; background: #fff; border: 1px solid rgb(16 22 43 / 0.1);
+    min-height: 52px; scroll-margin: 120px 0 40px; padding: 0.75rem 1.15rem; font-size: 1rem; border-radius: 18px; background: #fff; border: 1px solid rgb(16 22 43 / 0.1);
   }
   :is(.sb-card, .sb-panel) .sb-input { background: #F4F6FA; }
   .sb-input::placeholder { color: #6C748A; }
+  .sb-input[aria-invalid="true"] { border-color: var(--destructive); }
   .sb-input:focus-visible { box-shadow: 0 0 0 4px rgb(61 87 200 / 0.18); border-color: var(--primary); }
   .sb-label { @apply mb-1.5 block text-[0.9375rem] font-medium text-foreground; }
   .sb-chip {
@@ -493,6 +494,7 @@
   .sb-hairline { height: 1px; background: var(--border); }
   .sb-num { font-weight: 500; font-variant-numeric: tabular-nums; }
 }
+summary.list-none::-webkit-details-marker { display: none; }
 a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 /* ---------- Business Atlas ---------- */

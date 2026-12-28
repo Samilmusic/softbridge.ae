@@ -44,9 +44,11 @@ interface Props {
 export function EnquiryForm({ interest, kind = "quote", title = "Request a quotation", submitLabel = "Send request", messageLabel = "What do you need? (optional)", compact, context, country }: Props) {
   const send = useServerFn(submitEnquiry);
   const [state, setState] = React.useState<"idle" | "sending" | "done">("idle");
-  const [error, setError] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<{ field?: "n" | "e" | "p"; text: string } | null>(null);
   const [f, setF] = React.useState({ fullName: "", email: "", phone: "", message: "", website: "" });
   const id = React.useId();
+  const stop = (field: "n" | "e" | "p", text: string) => { setError({ field, text }); document.getElementById(`${id}-${field}`)?.focus(); };
+  const bad = (field: "n" | "e" | "p") => (error?.field === field ? { "aria-invalid": true, "aria-describedby": `${id}-x` } : {});
   // Whatever the visitor already told us elsewhere on the site goes with the request.
   const told = useTold(country);
   const sent = [context?.trim(), told?.text].filter(Boolean).join("\n\n");
@@ -55,7 +57,12 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (!f.email.trim() && !f.phone.trim()) { setError("Please give an email address or a phone number so we can reply."); return; }
+    const email = f.email.trim(), phone = f.phone.trim();
+    if (f.fullName.trim().length < 2) return stop("n", "Please write your name.");
+    if (!email && !phone) return stop("e", "Please give an email address or a phone number so we can reply.");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return stop("e", "Please check the email address. It should look like name@example.com.");
+    // The same rule as contactZ in src/lib/enquiry.functions.ts.
+    if (phone && !/^[+\d][\d\s().-]{4,}$/.test(phone)) return stop("p", "Please check the phone number. Use digits, with the country code first.");
     setState("sending");
     try {
       await send({ data: { ...f, message: [f.message.trim(), sent].filter(Boolean).join("\n\n").slice(0, 4000), interest: about.slice(0, 160), kind, sourcePage: window.location.pathname, utm: readUtm() } });
@@ -64,7 +71,7 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
     } catch (err) {
       setState("idle");
       const m = err instanceof Error ? err.message : "";
-      setError(/valid|Too many|Please/.test(m) ? m.replace(/^\[.*?\]\s*/, "") : "We could not send your request. Please try again or message us on WhatsApp.");
+      setError({ text: /valid|Too many|Please/.test(m) ? m.replace(/^\[.*?\]\s*/, "") : "We could not send your request. Please try again or message us on WhatsApp." });
     }
   };
 
@@ -91,15 +98,15 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
       <div className={`mt-5 grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div className={compact ? "" : "sm:col-span-2"}>
           <label className="sb-label" htmlFor={`${id}-n`}>Full name</label>
-          <input id={`${id}-n`} className="sb-input" required minLength={2} maxLength={200} autoComplete="name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} />
+          <input id={`${id}-n`} {...bad("n")} className="sb-input" required minLength={2} maxLength={200} autoComplete="name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} />
         </div>
         <div>
           <label className="sb-label" htmlFor={`${id}-e`}>Email</label>
-          <input id={`${id}-e`} type="email" className="sb-input" maxLength={320} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
+          <input id={`${id}-e`} {...bad("e")} type="email" className="sb-input" maxLength={320} autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
         </div>
         <div>
           <label className="sb-label" htmlFor={`${id}-p`}>Phone / WhatsApp</label>
-          <input id={`${id}-p`} type="tel" className="sb-input" maxLength={40} autoComplete="tel" placeholder="+971 50 000 0000" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
+          <input id={`${id}-p`} {...bad("p")} type="tel" className="sb-input" maxLength={40} autoComplete="tel" placeholder="+971 50 000 0000" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
         </div>
         <div className={compact ? "" : "sm:col-span-2"}>
           <label className="sb-label" htmlFor={`${id}-m`}>{messageLabel}</label>
@@ -110,11 +117,11 @@ export function EnquiryForm({ interest, kind = "quote", title = "Request a quota
           <label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label>
         </div>
       </div>
-      {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-      <button type="submit" className="sb-btn mt-5 w-full sm:w-auto" disabled={state === "sending" || f.fullName.trim().length < 2}>
+      {error && <p id={`${id}-x`} role="alert" className="mt-4 text-[15px] text-destructive">{error.text}</p>}
+      <button type="submit" className="sb-btn mt-5 w-full sm:w-auto" disabled={state === "sending"}>
         {state === "sending" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{submitLabel}
       </button>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">We use your details only to answer this enquiry. See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
+      <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">An email or a phone number is enough. We use your details only to answer this enquiry. See our <a className="underline" href="/privacy-policy">privacy policy</a>.</p>
     </form>
   );
 }

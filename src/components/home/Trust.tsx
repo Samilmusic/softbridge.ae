@@ -3,7 +3,7 @@
 import { OFFICE_PHOTOS } from "@/data/proof";
 import { CONSULTATION_LANGUAGES, TEAM } from "@/data/team";
 import { OFFICE, SITE, TRACK_RECORD } from "@/lib/site";
-import "./sections.css";
+import { TeamStage } from "./TeamStage";
 
 export function Trust() {
   const photo = OFFICE_PHOTOS[0];
@@ -14,20 +14,12 @@ export function Trust() {
         <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
           <h2 className="sb-h2 lg:!text-[56px] lg:!leading-none">The people who open your company</h2>
           <p className="text-[18px] leading-relaxed text-[#2F374E] lg:text-[19px]">
-            {TRACK_RECORD.headline}, most often with {TRACK_RECORD.most.map((m, k) => <span key={m.name}>{k === 0 ? "" : k === last ? " and " : ", "}<a href={m.to} className="sb-link whitespace-nowrap">{m.name}</a></span>)}.
+            {TRACK_RECORD.headline}, most often with {TRACK_RECORD.most.map((m, k) => <span key={m.name}>{k === 0 ? "" : k === last ? " and " : ", "}<a href={m.to} className="sb-link whitespace-nowrap !text-[#5B2BD6]">{m.name}</a></span>)}.
           </p>
         </div>
-        <ul className="hs-team">
-          {TEAM.map((p) => (
-            <li key={p.name}>
-              <div className="hs-window"><img src={p.portrait} alt={`${p.name}, ${p.role}`} loading="lazy" width={720} height={932} /></div>
-              <h3>{p.name}</h3>
-              <p className="hs-role">{p.role}</p>
-              <p className="hs-does">{p.text}</p>
-              {p.meets && <a href="/book-consultation" className="sb-link">Book a meeting<span className="sr-only"> with {p.name}</span></a>}
-            </li>
-          ))}
-        </ul>
+      </div>
+      <TeamStage />
+      <div className="sb-container">
         <div className={`mt-12 overflow-hidden rounded-[28px] bg-[var(--night)] text-white lg:mt-20 lg:rounded-[36px] ${photo ? "lg:grid lg:grid-cols-2" : ""}`}>
           {photo && <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-full max-h-[560px] w-full object-cover" />}
           <div className={`grid gap-8 p-6 sm:p-9 lg:p-14 ${photo ? "" : "lg:grid-cols-[1.25fr_1fr] lg:gap-16"}`}>

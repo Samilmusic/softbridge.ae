@@ -12,6 +12,7 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLElement>(null);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const isOn = (h: string) => path === h || path.startsWith(`${h}/`);
 
@@ -28,6 +29,13 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
     document.addEventListener("mousedown", onClick);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
   }, []);
+  /** Tab stays inside the open phone menu instead of walking through the page behind it. */
+  const keepFocus = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab" || !sheet.current) return;
+    const all = sheet.current.querySelectorAll<HTMLElement>("a[href], button"), first = all[0], last = all[all.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -76,9 +84,9 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
       </header>
 
       {mobile && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={keepFocus}>
           <div className="absolute inset-0 bg-[rgb(16_22_43/0.45)]" onClick={() => setMobile(false)} />
-          <aside className="sb-sheet absolute inset-2 left-auto flex w-[calc(100%-1rem)] max-w-[420px] flex-col overflow-hidden rounded-[32px] bg-white">
+          <aside ref={sheet} className="sb-sheet absolute inset-2 left-auto flex w-[calc(100%-1rem)] max-w-[420px] flex-col overflow-hidden rounded-[32px] bg-white">
             <div className="flex h-[68px] shrink-0 items-center justify-between pl-6 pr-3">
               <span className="text-[22px] font-medium tracking-[-0.035em]">Soft Bridge</span>
               <button type="button" autoFocus onClick={() => setMobile(false)} aria-label="Close menu" className="sb-btn-outline !min-h-[46px] !px-3.5"><X className="h-5 w-5" aria-hidden /></button>

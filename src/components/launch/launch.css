@@ -35,7 +35,9 @@
 .lp-ask { animation: lp-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); } @keyframes lp-in { from { opacity: 0; translate: 0 12px; } }
 .lp-bar { display: flex; align-items: center; gap: 6px; font-size: 16px; color: #4A5268; } .lp-bar p { flex: 1; } .lp-round { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--foreground); } .lp-round:first-child { margin-left: -12px; } .lp-round:hover { background: rgb(74 52 150 / 0.09); } .lp-round svg { width: 21px; height: 21px; }
 .lp-ask h2 { margin-top: 10px; font-size: clamp(30px, 2.6vw, 44px); font-weight: 500; line-height: 1.02; letter-spacing: -0.048em; text-wrap: balance; } .lp-ask h2:focus { outline: none; } .lp-ask h2 span { color: var(--violet); } .lp-why { margin-top: 10px; font-size: 17px; line-height: 1.42; color: #3C4460; }
-.lp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .lp-chips button { min-height: 48px; padding: 0 18px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(74 52 150 / 0.2); font-size: 16.5px; transition: background 0.2s, color 0.2s; } .lp-chips button:hover { background: var(--violet); color: #fff; }
+.lp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; } .lp-chips button { min-height: 48px; padding: 0 18px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(74 52 150 / 0.2); font-size: 16.5px; transition: background 0.2s, color 0.2s; } .lp-chips button:active { background: var(--violet); color: #fff; }
+/* Only with a real pointer: a touch screen keeps :hover on whatever lies under the last tap, and an answer nobody chose would look chosen. */
+@media (hover: hover) { .lp-chips button:hover { background: var(--violet); color: #fff; } }
 .lp-field { display: grid; grid-template-columns: 1fr auto; margin-top: 12px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgb(74 52 150 / 0.28); } .lp-field:focus-within { box-shadow: inset 0 0 0 2px var(--violet); } .lp-field input { min-width: 0; height: 46px; padding: 0 8px 0 16px; background: none; font-size: 16.5px; outline: none; text-overflow: ellipsis; } .lp-field input::placeholder { color: #626A82; } .lp-field input::-webkit-calendar-picker-indicator { display: none !important; }
 .lp-field button { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: var(--violet); color: #fff; } .lp-field button:disabled { background: #E6E2F2; color: #6D6890; } .lp-field button svg { width: 20px; height: 20px; }
 .lp-cost { display: grid; gap: 3px; margin-top: 16px; font-size: 16px; line-height: 1.35; color: #3C4460; } .lp-cost b { font-size: 34px; font-weight: 500; line-height: 1.05; letter-spacing: -0.05em; color: var(--foreground); }
@@ -51,9 +53,9 @@
   .lp-window { --near: 2px; --far: 8px; --soffit: 7px; --l: 5px; --r: 5px; } .lp-glass { --e: 5px; }
   .lp-film { bottom: 12px; padding: 10px 7px 10px 9px; } .lp-film strong { font-size: 30px; } .lp-price { display: grid; margin-top: 7px; font-size: 13.5px; line-height: 1.2; } .lp-price b { font-size: clamp(15.5px, 4.7vw, 24px); } .lp-what { min-height: 3.75em; margin-top: 4px; font-size: 13.5px; line-height: 1.25; text-wrap: wrap; } .lp-go { display: none; }
   .lp-terms { position: relative; order: 3; padding: 38px 20px 10px; font-size: 13.5px; line-height: 1.4; } .lp-terms::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgb(74 52 150 / 0.13), rgb(74 52 150 / 0) 4px), linear-gradient(180deg, #E8E5F3, #F4F6FA); }
-  .lp:not([data-mode="open"]) .lp-wall { height: 210px; margin-top: 24px; } .lp:not([data-mode="open"]) :is(.lp-what, .lp-price small) { display: none; } .lp-bay[data-fit="yes"] { flex-grow: 1.7; }
+  .lp:not([data-mode="open"]) .lp-wall { height: 210px; margin-top: 24px; } .lp:not([data-mode="open"]) .lp-what { display: none; } .lp-bay[data-fit="yes"] { flex-grow: 1.7; }
 }
-@media (max-width: 350px) { .lp-price b { font-size: 14px; } .lp-film { padding-inline: 8px 5px; } }
+@media (max-width: 350px) { .lp-what { min-height: 5em; } .lp-price b { font-size: 14px; } .lp-film { padding-inline: 8px 5px; } }
 @media (min-width: 600px) and (max-width: 899px) { .lp-film { padding: 14px 16px; } .lp-film strong { font-size: 44px; } .lp-price, .lp-what { font-size: 16px; } .lp-what { min-height: 2.5em; } .lp-open .lp-btn { width: auto; } }
 @media (min-width: 900px) {
   .lp { min-height: max(100svh, 600px); display: grid; align-items: end; }
@@ -63,10 +65,10 @@
   .lp-bay:is(:hover, :focus-within) { flex-grow: 1.2; } .lp-bay:hover .lp-go { transform: translateX(4px); } .lp-bay[data-fit="yes"] { flex-grow: 1.75; }
   .lp-film { grid-template-columns: 1fr auto; align-items: end; padding: 18px 18px 18px 22px; } .lp-film strong { grid-column: 1 / -1; font-size: clamp(42px, 4vw, 72px); } .lp-price { display: flex; grid-column: 1 / -1; align-items: baseline; gap: 6px; margin-top: 12px; font-size: 16.5px; } .lp-price b { font-size: clamp(23px, 1.85vw, 34px); } .lp-price small[data-empty] { display: none; }
   .lp-what { min-height: 2.6em; margin-top: 4px; font-size: clamp(15.5px, 1.15vw, 19px); line-height: 1.3; } .lp-go { width: 46px; height: 46px; } .lp-go svg { width: 21px; height: 21px; }
-  .lp-bay[data-fit="no"] :is(.lp-go, .lp-price small) { display: none; } .lp-bay[data-fit="no"] .lp-what { grid-column: 1 / -1; } .lp-bay[data-fit="no"] .lp-film { padding-inline: 18px 12px; } .lp-bay[data-fit="no"] .lp-price b { font-size: clamp(19px, 1.6vw, 28px); }
+  .lp-bay[data-fit="no"] .lp-go { display: none; } .lp-bay[data-fit="no"] .lp-price { display: grid; gap: 0; } .lp-bay[data-fit="no"] .lp-what { grid-column: 1 / -1; } .lp-bay[data-fit="no"] .lp-film { padding-inline: 18px 12px; } .lp-bay[data-fit="no"] .lp-price b { font-size: clamp(19px, 1.6vw, 28px); }
   .lp-terms { position: absolute; bottom: 18px; left: max(clamp(24px, 3.4vw, 72px), calc(50vw - 980px + 72px)); max-width: 30%; font-size: 14px; line-height: 1.4; }
   .lp[data-mode="advice"] .lp-terms { display: none; } .lp[data-mode="advice"] { align-items: start; }
 }
-@media (min-width: 900px) and (max-width: 1180px) { .lp-go { display: none; } .lp-film { padding: 16px; } }
+@media (min-width: 900px) and (max-width: 1180px) { .lp-go { display: none; } .lp-film { padding: 16px; } .lp-price { display: grid; gap: 0; } .lp-price small[data-empty] { display: block; } .lp-price b { font-size: 22px; } .lp-terms { bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .lp-ask { animation: none; } .lp-bay, .lp-glass img { transition: none; } .lp-glass img { transform: scale(1.035); } }
 @media (prefers-reduced-transparency: reduce) { .lp-film { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }

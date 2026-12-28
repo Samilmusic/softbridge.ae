@@ -32,7 +32,7 @@ const COLS = [
 /** Methods stated by the owner on 23 December 2026: Stripe payment link or bank transfer, against a Soft Bridge invoice. */
 const PAYMENT = [
   { icon: ReceiptText, t: "Invoice first", d: `Issued by ${SITE.name}, with each charge listed.` },
-  { icon: Link2, t: "Secure payment link", d: "We send it to you. You pay by card on Stripe's protected page." },
+  { icon: Link2, t: "Secure card payment", d: "On Stripe's protected page, by a link we send or when you order a US or UK package." },
   { icon: Landmark, t: "Bank transfer", d: "To the company account written on your invoice." },
   { icon: Lock, t: "No card details here", d: "This website never asks for a card number." },
 ];
@@ -46,9 +46,9 @@ export function Footer() {
             <div className="flex items-center gap-2.5"><Logo size={40} /><span className="text-[24px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span></div>
             <address className="mt-7 space-y-1 text-[16px] not-italic leading-relaxed text-muted-foreground">
               <a href={OFFICE.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-foreground">{OFFICE.line1}, {OFFICE.area}<br />{OFFICE.city}, {OFFICE.country}</a>
-              <a href={`tel:+${SITE.phoneRaw}`} className="block pt-2 hover:text-foreground">{SITE.phone}</a>
-              <a href={`mailto:${SITE.email}`} className="block hover:text-foreground">{SITE.email}</a>
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block hover:text-foreground">WhatsApp</a>
+              <a href={`tel:+${SITE.phoneRaw}`} className="block py-2 lg:pb-0 hover:text-foreground">{SITE.phone}</a>
+              <a href={`mailto:${SITE.email}`} className="block py-2 lg:py-0 hover:text-foreground">{SITE.email}</a>
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block py-2 lg:py-0 hover:text-foreground">WhatsApp</a>
             </address>
             <p className="mt-3 text-[14px] text-muted-foreground">{SITE.hours}, Gulf Standard Time</p>
           </div>
@@ -56,8 +56,8 @@ export function Footer() {
             {COLS.map((c) => (
               <div key={c.title}>
                 <div className="text-[16px] font-medium">{c.title}</div>
-                <ul className="mt-4 space-y-2.5 text-[16px]">
-                  {c.links.map((l) => <li key={l.h}><a href={l.h} className="text-muted-foreground transition-colors hover:text-foreground">{l.l}</a></li>)}
+                <ul className="mt-2.5 text-[16px] lg:mt-4 lg:space-y-2.5">
+                  {c.links.map((l) => <li key={l.h}><a href={l.h} className="block py-2.5 leading-snug lg:py-0 lg:leading-normal text-muted-foreground transition-colors hover:text-foreground">{l.l}</a></li>)}
                 </ul>
               </div>
             ))}

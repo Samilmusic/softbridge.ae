@@ -36,6 +36,6 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 | uk-bigben | 1520986606214-8b456906c813 | Big Ben |
 | ae-dubai-pane | 1512453979798-5ea266f8880c | Downtown Dubai |
 
-## Homepage Earth (`public/media/desk/`)
+## Homepage Earth (`src/assets/desk/`)
 
 `earth*.webp` is a render of NASA's Blue Marble satellite imagery (public domain) with the relief and cloud maps of the MIT-licensed npm package `three-globe`, given a photographic finish with Higgsfield. The scripts are in `scripts/world-desk/`. `dubai.webp`, `new-york.webp` and `london.webp` are crops of `ae-dubai-pane`, `us-wtc` and `uk-tower` above.

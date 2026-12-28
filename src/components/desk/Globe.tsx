@@ -1,9 +1,11 @@
 // The Earth on the horizon, with its three markers. The picture is made from satellite imagery (scripts/world-desk), so
 // the places are where they really are; the markers are ordinary links laid over it and work from the first paint.
 import * as React from "react";
+import earth from "@/assets/desk/earth.webp";
+import earthM from "@/assets/desk/earth-m.webp";
+import earthS from "@/assets/desk/earth-s.webp";
 import type { Place } from "@/lib/choose";
 
-const BASE = import.meta.env.BASE_URL;
 /** Printed by scripts/world-desk/earth.py for the angle of the picture: per cent of it, and a 2048 x 1152 drawing. */
 const PINS: { id: Place; x: number; y: number; side: "left" | "right" }[] = [
   { id: "usa", x: 14.91, y: 40.51, side: "right" },
@@ -20,7 +22,7 @@ export const plain = (e: React.MouseEvent) => !(e.metaKey || e.ctrlKey || e.shif
 export function Globe({ on, href, says, onOpen, onNear }: { /** The recommended country. */ on: Place | null; href: Record<Place, string>; says: Record<Place, string>; onOpen: (id: Place) => void; onNear: (id: Place) => void }) {
   return (
     <div className="wd-globe">
-      <img src={`${BASE}media/desk/earth-m.webp`} srcSet={`${BASE}media/desk/earth-s.webp 1000w, ${BASE}media/desk/earth-m.webp 1700w, ${BASE}media/desk/earth.webp 3000w`} sizes="(max-width: 999px) 480px, min(110vw, 2250px)" width={3000} height={1688} alt="The Earth from space, with the United Arab Emirates, the United Kingdom and the United States marked" fetchPriority="high" decoding="async" draggable={false} />
+      <img src={earthM} srcSet={`${earthS} 1000w, ${earthM} 1700w, ${earth} 3000w`} sizes="(max-width: 999px) 480px, min(110vw, 2250px)" width={3000} height={1688} alt="The Earth from space, with the United Arab Emirates, the United Kingdom and the United States marked" fetchPriority="high" decoding="async" draggable={false} />
       <svg viewBox="0 0 2048 1152" aria-hidden>{ROUTES.map((d) => <path key={d} d={d} vectorEffect="non-scaling-stroke" />)}</svg>
       {PINS.map((p) => (
         <a key={p.id} href={href[p.id]} className="wd-pin" data-side={p.side} data-on={on === p.id || undefined} aria-label={says[p.id]} style={p.side === "right" ? { left: `${p.x}%`, top: `${p.y}%` } : { right: `${(100 - p.x).toFixed(2)}%`, top: `${p.y}%` }}

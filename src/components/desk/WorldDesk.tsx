@@ -4,6 +4,9 @@
 import * as React from "react";
 import { useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, FileText, Globe2, ShoppingBag, Building2 } from "lucide-react";
+import dubai from "@/assets/desk/dubai.webp";
+import london from "@/assets/desk/london.webp";
+import newYork from "@/assets/desk/new-york.webp";
 import { PATH, PRICE, SOURCES } from "@/data/global";
 import { LICENCE_FROM, aed } from "@/data/packages";
 import { briefFrom, saveBrief } from "@/lib/brief";
@@ -16,9 +19,9 @@ import "./desk.css";
 
 export const HREF: Record<Place, string> = { uae: "/uae-company-formation", usa: PATH.usa, uk: PATH.uk };
 const OFFERS: Record<Place, { name: string; photo: string; from?: boolean; price: string; what: string }> = {
-  uae: { name: "United Arab Emirates", photo: "dubai", from: true, price: aed(LICENCE_FROM), what: "Licence only" },
-  usa: { name: "United States", photo: "new-york", price: PRICE.usa.text, what: "LLC, EIN and banking assistance" },
-  uk: { name: "United Kingdom", photo: "london", price: PRICE.uk.text, what: "Company formation package" },
+  uae: { name: "United Arab Emirates", photo: dubai, from: true, price: aed(LICENCE_FROM), what: "Licence only" },
+  usa: { name: "United States", photo: newYork, price: PRICE.usa.text, what: "LLC, EIN and banking assistance" },
+  uk: { name: "United Kingdom", photo: london, price: PRICE.uk.text, what: "Company formation package" },
 };
 const SAYS: Record<Place, string> = { uae: `UAE: start a company, licence from ${aed(LICENCE_FROM)}`, usa: `USA: form an LLC, ${PRICE.usa.text}`, uk: `UK: form a limited company, ${PRICE.uk.text}` };
 const GROUPS: { title: string; places: Place[] }[] = [{ title: "Start in the UAE", places: ["uae"] }, { title: "Expand from the UAE and GCC", places: ["usa", "uk"] }];
@@ -85,7 +88,7 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
                 <div key={g.title} className="wd-group"><h2 className="sr-only">{g.title}</h2>
                   <ul>{g.places.map((p) => { const o = OFFERS[p]; return (
                     <li key={p} data-place={p}><a href={HREF[p]} onPointerEnter={() => near(p)} onFocus={() => near(p)} onClick={(e) => { if (plain(e)) { e.preventDefault(); open(p); } }}>
-                      <img src={`${import.meta.env.BASE_URL}media/desk/${o.photo}.webp`} width={264} height={288} alt="" decoding="async" />
+                      <img src={o.photo} width={264} height={288} alt="" decoding="async" />
                       <strong><span className="wd-long">{o.name}</span><span className="wd-short">{p.toUpperCase()}</span></strong>
                       <b>{o.from && <small>From </small>}{o.price}</b><em>{o.what}</em><ArrowRight aria-hidden />
                     </a></li>); })}</ul></div>

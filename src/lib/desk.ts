@@ -40,13 +40,16 @@ export function readHints(idea: string): Choices {
   return out;
 }
 
-/** The goal a sentence points to, used only until the visitor has chosen one. */
+/** A business that already runs: it may stay at home or go abroad, so a Gulf address alone does not settle the goal. */
+const RUNS = /\b(?:my|our) (?:[\w-]+ ){0,3}(?:company|business|store|shop|agency|brand|firm|restaurant|clinic|factory)\b|\b(?:we|i) (?:already )?(?:run|have|own|operate)\b/;
+/** The goal a sentence points to. Null means the sentence does not say, and the visitor is asked. */
 export function readGoal(idea: string): { goal: Goal; place: Place | null } | null {
   const t = tidy(idea), p = readPlaces(idea), west = p.filter((x) => x !== "uae");
   if (/not sure (where|which)|which country|where (should|to|can) |best country|help me (choose|decide)/.test(t)) return { goal: "choose", place: null };
-  if (west.length && (/\bexpand|\balready\b|\bexisting\b|\bgrow|\bbranch\b/.test(t) || !p.includes("uae"))) return { goal: "expand", place: only(west) };
+  const runs = RUNS.test(t);
+  if (west.length && (runs || /\bexpand|\balready\b|\bexisting\b|\bgrow|\bbranch\b/.test(t) || !p.includes("uae"))) return { goal: "expand", place: only(west) };
   if (/\bexpand (abroad|internationally|globally|overseas)|\bgo (global|international)|international expansion/.test(t)) return { goal: "expand", place: null };
-  return p.includes("uae") ? { goal: "start", place: "uae" } : null;
+  return p.includes("uae") && !runs ? { goal: "start", place: "uae" } : null;
 }
 
 /** Everything known so far. What the visitor answered wins over what the sentence suggests. */

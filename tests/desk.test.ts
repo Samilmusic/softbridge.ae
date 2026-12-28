@@ -63,4 +63,7 @@ test("reading the goal", () => {
   expect(readGoal("we have a company in Dubai and want to expand to the US")).toEqual({ goal: "expand", place: "usa" });
   expect(readGoal("expand internationally")).toEqual({ goal: "expand", place: null }); expect(readGoal("not sure which country is best")).toEqual({ goal: "choose", place: null });
   expect(readGoal("open a café in Ajman")).toEqual({ goal: "start", place: "uae" }); expect(readGoal("I want to start a software company")).toBeNull();
+  // A company that already runs: with a market abroad it expands, without one the visitor is asked.
+  expect(readGoal("My Dubai company wants American customers")).toEqual({ goal: "expand", place: "usa" }); expect(readGoal("We run a bakery in Sharjah and want to sell in the UK")).toEqual({ goal: "expand", place: "uk" });
+  expect(readGoal("My UAE company sells furniture")).toBeNull(); expect(readGoal("We run an online store in Dubai")).toBeNull();
 });

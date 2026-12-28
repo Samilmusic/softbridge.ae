@@ -38,4 +38,4 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 
 ## Homepage globe (`public/media/desk/`)
 
-`earth.webp` is a map made from Natural Earth 1:50m coastlines and borders (public domain) by `scripts/world-desk/bake_land.py`. `globe.webp` and `globe-s.webp` are drawn from it by our own shader. No photograph is used.
+The globe and the three country shapes are our own 3D renders, made from Natural Earth 1:50m coastlines and borders (public domain) by the scripts in `scripts/world-desk/`. No photograph is used.

@@ -54,11 +54,12 @@ export function natureIn(words: string): string | null {
   if (/\b(repair\w*|fix\w*|clean\w*|rent\w*|hir(e|ing)|teach\w*|coach\w*|install\w*|maintain|maintenance|services?|help\w*|advis\w*|design\w*|organi[sz]\w*|manag\w*|care)\b/.test(t)) return "service";
   return /\b(sell\w*|sales?|shop|store|import\w*|export\w*|products?|goods)\b/.test(t) ? "sell" : null;
 }
-/** One more question where the answer changes what the authority or a second body looks at. The answer goes to the consultant. */
-const EXTRA: [RegExp, Omit<Step, "id">][] = [
-  [/^beauty-salon$/, { ask: "Who is the salon for?", why: "Ladies' and gents' salons are separate activities on the official lists.", hint: "For example: ladies, with a room for children", options: [{ label: "Ladies", set: { extra: "Salon for ladies" } }, { label: "Gents", set: { extra: "Salon for gents", kind: "barber-shop" } }, { label: "Both", set: { extra: "Salon for ladies and gents" } }] }],
-  [/^(restaurant|cafe)$/, { ask: "Will you offer anything besides eating in?", why: "Extras can need their own approval, so your consultant checks them from the start.", hint: "For example: catering for offices and live music", options: ["Eating in only", "Delivery", "Outdoor seating", "Shisha"].map((x) => ({ label: x, set: { extra: x === "Eating in only" ? x : `${x}, besides eating in` } })) }],
-  [/^(software-development|artificial-intelligence-company)$/, { ask: "Will your software handle any of these?", why: "Payments and health records have their own regulators, so your consultant checks them from the start.", hint: "For example: it books doctors and takes payments", options: ["None of these", "Payments", "Health records", "Personal data of customers"].map((x) => ({ label: x, set: { extra: x === "None of these" ? "Software without payments, health records or personal data" : `Software handles ${x.toLowerCase()}` } })) }],
+/** One more question where the answer changes what the authority or a second body looks at. The answer goes to the consultant.
+ *  Not asked when the visitor's description already says it (the second pattern): that description goes to the consultant word for word. */
+const EXTRA: [slug: RegExp, told: RegExp, step: Omit<Step, "id">][] = [
+  [/^beauty-salon$/, /\b(lad(y|ies)|wom[ae]n|gents?|men)\b/i, { ask: "Who is the salon for?", why: "Ladies' and gents' salons are separate activities on the official lists.", hint: "For example: ladies, with a room for children", options: [{ label: "Ladies", set: { extra: "Salon for ladies" } }, { label: "Gents", set: { extra: "Salon for gents", kind: "barber-shop" } }, { label: "Both", set: { extra: "Salon for ladies and gents" } }] }],
+  [/^(restaurant|cafe)$/, /\b(deliver(y|ies|ing)?|outdoors?|terrace|shisha|hookah|catering|live music|(eating|dine|dining) in only)\b/i, { ask: "Will you offer anything besides eating in?", why: "Extras can need their own approval, so your consultant checks them from the start.", hint: "For example: catering for offices and live music", options: ["Eating in only", "Delivery", "Outdoor seating", "Shisha"].map((x) => ({ label: x, set: { extra: x === "Eating in only" ? x : `${x}, besides eating in` } })) }],
+  [/^(software-development|artificial-intelligence-company)$/, /\b(payments?|wallet|fintech|health|medical|patients?|doctors?|clinics?|personal data)\b/i, { ask: "Will your software handle any of these?", why: "Payments and health records have their own regulators, so your consultant checks them from the start.", hint: "For example: it books doctors and takes payments", options: ["None of these", "Payments", "Health records", "Personal data of customers"].map((x) => ({ label: x, set: { extra: x === "None of these" ? "Software without payments, health records or personal data" : `Software handles ${x.toLowerCase()}` } })) }],
 ];
 const GOODS_FIRST = ["clothing", "food", "electronics", "cosmetics", "furniture", "jewellery", "vehicles", "building"];
 const HINT: Record<StepId, string> = {
@@ -90,8 +91,8 @@ export function stepsFor(i: Intent, answers: Answers): Step[] {
     else if (slug === "manufacturing") put({ id: "detail", ask: "What will you make?", why: "Each product group is licensed as its own industrial activity.", options: goods });
     else if (slug === "consultancy") put({ id: "detail", ask: "What will you advise on?", why: "Some fields of advice have their own licence or regulator.", hint: "For example: restaurant openings", options: [{ label: "Business in general", set: { detail: "other" } }, ...FIELDS.map((f) => ({ label: f.label.replace(/ consultancy$/, ""), set: { detail: f.key } as Answers }))] });
   }
-  const extra = !unknown && !kind && answers.extra === undefined && EXTRA.find(([re]) => re.test(slug))?.[1];
-  if (extra && !(slug === "beauty-salon" && /\b(lad(y|ies)|wom[ae]n|gents?|men)\b/i.test(i.text))) put({ id: "extra", ...extra });
+  const extra = !unknown && !kind && answers.extra === undefined && EXTRA.find(([re]) => re.test(slug));
+  if (extra && !extra[1].test(i.text)) put({ id: "extra", ...extra[2] });
   const market = own("market"); if (market && !said.market) put(market);
   if (!i.office && !said.office) put({ id: "office", ask: "What workspace do you need?", why: "The workspace decides which free zones fit and how many visas you can have.", options: OFFICES.filter(([k]) => k !== "warehouse" || FAMILY[slug] === "logistics").map(([k, label]) => ({ label, set: { office: k } })) });
   if (i.visas === null && !said.visas) put({ id: "visas", ask: "How many people need a residence visa?", why: "You, your partners and your team.", options: VISAS.map(([n, label]) => ({ label, set: { visas: n } })) });

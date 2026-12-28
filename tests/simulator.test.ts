@@ -23,7 +23,7 @@ describe("journeys", () => {
     expect(w.family).toBe(family as never); expect(new Set(w.asked).size).toBe(w.asked.length); expect(w.asked.length).toBeLessThanOrEqual(6);
     expect(w.places.length).toBeGreaterThan(0); for (const p of w.places) expect(p.emirate).toBe("Dubai");
   });
-  test("what was already said is not asked", () => { expect(walk("restaurant in Sharjah with 3 visas").asked).toEqual(["extra"]); expect(walk("ladies beauty salon in Sharjah with 3 visas").asked).toEqual([]); });
+  test("what was already said is not asked", () => { expect(walk("restaurant in Sharjah with 3 visas").asked).toEqual(["extra"]); expect(walk("restaurant in Sharjah with outdoor seating and 3 visas").asked).toEqual([]); expect(walk("Software for clinics in Dubai with 2 visas").asked).not.toContain("extra"); expect(walk("ladies beauty salon in Sharjah with 3 visas").asked).toEqual([]); });
   test("a restaurant or salon is only offered on the mainland of its emirate", () => { for (const t of ["Restaurant", "Beauty salon"]) for (const e of ["Dubai", "Ajman", "Fujairah"]) expect(walk(t, { emirate: e }).places.map((p) => [p.type, p.emirate])).toEqual([["mainland", e]]); });
   test("words we cannot match lead to a question, never to a room", () => { const i = readIntent("blorf quix"); expect(familyOf(i)).toBeNull(); expect(stepsFor(i, {})[0].id).toBe("nature"); });
   test("a reserved field gets no place, room or question", () => { const i = readIntent("crypto exchange"); expect(i.reserved).toBeTruthy(); expect(stepsFor(i, {})).toEqual([]); });

@@ -12,7 +12,8 @@ export function shared(): Shared {
   };
 }
 
-const DECODE = "vec3 dec(vec3 c) { return pow(c, vec3(2.2)) * 4.0; }";
+// Clamped: at the smoothed edge of a very thin shape a corner colour runs past its range, and one such pixel would bloom.
+const DECODE = "vec3 dec(vec3 c) { return pow(clamp(c, 0.0, 1.0), vec3(2.2)) * 4.0; }";
 const FRAG = `
 precision highp float;
 uniform vec3 uDay; uniform float uLamp; uniform vec3 uHaze; uniform vec2 uAir; uniform vec4 uPlot; uniform float uDim; uniform sampler2D uEnv; uniform sampler2D uEnvNight;

@@ -18,7 +18,7 @@ export function SetupOptions() {
     <section id="prices" className="pb-16 lg:pb-24">
       <div className="sb-container">
         <div className="sb-panel p-6 max-[359px]:px-4 sm:p-9 lg:p-14">
-          <h2 className="sb-h2">Three ways to set up</h2>
+          <h2 className="sb-h2">Three ways to set up in the UAE</h2>
           <ul className="mt-8 grid lg:mt-12 lg:grid-cols-3">
             {OPTIONS.map((o) => (
               <li key={o.name} className="border-t border-foreground/10 py-7 lg:border-l lg:border-t-0 lg:px-9 lg:py-0 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0">

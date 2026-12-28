@@ -1,5 +1,5 @@
-/* Homepage: the UAE company, the US LLC and the UK Ltd in one panel. On wide screens every row lines up across the three. */
-.hc-jump { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; margin-top: 24px; }
+/* Homepage: the UAE, US, UK and Singapore companies in one panel. On wide screens the rows line up across them. */
+.hc-jump { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
 .hc-jump a { display: grid; min-height: 60px; align-content: center; padding: 8px 6px; border-radius: 18px; background: #fff; box-shadow: var(--panel-shadow); font-size: 14px; line-height: 1.3; text-align: center; color: #434B62; }
 .hc-jump b { font-size: 16px; font-weight: 500; letter-spacing: -0.025em; color: var(--foreground); }
 .hc { display: grid; margin-top: 14px; overflow: hidden; }
@@ -13,6 +13,7 @@
 .hc-price { margin-top: 20px; }
 .hc-price small { font-size: 16px; color: var(--muted-foreground); }
 .hc-price b { font-size: 42px; font-weight: 500; line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: var(--primary); }
+.hc-price b[data-text] { font-size: 32px; line-height: 1.3; }
 .hc-price span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: #434B62; }
 .hc dl { margin-top: 18px; }
 .hc dl > div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid rgb(16 22 43 / 0.1); font-size: 16px; line-height: 1.4; }
@@ -32,14 +33,26 @@
 }
 @media (min-width: 1024px) {
   .hc-jump { display: none; }
-  .hc { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); margin-top: 56px; }
-  .hc > li { grid-row: 1 / 8; grid-template-rows: subgrid; padding: 0 32px 36px; }
-  .hc > li + li { border-top: 0; border-left: 1px solid rgb(16 22 43 / 0.1); }
-  .hc > li > img { width: calc(100% + 64px); margin: 0 -32px; aspect-ratio: 5 / 4; }
+  .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(14, auto); margin-top: 56px; }
+  .hc > li { grid-row: span 7; grid-template-rows: subgrid; padding: 0 32px 36px; }
+  .hc > li + li { border-top: 0; }
+  .hc > li:nth-child(even) { border-left: 1px solid rgb(16 22 43 / 0.1); }
+  .hc > li > img { width: calc(100% + 64px); margin: 0 -32px; aspect-ratio: 16 / 9; }
   .hc dl { display: grid; grid-row: 5; grid-template-rows: auto 1fr; }
   .hc-name { padding-top: 28px; }
   .hc-name h3 { font-size: 40px; }
   .hc-fit { margin-top: 18px; font-size: 20px; }
   .hc-price { margin-top: 26px; }
   .hc-price b { font-size: clamp(40px, 3.7vw, 52px); }
+}
+@media (min-width: 1240px) {
+  .hc { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); }
+  .hc > li { padding: 0 24px 30px; }
+  .hc > li + li { border-left: 1px solid rgb(16 22 43 / 0.1); }
+  .hc > li > img { width: calc(100% + 48px); margin: 0 -24px; aspect-ratio: 5 / 4; }
+  .hc dl > div { grid-template-columns: 1fr; gap: 3px; align-content: start; }
+  .hc-name h3 { font-size: 31px; white-space: nowrap; }
+  .hc-fit { font-size: 18.5px; }
+  .hc-price b { font-size: 42px; }
+  .hc-price b[data-text] { font-size: 33px; line-height: 1.27; }
 }

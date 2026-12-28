@@ -14,6 +14,7 @@ const COLS = [
   { title: "Where", links: [
     { l: "USA company", h: "/usa-company-formation" },
     { l: "UK company", h: "/uk-company-formation" },
+    { l: "Singapore company", h: "/singapore-company-formation" },
     { l: "Free zones", h: "/free-zones" },
     { l: "Mainland", h: "/mainland" },
     { l: "Industries", h: "/industries" },

@@ -3,9 +3,11 @@
 // agent or address, banking support) for the FIRST YEAR only. Never add an inclusion, fee or delivery time that is not
 // confirmed by the owner or published by the authority. Dollars, pounds and dirhams are never converted into each other.
 export type CountryId = "usa" | "uk";
+/** Every country with its own guided setup. Singapore has no confirmed price, so it is not a CountryId: nothing that charges a card accepts it. */
+export type TripId = CountryId | "singapore";
 export interface Source { label: string; href: string; /** Date a person or Claude last read the page itself. */ checked?: string }
 
-export const PATH: Record<CountryId, string> = { usa: "/usa-company-formation", uk: "/uk-company-formation" };
+export const PATH: Record<TripId, string> = { usa: "/usa-company-formation", uk: "/uk-company-formation", singapore: "/singapore-company-formation" };
 export const PRICE: Record<CountryId, { amount: number; currency: "USD" | "GBP"; text: string }> = {
   usa: { amount: 699, currency: "USD", text: "$699" },
   uk: { amount: 799, currency: "GBP", text: "£799" },
@@ -37,6 +39,19 @@ export const SOURCES = {
   uktreaty: { label: "GOV.UK: tax treaties between the UK and the UAE", href: "https://www.gov.uk/government/publications/united-arab-emirates-tax-treaties", checked: READ },
   vat: { label: "GOV.UK: when to register for VAT", href: "https://www.gov.uk/register-for-vat", checked: READ },
   sic: { label: "GOV.UK: SIC codes", href: "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic", checked: READ },
+  acrareq: { label: "ACRA: requirements and rules for foreigners", href: "https://www.acra.gov.sg/register/business/requirements-eligibility/", checked: READ },
+  acradir: { label: "ACRA: directors and company secretary", href: "https://www.acra.gov.sg/register/business/registering-different-business-structures/local-company/appointing-company-directors-other-key-officers/", checked: READ },
+  acracap: { label: "ACRA: share capital", href: "https://www.acra.gov.sg/register/business/registering-different-business-structures/local-company/deciding-on-share-capital-share-types/", checked: READ },
+  acrabiz: { label: "ACRA: registering a local company", href: "https://www.acra.gov.sg/register/business/registering-different-business-structures/local-company/registering-via-bizfile/", checked: READ },
+  acrafee: { label: "ACRA: company fees", href: "https://www.acra.gov.sg/manage/companies/service-transaction-fees/", checked: READ },
+  acraar: { label: "ACRA: annual return deadlines", href: "https://www.acra.gov.sg/manage/companies/legal-requirements-common-offences/filing-annual-returns-companies/deadline-requirements/", checked: READ },
+  irasrate: { label: "IRAS: corporate tax rate and exemptions", href: "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes", checked: READ },
+  irasres: { label: "IRAS: tax residency of a company", href: "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/tax-residency-of-a-company-certificate-of-residence", checked: READ },
+  irasfile: { label: "IRAS: corporate tax returns", href: "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/basic-guide-to-corporate-income-tax-for-companies", checked: READ },
+  iraseci: { label: "IRAS: estimated chargeable income", href: "https://www.iras.gov.sg/taxes/corporate-income-tax/estimated-chargeable-income-(eci)-filing", checked: READ },
+  irasgst: { label: "IRAS: who registers for GST", href: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst", checked: READ },
+  irasgstrate: { label: "IRAS: current GST rate", href: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates", checked: READ },
+  mom: { label: "MOM: Employment Pass eligibility", href: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility", checked: READ },
   det: { label: "Dubai Department of Economy and Tourism: business licensing", href: "https://www.dubaidet.gov.ae/en/licences-and-permits/business-licensing" },
   uaeown: { label: "U.ae: foreign ownership of companies", href: "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies", checked: READ },
   uaevisa: { label: "U.ae: residence visa", href: "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa", checked: READ },

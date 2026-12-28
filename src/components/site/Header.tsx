@@ -41,8 +41,8 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
     return () => { document.body.style.overflow = ""; };
   }, [mobile]);
 
-  const link = "relative whitespace-nowrap px-2.5 py-2.5 xl:px-3.5 text-[16px] transition-colors";
-  const here = "text-foreground after:absolute after:inset-x-2.5 xl:after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-foreground", idle = "text-foreground/80 hover:text-foreground";
+  const link = "relative whitespace-nowrap px-1.5 py-2.5 xl:px-3.5 text-[15px] xl:text-[16px] transition-colors";
+  const here = "text-foreground after:absolute after:inset-x-1.5 xl:after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-foreground", idle = "text-foreground/80 hover:text-foreground";
   const item = "block rounded-[14px] px-3.5 py-2 text-[16px] leading-snug hover:bg-[#F1EFFB]";
   const top = (l: { label: string; href: string }) => <a key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined} className={`${link} ${isOn(l.href) ? here : idle}`}>{l.label}</a>;
   return (

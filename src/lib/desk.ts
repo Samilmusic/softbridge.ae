@@ -1,8 +1,8 @@
 // The World Desk on the homepage: a sentence, a goal and perhaps a country become a recommendation.
 // Nothing is decided here that is not decided elsewhere: the country comes from choose.ts, UAE prices and places from
-// estimate.ts, US and UK prices from data/global.ts. This file only reads the sentence, so nobody is asked twice.
+// estimate.ts, US and UK prices from data/global.ts; Singapore has none yet. This file only reads the sentence, so nobody is asked twice.
 import { aed } from "@/data/packages";
-import { PLACE_NAME, advise, chooseAsks, chooseLines, readPlaces, type Advice, type ChooseAsk, type ChooseId, type Choices, type Place } from "@/lib/choose";
+import { PLACE_NAME, advise, chooseAsks, chooseLines, marketName, readPlaces, type Advice, type ChooseAsk, type ChooseId, type Choices, type Place } from "@/lib/choose";
 import { estimateFor } from "@/lib/estimate";
 import { isLocalWork, label, readCountry, readKind } from "@/lib/global";
 import { readIntent } from "@/lib/intent";
@@ -16,11 +16,11 @@ export const GOALS: { id: Goal; label: string }[] = [
 /** The goal in words. Starting abroad says nothing about a company at home. */
 export const goalLabel = (d: Desk) => (startsAbroad(d) ? `Start a company in ${PLACE_NAME[d.place!]}` : GOALS.find((g) => g.id === d.goal)!.label);
 export interface Desk { idea: string; goal: Goal; /** The country the visitor asked for. */ place: Place | null; said: Choices }
-const ABROAD: Place[] = ["usa", "uk"];
+const ABROAD: Place[] = ["usa", "uk", "singapore"];
 const startsAbroad = (d: Desk) => d.goal === "start" && !!d.place && d.place !== "uae";
 const tidy = (s: string) => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim();
 const only = (p: Place[]) => (p.length === 1 ? p[0] : null);
-const NAME: Record<Place, string> = { uae: "UAE", usa: "USA", uk: "UK" };
+const NAME: Record<Place, string> = { uae: "UAE", usa: "USA", uk: "UK", singapore: "Singapore" };
 
 /** What the sentence itself already answers. Only plain statements count; everything else is asked. */
 export function readHints(idea: string): Choices {
@@ -32,22 +32,22 @@ export function readHints(idea: string): Choices {
   // Two different facts: people who already buy ("our clients in London") and a market the visitor aims at ("sell to
   // American companies"). Only words that plainly say so make a customer an existing one; everything else is an aim.
   const { have, rest } = splitExisting(t), buyers = new Set<Place>(), read = (words: string) => readPlaces(words).forEach((p) => buyers.add(p));
-  for (const m of rest.replace(/\b(move|moving|relocate|relocating) to [a-z ]{2,20}/g, " ").matchAll(/\b(?:(?:to|into|for)(?! (?:start|open|sell|buy|expand|set|create|launch|build|register|import|export|get|have|grow|run|make|find|reach|offer|work|help|own|form|do|be|bring|ship)\b)|serv(?:e|ing)|reach(?:ing)?|target(?:ing)?|(?:customers?|clients?|buyers?|shoppers?|sales) (?:in|from|are))\s+((?:(?!\b(?:from|with|but|while|i|we|my|our|live|based)\b)[^,.;])+)/g)) if (!/^(?:an? |the )?(?:us|uk|u\.s\.|american|british|uae|dubai) (?:llc|ltd|limited|company|corporation|licen[cs]e)\b/.test(m[1])) read(m[1]);
-  for (const m of rest.matchAll(/\b(american|us|u\.s\.|british|uk|gulf|gcc|uae)\s+(?:and \w+ )?(?:customers?|clients?|buyers?|shoppers?|companies|businesses|market)\b/g)) read(m[1] === "us" ? "usa" : m[1]);
+  for (const m of rest.replace(/\b(move|moving|relocate|relocating) to [a-z ]{2,20}/g, " ").matchAll(/\b(?:(?:to|into|for)(?! (?:start|open|sell|buy|expand|set|create|launch|build|register|import|export|get|have|grow|run|make|find|reach|offer|work|help|own|form|do|be|bring|ship)\b)|serv(?:e|ing)|reach(?:ing)?|target(?:ing)?|(?:customers?|clients?|buyers?|shoppers?|sales) (?:in|from|are))\s+((?:(?!\b(?:from|with|but|while|i|we|my|our|live|based)\b)[^,.;])+)/g)) if (!/^(?:an? |the )?(?:us|uk|u\.s\.|american|british|uae|dubai|singapore) (?:llc|ltd|limited|company|corporation|pte|licen[cs]e)\b/.test(m[1])) read(m[1]);
+  for (const m of rest.matchAll(/\b(american|us|u\.s\.|british|uk|gulf|gcc|uae|asian|asean|singaporean|singapore)\s+(?:and \w+ )?(?:customers?|clients?|buyers?|shoppers?|companies|businesses|market)\b/g)) read(m[1] === "us" ? "usa" : m[1]);
   // Work that stands somewhere, or an office, shop or stock with an address.
   const kind = readKind(idea), online = /\bonline\b|e-?commerce|\bwebsite\b|\bremote(ly)?\b/.test(t), stands = isLocalWork(kind) && !online;
   const seat = /\b(?:office|warehouse|branch|staff|team|factory|clinic|shop|restaurant|salon|caf[eé]|studio)\b[^,.;]{0,24}?\b(?:in|at)\s+((?:(?!\b(?:for|to|and sell|with)\b)[^,.;]){2,40})/.exec(t)?.[1];
-  const base = (seat && !online ? only(readPlaces(seat)) : null) ?? (stands ? only(readPlaces(idea)) : null);
-  if (base) put("base", seat && readPlaces(seat).length ? seat.trim() : idea, base);
+  const base = (seat && !online ? only(readPlaces(seat, true)) : null) ?? (stands ? only(readPlaces(idea, true)) : null);
+  if (base) put("base", seat && readPlaces(seat, true).length ? seat.trim() : idea, base);
   const say = (id: ChooseId, all: Place[], words: string) => {
-    const b = all.filter((p) => p !== base), gulf = /\b(gulf|gcc)\b/.test(words) && !/\b(uae|emirates|dubai|abu dhabi|sharjah|ajman)\b/.test(words), name = (p: Place) => (p === "uae" && gulf ? "Gulf" : NAME[p]);
+    const b = all.filter((p) => p !== base), gulf = /\b(gulf|gcc)\b/.test(words) && !/\b(uae|emirates|dubai|abu dhabi|sharjah|ajman)\b/.test(words), name = (p: Place) => (p === "uae" && gulf ? "Gulf" : p === "singapore" ? marketName(p, words) : NAME[p]);
     if (b.length === 1) put(id, name(b[0]), b[0]); else if (b.length > 1) put(id, b.map(name).join(" and "), "many");
   };
   say("customers", readPlaces(have.join(" ; ")), have.join(" ")); say("market", [...buyers], rest);
   return out;
 }
 
-const BUYERS = "(?:customers?|clients?|buyers?|shoppers?)", LAND = "(?:american|us|u\\.s\\.|british|uk|gulf|gcc|uae)";
+const BUYERS = "(?:customers?|clients?|buyers?|shoppers?)", LAND = "(?:american|us|u\\.s\\.|british|uk|gulf|gcc|uae|asian|singaporean)";
 /** Takes the customers the visitor says they already have out of the sentence. */
 export function splitExisting(t: string): { have: string[]; rest: string } {
   const have: string[] = [], own = `(?:my|our|existing|current|${runsNow(t) ? "with|" : ""}(?:have|has|got)(?: (?:some|many|a few|several|already))?|most of (?:my|our))`, word = "(?:(?!company|business|store|shop|agency|brand|firm|wants?|needs?|idea|plan)[\\w-]+ )";
@@ -67,15 +67,15 @@ const runsNow = (t: string) => RUNS.test(t.replace(PLANS, " "));
 /** Where somebody lives, comes from or buys their goods is not where they want a company. */
 const aside = (t: string) => splitExisting(t).rest
   .replace(/\b(?:i|we)(?:'m|'re| am| are)? (?:currently |now )?(?:live |living |based |resident |located |staying )?in (?:the )?[a-z]+(?: [a-z]+)?/g, (m) => (readPlaces(m).length || readCountry(m) ? " " : m))
-  .replace(/\b(?:i am|i'm|we are|we're|as) (?:an? )?(?:american|british)\b(?! (?:company|business|agency|brand))/g, " ")
-  .replace(/\b(?:from|made in|imported from|suppliers? in) (?:the )?(?:uk|usa|us|uae|united kingdom|united states|america|britain|england|london|dubai|new york|emirates)\b/g, " ");
+  .replace(/\b(?:i am|i'm|we are|we're|as) (?:an? )?(?:american|british|singaporean)\b(?! (?:company|business|agency|brand))/g, " ")
+  .replace(/\b(?:from|made in|imported from|suppliers? in) (?:the )?(?:uk|usa|us|uae|united kingdom|united states|america|britain|england|london|dubai|new york|emirates|singapore|asia)\b/g, " ");
 /** The goal a sentence points to. Null means the sentence does not say, and the visitor is asked. */
 export function readGoal(idea: string): { goal: Goal; place: Place | null } | null {
   const t = tidy(idea);
   if (/not sure (where|which)|which country|where (should|to|can) |best country|help me (choose|decide)/.test(t)) return { goal: "choose", place: null };
   const runs = runsNow(t), wish = aside(t), p = readPlaces(wish), west = p.filter((x) => x !== "uae");
-  // "I need a US LLC", unless it is one they already have.
-  const form = /(?<!\b(?:my|our|have|has|own|run) (?:an? )?)\b(?:(us|usa|u\.s\.|american|wyoming|delaware) (?:llc|company|corporation)|(uk|british|english) (?:ltd|limited|company)|(llc)|(ltd))\b/.exec(wish), asked: Place | null = form ? (form[1] || form[3] ? "usa" : "uk") : null;
+  // "I need a US LLC" or "a Singapore Pte Ltd", unless it is one they already have.
+  const form = /(?<!\b(?:my|our|have|has|own|run) (?:an? )?)\b(?:(us|usa|u\.s\.|american|wyoming|delaware) (?:llc|company|corporation)|(uk|british|english) (?:ltd|limited|company)|(llc)|((?:singapore |singaporean )(?:pte|private|company|ltd|limited)|pte\.? (?:ltd|limited))|(ltd))\b/.exec(wish), asked: Place | null = form ? (form[4] ? "singapore" : form[1] || form[3] ? "usa" : "uk") : null;
   const grows = runs || /\bexpand|\bbranch\b|\bgrow (?:into|our|my)\b/.test(t);
   if (asked) return { goal: grows ? "expand" : "start", place: asked };
   if (west.length && grows) return { goal: "expand", place: only(west) };
@@ -104,7 +104,7 @@ export function deskAsks(d: Desk): ChooseAsk[] {
   const all = chooseAsks({ ...c, visa: { text: "No", key: "no" } }), out: ChooseAsk[] = [], base = all.find((q) => q.id === "base"), home = all.find((q) => q.id === "home");
   // A shop at home can go abroad with premises, or by selling online.
   if (base && isLocalWork(readKind(d.idea))) out.push({ ...base, ask: "How will you work abroad?", options: [...base.options.filter((x) => (d.place ? x.key === d.place : x.key !== "uae")).map((x) => ({ ...x, label: `Premises in ${PLACE_NAME[x.key as Place]}` })), { label: "Online, no premises there", key: "online" }], field: "Or name the city" });
-  else if (!c.market && !d.place && (!c.base || c.base.key === "online")) out.push({ id: "market", ask: "Which market comes first?", why: "Buyers and payment companies often prefer a company in their own country.", options: [{ label: "USA", key: "usa" }, { label: "UK", key: "uk" }, { label: "Both, or other countries", key: "many" }], field: "Or describe the market" });
+  else if (!c.market && !d.place && (!c.base || c.base.key === "online")) out.push({ id: "market", ask: "Which market comes first?", why: "Buyers and payment companies often prefer a company in their own country.", options: [{ label: "USA", key: "usa" }, { label: "UK", key: "uk" }, { label: "Singapore and Asia", key: "singapore" }, { label: "Several, or other countries", key: "many" }], field: "Or describe the market" });
   if (home) out.push(d.goal === "expand" ? { ...home, options: HOME_GULF } : home);
   return out;
 }
@@ -125,7 +125,7 @@ export function setup(d: Desk): Setup {
     else if (est.pack) { price = `From ${aed(est.pack.from)}`; priceNote = `${est.pack.name}. Your activity sets the price.`; }
     else if (!isLocalWork(readKind(d.idea)) && (i.kind || i.reserved)) { price = "Quoted in writing"; priceNote = est.why; }
   }
-  const business = label({ idea: c.idea }), says = (k: ChooseId, f: (t: string) => string) => (c[k]?.key ? [f(c[k]!.key!)] : []), place = (k: string) => NAME[k as Place], the = (text: string, k: string) => (text === "Gulf" ? "the Gulf" : PLACE_NAME[k as Place]);
+  const business = label({ idea: c.idea }), says = (k: ChooseId, f: (t: string) => string) => (c[k]?.key ? [f(c[k]!.key!)] : []), place = (k: string) => NAME[k as Place], the = (text: string, k: string) => (text === "Gulf" ? "the Gulf" : marketName(k as Place, text));
   const heard = [business.charAt(0).toUpperCase() + business.slice(1), ...says("base", (k) => (place(k) && c.base!.text !== "UAE" ? `works in ${PLACE_NAME[k as Place]}` : "")), ...says("customers", (k) => `existing customers in ${place(k) ? the(c.customers!.text, k) : "several countries"}`), ...says("market", (k) => `wants to sell in ${place(k) ? the(c.market!.text, k) : "several countries"}`), ...says("visa", (k) => (k === "yes" ? "UAE residence visa" : "")), ...says("home", (k) => `owner lives in ${k.replace(/^(United (Arab|States|Kingdom))/, "the $1")}`)].filter(Boolean);
   return { ...a, why, also, price, priceNote, checks: [...new Set(checks)], heard, choices: c };
 }

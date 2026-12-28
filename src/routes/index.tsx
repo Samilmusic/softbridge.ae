@@ -12,6 +12,7 @@ import { FAQ_GROUPS } from "@/data/faqs";
 const ASKED = [
   "Should I open a UAE, US or UK company?",
   "Can I open a US LLC or a UK Ltd without living there?",
+  "Can I open a Singapore company from the UAE?",
   "Can a foreigner own 100% of a UAE company?",
   "How long does each company take?",
   "What do I pay after the first year?",
@@ -21,8 +22,8 @@ const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) =
 
 export const Route = createFileRoute("/")({
   head: () => seo({
-    title: "Soft Bridge | Company formation in the UAE, USA and UK",
-    description: `Open a UAE company, a US LLC or a UK limited company with one team. UAE licence from ${aed(LICENCE_FROM)}, US LLC ${PRICE.usa.text}, UK limited company ${PRICE.uk.text}, with the price in writing before you pay.`,
+    title: "Soft Bridge | Company formation in the UAE, USA, UK and Singapore",
+    description: `Open a UAE, US, UK or Singapore company with one team. UAE licence from ${aed(LICENCE_FROM)}, US LLC ${PRICE.usa.text}, UK Ltd ${PRICE.uk.text}, Singapore quoted in writing. You see the price before you pay.`,
     path: "/",
     extraScripts: [faqJsonLd(QUESTIONS)],
   }),

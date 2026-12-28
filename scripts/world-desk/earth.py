@@ -7,7 +7,7 @@ from math import radians as R
 
 W, H, RP, CX, CY = 2048, 1152, 931, 1024, 1000  # picture, radius of the globe and its centre
 LON, LAT, TILT, ROLL, DIST = -10, 2, 7, 6, 12  # what the camera looks at; its height, roll and distance in globe radii
-PLACES = dict(usa=(-79.0, 39.4), uk=(-0.9, 51.9), uae=(55.3, 24.1))  # inland, so that the whole dot stands on its country
+PLACES = dict(usa=(-79.0, 39.4), uk=(-0.9, 51.9), uae=(55.3, 24.1), singapore=(103.8, 1.35))  # inland, so that the whole dot stands on its country
 K = np.sqrt(DIST * DIST - 1)
 
 

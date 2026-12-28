@@ -1,7 +1,7 @@
-// What the visitor told us, whichever country it was about: the UAE brief (src/lib/brief.ts), the answers from the US and UK
-// pages, or the first description on the homepage. Quotation forms, WhatsApp links and the booking page read it from here.
+// What the visitor told us, whichever country it was about: the UAE brief (src/lib/brief.ts), the answers from the US, UK and
+// Singapore pages, or the first description on the homepage. Quotation forms, WhatsApp links and the booking page read it here.
 import * as React from "react";
-import { type CountryId } from "@/data/global";
+import { type TripId } from "@/data/global";
 import { briefLines, briefTopic, loadBrief, saveBrief } from "@/lib/brief";
 import type { Place } from "@/lib/choose";
 import { countryName, tripLines, tripTopic, type Trip } from "@/lib/global";
@@ -10,17 +10,18 @@ import { WA_LINK, waLink } from "@/lib/site";
 const BRIEF = "sb-brief", EVENT = "sb-brief", TRIP = "sb-trip-", LAST = "sb-trip-last", DESK = "sb-desk-told";
 /** What the homepage heard. `idea` is the visitor's own sentence. */
 export interface DeskNote { idea: string; topic: string; lines: [string, string][] }
-type Newest = CountryId | "desk";
+const TRIPS: TripId[] = ["usa", "uk", "singapore"];
+type Newest = TripId | "desk";
 /** Remembers the newest answers outside the UAE brief and how that brief looked then; a brief that changed since is newer. */
 const snapshot = (c: Newest) => sessionStorage.setItem(LAST, JSON.stringify([c, sessionStorage.getItem(BRIEF)]));
 function newest(): Newest | null {
-  try { const [c, uae] = JSON.parse(sessionStorage.getItem(LAST) || "[]"), now = sessionStorage.getItem(BRIEF); return (c === "usa" || c === "uk" || c === "desk") && (!now || now === uae) ? c : null; } catch { return null; }
+  try { const [c, uae] = JSON.parse(sessionStorage.getItem(LAST) || "[]"), now = sessionStorage.getItem(BRIEF); return (TRIPS.includes(c) || c === "desk") && (!now || now === uae) ? c : null; } catch { return null; }
 }
-/** Answers from the US and UK pages are kept apart from the UAE brief, so the simulator and price tools never mix them up. */
-export function saveTrip(country: CountryId, t: Trip | null) {
+/** Answers from the other country pages are kept apart from the UAE brief, so the simulator and price tools never mix them up. */
+export function saveTrip(country: TripId, t: Trip | null) {
   try { if (t) { sessionStorage.setItem(TRIP + country, JSON.stringify(t)); snapshot(country); } else sessionStorage.removeItem(TRIP + country); window.dispatchEvent(new Event(EVENT)); } catch { /* storage blocked: links still carry the answers */ }
 }
-export function loadTrip(country: CountryId): Trip | null {
+export function loadTrip(country: TripId): Trip | null {
   try { const t = JSON.parse(sessionStorage.getItem(TRIP + country) || "null"); return t?.country === country && t.replies?.idea?.text ? (t as Trip) : null; } catch { return null; }
 }
 export function saveDesk(n: DeskNote | null) {
@@ -38,10 +39,10 @@ const fromLines = (topic: string, lines: [string, string][], clear: () => void):
 export const toldTrip = (t: Trip): Told => fromLines(tripTopic(t), tripLines(t), () => saveTrip(t.country, null));
 const toldBrief = (): Told | null => { const b = loadBrief(); return b && fromLines(briefTopic(b), briefLines(b), () => saveBrief(null)); };
 const toldDesk = (): Told | null => { const n = loadDesk(); return n && fromLines(n.topic, n.lines, () => saveDesk(null)); };
-const forget = () => { saveBrief(null); saveDesk(null); saveTrip("usa", null); saveTrip("uk", null); };
+const forget = () => { saveBrief(null); saveDesk(null); TRIPS.forEach((c) => saveTrip(c, null)); };
 /** The business in the visitor's own words, wherever they last described it. */
 function idea(): string {
-  const last = newest(), all = [last === "desk" ? loadDesk()?.idea : last ? loadTrip(last)?.replies.idea?.text : null, loadBrief()?.text, loadDesk()?.idea, loadTrip("usa")?.replies.idea?.text, loadTrip("uk")?.replies.idea?.text];
+  const last = newest(), all = [last === "desk" ? loadDesk()?.idea : last ? loadTrip(last)?.replies.idea?.text : null, loadBrief()?.text, loadDesk()?.idea, ...TRIPS.map((c) => loadTrip(c)?.replies.idea?.text)];
   return all.find((x) => x?.trim())?.trim() ?? "";
 }
 const DESTINATION: Record<Place, string> = { uae: "UAE", ...countryName };
@@ -66,10 +67,10 @@ export function useTold(place?: Place): Told | null {
 export const toldWhatsApp = (t: Told, about = "") => waLink(`Hello Soft Bridge, I would like a written quotation.\n\n${about ? `About: ${about}\n` : ""}${t.text}`);
 export const toldBooking = (t: Told) => `/book-consultation?mode=online&topic=${encodeURIComponent(t.topic)}&details=${encodeURIComponent(t.text.slice(0, 1500))}`;
 
-const IN: Record<Place, string> = { uae: "the UAE", usa: "the United States", uk: "the United Kingdom" };
+const IN: Record<Place, string> = { uae: "the UAE", usa: "the United States", uk: "the United Kingdom", singapore: "Singapore" };
 /** The country a page is about, or undefined where all three are offered. */
 export function placeOf(path: string): Place | undefined {
-  const m = /^\/(uae|usa|uk)-company-formation\/?$/.exec(path);
+  const m = /^\/(uae|usa|uk|singapore)-company-formation\/?$/.exec(path);
   return m ? (m[1] as Place) : /^\/(mainland|free-zones|remote-company-setup|calculator)(\/|$)/.test(path) ? "uae" : undefined;
 }
 /** A general WhatsApp link, opened from this page by this visitor. */

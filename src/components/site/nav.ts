@@ -8,6 +8,7 @@ export const NAV_COUNTRIES: NavLink[] = [
   { label: "UAE", href: "/uae-company-formation", hint: "United Arab Emirates" },
   { label: "USA", href: "/usa-company-formation", hint: "United States" },
   { label: "UK", href: "/uk-company-formation", hint: "United Kingdom" },
+  { label: "Singapore", href: "/singapore-company-formation", hint: "Gateway to Asia" },
 ];
 /** The Company Formation panel. */
 export const NAV_FORMATION: { title: string; links: NavLink[] }[] = [
@@ -15,6 +16,7 @@ export const NAV_FORMATION: { title: string; links: NavLink[] }[] = [
     { label: "UAE company", href: "/uae-company-formation", hint: "Dubai and all seven emirates" },
     { label: "US LLC", href: "/usa-company-formation", hint: `${PRICE.usa.text}, first year` },
     { label: "UK limited company", href: "/uk-company-formation", hint: `${PRICE.uk.text}, first year` },
+    { label: "Singapore Pte. Ltd.", href: "/singapore-company-formation", hint: "Quoted in writing" },
   ] },
   { title: "In the UAE", links: [
     { label: "Free zones", href: "/free-zones" },

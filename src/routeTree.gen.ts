@@ -16,6 +16,7 @@ import { Route as UaeCompanyFormationRouteImport } from './routes/uae-company-fo
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SingaporeCompanyFormationRouteImport } from './routes/singapore-company-formation'
 import { Route as SharjahCompanyFormationRouteImport } from './routes/sharjah-company-formation'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RemoteCompanySetupRouteImport } from './routes/remote-company-setup'
@@ -109,6 +110,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SingaporeCompanyFormationRoute =
+  SingaporeCompanyFormationRouteImport.update({
+    id: '/singapore-company-formation',
+    path: '/singapore-company-formation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SharjahCompanyFormationRoute = SharjahCompanyFormationRouteImport.update({
   id: '/sharjah-company-formation',
   path: '/sharjah-company-formation',
@@ -432,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/remote-company-setup': typeof RemoteCompanySetupRoute
   '/resources': typeof ResourcesRoute
   '/sharjah-company-formation': typeof SharjahCompanyFormationRoute
+  '/singapore-company-formation': typeof SingaporeCompanyFormationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -496,6 +504,7 @@ export interface FileRoutesByTo {
   '/remote-company-setup': typeof RemoteCompanySetupRoute
   '/resources': typeof ResourcesRoute
   '/sharjah-company-formation': typeof SharjahCompanyFormationRoute
+  '/singapore-company-formation': typeof SingaporeCompanyFormationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -563,6 +572,7 @@ export interface FileRoutesById {
   '/remote-company-setup': typeof RemoteCompanySetupRoute
   '/resources': typeof ResourcesRoute
   '/sharjah-company-formation': typeof SharjahCompanyFormationRoute
+  '/singapore-company-formation': typeof SingaporeCompanyFormationRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
@@ -630,6 +640,7 @@ export interface FileRouteTypes {
     | '/remote-company-setup'
     | '/resources'
     | '/sharjah-company-formation'
+    | '/singapore-company-formation'
     | '/sitemap.xml'
     | '/start'
     | '/terms'
@@ -694,6 +705,7 @@ export interface FileRouteTypes {
     | '/remote-company-setup'
     | '/resources'
     | '/sharjah-company-formation'
+    | '/singapore-company-formation'
     | '/sitemap.xml'
     | '/start'
     | '/terms'
@@ -760,6 +772,7 @@ export interface FileRouteTypes {
     | '/remote-company-setup'
     | '/resources'
     | '/sharjah-company-formation'
+    | '/singapore-company-formation'
     | '/sitemap.xml'
     | '/start'
     | '/terms'
@@ -827,6 +840,7 @@ export interface RootRouteChildren {
   RemoteCompanySetupRoute: typeof RemoteCompanySetupRoute
   ResourcesRoute: typeof ResourcesRoute
   SharjahCompanyFormationRoute: typeof SharjahCompanyFormationRoute
+  SingaporeCompanyFormationRoute: typeof SingaporeCompanyFormationRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
@@ -906,6 +920,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/singapore-company-formation': {
+      id: '/singapore-company-formation'
+      path: '/singapore-company-formation'
+      fullPath: '/singapore-company-formation'
+      preLoaderRoute: typeof SingaporeCompanyFormationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sharjah-company-formation': {
@@ -1375,6 +1396,7 @@ const rootRouteChildren: RootRouteChildren = {
   RemoteCompanySetupRoute: RemoteCompanySetupRoute,
   ResourcesRoute: ResourcesRoute,
   SharjahCompanyFormationRoute: SharjahCompanyFormationRoute,
+  SingaporeCompanyFormationRoute: SingaporeCompanyFormationRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,

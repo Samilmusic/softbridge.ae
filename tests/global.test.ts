@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { PACKAGE, PRICE, SOURCES } from "@/data/global";
+import { SG_ROAD, SG_SERVICES } from "@/data/singapore";
 import { adviseState, asks, planPrice, readCountry, readKind, readOwners, readState, stages, tripLines, ukName, understand, type AskId, type Replies } from "@/lib/global";
 
 /** Answer every question as given; anything not listed is left in the visitor's own unreadable words. */
-function walk(country: "usa" | "uk", said: Partial<Record<AskId, string>>) {
+function walk(country: "usa" | "uk" | "singapore", said: Partial<Record<AskId, string>>) {
   const r: Replies = {}, seen: AskId[] = [];
   for (let q = asks(country, r)[0]; q; q = asks(country, r)[0]) {
     expect(seen).not.toContain(q.id); seen.push(q.id);
@@ -47,5 +48,31 @@ describe("UK journey", () => {
 test("currencies stay apart and promises stay out", () => {
   expect([PRICE.usa.currency, PRICE.uk.currency]).toEqual(["USD", "GBP"]);
   for (const c of ["usa", "uk"] as const) { const t = JSON.stringify(PACKAGE[c]); expect(t).not.toMatch(/guarantee|tax.free|AED/i); expect(t).toMatch(/decides/); }
-  for (const s of Object.values(SOURCES)) expect(s.href).toMatch(/^https:\/\/([\w-]+\.)*(gov|gov\.uk|gov\.ae|u\.ae)\//);
+  for (const s of Object.values(SOURCES)) expect(s.href).toMatch(/^https:\/\/([\w-]+\.)*(gov|gov\.uk|gov\.ae|gov\.sg|u\.ae)\//);
+});
+
+describe("Singapore journey", () => {
+  const full = { idea: "Software company with monthly subscriptions", owners: "Just me", nation: "Indian", home: "Dubai", markets: "Malaysia and Indonesia", turnover: "SGD 300,000", bank: "Both", move: "No, we run it from abroad" };
+  test("collects what a quotation needs, then suggests a service without a price", () => {
+    const w = walk("singapore", full);
+    expect(w.seen).toEqual(["idea", "owners", "nation", "home", "markets", "turnover", "bank", "move"]);
+    expect(w.plan.map((s) => s.id)).toEqual(["idea", "owners", "markets", "bank", "move", "register"]);
+    expect(w.lines).toMatchObject({ Destination: "Singapore", Nationality: "Indian", "Target markets": "Malaysia and Indonesia", "Service suggested": "Full-year business setup", Price: "Quoted in writing" });
+    expect(planPrice("singapore", w.r).text).toBe("Written quote");
+  });
+  test("asks about shares only when there is more than one owner or a company", () => {
+    expect(walk("singapore", { ...full, owners: "Two or more people", shares: "60% me, 40% my brother" }).seen).toContain("shares");
+    expect(walk("singapore", { ...full, owners: "A company will own it", shares: "A UAE company" }).lines.Shareholders).toBe("A UAE company");
+  });
+  test("moving there suggests the relocation service and never promises a pass", () => {
+    const w = walk("singapore", { ...full, move: "Yes, I plan to move" });
+    expect(w.lines["Service suggested"]).toBe("Formation and relocation"); expect(w.plan[4].text).toMatch(/Ministry of Manpower decides/);
+  });
+  test("sanctions follow the passport as well as the home", () => {
+    const w = walk("singapore", { ...full, nation: "Iranian" }); expect(w.plan[1]).toMatchObject({ status: "confirm" }); expect(w.plan[1].text).toContain("Iran");
+  });
+  test("nothing that charges a card knows Singapore", () => {
+    expect(Object.keys(PRICE)).toEqual(["usa", "uk"]); expect(Object.keys(PACKAGE)).toEqual(["usa", "uk"]);
+    const t = JSON.stringify([SG_SERVICES, SG_ROAD]); expect(t).not.toMatch(/guarantee|osome|SGD|\$|2,228|3,562|3,612/i);
+  });
 });

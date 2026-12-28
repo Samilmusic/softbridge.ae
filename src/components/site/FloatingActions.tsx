@@ -9,7 +9,7 @@ export function FloatingActions() {
   useEffect(() => {
     setPath(window.location.pathname);
     // The bar steps aside while the visitor is answering questions on a country page, or filling in the form there or on the homepage.
-    const busy = () => (window.location.pathname === "/" || window.location.pathname.includes("-company-formation")) && ["start", "quote"].some((id) => { const b = document.getElementById(id)?.getBoundingClientRect(); return !!b && b.top < window.innerHeight - 120 && b.bottom > 200; });
+    const busy = () => (window.location.pathname === "/" || window.location.pathname.includes("-company-formation")) && ["start", "quote", "desk"].some((id) => { const b = document.getElementById(id)?.getBoundingClientRect(); return !!b && b.top < window.innerHeight - 120 && b.bottom > 200; });
     const onScroll = () => { setShow(window.scrollY > 700 && !busy()); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

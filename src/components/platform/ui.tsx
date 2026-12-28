@@ -10,14 +10,14 @@ import { DATA_REVIEWED } from "@/data";
 import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 
 /** Every public page: sky gradient at the top, then white panels. `home` gives the gradient more height. */
-export function PageShell({ children, home = false }: { children: React.ReactNode; home?: boolean }) {
+export function PageShell({ children, home = false, desk = false }: { children: React.ReactNode; home?: boolean; desk?: boolean }) {
   useToldWhatsApp();
   return (
     <div className="sb-page flex min-h-screen flex-col" data-home={home ? "" : undefined}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white">
         Skip to content
       </a>
-      <Header overMap={home} />
+      <Header overMap={home} desk={desk} />
       <main id="main" className={home ? "flex-1" : "flex-1 pt-[68px] lg:pt-[80px]"}>{children}</main>
       <Footer />
       <FloatingActions />

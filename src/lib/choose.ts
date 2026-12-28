@@ -64,8 +64,10 @@ export function leaning(c: Choices): Place | null {
 }
 const LIVES: Record<string, Place> = { "United Arab Emirates": "uae", "United States": "usa", "United Kingdom": "uk" };
 
-export function advise(c: Choices): Advice {
-  const kind = readKind(c.idea?.text ?? ""), home = c.home?.key, base = isPlace(c.base?.key) ? c.base!.key as Place : null, visa = c.visa?.key === "yes", buyers = isPlace(c.customers?.key) ? c.customers!.key as Place : null, lives = home ? LIVES[home] : undefined;
+/** `within`: the countries that come into question, for a visitor who already ruled the others out. */
+export function advise(c: Choices, within: Place[] = PLACES): Advice {
+  const among = (k?: string) => (isPlace(k) && within.includes(k) ? k : null);
+  const kind = readKind(c.idea?.text ?? ""), home = c.home?.key, base = among(c.base?.key), visa = c.visa?.key === "yes" && within.includes("uae"), buyers = among(c.customers?.key), lives = among(home ? LIVES[home] : undefined);
   const checks: string[] = []; let place: Place, why: string, also: Advice["also"] = null;
   if (base) {
     place = base; why = `Your business will work in ${PLACE_NAME[base]}, so that is where it needs its company.`;

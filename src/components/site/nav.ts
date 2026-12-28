@@ -88,6 +88,13 @@ export const NAV_MORE: NavLink[] = [
   { label: "Questions", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
+/** The homepage header: the three countries stand on their own, everything else lies in one panel. */
+export const NAV_DESK: NavLink[] = [
+  { label: "UAE", href: "/uae-company-formation" },
+  { label: "USA", href: "/usa-company-formation" },
+  { label: "UK", href: "/uk-company-formation" },
+  { label: "Support", href: "/contact" },
+];
 export const NAV_SIMPLE: NavLink[] = [{ label: "Pricing", href: "/pricing" }];
 export const NAV_COMPANY: NavLink[] = NAV_MORE;
 

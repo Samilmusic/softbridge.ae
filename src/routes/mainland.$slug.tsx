@@ -44,7 +44,7 @@ function Page() {
   const types = m.licenseTypes.filter((l) => l.description);
   const key = `mainland-${m.slug}`;
   return (
-    <PageShell>
+    <PageShell about={`${m.emirate} mainland company formation`}>
       <PageHero eyebrow={`Mainland licensing in ${m.emirate}`} crumbs={[{ label: "Mainland", to: "/mainland" }, { label: m.emirate }]} title={`${m.emirate} Mainland`} lead={`Trade anywhere in the UAE, and open premises to the public, with a licence issued by ${short(m)}.`}
         aside={<LocatorMap placeKey={key} emirate={m.emirate} name={`${m.emirate} Mainland`} />}>
         <a href={`/calculator?emirate=${encodeURIComponent(m.emirate)}`} className="sb-btn">Check if it fits my business</a>

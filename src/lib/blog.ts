@@ -57,6 +57,7 @@ const P = {
   dubaiSouth: { label: "Dubai South", to: "/free-zones/dubai-south" },
   adgm: { label: "ADGM", to: "/free-zones/adgm" },
   difc: { label: "DIFC", to: "/free-zones/difc" },
+  uae: { label: "Business setup in Dubai and the UAE", to: "/uae-company-formation" },
   usa: { label: "US LLC formation", to: "/usa-company-formation" },
   uk: { label: "UK company formation", to: "/uk-company-formation" },
 } satisfies Record<string, GuideLink>;
@@ -70,7 +71,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Our current prices by free zone, what each one covers, and the yearly costs to plan for after the first licence.",
     category: "Cost", tags: ["cost", "price", "licence", "renewal", "IFZA", "Meydan", "SPC", "Ajman"],
     publishedAt: "2026-06-04", updatedAt: REVIEWED, cover: costuaeCover,
-    pages: [P.pricing, P.calculator, P.ifza, P.meydan, P.spc, P.nuventures, P.mainland],
+    pages: [P.uae, P.pricing, P.calculator, P.ifza, P.meydan, P.spc, P.nuventures, P.mainland],
     seo: { title: "UAE company setup cost in 2026, with a price table | Soft Bridge", description: "What a UAE company costs: licence only, licence with one visa and with two visas, by free zone, plus the yearly costs people forget." },
   },
   {
@@ -88,7 +89,7 @@ export const ARTICLES: Article[] = [
     excerpt: "It mostly comes down to who your customers are and whether you need premises. A side-by-side table and a short test.",
     category: "Company formation", tags: ["mainland", "free zone", "comparison", "ownership"],
     publishedAt: "2026-03-18", updatedAt: REVIEWED, cover: abuDhabiCover,
-    pages: [P.mainland, P.dubaiMainland, P.zones, P.formation, service("Mainland company formation", "mainland-company-formation"), service("Free zone company formation", "free-zone-company-formation"), P.calculator],
+    pages: [P.uae, P.mainland, P.dubaiMainland, P.zones, P.formation, service("Mainland company formation", "mainland-company-formation"), service("Free zone company formation", "free-zone-company-formation"), P.calculator],
     seo: { title: "UAE mainland vs free zone: comparison table | Soft Bridge", description: "Mainland or free zone? Compare customers, ownership, premises, visas, tax and cost in one table, then use a short test to choose." },
   },
   {
@@ -267,7 +268,7 @@ export const ARTICLES: Article[] = [
     title: "How to open a US LLC as a non-resident",
     excerpt: "The steps from choosing a state to the EIN and the bank, what you need to send, and the forms a foreign owner files every year.",
     category: "USA and UK companies", tags: ["US LLC", "non-resident", "EIN", "Wyoming", "Delaware"],
-    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: usaCover, pages: [P.usa],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: usaCover, pages: [P.usa, P.pricing],
     seo: { title: "How to open a US LLC as a non-resident (2027) | Soft Bridge", description: "Open a US LLC from abroad: choose a state, file, get an EIN without a US tax number, apply to a bank, and file Form 5472 on time." },
   },
   {
@@ -283,7 +284,7 @@ export const ARTICLES: Article[] = [
     title: "How to register a UK limited company from abroad",
     excerpt: "Directors can live anywhere. What Companies House asks for, how identity verification works, and the dates to keep after registration.",
     category: "USA and UK companies", tags: ["UK Ltd", "non-resident", "Companies House", "identity verification"],
-    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.uk],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.uk, P.pricing],
     seo: { title: "Register a UK company as a non-resident | Soft Bridge", description: "Register a UK limited company from abroad: who can be a director, identity verification, registered office, time, tax dates and the bank." },
   },
   {
@@ -291,7 +292,7 @@ export const ARTICLES: Article[] = [
     title: "US LLC, UK Ltd or UAE company: which one fits you?",
     excerpt: "Start from where your customers are and where you want to live. The three compared on price, time, tax duties and visas.",
     category: "USA and UK companies", tags: ["US LLC", "UK Ltd", "comparison", "non-resident", "free zone"],
-    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.usa, P.uk, P.pricing],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.uae, P.usa, P.uk, P.pricing],
     seo: { title: "US LLC vs UK Ltd vs UAE company compared | Soft Bridge", description: "Compare a US LLC, a UK limited company and a UAE company: price, time to set up, yearly filings, tax and whether you get a residence visa." },
   },
 ];

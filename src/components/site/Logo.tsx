@@ -1,4 +1,4 @@
-import logoUrl from "@/assets/logo-sb.webp";
+import logoUrl from "@/assets/logo-mark.webp";
 
 interface LogoProps {
   size?: number;

@@ -38,14 +38,14 @@ export function briefFrom(i: Intent, answers: Answers = {}, more: { options?: st
 export function briefLines(b: Brief): [string, string][] {
   const same = b.text.trim().toLowerCase() === b.label.toLowerCase();
   return ([
-    ["Company name (proposed)", b.brand?.name ?? ""], ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
+    ["Destination", "UAE"], ["Company name (proposed)", b.brand?.name ?? ""], ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
     ["Visas", b.visas === null ? "" : String(b.visas)], ["Shareholders", b.shareholders === null ? "" : String(b.shareholders)], ["Setting up from abroad", b.remote ? "Yes" : ""],
     ...(b.words ?? []),
     ["Options shown", b.options.join(", ")], [/^[\d][\w.-]* /.test(b.activity) || /\(\d[\w.-]*\)/.test(b.activity) ? "Activity on the authority's list" : "Activity to be confirmed", b.activity], ["Price shown", b.price],
   ] as [string, string][]).filter(([, v]) => v);
 }
 export const briefText = (b: Brief) => briefLines(b).map(([k, v]) => `${k}: ${v}`).join("\n");
-export const briefTopic = (b: Brief) => (b.label || b.text || "Company setup").slice(0, 120);
+export const briefTopic = (b: Brief) => `UAE company formation${b.label || b.text ? `: ${b.label || b.text}` : ""}`.slice(0, 120);
 export const briefWhatsApp = (b: Brief) => waLink(`Hello Soft Bridge, I would like a written quotation.\n\n${briefText(b)}`);
 export const briefBooking = (b: Brief, mode?: "in_person" | "online") => `/book-consultation?${mode ? `mode=${mode}&` : ""}topic=${encodeURIComponent(briefTopic(b))}&details=${encodeURIComponent(briefText(b).slice(0, 1500))}`;
 
@@ -63,16 +63,4 @@ export function useBrief(): Brief | null {
   const [b, setB] = React.useState<Brief | null>(null);
   React.useEffect(() => { const f = () => setB(loadBrief()); f(); window.addEventListener(EVENT, f); return () => window.removeEventListener(EVENT, f); }, []);
   return b;
-}
-/** Every general WhatsApp link on the page opens with the visitor's requirements once we know them. */
-export function useBriefedWhatsApp() {
-  React.useEffect(() => {
-    const f = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a[href^='https://wa.me/']") as HTMLAnchorElement | null;
-      const b = a && loadBrief();
-      if (a && b && !a.dataset.own) a.href = briefWhatsApp(b);
-    };
-    document.addEventListener("click", f, true); document.addEventListener("auxclick", f, true);
-    return () => { document.removeEventListener("click", f, true); document.removeEventListener("auxclick", f, true); };
-  }, []);
 }

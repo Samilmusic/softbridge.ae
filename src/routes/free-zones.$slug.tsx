@@ -64,7 +64,7 @@ function Page() {
   const topic = encodeURIComponent(`${n} company formation`);
 
   return (
-    <PageShell>
+    <PageShell about={`${z.name} company formation`}>
       <PageHero
         eyebrow={`${offshore ? "Offshore registry" : "Free zone"} in ${z.emirate}`}
         crumbs={[{ label: "Free zones", to: "/free-zones" }, { label: n }]}

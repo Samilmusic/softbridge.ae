@@ -9,7 +9,7 @@ import "./countries.css";
 interface Company { id: string; name: string; kind: string; photo: string; alt: string; at?: string; fit: string; from?: boolean; price: string; covers: string; time: string; timeNote: string; visa: string; list: string; items: string[]; href: string; go: string }
 const COMPANIES: Company[] = [
   {
-    id: "uae", name: "UAE company", kind: "Free zone or mainland", photo: "ae-dubai-pane", alt: "Dubai with the Burj Khalifa at sunrise", at: "50% 22%",
+    id: "uae", name: "UAE company", kind: "Dubai and all seven emirates, free zone or mainland", photo: "ae-dubai-pane", alt: "Dubai with the Burj Khalifa at sunrise", at: "50% 22%",
     fit: "Choose it if you want to live, work or trade in the UAE.",
     from: true, price: aed(LICENCE_FROM), covers: `Licence only. With your visa, from ${aed(VISA_FROM).replace(" ", "\u00a0")}.`,
     time: "Often within days", timeNote: "For a simple free zone licence. Mainland takes longer.",
@@ -43,7 +43,7 @@ export function Countries() {
       <div className="sb-container">
         <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
           <h2 className="sb-h2 lg:!text-[56px] lg:!leading-none">Which company do you need?</h2>
-          <p className="text-[18px] leading-relaxed text-[#2F374E] lg:text-[19px]">We open companies in three countries. Start from where your customers are and where you want to live.</p>
+          <p className="text-[18px] leading-relaxed text-[#2F374E] lg:text-[19px]">We do <a href="/uae-company-formation#dubai" className="sb-link">business setup in Dubai</a> and the other emirates, <a href={PATH.usa} className="sb-link">US LLC formation</a> and <a href={PATH.uk} className="sb-link">UK company formation</a>. Start from where you want to sell and where you want to live.</p>
         </div>
         <nav aria-label="Jump to a company" className="hc-jump">{COMPANIES.map((c) => <a key={c.id} href={`#company-${c.id}`}><b>{c.name}</b>{c.from ? "from " : ""}{c.price}</a>)}</nav>
         <ul className="sb-panel hc">
@@ -64,7 +64,7 @@ export function Countries() {
         </ul>
         <div className="mt-6 flex flex-wrap items-start justify-between gap-x-10 gap-y-3 text-[16px] leading-relaxed text-muted-foreground">
           <p className="max-w-[46em]">Times start when we have your payment and papers. Banks and authorities make their own decisions.</p>
-          <p>Not sure? <a href="/insights/us-llc-or-uk-ltd-or-uae-company" className="sb-link">Read the full comparison</a></p>
+          <p>Not sure? <a href="/insights/us-llc-or-uk-ltd-or-uae-company" className="sb-link">Read the full comparison</a>, use the <a href="/calculator" className="sb-link">UAE business setup calculator</a> or see <a href="/pricing" className="sb-link">all prices</a>.</p>
         </div>
       </div>
     </section>

@@ -65,6 +65,7 @@ export function PackageDetail({ country, pay }: { country: CountryId; pay: boole
           <p className="mt-3 text-[17px] leading-relaxed text-[#434B62]">One price for the first year, in {country === "usa" ? "US dollars" : "British pounds"}. You get it in writing before you pay.</p>
           <h3 className="mt-7 text-[18px]">From the second year you pay</h3>
           <ul className="mt-2 space-y-1.5 text-[16.5px] leading-snug text-[#434B62]">{p.later.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="mt-2 text-[15.5px] leading-snug text-muted-foreground">We send you these costs in writing.</p>
           <h3 className="mt-6 text-[18px]">Quoted separately if you need it</h3>
           <ul className="mt-2 space-y-1.5 text-[16.5px] leading-snug text-[#434B62]">{p.apart.map((x) => <li key={x}>{x}</li>)}</ul>
           <a href={pay ? "#quote" : "#start"} className="sb-btn mt-8 w-full">{pay ? `Order for ${PRICE[country].text}` : "Start my company"}</a>
@@ -93,7 +94,7 @@ export function CompareCountries({ here }: { here: CountryId }) {
           <thead><tr><td /><>{cols.map(([k, t]) => <th key={k} scope="col">{t}</th>)}</></tr></thead>
           <tbody>{rows.map(([t, v]) => <tr key={t}><th scope="row">{t}</th>{cols.map(([k, n]) => <td key={k} data-label={n} data-here={k === here ? "" : undefined}>{v[k]}</td>)}</tr>)}</tbody>
         </table>
-        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/uae-company-formation">the UAE</a>.</p>
+        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/uae-company-formation">the UAE</a>. <a className="sb-link" href="/pricing">All prices</a></p>
       </div></div>
     </section>
   );

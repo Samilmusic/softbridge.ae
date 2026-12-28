@@ -41,7 +41,7 @@ export function officeIsOpen(now: Date = new Date()): boolean {
 }
 
 export const WA_MESSAGE = encodeURIComponent(
-  "Hello Soft Bridge, I'd like to book a consultation about setting up my business in the UAE."
+  "Hello Soft Bridge, I would like to speak to a consultant about starting a company."
 );
 export const WA_LINK = `https://wa.me/${SITE.phoneRaw}?text=${WA_MESSAGE}`;
 export function waLink(message: string) {

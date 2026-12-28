@@ -1,8 +1,10 @@
 import * as React from "react";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
+import type { Place } from "@/lib/choose";
 import { SITE, WA_LINK } from "@/lib/site";
 
 /** "Get your price in writing": the quotation form of the homepage and of the UAE page. `choose` asks which company it is for. */
+const PLACE: Record<string, Place | undefined> = { "UAE company": "uae", "US LLC": "usa", "UK Ltd": "uk" };
 const COMPANIES = ["UAE company", "US LLC", "UK Ltd", "Not sure yet"];
 export function QuoteSection({ choose = false }: { choose?: boolean }) {
   const [company, setCompany] = React.useState("");
@@ -26,11 +28,11 @@ export function QuoteSection({ choose = false }: { choose?: boolean }) {
               </fieldset>
             )}
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light !bg-white">WhatsApp</a>
+              <a href={WA_LINK} data-place={PLACE[company]} target="_blank" rel="noopener noreferrer" className="sb-btn-light !bg-white">WhatsApp</a>
               <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light !bg-white">{SITE.phone}</a>
             </div>
           </div>
-          <div className="text-foreground"><EnquiryForm interest={company === "Not sure yet" ? "Choosing between the UAE, US and UK" : company || undefined} title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" /></div>
+          <div className="text-foreground"><EnquiryForm country={PLACE[company]} interest={company === "Not sure yet" ? "Choosing between the UAE, US and UK" : company || undefined} title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" /></div>
         </div>
       </div>
     </section>

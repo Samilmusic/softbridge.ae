@@ -19,9 +19,9 @@ import { PATH, PRICE, SOURCES } from "@/data/global";
 import { LICENCE_FROM, aed } from "@/data/packages";
 import { briefFrom, saveBrief } from "@/lib/brief";
 import { PLACE_NAME, readChoice, tripReplies, type ChooseId, type Place } from "@/lib/choose";
-import { GOALS, deskAsks, deskLines, readGoal, setup, type Desk, type Goal } from "@/lib/desk";
+import { GOALS, deskAsks, deskLines, goalLabel, readGoal, setup, type Desk, type Goal } from "@/lib/desk";
 import { readIntent } from "@/lib/intent";
-import { saveTrip } from "@/lib/told";
+import { saveDesk, saveTrip } from "@/lib/told";
 import { Globe, plain } from "./Globe";
 import "./desk.css";
 
@@ -54,6 +54,7 @@ const OFFERS: Record<
     what: "Company formation package",
   },
 };
+const NAME: Record<Place, string> = { uae: "UAE", usa: "USA", uk: "UK" };
 const SAYS: Record<Place, string> = {
   uae: `UAE: start a company, licence from ${aed(LICENCE_FROM)}`,
   usa: `USA: form an LLC, ${PRICE.usa.text}`,
@@ -124,6 +125,21 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
 
   const q = asked && !unsure ? (deskAsks(d)[0] ?? null) : null,
     s = asked && !unsure && !q ? setup(d) : null;
+  // WhatsApp, the booking page and the price form know the business from the first answer on.
+  React.useEffect(() => {
+    if (!asked) return;
+    const lines: [string, string][] = s
+      ? deskLines(d, s)
+      : [...(unsure ? [] : [["Goal", goalLabel(d)] as [string, string]]), ["Business", d.idea]];
+    saveDesk({
+      idea: d.idea,
+      topic: s
+        ? `${NAME[s.place]} company formation: ${s.heard[0] || d.idea}`.slice(0, 120)
+        : `Company formation: ${d.idea}`.slice(0, 120),
+      lines,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `s` follows from these
+  }, [d, asked, unsure]);
   const pickGoal = (goal: Goal) => {
     setUnsure(false);
     setD({ ...d, goal, place: goal === "start" ? "uae" : null });
@@ -137,7 +153,9 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
       return;
     }
     const read = readGoal(idea),
-      aim = abroad && read?.goal !== "expand" ? { goal: "expand" as const, place: null } : read;
+      aim = abroad && read?.goal !== "expand"
+          ? { goal: "expand" as const, place: read?.place === "uae" ? null : (read?.place ?? null) }
+          : read;
     setPast([]);
     setUnsure(!aim);
     setD({ idea, goal: aim?.goal ?? "start", place: aim?.place ?? null, said: {} });
@@ -208,8 +226,8 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
               Build locally. <span>Expand globally.</span>
             </h1>
             <p>
-              Start your company in the UAE, or take your UAE or GCC company into the American and
-              British markets.
+              Company formation in Dubai and across the UAE, US LLC formation and UK company
+              formation. Start here, or take your UAE or GCC company to America and Britain.
             </p>
           </div>
           {!asked && (
@@ -481,7 +499,7 @@ function Result({
   const h = useHeading("setup"),
     Name = PLACE_NAME[s.place],
     lines = deskLines(d, s),
-    book = `/book-consultation?mode=online&topic=${encodeURIComponent("Which country for my company")}&details=${encodeURIComponent(
+    book = `/book-consultation?mode=online&topic=${encodeURIComponent(`${NAME[s.place]} company formation: ${s.heard[0]}`.slice(0, 120))}&details=${encodeURIComponent(
       lines
         .map(([k, v]) => `${k}: ${v}`)
         .join("\n")

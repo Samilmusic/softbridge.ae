@@ -4,7 +4,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { WA_LINK } from "@/lib/site";
 import { useTold } from "@/lib/told";
-import type { CountryId } from "@/data/global";
+import type { Place } from "@/lib/choose";
 
 export function readUtm(): Record<string, string> {
   if (typeof window === "undefined") return {};
@@ -36,8 +36,8 @@ interface Props {
   compact?: boolean;
   /** Background sent with the enquiry (for example the visitor's setup finder answers). */
   context?: string;
-  /** On a country page: attach only the answers given for that country. */
-  country?: CountryId;
+  /** On a country page, or once a country is chosen: attach only the answers given for that country. */
+  country?: Place;
 }
 
 /** Short lead form: name + one contact method. Everything else is optional. */

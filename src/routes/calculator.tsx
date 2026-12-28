@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageShell, seo, breadcrumbJsonLd } from "@/components/platform/ui";
+import { GuideLinks } from "@/components/platform/GuideLinks";
+import { PageShell, Section, seo, breadcrumbJsonLd } from "@/components/platform/ui";
 import { Finder } from "@/components/finder/Finder";
 
 export const Route = createFileRoute("/calculator")({
@@ -9,5 +10,22 @@ export const Route = createFileRoute("/calculator")({
     path: "/calculator",
     extraScripts: [breadcrumbJsonLd([{ name: "Find my setup", path: "/calculator" }])],
   }),
-  component: () => <PageShell><Finder /></PageShell>,
+  component: () => <PageShell><Finder /><Next /></PageShell>,
 });
+
+function Next() {
+  const links = [
+    ["Business setup in Dubai", "/uae-company-formation#dubai", "Mainland and free zone prices, and what comes back every year."],
+    ["All prices", "/pricing", "What each first-year price covers in the UAE, USA and UK."],
+    ["US LLC formation", "/usa-company-formation", "If you want to sell to American customers from the UAE."],
+    ["UK company formation", "/uk-company-formation", "If you want to sell to British customers from the UAE."],
+  ];
+  return (
+    <>
+      <Section title="Prices and other countries">
+        <ul className="grid gap-x-12 sm:grid-cols-2">{links.map(([t, h, d]) => <li key={h} className="border-t border-foreground/12 py-5"><a className="sb-link text-[19px]" href={h}>{t}</a><p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">{d}</p></li>)}</ul>
+      </Section>
+      <GuideLinks />
+    </>
+  );
+}

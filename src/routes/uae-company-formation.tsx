@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, breadcrumbJsonLd, faqJsonLd, seo } from "@/components/platform/ui";
 import { BusinessSimulator } from "@/components/simulator/BusinessSimulator";
 import { SetupOptions } from "@/components/home/SetupOptions";
+import { DubaiSetup } from "@/components/home/DubaiSetup";
+import { GuideLinks } from "@/components/platform/GuideLinks";
 import { AuthorityStrip } from "@/components/home/AuthorityStrip";
 import { CareList } from "@/components/home/CareList";
 import { QuoteSection } from "@/components/home/QuoteSection";
-import { FREE_ZONES } from "@/data";
 import { FAQ_GROUPS } from "@/data/faqs";
 
 const PATH = "/uae-company-formation";
@@ -16,8 +17,8 @@ const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) =
  *  confirmed price, the authorities, our services, and the quotation form the plan leads to. */
 export const Route = createFileRoute("/uae-company-formation")({
   head: () => seo({
-    title: "UAE Company Formation: Licence, Visa and Cost | Soft Bridge",
-    description: `Describe your business and see the activity, jurisdiction, licence, visas and cost of your UAE company. Mainland or ${FREE_ZONES.length} free zones and registries, with a written price before you pay.`,
+    title: "Business Setup in Dubai and the UAE: Cost, Visa | Soft Bridge",
+    description: `Business setup in Dubai and all seven emirates. See the licence, visas and cost of a mainland or free zone company, with a written price before you pay.`,
     path: PATH,
     extraScripts: [breadcrumbJsonLd([{ name: "UAE company formation", path: PATH }]), faqJsonLd(QUESTIONS)],
   }),
@@ -30,6 +31,7 @@ function Page() {
       <BusinessSimulator />
       <div className="h-16 lg:h-24" />
       <SetupOptions />
+      <DubaiSetup />
       <AuthorityStrip />
       <CareList />
       <QuoteSection />
@@ -42,6 +44,8 @@ function Page() {
           <FaqList items={QUESTIONS} />
         </div>
       </section>
+      <GuideLinks title="Read before you decide" />
+      <p className="sb-container pb-16 text-[17px] leading-relaxed text-[#434B62]">Already trading in the UAE? See <a className="sb-link" href="/usa-company-formation">US LLC formation from the UAE</a> and <a className="sb-link" href="/uk-company-formation">UK company formation from the UAE</a>.</p>
     </PageShell>
   );
 }

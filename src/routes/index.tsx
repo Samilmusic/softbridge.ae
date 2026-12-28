@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <PageShell desk>
+    <PageShell>
       <WorldDesk />
 
       <Countries />

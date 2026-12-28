@@ -19,7 +19,7 @@ const FAQS = [
 
 export const Route = createFileRoute("/usa-company-formation")({
   head: () => {
-    const h = seo({ title: "US LLC Formation for Non-Residents, $699 | Soft Bridge", description: "Open a US LLC from abroad in 1 working day. $699 all inclusive for the first year: Wyoming or Delaware, state fee, registered agent, EIN and bank help.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
+    const h = seo({ title: "US LLC Formation from UAE for Non-Residents, $699 | Soft Bridge", description: "Open a US LLC from the UAE or abroad in 1 working day. $699 all inclusive for the first year: Wyoming or Delaware, state fee, registered agent, EIN and bank help.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
     return { ...h, meta: [...h.meta, { property: "og:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }, { name: "twitter:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }] };
   },
   loader: () => cardPayments(),
@@ -30,11 +30,18 @@ function Page() {
   const pay = Route.useLoaderData();
   return (
     <PageShell home>
-      <CountryHero pay={pay} country="usa" title="Start your American business" lead="US LLC formation for owners who live abroad. For online sellers, software companies, agencies and anyone with American customers." img="us-bridge" alt="Lower Manhattan seen from the Brooklyn Bridge at sunset" position="62% 50%" points={["US LLC in 1 working day", "Bank application in 1 working day", "EIN in about 2 weeks"]} />
+      <CountryHero pay={pay} country="usa" title="Start your American business" lead="US LLC formation from the UAE and abroad. For online sellers, software companies, agencies and anyone with American customers." img="us-bridge" alt="Lower Manhattan seen from the Brooklyn Bridge at sunset" position="62% 50%" points={["US LLC in 1 working day", "Bank application in 1 working day", "EIN in about 2 weeks"]} />
       <When country="usa">The first two times start when we have your payment and papers. <Src id="ein">IRS page about the EIN</Src></When>
       <div className="h-14 lg:h-20" />
       <Journey pay={pay} country="usa" title="Plan your US company" lead="Describe the business in your own words. You see the state, the steps and what still has to be confirmed." />
       <PackageDetail pay={pay} country="usa" />
+
+      <Lines id="from-uae" title="US LLC formation from the UAE" lead="You can form and run the company from Dubai or any other emirate. These points are different when the owner is here." items={[
+        { t: "No trip to the United States", d: <>We collect your papers in <a className="sb-link" href="/dubai-office">our Business Bay office</a> or online, and file for you.</> },
+        { t: "The EIN takes longer than the LLC", d: <>The IRS online form is only for companies whose main place of business is in the US. From the UAE we send Form SS-4 by fax or post. <Src id="ss4">IRS</Src></> },
+        { t: "Your UAE company can be the owner", d: "Useful when you already trade here and want one group. We need its licence and registration papers, and the people behind it. Form 5472 applies to a foreign company that owns the whole LLC as well." },
+        { t: "Tax in both countries", d: <>The IRS list of income tax treaties has no entry for the UAE. <Src id="treaties">IRS</Src> Running a foreign company from here can also affect your UAE corporate tax position, so ask an accountant before you start. <Src id="uaetax">UAE government portal</Src></> },
+      ]}><p className="mt-5 text-[17px] leading-relaxed">No UAE company yet? <a className="sb-link" href="/uae-company-formation">Business setup in Dubai and the UAE</a></p></Lines>
 
       <Lines title="Why entrepreneurs choose a US LLC" items={[
         { t: "Invoice clients worldwide", d: "Send invoices from a US company, in dollars, to clients who prefer an American supplier." },
@@ -54,7 +61,7 @@ function Page() {
             <tr><th scope="row">Often fits</th><td data-label="Wyoming">Owners abroad with no US office, staff or stock</td><td data-label="Delaware">Companies planning to raise US investment</td><td data-label="Your state">Shops, warehouses, offices and local services</td></tr>
             <tr><th scope="row">Our price</th><td data-label="Wyoming">$699, first year</td><td data-label="Delaware">$699, first year</td><td data-label="Your state">Quoted separately in writing</td></tr>
             <tr><th scope="row">Registered agent</th><td data-label="Wyoming">Required, with a physical Wyoming address</td><td data-label="Delaware">Required, in Delaware</td><td data-label="Your state">Required in that state</td></tr>
-            <tr><th scope="row">Every year</th><td data-label="Wyoming">Annual report, due on the first day of the month you formed. The tax is based on assets in Wyoming, with a minimum</td><td data-label="Delaware">Yearly LLC tax due by 1 June. No annual report for LLCs</td><td data-label="Your state">Set by the state. Some charge more than others</td></tr>
+            <tr><th scope="row">Every year</th><td data-label="Wyoming">Annual report, due on the first day of the month you formed. The tax is based on assets in Wyoming, with a minimum</td><td data-label="Delaware">Yearly LLC tax of $300, due by 1 June. No annual report for LLCs. <Src id="detax">Official page</Src></td><td data-label="Your state">Set by the state. Some charge more than others</td></tr>
             <tr><th scope="row">Official page</th><td data-label="Wyoming"><Src id="wyo">Secretary of State</Src></td><td data-label="Delaware"><Src id="de">Division of Corporations</Src></td><td data-label="Your state"><Src id="sba">SBA guide</Src></td></tr>
           </tbody>
         </table>
@@ -75,7 +82,7 @@ function Page() {
       <QuoteBand pay={pay} country="usa" title="Start your American company" />
       <Guides path={PATH.usa} />
       <section className="py-16 lg:py-24"><div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"><h2 className="sb-h2">Questions about US companies</h2><FaqList items={FAQS} /></div></section>
-      <SourceList ids={["sba", "wyo", "de", "ein", "llc", "f5472", "boi"]} />
+      <SourceList ids={["sba", "wyo", "de", "detax", "ein", "ss4", "llc", "f5472", "treaties", "boi", "uaetax"]} />
     </PageShell>
   );
 }

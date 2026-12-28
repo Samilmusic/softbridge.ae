@@ -44,7 +44,7 @@ function Page() {
   const d = DELIVERY_LABEL[svc.delivery];
   const others = c.items.filter((i) => i.slug !== svc.slug);
   return (
-    <PageShell>
+    <PageShell about={svc.name}>
       <PageHero still={`service-${c.slug}`} crumbs={[{ label: "Services", to: "/services" }, { label: c.name, to: `/services#${c.slug}` }, { label: svc.name }]} title={svc.name} lead={svc.summary}>
         <a href="#quote" className="sb-btn">Request a quotation</a>
         <a href={`/book-consultation?topic=${encodeURIComponent(svc.name)}`} className="sb-btn-outline">Book a consultation</a>

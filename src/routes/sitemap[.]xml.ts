@@ -30,6 +30,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/faq", changefreq: "monthly", priority: "0.7" },
   { path: "/start", changefreq: "weekly", priority: "0.9" },
   { path: "/remote-company-setup", changefreq: "monthly", priority: "0.8" },
+  { path: "/uae-company-formation", changefreq: "monthly", priority: "0.9" },
   { path: "/usa-company-formation", changefreq: "monthly", priority: "0.9" },
   { path: "/uk-company-formation", changefreq: "monthly", priority: "0.9" },
   { path: "/insights", changefreq: "weekly", priority: "0.8" },

@@ -40,6 +40,7 @@ const KIND_WORDS: [KindId, RegExp][] = [
 export function readKind(text: string): KindId | null { const t = low(text); return KIND_WORDS.find(([, re]) => re.test(t))?.[0] ?? null; }
 /** Work that needs people or premises where the customer is. */
 const LOCAL: KindId[] = ["restaurant", "shop", "beauty", "property", "construction", "health", "transport"];
+export const isLocalWork = (k: KindId | null) => !!k && LOCAL.includes(k);
 const GOODS: KindId[] = ["ecommerce", "trade"];
 
 export function readOwners(text: string): "one" | "many" | "company" | null {
@@ -61,7 +62,7 @@ export function readCountry(text: string): string | null {
   return hit ?? Object.entries(ALIAS).find(([k]) => t.includes(` ${k} `))?.[1] ?? null;
 }
 /** Places where US or UK sanctions, or bank rules built on them, need a person to look first. */
-const SANCTIONS: Record<CountryId, string[]> = { usa: ["Iran", "Cuba", "North Korea", "Syria", "Russia", "Belarus"], uk: ["Iran", "North Korea", "Syria", "Russia", "Belarus", "Myanmar"] };
+export const SANCTIONS: Record<CountryId, string[]> = { usa: ["Iran", "Cuba", "North Korea", "Syria", "Russia", "Belarus"], uk: ["Iran", "North Korea", "Syria", "Russia", "Belarus", "Myanmar"] };
 
 function readPlace(text: string): "abroad" | "local" | "stock" | null {
   const t = low(text);

@@ -1,4 +1,4 @@
-// The opening of the homepage: a visitor describes a business and is taken through the formation of the company that runs it,
+// The UAE journey (/uae-company-formation): a visitor describes a business and is taken through the formation of the company that runs it,
 // in a district of the UAE: activity, jurisdiction, licence, approvals, visas, cost, launch.
 // The district only illustrates. Every recommendation, activity, approval and price comes from the same rules and data as
 // the setup finder and the price page (src/lib/simulator.ts).

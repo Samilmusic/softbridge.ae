@@ -8,10 +8,12 @@ import { guidesFor } from "@/lib/blog";
 import { ORG_REF, jsonLd } from "@/lib/entity";
 import { PATH } from "@/data/global";
 import { SITE, waLink } from "@/lib/site";
-import { PageTransition } from "./Destinations";
 import { OrderForm } from "./OrderForm";
 import { media } from "./Scenes";
 import "./global.css";
+
+/** Moving between two country pages carries the picture across, where the browser can. */
+const PageTransition = () => <style>{"@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }"}</style>;
 
 export const Src = ({ id, children }: { id: SourceId; children?: React.ReactNode }) => <a className="sb-link" href={SOURCES[id].href} target="_blank" rel="noopener noreferrer">{children ?? SOURCES[id].label}</a>;
 
@@ -91,7 +93,7 @@ export function CompareCountries({ here }: { here: CountryId }) {
           <thead><tr><td /><>{cols.map(([k, t]) => <th key={k} scope="col">{t}</th>)}</></tr></thead>
           <tbody>{rows.map(([t, v]) => <tr key={t}><th scope="row">{t}</th>{cols.map(([k, n]) => <td key={k} data-label={n} data-here={k === here ? "" : undefined}>{v[k]}</td>)}</tr>)}</tbody>
         </table>
-        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/">the UAE</a>.</p>
+        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/uae-company-formation">the UAE</a>.</p>
       </div></div>
     </section>
   );

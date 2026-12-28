@@ -13,19 +13,26 @@ export interface Brief {
   options: string[]; activity: string; price: string;
   /** Undefined until the visitor was asked; an empty name means they have none yet. */
   brand?: Brand;
+  /** What the visitor added in their own words, by question. */
+  words?: [string, string][];
   /** Follow-up answers, so another page can pick up exactly where the visitor stopped. */
   answers: Answers;
 }
 export const MARKET_LABEL: Record<string, string> = { uae_public: "The public in the UAE", uae_b2b: "Companies in the UAE", uae_online: "Shoppers online in the UAE", international: "Clients outside the UAE", online: "Online customers abroad" };
 export const OFFICE_LABEL: Record<string, string> = { none: "No office", flexi: "Shared desk", office: "Private office", retail: "Shop or outlet", warehouse: "Warehouse or workshop" };
 
+const ASKED: Record<string, string> = { nature: "What it does", kind: "What it does, more exactly", emirate: "Place, as described", market: "Customers, as described", detail: "Products or field, as described", office: "Workspace, as described", visas: "People, as described", remote: "Where they are now", extra: "Also mentioned" };
+function ownWords(a: Answers): [string, string][] {
+  const said = Object.entries(a.own ?? {}).filter(([, v]) => v).map(([k, v]) => [ASKED[k] ?? "Also mentioned", v!] as [string, string]);
+  return [...(a.extra && a.extra !== "own" ? [["Also asked", a.extra] as [string, string]] : []), ...said, ...(a.notes?.length ? [["Remarks", a.notes.join(" / ")] as [string, string]] : [])];
+}
 export function briefFrom(i: Intent, answers: Answers = {}, more: { options?: string[]; activity?: string; price?: string; brand?: Brand } = {}): Brief {
   return {
     text: i.text, label: i.label || i.reserved || "",
     place: i.emirateIsMarket ? `Customers in ${i.emirate}, office not decided` : i.emirate ? (i.area && i.area !== i.emirate ? `${i.area}, ${i.emirate}` : i.emirate) : i.anyEmirate ? "Not decided" : "",
     market: i.market ? MARKET_LABEL[i.market] ?? "" : "", premises: i.office ? OFFICE_LABEL[i.office] : "", sells: goodsByKey(i.detail)?.label ?? "",
     visas: i.visas, shareholders: i.shareholders, remote: !!i.remote,
-    options: more.options ?? [], activity: more.activity ?? "", price: more.price ?? "", answers, brand: more.brand,
+    options: more.options ?? [], activity: more.activity ?? "", price: more.price ?? "", answers, brand: more.brand, words: ownWords(answers),
   };
 }
 export function briefLines(b: Brief): [string, string][] {
@@ -33,6 +40,7 @@ export function briefLines(b: Brief): [string, string][] {
   return ([
     ["Company name (proposed)", b.brand?.name ?? ""], ["Business", b.text.trim() || b.label], ["Type", same || !b.text ? "" : b.label], ["Selling", b.sells], ["Location", b.place], ["Customers", b.market], ["Premises", b.premises],
     ["Visas", b.visas === null ? "" : String(b.visas)], ["Shareholders", b.shareholders === null ? "" : String(b.shareholders)], ["Setting up from abroad", b.remote ? "Yes" : ""],
+    ...(b.words ?? []),
     ["Options shown", b.options.join(", ")], [/^[\d][\w.-]* /.test(b.activity) || /\(\d[\w.-]*\)/.test(b.activity) ? "Activity on the authority's list" : "Activity to be confirmed", b.activity], ["Price shown", b.price],
   ] as [string, string][]).filter(([, v]) => v);
 }

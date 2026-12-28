@@ -20,7 +20,7 @@ def smooth(xs, ys, x):
     h = xs[k + 1] - xs[k]; return (2 * t**3 - 3 * t**2 + 1) * ys[k] + (t**3 - 2 * t**2 + t) * h * d[k] + (-2 * t**3 + 3 * t**2) * ys[k + 1] + (t**3 - t**2) * h * d[k + 1]
 
 
-def car(paint="car_white", suv=False, detail=30):
+def car(paint="car_white", suv=False, detail=46):
     """Length 4.7 m, front towards +x."""
     L = 4.75; xs = np.linspace(-L / 2, L / 2, detail); hi = 0.22 if suv else 0
     belt = smooth([-2.38, -2.2, -1.2, 0, 1.0, 2.0, 2.3, 2.38], [0.72, 0.95, 1.0, 0.97, 0.93, 0.80, 0.68, 0.55], xs) + hi * 0.8
@@ -49,7 +49,12 @@ def car(paint="car_white", suv=False, detail=30):
             r = 0.42 + hi * 0.25; a = np.linspace(0, math.pi, 9); yy = y * 0.936  # the dark arch above each wheel
             for i in range(8): q = [(x, yy, 0.33), (x + r * math.cos(a[i]), yy, 0.33 + r * math.sin(a[i])), (x + r * math.cos(a[i + 1]), yy, 0.33 + r * math.sin(a[i + 1]))]; face(q if y < 0 else q[::-1], "rubber", kind="vertex", keep=True)
     for y in (-1, 1): box(0.62, 0.80, *sorted((y * 0.93, y * 1.07)), 0.98 + hi, 1.10 + hi, paint, **V)
-    flat(-2.2, 2.2, -0.8, 0.8, sill, "rubber", **V)
+    flat(-2.2, 2.2, -0.8, 0.8, sill, "rubber", **V); k = dict(kind="vertex", keep=True); at_ = lambda x: float(np.interp(x, xs, wide)); top = lambda x: float(np.interp(x, xs, belt))
+    for y in (-1, 1):  # shut lines, handles, skirts
+        for x in (-1.28, -0.24, 0.86): a, b = sill + .17, top(x) - .05; q = [(x - .007, y * (at_(x) + .004), a), (x + .007, y * (at_(x) + .004), a), (x + .007, y * (at_(x) * .987 + .004), b), (x - .007, y * (at_(x) * .987 + .004), b)]; face(q if y < 0 else q[::-1], "black", **k)
+        for x in (-1.02, 0.06): box(x - .09, x + .09, *sorted((y * (at_(x) * .99), y * (at_(x) * .99 + .022))), top(x) - .135, top(x) - .110, "steel", **k)
+        q = [(-1.0, y * .945, sill + .02), (1.0, y * .945, sill + .02), (1.0, y * .945, sill + .13), (-1.0, y * .945, sill + .13)]; face(q if y < 0 else q[::-1], "black", **k)
+    f = L / 2 + .004; z = .40 + hi * .8; [face([(s * f, -s * a, c), (s * f, s * a, c), (s * f, s * a, d), (s * f, -s * a, d)], m, **k) for s, a, c, d, m in ((1, .40, z, z + .11, "gunmetal"), (-1, .26, z + .06, z + .17, "robe"), (1, .24, z - .13, z - .03, "robe"))]
 
 
 def wheel(x, y, r, w, s, rim="steel"):
@@ -139,11 +144,11 @@ def palm(h=8.5, seed=1, fronds=30, leaves=15):
         rod(pts[0], pts[leaves // 2], 0.035, "palm", 3)
 
 
-def tree(h=5.2, seed=1, mat="leaf", leaves=1500, spread=1.9):
+def tree(h=5.2, seed=1, mat="leaf", leaves=2600, spread=1.9):
     r = np.random.default_rng(seed); hub = np.array([0, 0, h * 0.42]); tube(0, 0, 0, hub[2], 0.15, 0.10, "trunk", 8, cap=False); blobs = []
-    for k in range(8): a = k * 2.4; q = hub + np.array([math.cos(a) * spread * r.uniform(.3, .72), math.sin(a) * spread * r.uniform(.3, .72), r.uniform(.15, .46) * h]); rod(hub, q, 0.045, "trunk", 5); blobs.append((q, r.uniform(.72, 1.1) * spread * 0.55))
+    for k in range(13): a = k * 2.4; q = hub + np.array([math.cos(a) * spread * r.uniform(.3, .72), math.sin(a) * spread * r.uniform(.3, .72), r.uniform(.15, .46) * h]); rod(hub, q, 0.045, "trunk", 5); blobs.append((q, r.uniform(.62, 1.05) * spread * 0.47))
     for k in range(leaves):
-        c, s = blobs[k % 8]; d = r.normal(size=3); d /= np.linalg.norm(d); p = c + d * s * r.uniform(.72, 1.05) * np.array([1, 1, .74]); u = np.cross(d + r.normal(size=3) * .55, r.normal(size=3)); u /= np.linalg.norm(u); w = np.cross(d, u); w /= max(1e-3, np.linalg.norm(w)); q = r.uniform(.13, .22)
+        c, s = blobs[k % 13]; d = r.normal(size=3); d /= np.linalg.norm(d); p = c + d * s * r.uniform(.55, 1.14) * np.array([1, 1, .74]); u = np.cross(d + r.normal(size=3) * .55, r.normal(size=3)); u /= np.linalg.norm(u); w = np.cross(d, u); w /= max(1e-3, np.linalg.norm(w)); q = r.uniform(.085, .165)
         face([p - u * q, p + w * q * .62, p + u * q, p - w * q * .62], mat, kind="vertex", keep=True)
 
 
@@ -154,22 +159,49 @@ def hedge(x0, x1, y0, y1, h=0.7, seed=3, mat="leaf", dense=62):
         p = np.array([r.uniform(x0, x1), r.uniform(y0, y1), h * r.uniform(.93, 1.08)]) if r.random() < .62 else np.array([r.uniform(x0, x1), y0 + r.uniform(-.03, .03), r.uniform(.05, h)]); u = r.normal(size=3); u /= np.linalg.norm(u); w = np.cross(u, r.normal(size=3)); w /= np.linalg.norm(w); q = r.uniform(.07, .13); face([p - u * q, p + w * q * .6, p + u * q, p - w * q * .6], mat, kind="vertex", keep=True)
 
 
-def person(top="navy", legs="grey_cloth", skin="skin_a", robe=False, sit=False, stride=0.0, carry=None, head="hair"):
-    """1.75 m, facing -y. Robes for a kandura or abaya."""
-    def body(rows, mat, n=10): grid([[(cx + rx * math.cos(a), cy + ry * math.sin(a), z) for a in np.linspace(0, 2 * math.pi, n + 1)[:-1]] for z, rx, ry, cx, cy in rows], mat, close=True)
-    dz = -0.42 if sit else 0
-    if robe: body([(.03, .25, .20, 0, 0), (.45, .215, .17, 0, 0), (.95, .19, .135, 0, 0), (1.2, .20, .13, 0, 0), (1.40, .215, .115, 0, 0), (1.47, .10, .08, 0, 0), (1.53, .06, .06, 0, 0)], top)
+def person(top="navy", legs="grey_cloth", skin="skin_a", robe=False, sit=False, stride=0.0, carry=None, head="hair", size=1900, woman=False, jacket=False):
+    """1.76 m, facing -y. The body is a set of soft volumes with folds in the cloth, skinned as one surface. Robes for a kandura or abaya."""
+    import bpy
+    from skimage.measure import marching_cubes
+    legs += "~"  # its own volume, even in the same cloth
+    step = .0135; X, Y, Z = np.meshgrid(np.arange(-.46, .47, step), np.arange(-.80 if sit else -.52, .42, step), np.arange(-.03, 1.84, step), indexing="ij"); G = {}
+    def limb(mat, a, b, ra, rb, flat_=1.0, soft=.028):
+        a, b = np.array(a, float), np.array(b, float); q = [X - a[0], (Y - a[1]) / flat_, Z - a[2]]; d = [b[0] - a[0], (b[1] - a[1]) / flat_, b[2] - a[2]]; t = np.clip(sum(u * v for u, v in zip(q, d)) / (sum(v * v for v in d) + 1e-9), 0, 1); f = np.sqrt(sum((u - t * v) ** 2 for u, v in zip(q, d))) - (ra + (rb - ra) * t)
+        if mat in G: h = np.clip(.5 + .5 * (G[mat] - f) / soft, 0, 1); f = G[mat] * (1 - h) + f * h - soft * h * (1 - h)
+        G[mat] = f
+    dz = -.42 if sit else 0; w = .9 if woman else 1; H = 1.0 + dz * 0
+    P = lambda x, y, z: (x, y, z + dz)
+    # head
+    limb(skin, P(0, -.012, 1.60), P(0, -.004, 1.685), .068, .083); limb(skin, P(0, 0, 1.44), P(0, -.004, 1.58), .055, .05); limb(skin, P(0, -.088, 1.645), P(0, -.098, 1.622), .010, .014, soft=.02)
+    if head in ("robe", "abaya"):
+        c = "robe" if head == "robe" else "abaya"; limb(c, P(0, .012, 1.70), P(0, .035, 1.60), .098, .103); limb(c, P(0, .03, 1.62), P(0, .035, 1.36), .108, .165, .62, .05)
+        if head == "robe": G["igal"] = np.maximum(G[c] - .008, np.abs(Z - dz - 1.727 - .22 * Y) - .012)
+    elif head == "car_white": limb(head, P(0, .005, 1.72), P(0, .008, 1.735), .102, .098); limb(head, P(0, -.09, 1.70), P(0, -.12, 1.695), .03, .02)
     else:
-        body([(.90 + dz, .165, .115, 0, 0), (1.08 + dz, .155, .105, 0, 0), (1.25 + dz, .185, .115, 0, 0), (1.40 + dz, .205, .105, 0, 0), (1.47 + dz, .10, .08, 0, 0), (1.53 + dz, .055, .055, 0, 0)], top)
+        limb(head, P(0, .014, 1.69), P(0, .022, 1.65), .090, .088)
+        if woman: limb(head, P(0, .045, 1.62), P(0, .06, 1.45), .072, .05, 1, .04)
+    if robe:
+        limb(top, P(0, .0, 1.34), P(0, 0, .60), .165 * w, .185, .70); limb(top, P(0, 0, .62), P(0, 0, .07), .185, .225, .80, .04); [limb(top, P(s * .10, 0, 1.40), P(s * .175 * w, .005, 1.385), .075, .058, .9) for s in (-1, 1)]
+        for s in (-1, 1): limb("black" if top == "abaya" else "leather", (s * .09, -.10, .035), (s * .10, -.20, .03), .042, .034)
+    else:
+        limb(top, P(0, 0, 1.33), P(0, .005, 1.12), .158 * w, .138 * w, .68); limb(top, P(0, .005, 1.12), P(0, .012, .93 if jacket else .98), .138 * w, .162, .72, .05); [limb(top, P(s * .10, .004, 1.40), P(s * .178 * w, .008, 1.392), .078, .060, .9) for s in (-1, 1)]
+        if jacket: limb("robe", P(0, -.085, 1.42), P(0, -.10, 1.26), .035, .012, .5); limb("wine", P(0, -.098, 1.41), P(0, -.112, 1.20), .012, .014, .6)
         for s in (-1, 1):
             f = stride * s
-            if sit: rod((s * .09, 0, .52), (s * .10, -.44, .50), .075, legs, 7); rod((s * .10, -.44, .50), (s * .10, -.46, .06), .055, legs, 7); box(s * .10 - .045, s * .10 + .045, -.62, -.40, 0, .07, "rubber", **V)
-            else: rod((s * .085, 0, .92), (s * .09, -f * .5, .48), .078, legs, 7); rod((s * .09, -f * .5, .48), (s * .09, -f * .62 + max(0, -f) * .2, .07), .055, legs, 7); box(s * .09 - .045, s * .09 + .045, -f * .62 - .17, -f * .62 + .08, 0, .075, "rubber", **V)
+            if sit: limb(legs, P(s * .09, .02, .94), (s * .11, -.43, .50), .088, .066); limb(legs, (s * .11, -.43, .50), (s * .10, -.44, .10), .064, .050); limb("rubber", (s * .10, -.42, .045), (s * .11, -.60, .035), .045, .036)
+            else:
+                hip, knee, foot = (s * .083, .01, .92), (s * .088, -f * .27 - .02, .50 + abs(f) * .02), (s * .082, -f * .52 + (.12 if f < 0 else 0), .10 + (.05 if f < 0 else 0)); limb(legs, hip, knee, .092, .063); limb(legs, knee, foot, .062, .052); limb("rubber", (foot[0], foot[1] + .03, foot[2] - .055), (foot[0] * 1.1, foot[1] - .15, foot[2] - .066 + (.0 if f >= 0 else -.02)), .044, .036)
     for s in (-1, 1):
-        f = -stride * s * .8; e = (s * .27, -f * .28 - (.12 if sit else 0), 1.12 + dz); rod((s * .215, 0, 1.38 + dz), e, .05, top, 7); rod(e, (s * .25, -f * .5 - (.32 if sit else .07), .90 + dz + (.12 if sit else 0)), .04, top if robe else skin, 6)
-    body([(1.50 + dz, .05, .05, 0, 0), (1.54 + dz, .075, .085, 0, -.01), (1.62 + dz, .082, .098, 0, -.01), (1.69 + dz, .080, .095, 0, 0), (1.74 + dz, .055, .065, 0, 0), (1.765 + dz, .01, .01, 0, 0)], lambda i, j: head if i >= 3 or (i >= 1 and 1 <= j <= 4) or (i >= 1 and head in ("robe", "abaya") and not 6 <= j <= 8) else skin)
-    if head in ("robe", "abaya"): body([(1.36 + dz, .19, .13, 0, .03), (1.50 + dz, .115, .105, 0, .025), (1.62 + dz, .098, .108, 0, .015)], lambda i, j: head)
-    if carry: box(.24, .40, -.16, .10, .55 + dz, .88 + dz, carry, **V)
+        f = -stride * s; sh, el = P(s * .19 * w, .01, 1.375), P(s * (.245 if not robe else .25), -f * .16 + (-.10 if sit else .03), 1.12); wr = P(s * (.235 if not sit else .16), -f * .30 - (.32 if sit else .07), .90 + (.10 if sit else 0) + abs(f) * .05); limb(top, sh, el, .058, .050, soft=.035); limb(top, el, wr, .050, .058 if robe else .040); d = np.array(wr) - np.array(el); d /= np.linalg.norm(d); limb(skin, np.array(wr) + d * .015, np.array(wr) + d * .115, .030, .026)
+    if not robe: G[top] = np.maximum(G[top], (.885 if jacket else .925) + dz - Z - (.0 if not sit else .03))
+    fold = np.sin(Z * 38 + 9 * X + 3 * np.sin(Y * 21 + Z * 9)) * .0030 + np.sin(Z * 71 - 17 * Y + 5 * np.sin(X * 33)) * .0018; drape = np.sin(np.arctan2(Y, X) * 9 + Z * 2.2) * np.clip((1.05 - Z) * .012, 0, .0085)
+    for m in list(G): G[m] = G[m] + (drape + fold * .5 if robe and m == top else fold if m in (top, legs) else 0)
+    names = list(G); F = np.stack([G[n] for n in names]); D = F.min(0); v, t, *_ = marching_cubes(D, 0, spacing=(step,) * 3); o = np.array([X[0, 0, 0], Y[0, 0, 0], Z[0, 0, 0]])
+    me = bpy.data.meshes.new("p"); me.from_pydata((v + o).tolist(), [], t.tolist()); ob = bpy.data.objects.new("p", me); bpy.context.scene.collection.objects.link(ob); k = ob.modifiers.new("d", "DECIMATE"); k.ratio = min(1, size / len(t)); r = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); co = np.array([q.co[:] for q in r.vertices]); tr = [tuple(q.vertices) for q in r.polygons]
+    c = np.array([co[list(q)].mean(0) for q in tr]); ix = tuple(np.clip(np.round((c[:, a] - o[a]) / step).astype(int), 0, D.shape[a] - 1) for a in range(3)); own = F[(slice(None),) + ix].argmin(0); a, b, e = (np.array([co[q[n]] for q in tr]) for n in range(3)); gr = [np.gradient(D, step)[n][ix] for n in range(3)]; out = (np.cross(b - a, e - a) * np.stack(gr, 1)).sum(1) > 0
+    for q, m, up in zip(tr, own, out): p = co[list(q)]; face(p if up else p[::-1], names[m].rstrip("~") if names[m] != "igal" else "black", kind="vertex", keep=True)
+    bpy.data.objects.remove(ob)
+    if carry: box(.20, .24, -.20, .10, .50 + dz, .80 + dz, carry, **V); rod((.22, -.14, .80 + dz), (.22, -.05, .90 + dz), .006, carry, 3); rod((.22, .04, .80 + dz), (.22, -.05, .90 + dz), .006, carry, 3)
 
 
 def chair(mat="fabric", leg="wood"):
@@ -190,7 +222,7 @@ def setting(seats=2, cloth="fabric", top="marble", people=(), r=.42):
         a = 360 * k / seats + 90
         with at(math.cos(math.radians(a)) * (r + .34), math.sin(math.radians(a)) * (r + .34), 0, a - 90): chair(cloth)
         if k < len(people) and people[k]:
-            with at(math.cos(math.radians(a)) * (r + .34), math.sin(math.radians(a)) * (r + .34), 0, a - 90): person(sit=True, **people[k])
+            with at(math.cos(math.radians(a)) * (r + .34), math.sin(math.radians(a)) * (r + .34), 0, a - 90): person(sit=True, size=900, **people[k])
 
 
 def parasol(r=1.55, mat="fabric", h=2.55):
@@ -214,6 +246,15 @@ def bench():
 def planter(w=1.4, d=.55, h=.55, mat="concrete", seed=1, green="leaf"):
     rbox(-w / 2, w / 2, -d / 2, d / 2, 0, h, mat, .02)
     with at(0, 0, h - .08): hedge(-w / 2 + .05, w / 2 - .05, -d / 2 + .05, d / 2 - .05, .42, seed, green, 90)
+
+
+def planting(seed=4):
+    """Grasses and low flowers, about a metre across."""
+    r = np.random.default_rng(seed)
+    for k in range(150):
+        a, q = r.uniform(0, 2 * math.pi), r.uniform(0, .62) ** .8; b = np.array([q * math.cos(a), q * math.sin(a), 0]); h = r.uniform(.22, .62); d = np.array([math.cos(a) + r.uniform(-.6, .6), math.sin(a) + r.uniform(-.6, .6), 0]) * h * .5; w = np.array([-math.sin(a), math.cos(a), 0]) * r.uniform(.012, .022); m = b + d * .35 + [0, 0, h * .7]; t = b + d + [0, 0, h]
+        for q_ in (1, -1): f = [b - w, b + w, m + w, m - w][::q_]; face(f, "palm" if k % 3 else "leaf_olive", kind="vertex", keep=True); face([m - w, m + w, t][::q_], "palm" if k % 3 else "leaf_olive", kind="vertex", keep=True)
+        if k % 9 == 0: c = t + [0, 0, .02]; [face([c + [-.03, 0, 0], c + [0, -.03, 0], c + [.03, 0, 0], c + [0, .03, .02]][::q_], "rose", kind="vertex", keep=True) for q_ in (1, -1)]
 
 
 def pallet(goods="carton", rows=3, seed=1):

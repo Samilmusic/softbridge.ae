@@ -20,7 +20,7 @@ varying vec3 vW;
 ${DECODE}
 // What does not belong to the chosen business steps back: darker and quieter, never hidden.
 vec3 focus(vec3 c) { vec2 q = abs(vW.xz - uPlot.xy) - uPlot.zw; float o = smoothstep(0.0, 7.0, max(q.x, q.y)) * uDim, g = dot(c, vec3(0.2126, 0.7152, 0.0722)); return mix(c, mix(vec3(g), c, 0.55) * vec3(0.54, 0.55, 0.62), o); }
-vec3 air(vec3 c) { float d = distance(cameraPosition, vW); return mix(c, uHaze, 0.86 * smoothstep(uAir.x, uAir.y, d)); }
+vec3 air(vec3 c) { float d = distance(cameraPosition, vW); return mix(c, uHaze, 0.42 * smoothstep(uAir.x, uAir.y, d)); }
 vec3 env(vec3 d) { vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5); return dec(texture2D(uEnv, u).rgb) * uDay + dec(texture2D(uEnvNight, u).rgb) * uLamp; }
 vec3 facet() { vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); return dot(n, cameraPosition - vW) < 0.0 ? -n : n; }
 float fres(float c) { return pow(1.0 - c, 5.0); }
@@ -42,12 +42,12 @@ export function materials(u: Shared) {
     }),
     /** Things drawn many times. aLit: sun, sky, moment of the step, 1 while walking. */
     prop: () => make({
-      vertexShader: `attribute vec4 color; attribute vec4 color_1; attribute vec4 color_2; attribute vec4 aLit; varying vec3 vW; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; uniform float uNear;
+      vertexShader: `attribute vec4 color; attribute vec4 color_1; attribute vec4 color_2; attribute vec4 aLit; varying vec3 vW; varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; uniform float uNear;
         void main() { vNear = smoothstep(uNear * 0.94, uNear, distance(cameraPosition, instanceMatrix[3].xyz + vec3(0.0, 2.0, 0.0))); vSun = color; vSky = color_2.rgb; vNight = color_1.rgb; vL = aLit.xy; vec3 p = position;
           if (aLit.w > 0.5) { float low = step(p.y, 1.42) * max(step(0.2, abs(p.x)), step(p.y, 0.9)); p.z *= mix(1.0, cos(aLit.z), low); p.y += 0.022 * abs(sin(aLit.z)); }
-          vec4 w = modelMatrix * instanceMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-      fragmentShader: `varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; ${FRAG} void main() { if (vNear < 0.999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))) >= vNear) discard; vec3 sky = dec(vSky), c = (dec(vSun.rgb) * vL.x + sky * vL.y) * uDay + sky * vec3(2.4, 1.75, 1.15) * (1.0 - smoothstep(0.05, 0.5, vL.y)) * (0.55 + 0.75 * uLamp) + sky * vec3(1.5, 1.05, 0.7) * uLamp * 0.42 + dec(vNight) * uLamp * 0.5;
-        if (vSun.a > 0.02) { vec3 n = facet(), v = normalize(cameraPosition - vW); c += env(reflect(-v, n)) * vSun.a * (0.10 + 0.9 * fres(max(dot(n, v), 0.0))) * (0.35 + 0.65 * vL.y); } ${OUT} }`, side: THREE.DoubleSide,
+          vec4 w = modelMatrix * instanceMatrix * vec4(p, 1.0); vW = w.xyz; vNor = mat3(instanceMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; ${FRAG} void main() { if (vNear < 0.999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))) >= vNear) discard; vec3 sky = dec(vSky), c = (dec(vSun.rgb) * vL.x + sky * vL.y) * uDay + sky * vec3(2.4, 1.75, 1.15) * (1.0 - smoothstep(0.05, 0.5, vL.y)) * (0.55 + 0.75 * uLamp) + sky * vec3(1.5, 1.05, 0.7) * uLamp * 0.42 + dec(vNight) * uLamp * 0.5;
+        if (vSun.a > 0.02) { vec3 v = normalize(cameraPosition - vW), n = normalize(vNor); n = dot(n, v) < 0.0 ? -n : n; c += env(reflect(-v, n)) * vSun.a * (0.10 + 0.9 * fres(max(dot(n, v), 0.0))) * (0.35 + 0.65 * vL.y); } ${OUT} }`, side: THREE.DoubleSide,
     }),
     /** Panes: clear from the front, a mirror of the city at an angle. */
     glass: (mirror: number) => make({
@@ -55,13 +55,19 @@ export function materials(u: Shared) {
       vertexShader: "varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
       fragmentShader: `uniform float uMirror; ${FRAG} void main() { vec3 n = facet(), v = normalize(cameraPosition - vW); float f = clamp(uMirror + 0.96 * fres(max(dot(n, v), 0.0)), 0.0, 1.0); vec3 r = reflect(-v, n); vec3 c = air(focus(env(r))) * f; gl_FragColor = vec4(c, min(1.0, f + 0.08)); }`,
     }, { uMirror: { value: mirror } }),
-    /** Sky and skyline. The picture covers 10 degrees below to 50 above the horizon. */
-    sky: (day: THREE.Texture, night: THREE.Texture) => make({
+    /** The sky. The picture covers 10 degrees below to 50 above the horizon. */
+    sky: (day: THREE.Texture) => make({
       side: THREE.BackSide, depthWrite: false,
       vertexShader: "varying vec3 vP; varying vec3 vW; void main() { vP = position; vW = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p.xyww; }",
-      fragmentShader: `uniform sampler2D tDay; uniform sampler2D tNight; varying vec3 vP; ${FRAG} void main() { vec3 d = normalize(vP); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + 0.5, clamp((degrees(asin(d.y)) + 10.0) / 60.0, 0.004, 0.996));
-        vec3 c = dec(texture2D(tDay, u).rgb); float up = smoothstep(-0.02, 0.45, d.y); vec3 dusk = mix(vec3(0.34, 0.19, 0.19), vec3(0.035, 0.055, 0.16), pow(up, 0.42)); float g = dot(c, vec3(0.3, 0.59, 0.11)), open_ = max(smoothstep(0.02, 0.16, (c.b - c.r) / max(c.b, 0.01)), smoothstep(0.9, 1.8, g)); /* towers on the horizon turn into silhouettes */ c = mix(c, mix(vec3(0.050, 0.048, 0.085) + dusk * 0.22, dusk, open_), uLamp) + max(dec(texture2D(tNight, u).rgb) - vec3(0.62, 0.52, 0.49), 0.0) * uLamp * 1.6; gl_FragColor = vec4(mix(c, c * 0.72, uDim), 1.0); }`,
-    }, { tDay: { value: day }, tNight: { value: night } }),
+      fragmentShader: `uniform sampler2D tDay; varying vec3 vP; ${FRAG} void main() { vec3 d = normalize(vP); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + 0.5, clamp((degrees(asin(d.y)) + 10.0) / 60.0, 0.004, 0.996));
+        vec3 c = dec(texture2D(tDay, u).rgb); float up = smoothstep(-0.02, 0.45, d.y); vec3 dusk = mix(vec3(0.34, 0.19, 0.19), vec3(0.035, 0.055, 0.16), pow(up, 0.42)); c = mix(c, dusk + c * vec3(0.10, 0.07, 0.08), uLamp); gl_FragColor = vec4(mix(c, c * 0.84, uDim), 1.0); }`,
+    }, { tDay: { value: day } }),
+    /** Landmarks and landscape of one emirate, on a wall around the north of the district. The picture's fourth value is what covers the sky. */
+    horizon: (black: THREE.Texture) => make({
+      transparent: true, side: THREE.DoubleSide,
+      vertexShader: "varying vec2 vU; varying vec3 vW; void main() { vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+      fragmentShader: `uniform sampler2D tDay; uniform sampler2D tNight; varying vec2 vU; ${FRAG} void main() { vec4 t = texture2D(tDay, vU); if (t.a < 0.02) discard; vec3 c = dec(t.rgb) * uDay * mix(1.0, 1.35, uLamp) + dec(texture2D(tNight, vU).rgb) * uLamp * 1.5; float side = smoothstep(0.0, 0.03, min(vU.x, 1.0 - vU.x)); gl_FragColor = vec4(mix(c, c * 0.80, uDim), t.a * side); }`,
+    }, { tDay: { value: black }, tNight: { value: black } }),
     /** The line of light around the chosen plot. h runs along it, uDraw is how much has been drawn. */
     line: () => make({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,

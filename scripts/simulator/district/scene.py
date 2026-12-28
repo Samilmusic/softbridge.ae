@@ -24,15 +24,15 @@ PLOTS = {"restaurant": (-38, -8, -5.6, 23), "shop": (10.4, 25.6, -5.6, 19.4), "s
 
 def library():
     for n, s in (("palm_a", 1), ("palm_b", 2)): prop(n, P.palm, 8.6 if s == 1 else 7.2, s)
-    prop("tree_a", P.tree, 5.4, 1, "leaf"); prop("tree_b", P.tree, 4.6, 5, "leaf_olive", 1300, 1.7)
+    prop("tree_a", P.tree, 5.4, 1, "leaf"); prop("tree_b", P.tree, 4.6, 5, "leaf_olive", 2300, 1.7)
     for c in ("white", "silver", "black", "blue", "sand", "red"): prop("car_" + c, P.car, "car_" + c)
     for c in ("white", "black", "sand"): prop("suv_" + c, P.car, "car_" + c, True)
-    prop("van", P.van); prop("train", P.train); prop("truck_blue", P.truck, "car_white", "box_blue"); prop("truck_grey", P.truck, "car_white", "box_grey"); prop("truck_sand", P.truck, "car_blue", "box_sand")
-    prop("lamppost", P.lamppost); prop("parasol", P.parasol); prop("bench", P.bench); prop("bollard", P.bollard); prop("planter", P.planter)
+    prop("van", P.van); prop("truck_blue", P.truck, "car_white", "box_blue"); prop("truck_grey", P.truck, "car_white", "box_grey"); prop("truck_sand", P.truck, "car_blue", "box_sand")
+    prop("lamppost", P.lamppost); prop("parasol", P.parasol); prop("bench", P.bench); prop("bollard", P.bollard); prop("planter", P.planter); prop("planting", P.planting)
     prop("table2", P.setting, 2); prop("table4", P.setting, 4, "fabric", "marble", (), .55)
     prop("table2p", P.setting, 2, "fabric", "marble", ({"top": "navy"}, {"top": "robe", "legs": "robe", "head": "robe"})); prop("table4p", P.setting, 4, "fabric", "marble", ({"top": "wine", "skin": "skin_c"}, None, {"top": "sand_cloth", "skin": "skin_b"}, {"top": "teal_cloth"}), .55)
-    prop("man_kandura", P.person, top="robe", robe=True, head="robe"); prop("woman_abaya", P.person, top="abaya", robe=True, head="abaya", carry="rose")
-    prop("man_suit", P.person, "navy", "navy", "skin_a", stride=.55); prop("woman_a", P.person, "wine", "grey_cloth", "skin_c", stride=.5, carry="fabric"); prop("man_b", P.person, "teal_cloth", "sand_cloth", "skin_b", stride=.6); prop("woman_b", P.person, "fabric", "navy", "skin_a", stride=.4); prop("worker", P.person, "hivis", "navy", "skin_b", stride=.3, head="car_white"); prop("man_stand", P.person, "grey_cloth", "navy", "skin_a"); prop("sitter", P.person, "navy", "grey_cloth", "skin_c", sit=True)
+    prop("man_kandura", P.person, top="robe", robe=True, head="robe"); prop("woman_abaya", P.person, top="abaya", robe=True, head="abaya", carry="rose", woman=True)
+    prop("man_suit", P.person, "navy", "navy", "skin_a", stride=.55, jacket=True); prop("woman_a", P.person, "wine", "grey_cloth", "skin_c", stride=.5, carry="fabric", woman=True); prop("man_b", P.person, "teal_cloth", "sand_cloth", "skin_b", stride=.6); prop("woman_b", P.person, "fabric", "navy", "skin_a", stride=.4, woman=True); prop("worker", P.person, "hivis", "navy", "skin_b", stride=.3, head="car_white"); prop("man_stand", P.person, "grey_cloth", "navy", "skin_a", jacket=True); prop("sitter", P.person, "navy", "grey_cloth", "skin_c", sit=True)
     prop("pallet_a", P.pallet, "carton", 3, 1); prop("pallet_b", P.pallet, "shrinkwrap", 3, 2); prop("pallet_c", P.pallet, "carton", 4, 3); prop("forklift", P.forklift)
 
 
@@ -77,8 +77,10 @@ def streets():
             if not -8 < x < 9 and not (y > -20 and x in (-18, 30)): put("lamppost", x, y, .15, t)
     for y in (4, 20, 44, 62): put("lamppost", -6.6, y, .15, 90); put("lamppost", 8.6, y - 3, .15, 270)
     r = np.random.default_rng(4)
-    for x0, x1, y0, y1, n in ((-71, -45, -4, 18, 12), (49, 99, -4, 18, 18), (-71, -16, -38, -33, 14), (18, 98, -38, -33, 16), (-71, -47, 42, 67, 11)):
+    for x0, x1, y0, y1, n in ((-71, -45, -4, 18, 12), (49, 99, -4, 18, 18), (-76, -62, -38, -33, 5), (74, 100, -38, -33, 8), (-71, -47, 42, 67, 11)):
         for k in range(int(n * 1.5)): put("tree_a" if r.random() < .6 else "tree_b", r.uniform(x0, x1), r.uniform(y0, y1), .3, r.uniform(0, 360), r.uniform(.8, 1.35))
+    for x0, x1 in ((-60, -14), (16, 72)):  # low planting where the visitor looks over
+        for k in range(int((x1 - x0) / 1.5)): put("planting", x0 + k * 1.5, -35.5 + r.uniform(-1.6, 1.6), .22, r.uniform(0, 360), r.uniform(.8, 1.3))
     for y in (43, 47.5, 52): put("tree_b", -35.5, y, .4, y * 40, .8); put("tree_b", -10.6, y, .4, y * 70, .8)
     # people on the pavements; the ones who walk in the live scene are left out here
     for k in range(46):
@@ -321,62 +323,20 @@ def warehouse():
 
 
 def around():
-    """Neighbours: seen past the four businesses, never the subject."""
-    r = np.random.default_rng(21); B = []
-    # x, y, width, depth, height, style
-    for x, y, w, d, h, s in ((-74, 80, 24, 16, 22, 2), (-46, 92, 18, 18, 33, 1), (-76, 116, 22, 20, 41, 0), (-20, 98, 20, 18, 18, 3), (-44, 122, 22, 20, 52, 0), (-16, 160, 24, 22, 44, 1), (20, 100, 22, 16, 15, 2), (16, 160, 20, 20, 52, 3), (48, 102, 28, 16, 18, 1), (52, 162, 24, 22, 37, 0), (82, 100, 22, 18, 26, 3), (84, 158, 24, 22, 48, 2), (112, 84, 20, 24, 30, 1), (114, 124, 22, 22, 44, 0), (112, 46, 20, 22, 22, 2), (112, 12, 20, 22, 15, 3), (-106, 46, 24, 22, 26, 3), (-106, 8, 22, 26, 18, 1), (-108, 84, 22, 22, 37, 0), (-110, 126, 22, 22, 48, 2), (146, 60, 20, 24, 37, 0), (150, 104, 24, 22, 52, 2), (-140, 60, 24, 26, 41, 0), (-140, 18, 24, 24, 22, 3), (146, 16, 22, 24, 26, 1)):
-        B.append((x, y, w, d, h, s))
+    """The ground up to the horizon picture: streets that lead on, lawns and trees. What stands behind them belongs to the emirate (emirates.py)."""
+    r = np.random.default_rng(21)
     with group("around"):
-        for x, y, w, d, h, s in B:
-            floors = int(h // 3.7); fh = h / floors; m = ("tower_glass", "tower_stone", "tower_white", "tower_grid")[s]
-            box(x - w / 2, x + w / 2, y, y + d, 0, h, m, skip="tb", kind="atlas"); box(x - w / 2 - .5, x + w / 2 + .5, y - .5, y + d, 0, 5.2, "limestone", skip="b", kind="atlas"); flat(x - w / 2, x + w / 2, y, y + d, h, "roof")
-            box(x - w / 2, x + w / 2, y, y + .4, h, h + 1.3, "white", skip="b"); [box(a, a + .4, y + .4, y + d, h, h + 1.3, "white", skip="b") for a in (x - w / 2, x + w / 2 - .4)]; box(x - w * .28, x + w * .28, y + d * .3, y + d * .8, h, h + r.uniform(3, 6), "concrete", skip="b"); [box(x - w * .4 + q * 3, x - w * .4 + q * 3 + 2, y + 1.6, y + 3.6, h, h + 1.6, "steel", skip="b") for q in range(3)]
-            if s == 1:
-                for k in range(2, floors, 1): box(x - w / 2 + 1, x - w / 2 + w * .36, y - 1.3, y, k * fh, k * fh + 1.1, "white", skip="n", kind="atlas"); box(x + w * .14, x + w / 2 - 1, y - 1.3, y, k * fh, k * fh + 1.1, "white", skip="n", kind="atlas")
-            if s == 2: [box(q - .25, q + .25, y - .7, y, 5.2, h + 1.3, "white", skip="nb", kind="atlas") for q in np.linspace(x - w / 2 + .3, x + w / 2 - .3, 7)]
-            if s == 3: [box(x - w / 2 - .5, x + w / 2 + .5, y - .6, y + d, k * fh - .3, k * fh + .35, "limestone", skip="nb", kind="atlas") for k in range(2, floors + 1)]
-        # the elevated metro line behind the district
-        for x in range(-150, 170, 22): box(x - .9, x + .9, 86.6, 88.4, 0, 8.6, "concrete", skip="tb"); box(x - 2.6, x + 2.6, 85.4, 89.6, 8.6, 9.6, "concrete")
-        box(-160, 170, 84.6, 90.4, 9.6, 10.7, "white"); flat(-160, 170, 85, 90, 10.72, "gravel"); box(-160, 170, 84.5, 84.7, 10.7, 11.9, "white")
-        flat(-190, 200, 98, 210, -.02, "sand"); flat(-190, -78, -80, 98, -.02, "sand"); flat(104, 200, -80, 98, -.02, "sand"); flat(-78, 104, -84, -46, -.01, "grass"); flat(-420, 430, -330, -84, -.03, "sand"); flat(-420, -190, -84, 330, -.03, "sand"); flat(200, 430, -84, 330, -.03, "sand"); [flat(x, x + 3, -84, -46, .0, "paving") for x in (-44, 0, 52)]; flat(-78, 104, -66, -63, .005, "paving")
-        for x in range(-74, 102, 11): [put("palm_a" if (x // 11 + k) % 3 == 0 else "tree_a" if k else "tree_b", x + (k * 5) % 7, y, 0, x * 31 + k * 90, r.uniform(1.0, 1.5)) for k, y in enumerate((-55, -73)) if min(abs(x + (k * 5) % 7 - c) for c in (-42, 1.5, 53)) > 3]
-        for x0, x1, y0, y1 in ((-190, -78, -26, -12), (104, 200, -26, -12), (-190, -78, 26, 35), (104, 200, 26, 35), (-6, 8, 98, 210), (-190, 200, 144, 154)): flat(x0, x1, y0, y1, 0, "asphalt")
-    for k in range(60):
-        x, y = r.uniform(-150, 160), r.choice([74, 80, 96, 142, 158]) + r.uniform(-2, 2)
-        if -7 < x < 9 or (12 < x < 104 and y < 84) or (-36 < x < -6 and y < 80): continue
-        put("tree_a" if k % 3 else "palm_a", x, y, 0, k * 40, r.uniform(1, 1.6))
-
-
-def mosque():
-    """A neighbourhood mosque on the western green."""
-    m = "render"; prof = lambda R_, H_, n=12: [(R_ * math.cos(t) ** .85 * (1 + .10 * math.sin(2 * t)), H_ * math.sin(t)) for t in np.linspace(0, math.pi / 2, n)]
-    def dome(x, y, z, R_, H_, mat="white"):
-        grid([[(x + max(r_, .02) * math.cos(a), y + max(r_, .02) * math.sin(a), z + h_) for a in np.linspace(0, 2 * math.pi, 33)[:-1]] for r_, h_ in prof(R_, H_)], mat, close=True); tube(x, y, z + H_, z + H_ + R_ * .5, .06, .02, "bronze", 6)
-    with group("around"):
-        with at(-60, 46, 0):
-            box(-9, 9, 0, 16, .3, 7.5, m, skip="b", kind="atlas"); [box(q - .12, q + .12, -.25, 0, .3, 7.5, "limestone", skip="nb", kind="atlas") for q in np.linspace(-9, 9, 8)]; box(-9.3, 9.3, -.4, 16, 7.5, 8.2, "limestone", skip="b", kind="atlas")
-            [box(q - .6, q + .6, -.05, 0, 1.2, 5.6, "window_lit", skip="nb", kind="atlas") for q in np.linspace(-7.7, 7.7, 7)]
-            tube(0, 8, 8.2, 10.4, 5.2, 5.2, m, 32, cap=False, kind="atlas"); dome(0, 8, 10.4, 5.5, 6.0); [dome(x, y, 8.2, 1.7, 2.0) for x in (-7, 7) for y in (2.2, 13.8)]
-            for x in (-10.6,): box(x - 1.3, x + 1.3, 1, 3.6, .3, 14, m, skip="b", kind="atlas"); tube(x, 2.3, 14, 22, .95, .9, m, 16, cap=False, kind="atlas"); tube(x, 2.3, 14, 14.5, 1.7, 1.7, "limestone", 16); tube(x, 2.3, 22, 22.5, 1.35, 1.35, "limestone", 16); tube(x, 2.3, 22.5, 25, .6, .6, m, 12); dome(x, 2.3, 25, .8, 1.5)
-
-
-def far():
-    """The skyline on the horizon. It only exists in the surrounding picture."""
-    r = np.random.default_rng(5); T = ("far_glass", "far_stone", "far_white", "far_grid"); K = dict(kind="far")
-    def block(x, y, w, d, h, m):
-        box(x - w / 2, x + w / 2, y - d / 2, y + d / 2, 0, h * .82, m, skip="b", **K); box(x - w * .36, x + w * .36, y - d * .36, y + d * .36, h * .82, h, m, skip="b", **K)
-        if h > 170: box(x - 1, x + 1, y - 1, y + 1, h, h * 1.16, "far_white", skip="b", **K)
-    with group("far"):
-        for k in range(520):
-            a = r.uniform(0, 2 * math.pi); q = 560 + 2400 * r.random() ** 1.3; x, y = 10 + q * math.sin(a), 30 + q * math.cos(a)
-            if abs(x - 1) < 26: continue
-            cluster = math.exp(-((math.degrees(a) - 20) / 26) ** 2) + .8 * math.exp(-((math.degrees(a) - 330) / 16) ** 2); h = r.uniform(18, 60) + (r.random() < .75) * cluster * r.uniform(60, 250) * min(1, q / 900); block(x, y, r.uniform(22, 44), r.uniform(20, 40), h, T[k % 4])
-        bx, by = 760, 1750  # the tallest one: a tapering, stepped spire
-        for k in range(26):
-            z0, z1 = 520 * k / 26, 520 * (k + 1) / 26
-            for w in range(3): R_ = 50 * max(.0, 1 - (k + w * .7) / 25) ** .85; c, s_ = math.cos(w * 2.094 + .5), math.sin(w * 2.094 + .5); tube(bx + c * R_ * .55, by + s_ * R_ * .55, z0, z1, max(2.5, R_ * .52), None, "far_glass", 12, **K)
-            tube(bx, by, z0, z1, max(3, 24 * (1 - k / 27)), None, "far_glass", 12, **K)
-        tube(bx, by, 520, 690, 3, .4, "far_white", 6, **K); flat(-9000, 9000, -9000, 9000, -.6, "far_ground", **K)
+        flat(-250, 250, 98, 260, -.02, "grass_dry"); flat(-250, -78, -80, 98, -.02, "grass_dry"); flat(104, 250, -80, 98, -.02, "grass_dry"); flat(-78, 104, -84, -46, -.01, "grass"); flat(-420, 430, -330, -84, -.03, "sand"); [flat(x, x + 3, -84, -46, .0, "paving") for x in (-44, 0, 52)]; flat(-78, 104, -66, -63, .005, "paving")
+        for x0, x1, y0, y1 in ((-250, -78, -26, -12), (104, 250, -26, -12), (-250, -78, 26, 35), (104, 250, 26, 35), (-6, 8, 98, 260), (-250, 250, 150, 162)): flat(x0, x1, y0, y1, 0, "asphalt")
+        for x0, x1, y0, y1 in ((-250, 250, 146, 149.6), (-250, 250, 162.4, 166), (-10, -6.4, 98, 146), (8.4, 12, 98, 146)): flat(x0, x1, y0, y1, .02, "paving")
+    for k in range(150):
+        x, y = r.uniform(-215, 215), r.choice([104, 118, 132, 143, 169, 182, 200]) + r.uniform(-4, 4)
+        if -13 < x < 15 or math.hypot(x, y + 20) > 226: continue
+        put(("palm_a", "tree_a", "tree_b")[k % 3], x, y, 0, k * 40, r.uniform(.85, 1.25))
+    for k in range(70):
+        s_ = -1 if k % 2 else 1; x, y = s_ * r.uniform(112, 200), r.uniform(-8, 90)
+        if 24 < y < 37 or math.hypot(x, y + 20) > 224: continue
+        put(("palm_a", "tree_a", "tree_b")[k % 3], x, y, 0, k * 40, r.uniform(.9, 1.4))
 
 
 def signs():
@@ -385,4 +345,4 @@ def signs():
 
 
 def build():
-    library(); streets(); traffic(); restaurant(); retail(); tower(); warehouse(); around(); mosque(); far()
+    library(); streets(); traffic(); restaurant(); retail(); tower(); warehouse(); around()

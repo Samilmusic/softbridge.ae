@@ -13,6 +13,18 @@ export type Confidence = "high" | "medium" | "low";
 export interface Answers {
   kind?: string; emirate?: Emirate | "any"; market?: Market; detail?: string; office?: Office;
   visas?: number; shareholders?: number; remote?: boolean;
+  /** A free zone the visitor named when asked for the place. */
+  zone?: string;
+  /** Emirates the visitor is choosing between. */
+  between?: Emirate[];
+  /** What the business does in general, asked when the description matches nothing. */
+  nature?: string;
+  /** A field with its own regulator that came up in a typed answer. */
+  field?: string;
+  /** A follow-up that only the consultant and the authority need, as its label. */
+  extra?: string;
+  /** Answers in the visitor's own words, by question, and remarks on the finished plan. Passed on as written. */
+  own?: Partial<Record<string, string>>; notes?: string[];
 }
 export interface Question { id: "kind" | "emirate" | "market" | "detail"; ask: string; why: string; options: { label: string; set: Answers }[] }
 export interface Intent {
@@ -127,6 +139,29 @@ const FOREIGN = /\babroad\b|overseas|worldwide|\bglobal(ly)?\b|international(ly)
 const COMPANIES = /\bb2b\b|business(es)?\b|compan(y|ies)|corporat\w*|enterprises?|\bsmes?\b|start-?ups?|clinics|hospitals|restaurants|hotels|schools|contractors|retailers|developers|banks|agencies|government|exhibitors/;
 const PEOPLE = /\bb2c\b|consumers?|\bpublic\b|residents?|famil(y|ies)|tourists?|walk-?ins?|shoppers?|\bpeople\b|individuals?|\bkids?\b|children|\bladies\b|\bwomen\b|\bmen\b/;
 
+/** Every emirate the words name, in the order they were named. */
+export function emiratesIn(words: string): Emirate[] {
+  const t = clean(words);
+  return EMIRATE_WORDS.map(([e, re]) => [e, re.exec(t)?.index ?? -1] as const).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1]).map(([e]) => e);
+}
+export const abroadIn = (words: string) => FOREIGN.test(clean(words));
+/** Who pays, from an answer such as "hotels and a few families". Companies decide when both are named. */
+export function marketIn(words: string, slug: string | null): Market | null {
+  const t = clean(words), uae = /\buae\b|emirates|\bdubai\b|abu dhabi|sharjah|\blocal(ly)?\b|\bboth\b|everyone|anyone/.test(t) || (/\b(and|also|some|plus)\b/.test(t) && COMPANIES.test(t));
+  if (slug === "e-commerce") return FOREIGN.test(t) && !uae ? "online" : uae || PEOPLE.test(t) || COMPANIES.test(t) ? "uae_online" : null;
+  if (FOREIGN.test(t) && !uae) return "international";
+  return COMPANIES.test(t) || /\bboth\b|everyone|anyone/.test(t) ? "uae_b2b" : PEOPLE.test(t) || /customers|guests|patients|buyers/.test(t) ? "uae_public" : null;
+}
+/** The workspace an answer describes, or null. */
+export function officeIn(words: string): Office | null {
+  const t = clean(words);
+  if (/warehouse|workshop|storage|factory|\bstore ?room/.test(t)) return "warehouse";
+  if (/flexi|co-?working|shared|hot ?desk|\bdesk\b|cheapest|smallest/.test(t)) return "flexi";
+  if (/\b(no|not|without|none)\b.*(office|space|desk|need)|^(no|none)\b|from home|\bhome\b|remote|online only|laptop/.test(t)) return "none";
+  if (/office|\brooms?\b|floor|sq ?(m|ft)|meeting/.test(t)) return "office";
+  return null;
+}
+
 export function readIntent(raw: string, answers: Answers = {}): Intent {
   const text = raw.trim();
   const t = clean(text);
@@ -186,22 +221,28 @@ export function readIntent(raw: string, answers: Answers = {}): Intent {
   }
 
   // What the visitor told us directly
-  if (answers.kind) { kind = kindBySlug(answers.kind); confidence = kind ? "high" : "low"; channel = false; reserved = answers.kind === "other" ? null : reserved; }
-  if (answers.detail) detail = answers.detail === "other" ? null : answers.detail;
+  if (answers.field) reserved = answers.field;
+  if (answers.kind) { kind = kindBySlug(answers.kind); confidence = kind ? "high" : "low"; channel = false; reserved = answers.kind === "other" ? answers.field ?? null : reserved; }
+  if (answers.detail) {
+    detail = answers.detail === "other" ? null : answers.detail;
+    const f = kind?.slug === "consultancy" ? fieldByKey(detail) : null; if (f?.reserved) reserved = f.label;
+  }
+  const asked = answers.detail && kind?.slug === "consultancy" && !!reserved; // the field came from the visitor's own answer
   const slug = kind?.slug ?? null;
   if (detail && slug && !(slug === "consultancy" ? fieldByKey(detail) : goodsByKey(detail) && ["retail-shop", "e-commerce", "general-trading", "manufacturing"].includes(slug))) detail = null;
   const premises = !!slug && (needsPremises(slug) || slug === "retail-shop");
 
   // Where: a place named after the customers is a market, not an office
-  const area = AREAS.find(([re]) => re.test(t));
-  const zoneHit = ZONE_WORDS.find(([, re]) => re.test(t))?.[0] ?? area?.[2] ?? null;
-  const zone = zoneHit;
+  const placeSaid = answers.own?.emirate ? clean(answers.own.emirate) : "";
+  let area = AREAS.find(([re]) => re.test(placeSaid)) ?? AREAS.find(([re]) => re.test(t));
+  let zone = answers.zone ?? ZONE_WORDS.find(([, re]) => re.test(t))?.[0] ?? area?.[2] ?? null;
   let emirate = pickEmirate(t) ?? (area ? (/mussafah|al ain|yas/.test(t) ? "Abu Dhabi" : "Dubai") : null) ?? (zone ? (freeZoneBySlug(zone)!.emirate as Emirate) : null);
   if (zone) emirate = freeZoneBySlug(zone)!.emirate as Emirate;
   const placeWord = emirate ? EMIRATE_WORDS.find(([e]) => e === emirate)![1].source : "";
   const based = !!emirate && new RegExp(`(based|located|office|shop|store|company|licen[cs]e|open|start|set ?up|warehouse|workshop|factory|studio|clinic)( \\w+){0,4} (in|at) (\\w+ ){0,2}(${placeWord})`).test(t);
   let emirateIsMarket = !!emirate && !premises && !zone && !based && new RegExp(`(\\bto|\\bfor|serving|across|deliver\\w*|customers|clients)( [a-z'-]+){0,5}? ?(in|across|within|around|to)? ?(${placeWord})`).test(t);
   let anyEmirate = false;
+  if (answers.emirate && answers.emirate !== emirate) { zone = null; if (!placeSaid) area = undefined; } // another place was chosen than the one first described
   if (answers.emirate) { emirateIsMarket = false; if (answers.emirate === "any") { emirate = null; anyEmirate = true; } else emirate = answers.emirate; }
 
   // Who pays
@@ -279,7 +320,7 @@ export function readIntent(raw: string, answers: Answers = {}): Intent {
   if (also.length && !answers.kind) notes.push(`You also mentioned ${also.join(" and ").toLowerCase()}. One licence can often hold several activities, but only when the authority allows them together.`);
 
   return {
-    text, kind: slug, confidence: reserved && !answers.kind ? "low" : confidence, models,
+    text, kind: slug, confidence: reserved && (!answers.kind || asked || answers.field) ? "low" : confidence, models,
     label: !kind ? "" : slug === "consultancy" && fieldByKey(detail) ? fieldByKey(detail)!.label : g && slug === "e-commerce" ? `Online ${g.label.toLowerCase()} store` : g && slug === "retail-shop" ? `${g.label} shop` : g && slug === "general-trading" ? `${g.label} trading company` : kind.label,
     emirate, area: area?.[1] ?? null, zone, emirateIsMarket, anyEmirate, market, office, visas, shareholders, remote, detail, also, reserved, notes, questions: q,
   };

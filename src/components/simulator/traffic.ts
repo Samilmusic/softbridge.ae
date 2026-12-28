@@ -1,4 +1,4 @@
-// Cars, a metro train and people: simple rules that keep the streets of the district alive.
+// Cars and people: simple rules that keep the streets of the district alive.
 // Coordinates are those of the 3D scene in metres: x east, z south.
 export interface Mover { prop: string; x: number; z: number; /** degrees, as in the baked scene */ turn: number; walk: number; sun: number; phase: number }
 type Pose = [x: number, z: number, turn: number];
@@ -17,12 +17,11 @@ export function createTraffic(few: boolean) {
   const W = ["man_kandura", "woman_abaya", "man_suit", "woman_a", "man_b", "woman_b"], paths: [number, number, number, number][] = [[7.4, -70, -9, 1], [8.1, -68, -9, -1], [8.4, 10, 90, 1], [7.7, 10, 92, -1], [30.6, -66, 90, 1], [31.6, -60, 92, -1], [-36.4, -60, -9, 1], [7.9, 14, 60, 1], [8.8, -60, -10, 1], [30.2, -20, 60, -1]];
   const walkers = paths.flatMap(([z, a, b, d], i) => Array.from({ length: few ? 1 : 2 }, (_, j) => ({ prop: W[(i + j * 2) % 6], z: z + j * 0.35, a, b, d, p: a + ((b - a) * ((i * 0.37 + j * 0.53) % 1)), v: 1.15 + ((i * 3 + j) % 5) * 0.08 })));
   const people = walkers.map((w) => { const m: Mover = { prop: w.prop, x: 0, z: w.z, turn: 0, walk: /kandura|abaya/.test(w.prop) ? 0 : 1, sun: 1, phase: 0 }; movers.push(m); return m; });
-  let clock = 3, train = -260;
+  let clock = 3;
   return {
-    movers, train: () => train,
+    movers,
     step(dt: number) {
       clock = (clock + dt) % 30; const ew = clock < 15, ns = clock > 18 && clock < 27;
-      train += dt * (Math.abs(train) < 60 ? 17 : 21); if (train > 520) train = -420;
       for (const l of lanes) {
         const go = l.main ? ew : ns, n = l.cars.length;
         for (let i = 0; i < n; i++) {

@@ -9,7 +9,8 @@ import { LICENCE_FROM, ZONE_PRICES, aed } from "@/data/packages";
 import { briefBooking, briefFrom, briefWhatsApp, loadBrief, saveBrief, type Brand } from "@/lib/brief";
 import { estimateFor } from "@/lib/estimate";
 import { readIntent, type Answers } from "@/lib/intent";
-import { FAMILY_NAME, STAGES, factsFor, familyOf, stepsFor, verifiedActivity, type Fact, type Family, type PlanFacts, type StageId, type StepId } from "@/lib/simulator";
+import { readOwn, readRemark } from "@/lib/own-words";
+import { BASIS, FAMILY_NAME, STAGES, factsFor, familyOf, settled as certain, stepsFor, verifiedActivity, type Fact, type Family, type PlanFacts, type StageId, type Step, type StepId } from "@/lib/simulator";
 import { drawLogo, logoFonts, LOGO_COLORS, LOGO_STYLES } from "./artwork";
 import type { Scene, Stage } from "./stage";
 import { Illustration } from "./Illustration";
@@ -20,16 +21,26 @@ const EXAMPLES: [string, string, typeof Truck][] = [["Restaurant", "Restaurant",
 const BASE = import.meta.env.BASE_URL, CHEAPEST = ZONE_PRICES.find((z) => z.licence === LICENCE_FROM)!;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canDraw = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
+/** On a slow or metered connection the pictures stay and the live district is not fetched. Safari does not name the kind of
+ *  connection, so the speed of the first picture decides there: below 120 kB a second. */
+const slowNet = () => {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection; if (c?.saveData || /2g|3g/.test(c?.effectiveType ?? "")) return true;
+  const first = (performance.getEntriesByType("resource") as PerformanceResourceTiming[]).find((e) => e.name.includes("/still-") && e.transferSize > 20000 && e.responseEnd > e.requestStart); return !!first && first.transferSize / (first.responseEnd - first.requestStart) < 120;
+};
 interface Journey { text: string; answers: Answers; past: { id: StepId; answers: Answers }[] }
+/** What was made of the last typed answer; `heard` is null when the words are only passed on. */
+interface Echo { said: string; heard: string | null }
 const NEW: Journey = { text: "", answers: {}, past: [] }, NO_BRAND: Brand = { name: "", style: 0, color: 0 };
 /** Where the camera stands while a question is open. */
-const STAGE_OF: Record<StepId, StageId> = { kind: "activity", detail: "activity", emirate: "jurisdiction", market: "jurisdiction", office: "licence", visas: "visas", remote: "cost" };
-type Beat = [at: StageId, ms: number, map?: boolean];
+const STAGE_OF: Record<StepId, StageId> = { nature: "activity", extra: "activity", kind: "activity", detail: "activity", emirate: "jurisdiction", market: "jurisdiction", office: "licence", visas: "visas", remote: "cost" };
+/** One moment of the tour: in the district, over the map, or at the landmark of the emirate. */
+type Beat = [at: StageId, ms: number, view?: "map" | "arrival"];
+const slugOf = (emirate: string) => emirate.toLowerCase().replace(/ /g, "-");
 const index = (s: StageId) => STAGES.findIndex(([id]) => id === s);
 
 export function BusinessSimulator() {
   const [draft, setDraft] = React.useState(""), [j, setJ] = React.useState<Journey>(NEW), [brand, setBrand] = React.useState<Brand>(NO_BRAND), [naming, setNaming] = React.useState(false);
-  const [placeKey, setPlaceKey] = React.useState<string | null>(null), [mode, setMode] = React.useState<"still" | "3d" | "flat">("still"), [ready, setReady] = React.useState(false);
+  const [placeKey, setPlaceKey] = React.useState<string | null>(null), [mode, setMode] = React.useState<"still" | "3d" | "flat">("still"), [ready, setReady] = React.useState(false), [covered, setCovered] = React.useState(false), [echo, setEcho] = React.useState<Echo | null>(null);
   /** A short tour the camera takes by itself; a stage the visitor picked stops it. */
   const [beat, setBeat] = React.useState<Beat | null>(null), [picked, setPicked] = React.useState<StageId | null>(null);
   const root = React.useRef<HTMLElement>(null), canvas = React.useRef<HTMLCanvasElement>(null), room = React.useRef<HTMLDivElement>(null), stage = React.useRef<Stage | null>(null), labels = React.useRef(new Map<string, HTMLElement>()), heading = React.useRef<HTMLHeadingElement>(null), input = React.useRef<HTMLInputElement>(null);
@@ -39,8 +50,8 @@ export function BusinessSimulator() {
   const reserved = started && !!i.reserved && i.confidence === "low", phase: "open" | "ask" | "plan" = !started ? "open" : step ? "ask" : "plan";
   const places = React.useMemo(() => (started && !reserved && i.kind && i.confidence !== "low" ? est.rec.shortlist.slice(0, 3) : []), [started, reserved, i, est]);
   const place = places.find((p) => p.key === placeKey) ?? places[0] ?? null, facts = React.useMemo(() => (place ? factsFor(i, est, place) : null), [i, est, place]);
-  const chosen = i.emirate && !i.emirateIsMarket ? i.emirate : null, knowsPlace = !!chosen || i.anyEmirate, emirate = chosen ?? (knowsPlace && place ? place.emirate : null);
-  const at: StageId = beat?.[0] ?? picked ?? (phase === "plan" ? "launch" : step ? STAGE_OF[step.id] : "activity"), map = phase !== "open" && !!family && (beat ? !!beat[2] : phase === "ask" && step?.id === "emirate");
+  const chosen = i.emirate && !i.emirateIsMarket ? i.emirate : null, knowsPlace = !!chosen || i.anyEmirate, emirate = chosen ?? (knowsPlace && place ? place.emirate : null), arrival = beat ? beat[2] === "arrival" : phase === "plan" && picked === "jurisdiction" && !!emirate;
+  const at: StageId = beat?.[0] ?? picked ?? (phase === "plan" ? "launch" : step ? STAGE_OF[step.id] : "activity"), map = phase !== "open" && (!!family || i.kind === null) && (beat ? beat[2] === "map" : phase === "ask" && step?.id === "emirate");
   const typed = React.useDeferredValue(draft), guess = React.useMemo(() => (started || typed.trim().length < 4 ? null : familyOf(readIntent(typed))), [typed, started]);
 
   /* Answers go with the visitor to the quotation form, WhatsApp, the finder and the booking page. */
@@ -59,18 +70,21 @@ export function BusinessSimulator() {
     const before = from ? stepsFor(readIntent(text, from), from) : [], n = readIntent(text, a), next = stepsFor(n, a)[0], fam = familyOf(n); setPicked(null); if (!fam) { halt(); return; }
     const knew = from ? before[0]?.id : null, list: Beat[] = [], put = (...b: Beat[]) => list.push(...b);
     if (!from) put(["activity", 3000]);
-    if (knew === "emirate") put(["jurisdiction", 1500, true], ["jurisdiction", 4600]);
-    if (!from && next?.id !== "kind" && next?.id !== "emirate" && next?.id !== "detail" && (n.emirate || n.anyEmirate)) put(["jurisdiction", 4600, true], ["jurisdiction", 4200]);
+    const there = n.emirate && !n.emirateIsMarket, told = there && !(from && readIntent(text, from).emirate);
+    if (told && (from || !["kind", "emirate", "detail"].includes(next?.id ?? ""))) put(["jurisdiction", from ? 1500 : 3000, "map"], ["jurisdiction", 4400, "arrival"], ["jurisdiction", 3400]);
+    else if (knew === "emirate") put(["jurisdiction", 1500, "map"], ["jurisdiction", 3600]);
     if (next?.id === "visas") put(["licence", 2600], ["approvals", 3000]);
     if (!next) { if (!from || (n.visas !== null && knew !== "visas" && knew !== "remote")) put(["licence", 2600], ["approvals", 3000]); put(["visas", 3200], ["cost", 2600]); }
     tour(list);
   };
-  const begin = (t: string) => { const text = t.trim(); if (text.length < 2) return; input.current?.blur(); setPlaceKey(null); setDraft(text); setNaming(false); setJ({ text, answers: {}, past: [] }); travel(null, {}, text); };
-  const answer = (id: StepId, a: Answers) => { const next = { ...j.answers, ...a }; setPlaceKey(null); setJ({ ...j, answers: next, past: [...j.past, { id, answers: j.answers }] }); travel(j.answers, next, j.text); };
-  const back = () => { halt(); setPicked(null); if (j.past.length) setJ({ ...j, answers: j.past[j.past.length - 1].answers, past: j.past.slice(0, -1) }); else again(true); };
-  const again = (keep = false) => { halt(); setPicked(null); setNaming(false); saveBrief(null); setJ(NEW); setPlaceKey(null); if (!keep) { setDraft(""); setBrand(NO_BRAND); } requestAnimationFrame(() => input.current?.focus({ preventScroll: true })); };
+  const begin = (t: string) => { const text = t.trim(); if (text.length < 2) return; input.current?.blur(); setPlaceKey(null); setDraft(text); setNaming(false); setEcho(null); setJ({ text, answers: {}, past: [] }); travel(null, {}, text); };
+  const answer = (id: StepId, a: Answers, e: Echo | null = null) => { setEcho(e); const next = { ...j.answers, ...a }; setPlaceKey(null); setJ({ ...j, answers: next, past: [...j.past, { id, answers: j.answers }] }); travel(j.answers, next, j.text); };
+  const tell = (id: StepId, words: string) => { const w = words.trim(); if (!w) return; const x = readOwn(id, w, j.text, j.answers); answer(id, x.set, { said: w, heard: x.heard }); };
+  const remark = (words: string) => { const w = words.trim(); if (!w) return; const x = readRemark(w, j.answers); setEcho({ said: w, heard: x.heard }); if (x.set.emirate) setPlaceKey(null); setJ({ ...j, answers: { ...j.answers, ...x.set } }); };
+  const back = () => { halt(); setPicked(null); setEcho(null); if (j.past.length) setJ({ ...j, answers: j.past[j.past.length - 1].answers, past: j.past.slice(0, -1) }); else again(true); };
+  const again = (keep = false) => { halt(); setPicked(null); setEcho(null); setNaming(false); saveBrief(null); setJ(NEW); setPlaceKey(null); if (!keep) { setDraft(""); setBrand(NO_BRAND); } requestAnimationFrame(() => input.current?.focus({ preventScroll: true })); };
   /** Ask one thing again and keep every other answer. */
-  const change = (id: StepId) => { halt(); setPicked(null); const { [id]: _drop, ...rest } = j.answers as Record<string, unknown>; setJ({ ...j, answers: rest as Answers, past: [...j.past, { id, answers: j.answers }] }); };
+  const change = (id: StepId) => { halt(); setPicked(null); setEcho(null); const { [id]: _drop, ...rest } = j.answers as Record<string, unknown>; if (id === "emirate") { delete rest.zone; delete rest.between; } if (j.answers.own) rest.own = { ...j.answers.own, [id]: undefined }; setJ({ ...j, answers: rest as Answers, past: [...j.past, { id, answers: j.answers }] }); };
   const visit = (s: StageId) => { halt(); setPicked(s); if (s !== "launch") setNaming(false); };
 
   // Screen readers and keyboards follow the conversation; the page itself does not jump.
@@ -79,8 +93,10 @@ export function BusinessSimulator() {
 
   /* The live district is fetched when the browser is idle; until then, and where it cannot run, a picture of it stands in. */
   React.useEffect(() => {
-    if (mode !== "still") return; const save = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData, start = () => setMode(canDraw() && !save ? "3d" : "flat");
-    if (started || draft) { start(); return; } const t = window.setTimeout(start, document.readyState === "complete" ? 60 : 700); return () => clearTimeout(t);
+    if (mode !== "still") return; const start = () => setMode(canDraw() && !slowNet() ? "3d" : "flat");
+    if (started || draft || document.readyState === "complete") { const t = window.setTimeout(start, 60); return () => clearTimeout(t); }
+    // The first picture comes before the live district, also on a slow connection.
+    let t = 0; const go = () => { t = window.setTimeout(start, 60); }; addEventListener("load", go, { once: true }); return () => { removeEventListener("load", go); clearTimeout(t); };
   }, [mode, started, draft]);
   const pick = React.useRef((_: string) => {}); pick.current = (e) => { if (step?.id === "emirate" && !beat) answer("emirate", { emirate: e as Answers["emirate"] }); };
   React.useEffect(() => {
@@ -92,7 +108,9 @@ export function BusinessSimulator() {
     }).catch(fail);
     return () => { gone = true; stage.current?.dispose(); stage.current = null; };
   }, [mode]);
-  const shown = React.useDeferredValue(brand), scene: Scene = { business: family ?? guess, at: family ? at : null, map, emirate: chosen ?? (beat?.[2] ? emirate : null), pins: map && place && knowsPlace ? places.map((p) => p.key) : [], team: i.visas ?? 0, brand: family && shown.name.trim() ? { ...shown, name: shown.name.trim() } : null, plan: phase === "plan" };
+  // The picture stays under the live district until that has faded in completely.
+  React.useEffect(() => { if (!ready) { setCovered(false); return; } const t = window.setTimeout(() => setCovered(true), 1500); return () => clearTimeout(t); }, [ready]);
+  const shown = React.useDeferredValue(brand), scene: Scene = { business: family ?? guess, at: family ? at : null, map, arrival: arrival && !!emirate, where: slugOf(emirate ?? "Dubai"), emirate: chosen ?? (beat?.[2] ? emirate : null), pins: map && place && knowsPlace ? places.map((p) => p.key) : [], team: i.visas ?? 0, brand: family && shown.name.trim() ? { ...shown, name: shown.name.trim() } : null, plan: phase === "plan" };
   const sceneKey = JSON.stringify(scene), sync = React.useRef(() => {});
   sync.current = () => { const a = canvas.current?.getBoundingClientRect(), b = room.current?.getBoundingClientRect(); if (!stage.current || !a || !b) return; if (b.width > 40 && b.height > 40) stage.current.safe({ x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }); stage.current.set(scene); };
   React.useEffect(() => { sync.current(); }, [sceneKey, mode]);
@@ -101,11 +119,13 @@ export function BusinessSimulator() {
   const label = i.label || i.reserved || (j.text.length > 40 ? `${j.text.slice(0, 40)}…` : j.text), tag = (key: string) => (el: HTMLElement | null) => { if (el) labels.current.set(key, el); else labels.current.delete(key); };
   /** How far the formation is known. */
   const open = new Set(steps.map((q) => q.id)), settled = !!facts && !(["kind", "emirate", "detail", "market", "office"] as StepId[]).some((q) => open.has(q));
-  const known: Record<StageId, string | null> = { activity: family ? label : null, jurisdiction: settled && facts ? (facts.place.type === "mainland" ? `${facts.where.value} Mainland` : facts.place.name) : chosen, licence: settled && facts ? facts.licence.value : null, approvals: settled && facts ? facts.approvals.value : null, visas: i.visas !== null && facts ? facts.visas.value : null, cost: facts && phase === "plan" ? facts.cost.value : null, launch: null };
+  const known: Record<StageId, string | null> = { activity: family || i.kind === null ? label : null, jurisdiction: settled && facts ? (facts.place.type === "mainland" ? `${facts.where.value} Mainland` : facts.place.name) : chosen, licence: settled && facts ? facts.licence.value : null, approvals: settled && facts ? facts.approvals.value : null, visas: i.visas !== null && facts ? facts.visas.value : null, cost: facts && phase === "plan" ? facts.cost.value : null, launch: null };
+  /** A tick is only for what an authority's list, our price list or the visitor has settled. */
+  const sure = (s: StageId) => !facts ? s === "visas" && i.visas !== null : s !== "launch" && certain(s === "jurisdiction" ? facts.where.basis : facts[s].basis);
   return (
     <section ref={root} className="sim" data-phase={phase} data-mode={mode} data-live={ready || undefined} data-map={map || undefined} data-at={family ? at : undefined} aria-label="Company formation simulator">
       <div className="sim-ground" aria-hidden={!map || undefined}>
-        {mode !== "3d" || !ready ? <Illustration family={family} evening={phase === "plan" && at === "launch"} map={map && mode === "flat"} emirate={emirate} onEmirate={(e) => pick.current(e)} base={BASE} flat={mode === "flat"} /> : null}
+        {mode !== "3d" || !covered ? <Illustration family={family} evening={phase === "plan" && at === "launch"} where={slugOf(emirate ?? "Dubai")} arrival={arrival && !!emirate} map={map && mode === "flat"} emirate={emirate} onEmirate={(e) => pick.current(e)} base={BASE} flat={mode === "flat"} /> : null}
         {mode === "3d" && <canvas ref={canvas} className="sim-canvas" />}
         {mode === "3d" && <div className="sim-labels">
           {EMIRATES.map((e) => <button key={e} type="button" tabIndex={-1} ref={tag(e)} data-on={emirate === e || undefined} data-e={e} onClick={() => pick.current(e)}><span>{e}</span></button>)}
@@ -115,7 +135,7 @@ export function BusinessSimulator() {
 
       <div className="sim-ui">
         <div className="sim-words"><h1>Your business. <span>Built in the UAE.</span></h1><p>Describe it. See the activity, the jurisdiction, the licence, the visas and the cost of your UAE company.</p></div>
-        {phase !== "open" && family && <Rail at={at} known={known} open={phase === "plan"} onPick={visit} />}
+        {phase !== "open" && family && <Rail at={at} known={known} sure={sure} open={phase === "plan"} onPick={visit} />}
         <div ref={room} className="sim-room" />
 
         {phase === "open" && (
@@ -137,18 +157,22 @@ export function BusinessSimulator() {
               <button type="button" onClick={back} className="sim-round" aria-label="Back"><ArrowLeft aria-hidden /></button>
               <p>{family ? <>Forming your <strong>{label}</strong></> : <>“{label}”</>}</p>
             </div>
-            <h2 ref={heading} tabIndex={-1} key={step!.id}>{step!.ask}</h2>
+            <Heard echo={echo} />
+            <h2 ref={heading} tabIndex={-1} key={step!.id + step!.ask}>{step!.ask}</h2>
             <p className="sim-why">{step!.why}</p>
             <div className="sim-chips" role="group" aria-label={step!.ask}>{step!.options.map((o) => <button key={o.label} type="button" onClick={() => answer(step!.id, o.set)}>{o.label}</button>)}</div>
+            <OwnWords key={`own ${step!.id} ${step!.ask}`} step={step!} onTell={(w) => tell(step!.id, w)} />
             {step!.id === "emirate" && <a href="/atlas" className="sim-atlas">Compare them in the Business Atlas</a>}
           </div>
         )}
 
         {phase === "plan" && brief && (
-          <div className="sim-plan sim-glass" data-glass="4,0.62" data-short={reserved || undefined}>
-            <div className="sim-plan-head"><p>{reserved ? "A consultant checks this first" : "Your company formation plan"}</p><button type="button" onClick={() => again()} className="sim-again"><RotateCcw aria-hidden />Start again</button></div>
-            <h2 ref={heading} tabIndex={-1}>{reserved ? i.reserved : `${label}${facts ? ` in ${facts.where.value}` : ""}`}</h2>
+          <div className="sim-plan sim-glass" data-glass="4,0.62" data-short={!facts || undefined}>
+            <div className="sim-plan-head"><p>{!facts ? "A consultant checks this first" : "Your company formation plan"}</p><button type="button" onClick={() => again()} className="sim-again"><RotateCcw aria-hidden />Start again</button></div>
+            <h2 ref={heading} tabIndex={-1}>{reserved ? i.reserved : !facts ? "Your business, in your words" : `${label} in ${facts.where.value}`}</h2>
             {reserved && <p className="sim-lead">This field has its own regulator. We do not name a jurisdiction or a price until a consultant has checked your exact activity with it.</p>}
+            {!reserved && !facts && <><p className="sim-lead">We could not match this to a licensed activity, so we do not show an activity, a licence or a price as if it were certain. A consultant classifies it with the authority and sends you the answer in writing.</p>
+              <dl className="sim-said">{([["Business", j.text], ...(brief.words ?? []), ["Place", brief.place], ["Workspace", brief.premises], ["Visas", brief.visas === null ? "" : String(brief.visas)]] as [string, string][]).filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></>}
             {facts && <div className="sim-price"><p>{facts.cost.quote ? <><small>From</small>{aed(facts.cost.quote.from)}</> : facts.cost.value}</p><span>{facts.cost.note}</span></div>}
             <div className="sim-actions"><a href="#quote" className="sim-cta">Get my quotation</a><a href={briefBooking(brief)} className="sim-cta sim-cta-2">Meet my consultant</a></div>
             {facts && places.length > 1 && (
@@ -156,9 +180,10 @@ export function BusinessSimulator() {
                 {places.map((p) => <button key={p.key} type="button" role="radio" aria-checked={p === place} onClick={() => setPlaceKey(p.key)}><strong>{p.name}</strong><span>{est.priceAt(p.key) ? `From ${aed(est.priceAt(p.key)!.from)}` : "By quotation"}</span></button>)}
               </div>
             )}
-            {facts && <Steps facts={facts} at={at} onPick={visit} change={(id) => (id in j.answers ? () => change(id) : undefined)}>
+            {facts && <Steps facts={facts} at={at} onPick={visit} change={(id) => (id in j.answers || j.answers.own?.[id] ? () => change(id) : undefined)}>
               <NamePart brand={brand} setBrand={setBrand} family={family!} open={naming} setOpen={(on) => { setNaming(on); if (on) { halt(); setPicked("launch"); } }} />
             </Steps>}
+            <Remark onTell={remark} echo={echo} />
             <p className="sim-small">{facts ? "Prices are confirmed starting points. The authority decides every activity, name and approval. " : ""}<a href={briefWhatsApp(brief)} data-own target="_blank" rel="noopener noreferrer">Send this on WhatsApp</a></p>
           </div>
         )}
@@ -169,34 +194,62 @@ export function BusinessSimulator() {
 }
 
 /** The seven stages of the formation. In the plan they also lead the camera. */
-function Rail({ at, known, open, onPick }: { at: StageId; known: Record<StageId, string | null>; open: boolean; onPick: (s: StageId) => void }) {
+function Rail({ at, known, sure, open, onPick }: { at: StageId; known: Record<StageId, string | null>; sure: (s: StageId) => boolean; open: boolean; onPick: (s: StageId) => void }) {
   const row = React.useRef<HTMLOListElement>(null), n = index(at);
   React.useEffect(() => { const el = row.current, on = el?.children[n] as HTMLElement | undefined; if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: calm() ? "auto" : "smooth" }); }, [n]);
   return (
     <nav className="sim-rail sim-glass" data-glass="3.2,0.52" aria-label="Steps of the company formation">
-      <ol ref={row}>{STAGES.map(([id, t], k) => { const v = known[id], done = !!v && k !== n, inside = <><i aria-hidden>{done ? <Check /> : k + 1}</i><span>{t}</span><b>{v ?? (id === "launch" ? (open ? "Next steps" : "") : k === n ? "Now" : "")}</b></>;
-        return <li key={id} data-on={k === n || undefined} data-done={done || undefined} aria-current={k === n ? "step" : undefined}>{open ? <button type="button" onClick={() => onPick(id)}>{inside}</button> : <div>{inside}</div>}</li>; })}</ol>
+      <ol ref={row}>{STAGES.map(([id, t], k) => { const v = known[id], held = open && !!v && !sure(id), done = !!v && k !== n && sure(id), inside = <><i aria-hidden>{done ? <Check /> : k + 1}</i><span>{t}</span><b>{held ? (id === "cost" ? "To be quoted" : "To confirm") : v ?? (id === "launch" ? (open ? "Next steps" : "") : k === n ? "Now" : "")}</b></>;
+        return <li key={id} data-on={k === n || undefined} data-done={done || undefined} data-held={held || undefined} aria-current={k === n ? "step" : undefined}>{open ? <button type="button" onClick={() => onPick(id)}>{inside}</button> : <div>{inside}</div>}</li>; })}</ol>
     </nav>
   );
 }
 
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const NEXT = ["You send your passport copy and sign the papers.", "We file, follow every approval and collect the licence.", "Visas, tax registration and the bank file follow."];
+/** What we made of the last typed answer. */
+function Heard({ echo }: { echo: Echo | null }) {
+  return echo ? <p className="sim-heard" role="status">{echo.heard ? <>We read “{echo.said}” as <strong>{echo.heard}</strong>.</> : <>“{echo.said}” goes to your consultant exactly as you wrote it.</>}</p> : null;
+}
+/** Every question can be answered in the visitor's own words. */
+function OwnWords({ step, onTell }: { step: Step; onTell: (words: string) => void }) {
+  const [words, setWords] = React.useState("");
+  return (
+    <form className="sim-own" onSubmit={(e) => { e.preventDefault(); onTell(words); }}>
+      <label htmlFor="sim-own">Other: describe it in your own words</label>
+      <div className="sim-own-field"><input id="sim-own" value={words} maxLength={300} autoComplete="off" enterKeyHint="send" placeholder={step.hint} onChange={(e) => setWords(e.target.value)} /><button type="submit" disabled={!words.trim()} aria-label="Send this answer"><ArrowRight aria-hidden /></button></div>
+    </form>
+  );
+}
+function Remark({ onTell, echo }: { onTell: (words: string) => void; echo: Echo | null }) {
+  const [words, setWords] = React.useState(""), [sent, setSent] = React.useState(false);
+  return (
+    <form className="sim-own" onSubmit={(e) => { e.preventDefault(); if (!words.trim()) return; onTell(words); setWords(""); setSent(true); }}>
+      <label htmlFor="sim-remark">Anything to add or change?</label>
+      <div className="sim-own-field"><input id="sim-remark" value={words} maxLength={400} autoComplete="off" enterKeyHint="send" placeholder="For example: 4 visas, and we open in May" onChange={(e) => setWords(e.target.value)} /><button type="submit" disabled={!words.trim()} aria-label="Add this to my plan"><ArrowRight aria-hidden /></button></div>
+      {sent && <Heard echo={echo} />}
+    </form>
+  );
+}
+
 /** One stage at a time, so that the plan never needs a scroll bar of its own. */
 function Steps({ facts, at, onPick, change, children }: { facts: PlanFacts; at: StageId; onPick: (s: StageId) => void; change: (id: StepId) => (() => void) | undefined; children: React.ReactNode }) {
-  const f: Record<StageId, [Fact, StepId?]> = {
+  const f: Record<StageId, [Omit<Fact, "basis"> & { basis?: Fact["basis"] }, StepId?]> = {
     activity: [facts.activity], jurisdiction: [{ ...facts.where, value: facts.place.name, note: facts.place.type === "mainland" ? `${facts.where.value}, mainland` : `${facts.where.value}, free zone` }, "emirate"], licence: [facts.licence, "office"], approvals: [facts.approvals], visas: [facts.visas, "visas"],
-    cost: [{ value: facts.cost.value, note: facts.cost.note, more: [...facts.cost.includes, ...(facts.cost.more ?? [])] }], launch: [{ value: "What happens next", note: "", more: NEXT }],
+    cost: [{ basis: facts.cost.basis, value: facts.cost.value, note: facts.cost.note, more: [...facts.cost.includes, ...(facts.cost.more ?? [])] }], launch: [{ value: "What happens next", note: "", more: NEXT }],
   };
   return (
     <div className="sim-steps">
       {STAGES.map(([id, t]) => { const [x, q] = f[id], again = q && change(q), on = id === at, more = x.more ?? [];
         return (
           <section key={id} data-on={on || undefined}>
-            <h3><button type="button" aria-expanded={on} onClick={() => onPick(id)}><span>{t}</span><b>{id === "launch" ? "Next steps" : x.value}</b><ChevronDown aria-hidden /></button></h3>
+            <h3><button type="button" aria-expanded={on} onClick={() => onPick(id)}><span>{t}</span><b>{id === "launch" ? "Next steps" : x.value}</b>{x.basis && <em data-sure={certain(x.basis) || undefined}>{certain(x.basis) ? <><Check aria-hidden /><span className="sr-only">Settled</span></> : x.basis === "quote" ? "To quote" : "To confirm"}</em>}<ChevronDown aria-hidden /></button></h3>
             <div className="sim-step" hidden={!on}>
-              <p><strong>{x.value}</strong>{x.note && <span>{x.note}</span>}</p>
+              {x.basis && <p className="sim-basis" data-sure={certain(x.basis) || undefined}>{certain(x.basis) ? <Check aria-hidden /> : <i aria-hidden />}{BASIS[x.basis]}</p>}
+              <p className="sim-fact"><strong>{x.value}</strong>{x.note && <span>{x.note}</span>}</p>
               {more.length > 0 && <ul>{more.slice(0, id === "cost" ? 9 : 4).map((m, n) => <li key={m} data-tick={(id === "cost" && n < facts.cost.includes.length) || undefined}>{id === "cost" && n < facts.cost.includes.length && <Check aria-hidden />}{id === "launch" && <i aria-hidden>{n + 1}</i>}{m}</li>)}</ul>}
-              {x.source && <p className="sim-source">Read from <a href={x.source.href} target="_blank" rel="noopener noreferrer nofollow">{x.source.label}</a></p>}
+              {x.source && <p className="sim-source">Read from <a href={x.source.href} target="_blank" rel="noopener noreferrer nofollow">{x.source.label}</a>, checked on {day(x.source.read)}</p>}
+              {!x.source && x.ask && x.basis === "confirm" && id !== "jurisdiction" && <p className="sim-source">Confirmed by <a href={x.ask.href} target="_blank" rel="noopener noreferrer nofollow">{x.ask.label}</a></p>}
               {id === "launch" && children}
               {again && <button type="button" onClick={again} className="sim-change">Change<span className="sr-only"> {t.toLowerCase()}</span></button>}
             </div>

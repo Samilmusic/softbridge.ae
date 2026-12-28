@@ -2,7 +2,7 @@
    --fx and --fy are the middle of the face at the brow, as a share of the 1254 px picture, and --face is its width there.
    A panel says where that point goes (--cx, --cy) and how wide the face is drawn (--w). */
 .ts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: calc(100% - 24px); max-width: 1376px; margin: 28px auto 0; overflow: hidden; border-radius: 28px; background: #1B1147; isolation: isolate; }
-.ts li { --cx: 50%; --cy: 66px; --w: 62; position: relative; height: 200px; overflow: hidden; color: #fff; background: radial-gradient(90% 60% at 50% 36%, var(--lit), transparent 100%), var(--tone); }
+.ts li { --cx: 50%; --cy: 66px; --w: 62; position: relative; height: 200px; overflow: hidden; color: #fff; background: linear-gradient(180deg, transparent 40%, var(--deep) 64%), radial-gradient(90% 60% at 50% 36%, var(--lit), transparent 100%), var(--tone); }
 .ts [data-who="chai"] { --tone: #2A1580; --lit: #7A5BF0; --deep: #160B4A; --fx: 51.4%; --fy: 34.3%; --face: 335; }
 .ts [data-who="samil"] { --tone: #4318B8; --lit: #A98BFF; --deep: #1E0B5E; --fx: 55%; --fy: 26.3%; --face: 215; }
 .ts [data-who="ali"] { --tone: #1F2A7A; --lit: #6F8BF5; --deep: #0E1442; --fx: 51%; --fy: 36.7%; --face: 365; }
@@ -58,7 +58,6 @@
   .ts li[data-on] { --cx: 70%; --cy: 270px; --w: 222; flex-grow: 2.75; }
   .ts li[data-on][data-who="samil"] { --cx: 73%; --cy: 190px; --w: 150; }
   .ts li:not([data-on])::after { background: linear-gradient(180deg, transparent 45%, var(--deep) 69%); }
-  .ts li[data-who="ali"]:not([data-on])::after { background: linear-gradient(180deg, transparent 43%, var(--deep) 64%); }
   .ts img { transition: transform 0.6s cubic-bezier(0.3, 0.75, 0.15, 1), left 0.6s cubic-bezier(0.3, 0.75, 0.15, 1), top 0.6s cubic-bezier(0.3, 0.75, 0.15, 1); }
   .ts-name { inset: auto 12px 30px 28px; white-space: nowrap; }
   .ts h3 { font-size: 34px; } .ts-name p { margin-top: 8px; font-size: 17px; }

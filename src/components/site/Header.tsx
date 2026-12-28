@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { ArrowRight, Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
-import { NAV_GLOBAL, NAV_MAIN, NAV_MORE } from "@/components/site/nav";
+import { NAV_DESK, NAV_GLOBAL, NAV_MAIN, NAV_MORE } from "@/components/site/nav";
 import { WA_LINK, SITE } from "@/lib/site";
 
-/** `overMap`: white on the homepage map until the page is scrolled. */
-export function Header({ overMap = false }: { overMap?: boolean }) {
+/** `overMap`: white on a dark picture until the page is scrolled. `desk`: the homepage, where the countries come first. */
+export function Header({ overMap = false, desk = false }: { overMap?: boolean; desk?: boolean }) {
   const [open, setOpen] = useState<"" | "global" | "more">("");
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,13 +44,26 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
   const link = "relative whitespace-nowrap px-2.5 py-2.5 xl:px-3.5 text-[16px] transition-colors";
   return (
     <div ref={ref} className="fixed inset-x-0 top-0 z-50" data-over-map={(overMap && !scrolled) || undefined}>
-      <header className={scrolled ? "bg-white/95 shadow-[0_1px_0_rgb(16_22_43/0.08)]" : ""}>
-        <div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
+      <header className={scrolled ? `${desk ? "bg-white" : "bg-white/95"} shadow-[0_1px_0_rgb(16_22_43/0.08)]` : ""}>
+        <div className={`${desk ? "hd-desk" : "sb-container"} flex h-[68px] items-center justify-between gap-4 lg:h-[80px]`}>
           <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Soft Bridge, home">
             <Logo size={46} />
             <span className="text-[23px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span>
           </a>
-          <nav aria-label="Main" className="hidden items-center lg:flex">
+          {desk && (
+            <nav aria-label="Main" className="hidden items-center gap-1 lg:flex xl:gap-5">
+              <div className="relative">
+                <button type="button" aria-expanded={open === "global"} aria-haspopup="true" onClick={() => setOpen(open === "global" ? "" : "global")} className={`${link} inline-flex items-center gap-1.5 text-foreground/85 hover:text-foreground`}>Company Formation<ChevronDown className={`h-4 w-4 transition-transform ${open === "global" ? "rotate-180" : ""}`} aria-hidden /></button>
+                {open === "global" && (
+                  <div className="sb-card absolute left-0 top-full mt-2 grid w-[720px] grid-cols-[1.25fr_1fr_1fr] gap-2 !rounded-[24px] p-3">
+                    {([["Countries", NAV_GLOBAL], ["In the UAE", NAV_MAIN], ["Soft Bridge", NAV_MORE]] as const).map(([t, all]) => <div key={t}><p className="px-3.5 pb-1 pt-2 text-[14.5px] text-muted-foreground">{t}</p><ul>{all.map((l) => <li key={l.href}><a href={l.href} onClick={() => setOpen("")} className="block rounded-[14px] px-3.5 py-2 text-[16px] leading-snug hover:bg-[#F1EFFB]">{l.label}{l.hint && <span className="block text-[14px] text-muted-foreground">{l.hint}</span>}</a></li>)}</ul></div>)}
+                  </div>
+                )}
+              </div>
+              {NAV_DESK.map((l) => <a key={l.href} href={l.href} className={`${link} text-foreground/85 hover:text-foreground`}>{l.label}</a>)}
+            </nav>
+          )}
+          {!desk && <nav aria-label="Main" className="hidden items-center lg:flex">
             <div className="relative">
               <button type="button" aria-expanded={open === "global"} aria-haspopup="true" onClick={() => setOpen(open === "global" ? "" : "global")} className={`${link} inline-flex items-center gap-1 ${NAV_GLOBAL.some((l) => isOn(l.href)) ? "text-foreground" : "text-foreground/70 hover:text-foreground"}`}>
                 Global <span className="hidden xl:inline">Company Formation</span><ChevronDown className={`h-4 w-4 transition-transform ${open === "global" ? "rotate-180" : ""}`} aria-hidden />
@@ -74,10 +87,10 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
                 </ul>
               )}
             </div>
-          </nav>
+          </nav>}
           <div className="flex shrink-0 items-center gap-2">
-            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} title={SITE.phone} className="sb-btn-light !min-h-[46px] !px-4"><Phone className="h-[18px] w-[18px]" aria-hidden /></a>
-            <a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a>
+            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} title={SITE.phone} className={`sb-btn-light !min-h-[46px] !px-4 ${desk ? "lg:hidden" : ""}`}><Phone className="h-[18px] w-[18px]" aria-hidden /></a>
+            {desk ? <a href="#desk" className="hd-start hidden sm:inline-flex">Start Your Company<ArrowRight className="h-[18px] w-[18px]" aria-hidden /></a> : <a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a>}
             <button ref={opener} type="button" className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu"><Menu className="h-5 w-5" aria-hidden /></button>
           </div>
         </div>

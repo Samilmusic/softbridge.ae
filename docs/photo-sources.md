@@ -36,12 +36,6 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 | uk-bigben | 1520986606214-8b456906c813 | Big Ben |
 | ae-dubai-pane | 1512453979798-5ea266f8880c | Downtown Dubai |
 
-## Homepage opening (`public/media/global/launch-*`)
+## Homepage globe (`public/media/desk/`)
 
-From Unsplash, under the same licence. `launch-xx` is an upright 0.72 crop at full height, `-s` its small size and `-wide` the full 3:2 photograph that fills the screen when a window opens. The crop centres are in `src/components/launch/expand.ts`; keep them in step with the files.
-
-| File | Unsplash photo id | Place | Crop centre | Changes |
-| --- | --- | --- | --- | --- |
-| launch-ae | 1512453979798-5ea266f8880c | Downtown Dubai | 0.470 | Shadows lightened |
-| launch-us | 1546436836-07a91091f160 | Midtown Manhattan | 0.502 | None |
-| launch-uk | 1520986606214-8b456906c813 | Big Ben, London | 0.612 | Sky extended upwards so the spire is not cut, slightly lightened |
+`earth.webp` is a map made from Natural Earth 1:50m coastlines and borders (public domain) by `scripts/world-desk/bake_land.py`. `globe.webp` and `globe-s.webp` are drawn from it by our own shader. No photograph is used.

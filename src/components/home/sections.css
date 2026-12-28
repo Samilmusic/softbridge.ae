@@ -1,5 +1,5 @@
 /* Homepage sections below the opening: the team, what we take care of, the four steps.
-   Pictures sit in the same wall windows as the opening (src/components/launch/launch.css), drawn more quietly. */
+   Pictures sit in quiet wall windows. */
 .hs-window { position: relative; overflow: hidden; border-style: solid; border-width: 9px 8px 4px; border-color: #D9D6E4 #ECEAF2 #FFFFFF #E4E1EC; background: #DAD8EA; box-shadow: 0 0 0 1px #fff, 0 26px 44px -34px rgb(42 34 110 / 0.5); }
 .hs-window img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hs-window::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 0 10px 16px -12px rgb(30 18 80 / 0.4); pointer-events: none; }

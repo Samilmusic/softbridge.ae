@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
-import { Launchpad } from "@/components/launch/Launchpad";
+import { WorldDesk } from "@/components/desk/WorldDesk";
 import { QuoteSection } from "@/components/home/QuoteSection";
 import { Trust } from "@/components/home/Trust";
 import { SetupOptions } from "@/components/home/SetupOptions";
@@ -22,7 +22,7 @@ const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) =
 export const Route = createFileRoute("/")({
   head: () => seo({
     title: "Soft Bridge | Company formation in the UAE, USA and UK",
-    description: `Launch your company in the UAE, USA or UK. UAE licence from ${aed(LICENCE_FROM)}, US LLC ${PRICE.usa.text}, UK limited company ${PRICE.uk.text}, with the price in writing before you pay.`,
+    description: `Start your company in the UAE or expand your business to the US and UK. UAE licence from ${aed(LICENCE_FROM)}, US LLC ${PRICE.usa.text}, UK limited company ${PRICE.uk.text}, with the price in writing before you pay.`,
     path: "/",
     extraScripts: [faqJsonLd(QUESTIONS)],
   }),
@@ -31,8 +31,8 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <PageShell>
-      <Launchpad />
+    <PageShell desk>
+      <WorldDesk />
 
       <Trust />
       <SetupOptions />

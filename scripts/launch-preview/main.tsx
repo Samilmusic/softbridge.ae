@@ -3,13 +3,17 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { Menu, Phone } from "lucide-react";
-import { Launchpad } from "@/components/launch/Launchpad";
+import { ArrowRight, ChevronDown, Menu, Phone } from "lucide-react";
+import { WorldDesk } from "@/components/desk/WorldDesk";
 import { BusinessSimulator } from "@/components/simulator/BusinessSimulator";
 import { CountryHero, PackageDetail } from "@/components/global/CountryPage";
 import { Journey } from "@/components/global/Journey";
 import { useTold } from "@/lib/told";
+import earth from "../../public/media/desk/earth.webp?inline";
 import "@/styles.css";
+
+// The Earth's map travels inside the page: a sandboxed page may show a picture file but not hand it to WebGL.
+if (!import.meta.env.DEV) { const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src")!; Object.defineProperty(HTMLImageElement.prototype, "src", { ...src, set(v: string) { src.set!.call(this, /desk\/earth\.webp$/.test(v) ? earth : v); } }); }
 
 // The host of this preview serves text and pictures only, so the simulator's models lie beside it as <name>.json.
 const plain = window.fetch.bind(window);
@@ -33,16 +37,16 @@ function App() {
     };
     document.addEventListener("click", f); return () => document.removeEventListener("click", f);
   }, []);
-  const light = view === "home", nav = [["UAE", "/uae-company-formation"], ["USA", "/usa-company-formation"], ["UK", "/uk-company-formation"], ["Services", "/services"], ["Pricing", "/pricing"]];
+  const light = view === "home", nav = [["UAE", "/uae-company-formation"], ["USA", "/usa-company-formation"], ["UK", "/uk-company-formation"], ["Support", "/contact"]];
   return (
     <div className="sb-page" data-home={light ? undefined : ""}>
-      <div className="absolute inset-x-0 top-0 z-50" data-over-map={light ? undefined : ""}><header><div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
+      <div className="absolute inset-x-0 top-0 z-50" data-over-map={light ? undefined : ""}><header><div className="hd-desk flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
         <a href="/" className="flex items-center gap-2.5"><img src={`${import.meta.env.BASE_URL}logo-sb.png`} alt="" width={46} height={46} /><span className="text-[23px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span></a>
-        <nav className="hidden items-center lg:flex">{nav.map(([n, to]) => <a key={to} href={to} className="px-3.5 py-2.5 text-[16px]">{n}</a>)}</nav>
-        <span className="flex gap-2"><a href="/contact" aria-label="Contact" className="sb-btn-light !min-h-[46px] !px-4"><Phone className="h-[18px] w-[18px]" /></a><a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a><span className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden"><Menu className="h-5 w-5" /></span></span>
+        <nav className="hidden items-center gap-1 lg:flex xl:gap-5"><a href="/services" className="flex items-center gap-1.5 px-3.5 py-2.5 text-[16px]">Company Formation<ChevronDown className="h-4 w-4" /></a>{nav.map(([n, to]) => <a key={to} href={to} className="px-3.5 py-2.5 text-[16px]">{n}</a>)}</nav>
+        <span className="flex gap-2"><a href="/contact" aria-label="Contact" className="sb-btn-light !min-h-[46px] !px-4 lg:hidden"><Phone className="h-[18px] w-[18px]" /></a><a href={light ? "#desk" : "/"} className="hd-start hidden sm:inline-flex">Start Your Company<ArrowRight className="h-[18px] w-[18px]" /></a><span className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden"><Menu className="h-5 w-5" /></span></span>
       </div></header></div>
       <main id="main" className={light ? "pt-[68px] lg:pt-[80px]" : ""}>
-        {view === "home" && <><Launchpad onGo={go} /><Rest title="The rest of the homepage follows here, unchanged." /></>}
+        {view === "home" && <><WorldDesk onGo={go} /><Rest title="The rest of the homepage follows here, unchanged." /></>}
         {view === "uae" && <><BusinessSimulator /><Quote /></>}
         {view === "usa" && <><CountryHero pay={false} country="usa" title="Start your American business" lead="US LLC formation for owners who live abroad. For online sellers, software companies, agencies and anyone with American customers." img="us-bridge" alt="Lower Manhattan seen from the Brooklyn Bridge at sunset" position="62% 50%" points={["US LLC in 1 working day", "Bank application in 1 working day", "EIN in about 2 weeks"]} /><div className="h-14" /><Journey pay={false} country="usa" title="Plan your US company" lead="Describe the business in your own words. You see the state, the steps and what still has to be confirmed." /><PackageDetail pay={false} country="usa" /><Quote country="usa" /></>}
         {view === "uk" && <><CountryHero pay={false} country="uk" title="Start your British business" lead="UK company formation for owners who live abroad. A limited company with its own number, address and certificate." img="uk-shard" alt="The Shard and Tower Bridge in London at dusk" position="50% 6%" points={["UK Ltd in about 1 week", "Companies House fee and UK address included", "UK banking support"]} /><div className="h-14" /><Journey pay={false} country="uk" title="Plan your UK company" lead="From the idea to the certificate, and what comes after it. Answer in your own words." /><PackageDetail pay={false} country="uk" /><Quote country="uk" /></>}

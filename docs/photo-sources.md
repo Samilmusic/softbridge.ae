@@ -38,4 +38,4 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 
 ## Homepage Earth (`src/assets/desk/`)
 
-`earth*.webp` is a render of NASA's Blue Marble satellite imagery (public domain) with the relief and cloud maps of the MIT-licensed npm package `three-globe`, given a photographic finish with Higgsfield. The scripts are in `scripts/world-desk/`. `dubai.webp`, `new-york.webp` and `london.webp` are crops of `ae-dubai-pane`, `us-wtc` and `uk-tower` above.
+`earth*.webp` is a render of NASA's Blue Marble satellite imagery (public domain) with the relief and cloud maps of the MIT-licensed npm package `three-globe`, given a photographic finish with Higgsfield. `map*.webp`, `clouds.webp` and `water.webp` are the maps of the 3D Earth, from the same package. The scripts are in `scripts/world-desk/`. `dubai.webp`, `new-york.webp` and `london.webp` are crops of `ae-dubai-pane`, `us-wtc` and `uk-tower` above.

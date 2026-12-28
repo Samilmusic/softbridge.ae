@@ -47,5 +47,5 @@ describe("UK journey", () => {
 test("currencies stay apart and promises stay out", () => {
   expect([PRICE.usa.currency, PRICE.uk.currency]).toEqual(["USD", "GBP"]);
   for (const c of ["usa", "uk"] as const) { const t = JSON.stringify(PACKAGE[c]); expect(t).not.toMatch(/guarantee|tax.free|AED/i); expect(t).toMatch(/decides/); }
-  for (const s of Object.values(SOURCES)) expect(s.href).toMatch(/^https:\/\/([\w-]+\.)*(gov|gov\.uk)\//);
+  for (const s of Object.values(SOURCES)) expect(s.href).toMatch(/^https:\/\/([\w-]+\.)*(gov|gov\.uk|u\.ae)\//);
 });

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UsaCompanyFormationRouteImport } from './routes/usa-company-formation'
 import { Route as UkCompanyFormationRouteImport } from './routes/uk-company-formation'
 import { Route as UaqCompanyFormationRouteImport } from './routes/uaq-company-formation'
+import { Route as UaeCompanyFormationRouteImport } from './routes/uae-company-formation'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -86,6 +87,11 @@ const UkCompanyFormationRoute = UkCompanyFormationRouteImport.update({
 const UaqCompanyFormationRoute = UaqCompanyFormationRouteImport.update({
   id: '/uaq-company-formation',
   path: '/uaq-company-formation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UaeCompanyFormationRoute = UaeCompanyFormationRouteImport.update({
+  id: '/uae-company-formation',
+  path: '/uae-company-formation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -429,6 +435,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
+  '/uae-company-formation': typeof UaeCompanyFormationRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/uk-company-formation': typeof UkCompanyFormationRoute
   '/usa-company-formation': typeof UsaCompanyFormationRoute
@@ -492,6 +499,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
+  '/uae-company-formation': typeof UaeCompanyFormationRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/uk-company-formation': typeof UkCompanyFormationRoute
   '/usa-company-formation': typeof UsaCompanyFormationRoute
@@ -558,6 +566,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
+  '/uae-company-formation': typeof UaeCompanyFormationRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
   '/uk-company-formation': typeof UkCompanyFormationRoute
   '/usa-company-formation': typeof UsaCompanyFormationRoute
@@ -624,6 +633,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/terms'
+    | '/uae-company-formation'
     | '/uaq-company-formation'
     | '/uk-company-formation'
     | '/usa-company-formation'
@@ -687,6 +697,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/terms'
+    | '/uae-company-formation'
     | '/uaq-company-formation'
     | '/uk-company-formation'
     | '/usa-company-formation'
@@ -752,6 +763,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/start'
     | '/terms'
+    | '/uae-company-formation'
     | '/uaq-company-formation'
     | '/uk-company-formation'
     | '/usa-company-formation'
@@ -818,6 +830,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
+  UaeCompanyFormationRoute: typeof UaeCompanyFormationRoute
   UaqCompanyFormationRoute: typeof UaqCompanyFormationRoute
   UkCompanyFormationRoute: typeof UkCompanyFormationRoute
   UsaCompanyFormationRoute: typeof UsaCompanyFormationRoute
@@ -865,6 +878,13 @@ declare module '@tanstack/react-router' {
       path: '/uaq-company-formation'
       fullPath: '/uaq-company-formation'
       preLoaderRoute: typeof UaqCompanyFormationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uae-company-formation': {
+      id: '/uae-company-formation'
+      path: '/uae-company-formation'
+      fullPath: '/uae-company-formation'
+      preLoaderRoute: typeof UaeCompanyFormationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1358,6 +1378,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,
+  UaeCompanyFormationRoute: UaeCompanyFormationRoute,
   UaqCompanyFormationRoute: UaqCompanyFormationRoute,
   UkCompanyFormationRoute: UkCompanyFormationRoute,
   UsaCompanyFormationRoute: UsaCompanyFormationRoute,

@@ -67,7 +67,7 @@ export const NAV: NavGroup[] = [
 
 /** Global Company Formation: one entry for each country. */
 export const NAV_GLOBAL: NavLink[] = [
-  { label: "United Arab Emirates", href: "/#main", hint: "Free zone and mainland" },
+  { label: "United Arab Emirates", href: "/uae-company-formation", hint: "Free zone and mainland" },
   { label: "United States", href: "/usa-company-formation", hint: "US LLC, $699" },
   { label: "United Kingdom", href: "/uk-company-formation", hint: "UK limited company, £799" },
 ];

@@ -2,7 +2,7 @@
 // loaded and decoded, so a slow network shows the old scene for longer and never an empty frame.
 import * as React from "react";
 
-export const media = (name: string) => `/media/global/${name}.webp`;
+export const media = (name: string) => `${import.meta.env.BASE_URL}media/global/${name}.webp`;
 const SIZES = "(max-width: 1023px) 360px, 100vw", set = (n: string) => `${media(n)} 1100w, ${media(`${n}-wide`)} 1800w`;
 export function preloadScene(name: string) { const im = new Image(); im.sizes = SIZES; im.srcset = set(name); }
 export function Scenes({ name, alt }: { name: string; alt: string }) {

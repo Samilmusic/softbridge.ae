@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
-import { EnquiryForm } from "@/components/platform/EnquiryForm";
-import { BusinessSimulator } from "@/components/simulator/BusinessSimulator";
-import { Destinations } from "@/components/global/Destinations";
+import { Launchpad } from "@/components/launch/Launchpad";
+import { QuoteSection } from "@/components/home/QuoteSection";
 import { Trust } from "@/components/home/Trust";
 import { SetupOptions } from "@/components/home/SetupOptions";
 import { AuthorityStrip } from "@/components/home/AuthorityStrip";
 import { CareList } from "@/components/home/CareList";
-import { FREE_ZONES } from "@/data";
+import { PRICE } from "@/data/global";
+import { LICENCE_FROM, aed } from "@/data/packages";
 import { FAQ_GROUPS } from "@/data/faqs";
-import { SITE, WA_LINK } from "@/lib/site";
 
 const ASKED = [
   "Can a foreigner own 100% of a UAE company?",
@@ -21,8 +20,8 @@ const QUESTIONS = ASKED.map((q) => FAQ_GROUPS.flatMap((g) => g.items).find((x) =
 
 export const Route = createFileRoute("/")({
   head: () => seo({
-    title: "Soft Bridge | Company formation in Dubai and the UAE",
-    description: `We open your company in the UAE: trade licence, residence visas, tax registration and bank file. Mainland or ${FREE_ZONES.length} free zones and registries, with a written, itemised price before you pay.`,
+    title: "Soft Bridge | Company formation in the UAE, USA and UK",
+    description: `Launch your company in the UAE, USA or UK. UAE licence from ${aed(LICENCE_FROM)}, US LLC ${PRICE.usa.text}, UK limited company ${PRICE.uk.text}, with the price in writing before you pay.`,
     path: "/",
     extraScripts: [faqJsonLd(QUESTIONS)],
   }),
@@ -38,9 +37,8 @@ const STEPS: [string, string][] = [
 
 function Home() {
   return (
-    <PageShell home>
-      <BusinessSimulator />
-      <Destinations />
+    <PageShell>
+      <Launchpad />
 
       <Trust />
       <SetupOptions />
@@ -62,21 +60,7 @@ function Home() {
         </div>
       </section>
 
-      <section id="quote" className="scroll-mt-20 px-2 md:px-4">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-[var(--night)] py-10 text-white md:rounded-[36px] lg:py-20">
-          <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-14">
-            <div>
-              <h2 className="sb-h2 !text-white md:!text-[60px] md:!leading-none">Get your price in writing</h2>
-              <p className="mt-5 max-w-[24em] text-[19px] leading-relaxed lg:text-[21px]">Free, itemised, within one working day.</p>
-              <div className="mt-7 flex flex-wrap gap-2.5">
-                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="sb-btn-light !bg-white">WhatsApp</a>
-                <a href={`tel:+${SITE.phoneRaw}`} className="sb-btn-light !bg-white">{SITE.phone}</a>
-              </div>
-            </div>
-            <div className="text-foreground"><EnquiryForm title="Your quotation" submitLabel="Send me the price" messageLabel="Anything we should know? (optional)" /></div>
-          </div>
-        </div>
-      </section>
+      <QuoteSection />
 
       <section className="py-16 lg:py-28">
         <div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">

@@ -32,6 +32,9 @@ export const SOURCES = {
   cs: { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/running-a-limited-company/confirmation-statement", checked: READ },
   vat: { label: "GOV.UK: when to register for VAT", href: "https://www.gov.uk/register-for-vat", checked: READ },
   sic: { label: "GOV.UK: SIC codes", href: "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic", checked: READ },
+  uaeown: { label: "U.ae: foreign ownership of companies", href: "https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies", checked: READ },
+  uaevisa: { label: "U.ae: residence visa", href: "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/general-provisions-for-the-residence-visa", checked: READ },
+  uaetax: { label: "U.ae: corporate tax", href: "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax", checked: READ },
 } satisfies Record<string, Source>;
 export type SourceId = keyof typeof SOURCES;
 

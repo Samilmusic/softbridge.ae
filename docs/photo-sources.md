@@ -12,7 +12,7 @@ Photographs in `public/media/` that are not the owner's own footage come from Un
 | service-accounting-tax | 1460925895917-afdab827c52f |
 | service-business-infrastructure | 1497366811353-6870744d04b2 |
 
-The homepage opening is not a photograph: `atlas-evening.webp` and `atlas-evening-tall.webp` are stills of the site's own Business Atlas, made with `scripts/atlas/evening_stills.cjs`.
+An earlier homepage opening was not a photograph: `atlas-evening.webp` and `atlas-evening-tall.webp` are stills of the site's own Business Atlas, made with `scripts/atlas/evening_stills.cjs`.
 
 ## USA and UK pages (`public/media/global/`)
 
@@ -35,3 +35,13 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 | uk-westminster | 1486299267070-83823f5448dd | Westminster Bridge |
 | uk-bigben | 1520986606214-8b456906c813 | Big Ben |
 | ae-dubai-pane | 1512453979798-5ea266f8880c | Downtown Dubai |
+
+## Homepage opening (`public/media/global/launch-*`)
+
+From Unsplash, under the same licence. `launch-xx` is an upright 0.72 crop at full height, `-s` its small size and `-wide` the full 3:2 photograph that fills the screen when a window opens. The crop centres are in `src/components/launch/expand.ts`; keep them in step with the files.
+
+| File | Unsplash photo id | Place | Crop centre | Changes |
+| --- | --- | --- | --- | --- |
+| launch-ae | 1512453979798-5ea266f8880c | Downtown Dubai | 0.470 | Shadows lightened |
+| launch-us | 1546436836-07a91091f160 | Midtown Manhattan | 0.502 | None |
+| launch-uk | 1520986606214-8b456906c813 | Big Ben, London | 0.612 | Sky extended upwards so the spire is not cut, slightly lightened |

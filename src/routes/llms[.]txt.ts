@@ -24,7 +24,7 @@ function build(): string {
     "## Companies outside the UAE", "", "Prices cover the first year only. Banks and payment companies make their own decisions.", "",
     ...(["usa", "uk"] as const).map((c) => link(PACKAGE[c].name, PATH[c], `${PRICE[c].text}${c === "usa" ? " in Wyoming or Delaware, other states quoted separately" : ""}. ${PACKAGE[c].items.map((i) => i.t).join(", ")}`)), "",
     "## Main pages", "",
-    link("Pricing", "/pricing"), link("Free zone directory", "/free-zones", `${FREE_ZONES.length} free zones and registries`), link("Setup finder", "/calculator"),
+    link("UAE company formation", "/uae-company-formation", "describe a business and see activity, jurisdiction, licence, visas and cost"), link("Pricing", "/pricing"), link("Free zone directory", "/free-zones", `${FREE_ZONES.length} free zones and registries`), link("Setup finder", "/calculator"),
     link("Official activity search", "/activities"), link("Industries", "/industries"), link("Remote company setup", "/remote-company-setup"),
     link("Services", "/services"), link("Questions", "/faq"), link("About", "/about"), link("Dubai office", "/dubai-office"), link("Contact", "/contact"), "",
     ...BLOG_CATEGORIES.flatMap((c) => [`## Guides: ${c}`, "", ...ARTICLES.filter((a) => a.category === c).map((a) => link(a.title, `/insights/${a.slug}`, a.excerpt)), ""]),

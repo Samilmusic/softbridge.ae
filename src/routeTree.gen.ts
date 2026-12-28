@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UsaCompanyFormationRouteImport } from './routes/usa-company-formation'
+import { Route as UkCompanyFormationRouteImport } from './routes/uk-company-formation'
 import { Route as UaqCompanyFormationRouteImport } from './routes/uaq-company-formation'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StartRouteImport } from './routes/start'
@@ -69,6 +71,16 @@ import { Route as AuthenticatedAdminCrmRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminConsultationsRouteImport } from './routes/_authenticated/admin_.consultations'
 import { Route as AuthenticatedAdminConfigRouteImport } from './routes/_authenticated/admin_.config'
 
+const UsaCompanyFormationRoute = UsaCompanyFormationRouteImport.update({
+  id: '/usa-company-formation',
+  path: '/usa-company-formation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkCompanyFormationRoute = UkCompanyFormationRouteImport.update({
+  id: '/uk-company-formation',
+  path: '/uk-company-formation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UaqCompanyFormationRoute = UaqCompanyFormationRouteImport.update({
   id: '/uaq-company-formation',
   path: '/uaq-company-formation',
@@ -405,6 +417,8 @@ export interface FileRoutesByFullPath {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
+  '/uk-company-formation': typeof UkCompanyFormationRoute
+  '/usa-company-formation': typeof UsaCompanyFormationRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/portal': typeof AuthenticatedPortalRoute
   '/booking/manage': typeof BookingManageRoute
@@ -464,6 +478,8 @@ export interface FileRoutesByTo {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
+  '/uk-company-formation': typeof UkCompanyFormationRoute
+  '/usa-company-formation': typeof UsaCompanyFormationRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/portal': typeof AuthenticatedPortalRoute
   '/booking/manage': typeof BookingManageRoute
@@ -526,6 +542,8 @@ export interface FileRoutesById {
   '/start': typeof StartRoute
   '/terms': typeof TermsRoute
   '/uaq-company-formation': typeof UaqCompanyFormationRoute
+  '/uk-company-formation': typeof UkCompanyFormationRoute
+  '/usa-company-formation': typeof UsaCompanyFormationRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/booking/manage': typeof BookingManageRoute
@@ -588,6 +606,8 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/uaq-company-formation'
+    | '/uk-company-formation'
+    | '/usa-company-formation'
     | '/admin'
     | '/portal'
     | '/booking/manage'
@@ -647,6 +667,8 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/uaq-company-formation'
+    | '/uk-company-formation'
+    | '/usa-company-formation'
     | '/admin'
     | '/portal'
     | '/booking/manage'
@@ -708,6 +730,8 @@ export interface FileRouteTypes {
     | '/start'
     | '/terms'
     | '/uaq-company-formation'
+    | '/uk-company-formation'
+    | '/usa-company-formation'
     | '/_authenticated/admin'
     | '/_authenticated/portal'
     | '/booking/manage'
@@ -770,6 +794,8 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   TermsRoute: typeof TermsRoute
   UaqCompanyFormationRoute: typeof UaqCompanyFormationRoute
+  UkCompanyFormationRoute: typeof UkCompanyFormationRoute
+  UsaCompanyFormationRoute: typeof UsaCompanyFormationRoute
   BookingManageRoute: typeof BookingManageRoute
   DigitalSolutionsSlugRoute: typeof DigitalSolutionsSlugRoute
   FreeZonesSlugRoute: typeof FreeZonesSlugRoute
@@ -794,6 +820,20 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/usa-company-formation': {
+      id: '/usa-company-formation'
+      path: '/usa-company-formation'
+      fullPath: '/usa-company-formation'
+      preLoaderRoute: typeof UsaCompanyFormationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk-company-formation': {
+      id: '/uk-company-formation'
+      path: '/uk-company-formation'
+      fullPath: '/uk-company-formation'
+      preLoaderRoute: typeof UkCompanyFormationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uaq-company-formation': {
       id: '/uaq-company-formation'
       path: '/uaq-company-formation'
@@ -1278,6 +1318,8 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   TermsRoute: TermsRoute,
   UaqCompanyFormationRoute: UaqCompanyFormationRoute,
+  UkCompanyFormationRoute: UkCompanyFormationRoute,
+  UsaCompanyFormationRoute: UsaCompanyFormationRoute,
   BookingManageRoute: BookingManageRoute,
   DigitalSolutionsSlugRoute: DigitalSolutionsSlugRoute,
   FreeZonesSlugRoute: FreeZonesSlugRoute,

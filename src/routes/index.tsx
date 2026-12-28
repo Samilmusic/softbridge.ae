@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, faqJsonLd, seo } from "@/components/platform/ui";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
 import { BusinessSimulator } from "@/components/simulator/BusinessSimulator";
+import { Destinations } from "@/components/global/Destinations";
 import { Trust } from "@/components/home/Trust";
 import { SetupOptions } from "@/components/home/SetupOptions";
 import { AuthorityStrip } from "@/components/home/AuthorityStrip";
@@ -39,6 +40,7 @@ function Home() {
   return (
     <PageShell home>
       <BusinessSimulator />
+      <Destinations />
 
       <Trust />
       <SetupOptions />

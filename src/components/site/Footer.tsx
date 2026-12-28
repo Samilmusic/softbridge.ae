@@ -12,6 +12,8 @@ const COLS = [
     { l: "Pricing and payment terms", h: "/pricing" },
   ]},
   { title: "Where", links: [
+    { l: "USA company", h: "/usa-company-formation" },
+    { l: "UK company", h: "/uk-company-formation" },
     { l: "Free zones", h: "/free-zones" },
     { l: "Mainland", h: "/mainland" },
     { l: "Industries", h: "/industries" },

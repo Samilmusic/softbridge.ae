@@ -13,3 +13,25 @@ Photographs in `public/media/` that are not the owner's own footage come from Un
 | service-business-infrastructure | 1497366811353-6870744d04b2 |
 
 The homepage opening is not a photograph: `atlas-evening.webp` and `atlas-evening-tall.webp` are stills of the site's own Business Atlas, made with `scripts/atlas/evening_stills.cjs`.
+
+## USA and UK pages (`public/media/global/`)
+
+Also from Unsplash, under the same licence. Cropped and resized only.
+
+| File | Unsplash photo id | Place |
+| --- | --- | --- |
+| us-bridge-* | 1522083165195-3424ed129620 | Lower Manhattan from the Brooklyn Bridge |
+| us-street | 1500916434205-0c77489c6cf7 | Manhattan, Chrysler Building |
+| us-empire | 1485871981521-5b1fd3805eee | Empire State Building |
+| us-golden | 1501594907352-04cda38ebc29 | Golden Gate Bridge |
+| us-chicago | 1477959858617-67f85cf4f1df | Chicago |
+| us-wtc | 1518235506717-e1ed3306a89b | One World Trade Center |
+| us-midtown | 1546436836-07a91091f160 | Midtown Manhattan |
+| uk-shard-* | 1543832923-44667a44c804 | The Shard and Tower Bridge |
+| uk-regent | 1526129318478-62ed807ebdf9 | Regent Street |
+| uk-stpauls | 1448906654166-444d494666b3 | St Paul's Cathedral |
+| uk-city | 1513635269975-59663e0ac1ad | The Thames, London |
+| uk-tower | 1533929736458-ca588d08c8be | Tower Bridge |
+| uk-westminster | 1486299267070-83823f5448dd | Westminster Bridge |
+| uk-bigben | 1520986606214-8b456906c813 | Big Ben |
+| ae-dubai-pane | 1512453979798-5ea266f8880c | Downtown Dubai |

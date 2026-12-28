@@ -2,10 +2,10 @@
 import "./sections.css";
 
 const STEPS: { you: string; we: string }[] = [
-  { you: "Tell us the business", we: "We put the licence, the authority and the price in writing." },
-  { you: "Send your passport copy and sign", we: "We prepare the papers." },
-  { you: "Get your licence", we: "We file, follow every approval and collect it." },
-  { you: "Start working", we: "Visas, tax, bank file and renewals stay with us." },
+  { you: "Tell us the business", we: "We recommend the country and the company, with the price in writing." },
+  { you: "Send your papers and sign", we: "We tell you which ones and prepare the application." },
+  { you: "Get your company", we: "We file it, follow every approval and send you the documents." },
+  { you: "Start working", we: "We help with the bank, tax numbers and renewals, and with visas in the UAE." },
 ];
 
 export function Steps() {

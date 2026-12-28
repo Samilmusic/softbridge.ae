@@ -6,6 +6,7 @@ import { OfficePhotos, Partnerships, Reviews, Stories } from "@/components/platf
 import { FREE_ZONES } from "@/data";
 import { ACTIVITY_SOURCES, TOTAL_ACTIVITIES } from "@/lib/activities";
 import { PHOTOS } from "@/components/platform/Photo";
+import "@/components/home/sections.css";
 
 export const Route = createFileRoute("/about")({
   head: () => seo({
@@ -41,24 +42,22 @@ function Page() {
       </Section>
 
       <Section className="sb-tint border-y border-foreground/10" title="The team">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="hs-team !mt-0">
           {TEAM.map((p) => (
-            <li key={p.name} className="sb-card flex flex-col p-3">
-              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" width={800} height={800} className="mx-auto mt-3 aspect-square h-auto w-[82%] rounded-full object-cover" />
-              <div className="flex flex-1 flex-col px-2.5 pb-3 pt-4">
-                <h3 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">{p.name}</h3>
-                <p className="mt-0.5 text-[16px] text-primary">{p.role}</p>
-                <p className="mt-2.5 text-[16px] leading-relaxed text-muted-foreground">{p.text}</p>
-                <dl className="mt-4 space-y-2 border-t border-foreground/10 pt-4 text-[15px]">
-                  <div><dt className="text-muted-foreground">Responsible for</dt><dd>{p.does.join(", ")}</dd></div>
-                  {p.languages && <div><dt className="text-muted-foreground">Consults in</dt><dd>{p.languages.join(", ")}</dd></div>}
-                </dl>
-                {p.meets && <a href="/book-consultation" className="sb-link mt-4 text-[15px]">Book a meeting</a>}
-              </div>
+            <li key={p.name}>
+              <div className="hs-window"><img src={p.portrait} alt={`${p.name}, ${p.role}`} loading="lazy" width={720} height={932} /></div>
+              <h3>{p.name}</h3>
+              <p className="hs-role">{p.role}</p>
+              <p className="hs-does">{p.text}</p>
+              <dl className="mt-4 w-full space-y-2 border-t border-foreground/12 pt-4 text-[15px] leading-snug">
+                <div><dt className="text-muted-foreground">Responsible for</dt><dd>{p.does.join(", ")}</dd></div>
+                {p.languages && <div><dt className="text-muted-foreground">Consults in</dt><dd>{p.languages.join(", ")}</dd></div>}
+              </dl>
+              {p.meets && <a href="/book-consultation" className="sb-link mt-1">Book a meeting<span className="sr-only"> with {p.name}</span></a>}
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-[17px] leading-relaxed">You can meet us in {CONSULTATION_LANGUAGES.map(([l, who], i) => <span key={l}>{i ? (i === CONSULTATION_LANGUAGES.length - 1 ? " or " : ", ") : ""}<span className="font-medium">{l}</span> with {who}</span>)}, in Business Bay or online.</p>
+        <p className="mt-10 text-[17px] leading-relaxed">You can meet us in {CONSULTATION_LANGUAGES.map(([l, who], i) => <span key={l}>{i ? (i === CONSULTATION_LANGUAGES.length - 1 ? " or " : ", ") : ""}<span className="font-medium">{l}</span> with {who}</span>)}, in Business Bay or online.</p>
       </Section>
       <OfficePhotos />
       <Stories />

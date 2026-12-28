@@ -17,18 +17,18 @@ function walk(said: Partial<Record<ChooseId, string>>) {
 describe("which country", () => {
   test("premises decide before anything else", () => {
     const { a, seen } = walk({ idea: "Italian restaurant", base: "London", visa: "Yes, I want the visa", home: "India" });
-    expect(a.place).toBe("uk"); expect(a.also?.place).toBe("uae"); expect(seen).not.toContain("customers");
+    expect(a.place).toBe("uk"); expect(a.also?.place).toBe("uae"); expect(seen).not.toContain("market");
   });
   test("a wish to live in the UAE leads to the UAE, with the visa price", () => {
     const { a } = walk({ idea: "Software company", base: "Nowhere, I work online", visa: "Yes, I want the visa", home: "Pakistan" });
     expect([a.place, a.price]).toEqual(["uae", `From ${aed(VISA_FROM)}`]);
   });
   test("customers decide when nothing else does", () => {
-    const go = (customers: string) => walk({ idea: "I sell handmade bags online", base: "online only", visa: "No", customers, home: "India" }).a;
+    const go = (customers: string) => walk({ idea: "I sell handmade bags online", base: "online only", visa: "No", market: customers, home: "India" }).a;
     expect([go("USA").place, go("USA").price]).toEqual(["usa", PRICE.usa.text]); expect([go("mostly British shops").place, go("UK").price]).toEqual(["uk", PRICE.uk.text]); expect([go("Dubai").place, go("Dubai").price]).toEqual(["uae", `From ${aed(LICENCE_FROM)}`]);
   });
   test("customers everywhere: home first, otherwise a suggestion that says it is a matter of preference", () => {
-    const go = (home: string) => walk({ idea: "Consulting", base: "Nowhere, I work online", visa: "No", customers: "Several countries", home }).a;
+    const go = (home: string) => walk({ idea: "Consulting", base: "Nowhere, I work online", visa: "No", market: "Several countries", home }).a;
     expect(go("United Kingdom").place).toBe("uk"); expect(go("United Arab Emirates").place).toBe("uae");
     expect(go("India").place).toBe("usa"); expect(go("India").also?.place).toBe("uk"); expect(go("India").checks.length).toBeGreaterThan(0);
   });
@@ -38,12 +38,12 @@ describe("which country", () => {
   });
   test("a shop in the UAE gets the mainland price", () => { expect(walk({ idea: "Restaurant", base: "Dubai", visa: "No", home: "India" }).a.price).toBe(`From ${aed(MAINLAND_FROM)}`); });
   test("regulated work, sanctions and unread words go to a consultant", () => {
-    expect(walk({ idea: "crypto exchange", base: "online", visa: "no", customers: "USA", home: "Iran" }).a.checks.length).toBe(2);
+    expect(walk({ idea: "crypto exchange", base: "online", visa: "no", market: "USA", home: "Iran" }).a.checks.length).toBe(2);
     expect(walk({}).a.checks.length).toBeGreaterThan(1);
   });
   test("no advice promises a bank account, a visa or no tax", () => {
     for (const base of ["UAE", "USA", "UK", "Nowhere, I work online"]) for (const visa of ["No", "Yes, I want the visa"]) {
-      const { a } = walk({ idea: "Consulting", base, visa, customers: "USA", home: "India" });
+      const { a } = walk({ idea: "Consulting", base, visa, market: "USA", home: "India" });
       expect(JSON.stringify(a)).not.toMatch(/guarantee|tax.free|undefined/i); for (const n of a.needs) if (n.source) expect(SOURCES[n.source]).toHaveProperty("checked"); else expect(n.href).toStartWith("/");
     }
   });

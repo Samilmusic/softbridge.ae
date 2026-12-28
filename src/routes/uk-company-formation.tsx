@@ -19,7 +19,7 @@ const FAQS = [
 
 export const Route = createFileRoute("/uk-company-formation")({
   head: () => {
-    const h = seo({ title: "UK Company Formation for Non-Residents, £799 | Soft Bridge", description: "Register a UK limited company from abroad in about 1 week. £799 all inclusive for the first year: Companies House fee, UK address and banking support.", path: PATH.uk, extraScripts: [breadcrumbJsonLd([{ name: "UK company formation", path: PATH.uk }]), countryServiceJsonLd("uk", "UK limited company formation"), faqJsonLd(FAQS)] });
+    const h = seo({ title: "UK Company Formation from UAE for Non-Residents, £799 | Soft Bridge", description: "Register a UK limited company from the UAE or abroad in about 1 week. £799 all inclusive for the first year: Companies House fee, UK address and banking support.", path: PATH.uk, extraScripts: [breadcrumbJsonLd([{ name: "UK company formation", path: PATH.uk }]), countryServiceJsonLd("uk", "UK limited company formation"), faqJsonLd(FAQS)] });
     return { ...h, meta: [...h.meta, { property: "og:image", content: "https://softbridge.ae/media/global/uk-shard-mid.webp" }, { name: "twitter:image", content: "https://softbridge.ae/media/global/uk-shard-mid.webp" }] };
   },
   loader: () => cardPayments(),
@@ -40,7 +40,7 @@ function Page() {
   const pay = Route.useLoaderData();
   return (
     <PageShell home>
-      <CountryHero pay={pay} country="uk" title="Start your British business" lead="UK company formation for owners who live abroad. A limited company with its own number, address and certificate." img="uk-shard" alt="The Shard and Tower Bridge in London at dusk" position="50% 6%" points={["UK Ltd in about 1 week", "Companies House fee and UK address included", "UK banking support"]} />
+      <CountryHero pay={pay} country="uk" title="Start your British business" lead="UK company formation from the UAE and abroad. A limited company with its own number, address and certificate." img="uk-shard" alt="The Shard and Tower Bridge in London at dusk" position="50% 6%" points={["UK Ltd in about 1 week", "Companies House fee and UK address included", "UK banking support"]} />
       <When country="uk">The week starts when we have your payment and papers. <Src id="form">GOV.UK page about registration</Src></When>
       <div className="h-14 lg:h-20" />
       <Journey pay={pay} country="uk" title="Plan your UK company" lead="From the idea to the certificate, and what comes after it. Answer in your own words." />
@@ -63,6 +63,13 @@ function Page() {
 
       <PackageDetail pay={pay} country="uk" />
 
+      <Lines id="from-uae" title="UK company formation from the UAE" lead="You can own and direct the company from Dubai or any other emirate. These points are different when you are here." items={[
+        { t: "Directors can live in the UAE", d: "The company needs a registered office in the UK, and the first year of it is in the price. You do not need a UK home address." },
+        { t: "Verify your identity from here", d: <>GOV.UK One Login decides which online route it offers you. If none of them works from the UAE, an agent authorised by Companies House can verify you from any country. <Src id="idv">GOV.UK</Src></> },
+        { t: "VAT can start with the first sale", d: <>The £90,000 threshold is for businesses based in the UK. If you and the business are based outside it, you must register once you supply goods or services to the UK. <Src id="vat">GOV.UK</Src></> },
+        { t: "Tax in both countries", d: <>The UK and the UAE have a double taxation agreement. <Src id="uktreaty">GOV.UK</Src> Running a foreign company from here can still affect your UAE corporate tax position, so ask an accountant before you start. <Src id="uaetax">UAE government portal</Src></> },
+      ]}><p className="mt-5 text-[17px] leading-relaxed">No UAE company yet? <a className="sb-link" href="/uae-company-formation">Business setup in Dubai and the UAE</a></p></Lines>
+
       <Lines id="identity" title="Verify your identity first" lead={<>This became compulsory for new directors and owners on 18 November 2025. <Src id="idv">GOV.UK</Src></>} items={[
         { t: "Who", d: "Every director, and every person with significant control." },
         { t: "How", d: "Online with GOV.UK One Login and an identity document such as a passport, or through an agent authorised by Companies House." },
@@ -72,7 +79,7 @@ function Page() {
 
       <Lines id="after" title="After registration" lead="Dates for a normal small company. We put yours in writing once it is registered." items={[
         { t: "Corporation Tax registration", d: <>Usually set up with HMRC when the company is registered, unless it is dormant. <Src id="ctreg">GOV.UK</Src> The rate is 19% on profits up to £50,000 and 25% over £250,000, with relief between the two. <Src id="ct">GOV.UK</Src></> },
-        { t: "Confirmation statement", d: <>At least once every 12 months, to confirm the register is right. <Src id="cs">GOV.UK</Src></> },
+        { t: "Confirmation statement", d: <>At least once every 12 months, to confirm the register is right. <Src id="cs">GOV.UK</Src> Companies House charges £50 a year when it is filed online. <Src id="chfees">Fees</Src></> },
         { t: "First accounts", d: <>With Companies House within 21 months of registration. Later accounts are due nine months after the financial year ends. <Src id="accounts">GOV.UK</Src></> },
         { t: "Corporation Tax payment and return", d: "Pay within nine months and one day of the end of the accounting period. Send the return within 12 months." },
         { t: "VAT, if it applies", d: <>Required when taxable turnover goes over £90,000 in 12 months. Businesses based outside the UK can have to register earlier. <Src id="vat">GOV.UK</Src></> },
@@ -85,7 +92,7 @@ function Page() {
       <QuoteBand pay={pay} country="uk" title="Start your British company" />
       <Guides path={PATH.uk} />
       <section className="py-16 lg:py-24"><div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"><h2 className="sb-h2">Questions about UK companies</h2><FaqList items={FAQS} /></div></section>
-      <SourceList ids={["form", "idv", "sic", "ctreg", "ct", "accounts", "cs", "vat"]} />
+      <SourceList ids={["form", "idv", "sic", "ctreg", "ct", "accounts", "cs", "chfees", "vat", "uktreaty", "uaetax"]} />
     </PageShell>
   );
 }

@@ -79,7 +79,7 @@ function RemoteCompanySetup() {
   const [onboarding, setOnboarding] = useState(false);
   const [booking, setBooking] = useState(false);
   return (
-    <PageShell>
+    <PageShell about={"UAE company setup from abroad"}>
       <OnboardingDialog open={onboarding} onOpenChange={setOnboarding} />
       <BookingDialog open={booking} onOpenChange={setBooking} />
       <PageHero still="dubai-interchange" title="Open your UAE company without flying in" lead="We incorporate it in IFZA or Meydan while you stay where you are. You sign online, and we file, follow up and send you the licence." crumbs={[{ label: "Remote setup" }]}>

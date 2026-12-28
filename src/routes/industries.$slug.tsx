@@ -55,7 +55,7 @@ function Page() {
   const siblings = (group?.slugs ?? []).filter((s) => s !== i.slug).map((s) => industryBySlug(s)).filter(Boolean) as Industry[];
 
   return (
-    <PageShell>
+    <PageShell about={`${i.name} business setup`}>
       <PageHero eyebrow={group?.title ?? "Industry guide"} crumbs={[{ label: "Industries", to: "/industries" }, { label: i.name }]} title={`${i.name} business setup in the UAE`} lead={i.mainlandOrFreeZone ?? undefined}>
         <a href="#quote" className="sb-btn">Get a setup plan</a>
         <a href={`/book-consultation?topic=${encodeURIComponent(`${i.name} business setup`)}`} className="sb-btn-outline">Book a consultation</a>

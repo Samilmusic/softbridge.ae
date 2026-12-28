@@ -93,7 +93,9 @@ export function understand(id: AskId, text: string): string | undefined {
 }
 
 const kindOf = (r: Replies): KindId | null => (r.more?.key as KindId | undefined) ?? (r.idea?.key as KindId | undefined) ?? null;
-export function label(r: Replies): string { const k = kindOf(r); return k ? KIND_NAME[k] : (r.idea?.text ?? "").slice(0, 60); }
+export function label(r: Replies): string { const k = kindOf(r); return k ? KIND_NAME[k] : shorten(r.idea?.text ?? ""); }
+/** Long sentences end at a whole word. */
+const shorten = (s: string) => (s.length <= 60 ? s : `${s.slice(0, 59).replace(/[\s,.;:]+\S*$/, "")}…`);
 
 const MORE: Omit<Ask, "ask"> = { id: "more", why: "One more sentence helps us place your business correctly.", options: [], field: "What do you sell, and who pays you?", skip: "Let a consultant work it out" };
 const OWNERS = [{ label: "Just me", key: "one" }, { label: "Two or more people", key: "many" }, { label: "A company will own it", key: "company" }];
@@ -158,7 +160,7 @@ export function stages(country: CountryId, r: Replies): Stage[] {
       { id: "owners", name: "Ownership", value: who, status: own && home && !check ? "ready" : "confirm", source: "llc", text: eligible ?? (us ? "US residents can own an LLC. Your own tax return is affected, so speak to a tax adviser." : own === "one" ? "One owner living abroad is allowed. The IRS normally ignores a single-owner LLC as a separate taxpayer, but it still has forms to file." : own === "many" ? "The IRS normally treats an LLC with two or more owners as a partnership, which files its own yearly return." : own === "company" ? "A company can own an LLC. We need its registration papers and the people behind it." : "We confirm the owners and their shares with you.") },
       { id: "state", name: "State", value: st.state ?? "To be confirmed", status: st.status, text: st.why, source: st.state === "Wyoming" ? "wyo" : st.state === "Delaware" ? "de" : "sba" },
       { id: "formation", name: "Formation", value: "US LLC", status: "next", source: "sba", text: "We check the name, provide the registered agent and file with the state. The state approves it." },
-      { id: "ein", name: "EIN", value: "Form SS-4", status: "next", source: "ein", text: foreign ? "The EIN is your company's federal tax number. From abroad it cannot be requested online, so we apply to the IRS by fax, post or phone." : "The EIN is your company's federal tax number. The IRS issues it once the LLC exists." },
+      { id: "ein", name: "EIN", value: "Form SS-4", status: "next", source: "ss4", text: foreign ? "The EIN is your company's federal tax number. From abroad it cannot be requested online, so we apply to the IRS by fax or post." : "The EIN is your company's federal tax number. The IRS issues it once the LLC exists." },
       { id: "bank", name: "Bank", value: "Application", status: "confirm", text: `${r.pay?.key === "cards" ? "You will need a business account and a card payment provider. Each one checks you separately." : r.pay?.key === "market" ? "Marketplaces check the company and its bank account themselves." : r.pay?.key === "transfer" ? "You will need a business account that receives US and international transfers." : "We match your payment needs to providers that accept your country."} We prepare the file. Approval is the provider's decision.` },
     ];
   }
@@ -190,7 +192,7 @@ export function tripLines(t: Trip): [string, string][] {
   const order: AskId[] = ["idea", "more", "owners", "home", "place", "state", "pay", "clients", "name"], done = asks(t.country, t.replies).length === 0;
   const said = order.flatMap((id): [string, string][] => (t.replies[id]?.text ? [[QUESTION[id], t.replies[id]!.text]] : []));
   const state = t.country === "usa" && done ? adviseState(t.replies) : null, sic = t.country === "uk" && done ? stages("uk", t.replies)[2] : null;
-  return [["Company", t.country === "usa" ? "US LLC" : "UK private limited company"], ...said,
+  return [["Destination", countryName[t.country]], ["Company", t.country === "usa" ? "US LLC" : "UK private limited company"], ...said,
     ...(state ? [["State suggested", state.state ? `${state.state}${state.status === "confirm" ? " (to be confirmed)" : ""}` : "To be confirmed"] as [string, string]] : []),
     ...(sic && /^\d/.test(sic.value) ? [["SIC code suggested", `${sic.value} (to be confirmed)`] as [string, string]] : []),
     ["Package", done ? `${planPrice(t.country, t.replies).text}. ${planPrice(t.country, t.replies).note}` : `${PACKAGE[t.country].name}, ${PRICE[t.country].text}, first year`]];

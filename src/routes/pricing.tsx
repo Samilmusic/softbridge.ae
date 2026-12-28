@@ -8,6 +8,7 @@ import { PriceBuilder } from "@/components/plan/PriceBuilder";
 import { PriceList, SampleQuotation } from "@/components/plan/Packages";
 import { LICENCE_FROM, MAINLAND_FROM, ZONE_PRICES, aed } from "@/data/packages";
 import { SITE } from "@/lib/site";
+import { PACKAGE, PATH, PRICE, US_COVERED, type CountryId } from "@/data/global";
 import { freeZoneBySlug, mainlandBySlug } from "@/data";
 
 const FAQS = [
@@ -74,7 +75,22 @@ function Page() {
 
       <Section id="packages" title="Prices by free zone and mainland" lead="Choose the place, then whether you need a visa.">
         <PriceList />
-        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Setting up from abroad without a visa? <a className="sb-link" href="/remote-company-setup">See remote setup with IFZA and Meydan</a>.</p>
+        <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Setting up from abroad without a visa? <a className="sb-link" href="/remote-company-setup">See remote setup with IFZA and Meydan</a>. Not sure which one fits? <a className="sb-link" href="/calculator">Use the business setup calculator</a> or read about <a className="sb-link" href="/uae-company-formation#dubai">business setup in Dubai</a>.</p>
+      </Section>
+
+      <Section id="usa-uk" className="!pt-0" title="US LLC and UK company prices" lead="One price each for the first year, in the currency of the country.">
+        <div className="grid gap-4 lg:grid-cols-2">
+          {(["usa", "uk"] as CountryId[]).map((c) => (
+            <article key={c} className="sb-card flex flex-col p-6 sm:p-8">
+              <h3 className="text-[22px] font-medium tracking-[-0.03em]"><a className="hover:text-primary hover:underline hover:underline-offset-4" href={PATH[c]}>{c === "usa" ? "US LLC" : "UK limited company"}</a></h3>
+              <p className="mt-3 text-[42px] font-medium leading-none tracking-[-0.05em]">{PRICE[c].text}</p>
+              <p className="mt-2 text-[16px] text-muted-foreground">First year, all inclusive{c === "usa" ? `, in ${US_COVERED.join(" or ")}. Other states are quoted` : ""}.</p>
+              <div className="mt-5"><CheckList items={PACKAGE[c].items.map((i) => i.t)} /></div>
+              <p className="mb-6 mt-5 text-[16px] leading-relaxed text-muted-foreground">From the second year you pay: {PACKAGE[c].later.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join(", ").replace("the state's", "your state's")}. We send you those costs in writing. Tax returns and bookkeeping are quoted separately.</p>
+              <a href={PATH[c]} className="sb-btn-outline mt-auto self-start">{c === "usa" ? "US LLC formation" : "UK company formation"}</a>
+            </article>
+          ))}
+        </div>
       </Section>
 
       <Section className="!pt-0" title="What your quotation looks like" lead="Authority fees and our own charge never share a line, and every yearly cost is marked.">

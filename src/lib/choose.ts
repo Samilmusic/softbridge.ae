@@ -6,7 +6,8 @@ import { LICENCE_FROM, MAINLAND_FROM, VISA_FROM, aed } from "@/data/packages";
 import { SANCTIONS, isLocalWork, readCountry, readKind, readState, type Replies } from "@/lib/global";
 
 export type Place = "uae" | "usa" | "uk";
-export type ChooseId = "idea" | "base" | "visa" | "customers" | "home";
+/** `customers`: people who already buy, only when the visitor said so. `market`: where they want to sell. Never read one as the other. */
+export type ChooseId = "idea" | "base" | "visa" | "customers" | "market" | "home";
 export interface Said { text: string; key?: string }
 export type Choices = Partial<Record<ChooseId, Said>>;
 export interface ChooseAsk { id: ChooseId; ask: string; why: string; options: { label: string; key: string }[]; field: string; list?: string[] }
@@ -32,7 +33,7 @@ export function readChoice(id: ChooseId, text: string): string | undefined {
   if (id === "home") return readCountry(text) ?? undefined;
   if (id === "visa") return / (not sure|maybe|later|unsure|do not know|dont know|don t know) /.test(t) ? "maybe" : / (no|not|none|without|never) /.test(t) ? "no" : / (yes|yeah|need|want|visas?|residence|live|move|moving|relocate) /.test(t) ? "yes" : undefined;
   if (places.length === 1) return places[0];
-  if (places.length > 1) return id === "customers" ? "many" : undefined;
+  if (places.length > 1) return id === "customers" || id === "market" ? "many" : undefined;
   if (id === "base") return / (online|remote|remotely|nowhere|none|no|home|anywhere) /.test(t) ? "online" : undefined;
   return / (worldwide|world|global|globally|international|everywhere|anywhere|several|many|online) /.test(t) ? "many" : undefined;
 }
@@ -46,7 +47,7 @@ export function chooseAsks(c: Choices): ChooseAsk[] {
   const local = isLocalWork(readKind(c.idea.text)), out: ChooseAsk[] = [], add = (a: ChooseAsk) => { if (!c[a.id]) out.push(a); };
   add({ id: "base", ask: local ? "Where will it operate?" : "Where will you have an office, staff or stock?", why: "A business normally needs a company or a licence in the place where it works.", options: local ? WHERE : [...WHERE, { label: "Nowhere, I work online", key: "online" }], field: "Or name the city" });
   add({ id: "visa", ask: "Do you want to live in the UAE?", why: "Of these three, only the UAE company comes with the option of a residence visa.", options: [{ label: "Yes, I want the visa", key: "yes" }, { label: "No", key: "no" }, { label: "Not sure yet", key: "maybe" }], field: "Or describe your plan" });
-  if (!isPlace(c.base?.key) && c.visa?.key !== "yes") add({ id: "customers", ask: "Where are most of your customers?", why: "Buyers and payment companies often prefer a company in their own country.", options: [{ label: "UAE and the Gulf", key: "uae" }, { label: "USA", key: "usa" }, { label: "UK", key: "uk" }, { label: "Several countries", key: "many" }], field: "Or describe them" });
+  if (!isPlace(c.base?.key) && c.visa?.key !== "yes" && !c.customers) add({ id: "market", ask: "Where do you want to sell?", why: "Buyers and payment companies often prefer a company in their own country.", options: [{ label: "UAE and the Gulf", key: "uae" }, { label: "USA", key: "usa" }, { label: "UK", key: "uk" }, { label: "Several countries", key: "many" }], field: "Or describe the market" });
   add({ id: "home", ask: "Which country do you live in?", why: "It affects the identity checks, the bank and the papers you need.", options: ["United Arab Emirates", "Saudi Arabia", "India", "Pakistan", "United Kingdom"].map((k) => ({ label: k, key: k })), field: "Or type your country", list: COUNTRIES });
   return out;
 }
@@ -60,34 +61,44 @@ export interface Advice { place: Place; why: string; /** Something a consultant 
 export function leaning(c: Choices): Place | null {
   if (isPlace(c.base?.key)) return c.base!.key as Place;
   if (c.visa?.key === "yes") return "uae";
-  return isPlace(c.customers?.key) ? (c.customers!.key as Place) : null;
+  const k = c.market?.key ?? c.customers?.key;
+  return isPlace(k) ? k : null;
 }
 const LIVES: Record<string, Place> = { "United Arab Emirates": "uae", "United States": "usa", "United Kingdom": "uk" };
 
-/** `within`: the countries that come into question, for a visitor who already ruled the others out. */
-export function advise(c: Choices, within: Place[] = PLACES): Advice {
+/** What a company there does for sales, without saying anything about the visitor. */
+const SELLS: Record<Place, string> = {
+  uae: "A UAE licence lets you contract and invoice from here.",
+  usa: "A US LLC gives American buyers an American supplier and lets you invoice in dollars.",
+  uk: "A UK limited company is on the public register, where British buyers can look it up.",
+};
+/** `within`: the countries that come into question, for a visitor who already ruled the others out. `want`: the country they asked for. */
+export function advise(c: Choices, within: Place[] = PLACES, want: Place | null = null): Advice {
   const among = (k?: string) => (isPlace(k) && within.includes(k) ? k : null);
-  const kind = readKind(c.idea?.text ?? ""), home = c.home?.key, base = among(c.base?.key), visa = c.visa?.key === "yes" && within.includes("uae"), buyers = among(c.customers?.key), lives = among(home ? LIVES[home] : undefined);
+  const kind = readKind(c.idea?.text ?? ""), home = c.home?.key, base = among(c.base?.key), visa = c.visa?.key === "yes" && within.includes("uae"), market = among(c.market?.key), has = among(c.customers?.key), buyers = market ?? has, many = c.market?.key === "many" || (!c.market && c.customers?.key === "many"), lives = among(home ? LIVES[home] : undefined);
   const checks: string[] = []; let place: Place, why: string, also: Advice["also"] = null;
   if (base) {
     place = base; why = `Your business will work in ${PLACE_NAME[base]}, so that is where it needs its company.`;
     if (visa && base !== "uae") also = { place: "uae", why: `A company in ${PLACE_NAME[base]} gives no right to live in the UAE. For the residence visa you would need a UAE company as well.` };
   } else if (visa) {
     place = "uae"; why = "You want to live in the UAE. A US or UK company cannot give you that. A UAE company can sponsor your residence visa.";
+  } else if (want && within.includes(want)) {
+    place = want; why = `${market === want ? `You want to sell in ${PLACE_NAME[want]}.` : `You asked about ${PLACE_NAME[want]}.`} ${SELLS[want]}`;
   } else if (buyers) {
-    place = buyers; why = { uae: "Most of your customers are in the UAE and the Gulf, and a UAE licence lets you contract and invoice from here.", usa: "Most of your customers are American. A US LLC gives them an American supplier and lets you invoice in dollars.", uk: "Most of your customers are British. A UK limited company is on the public register, where they can look it up." }[buyers];
+    place = buyers; why = `${market ? `You want to sell in ${PLACE_NAME[buyers]}.` : `You told us you have customers in ${PLACE_NAME[buyers]}.`} ${SELLS[buyers]}`;
   } else if (lives) {
-    place = lives; why = `Your customers are spread out and you live in ${PLACE_NAME[lives]}, so a company where you live is the natural place to start.`;
+    place = lives; why = `${many ? `You named several markets and live in ${PLACE_NAME[lives]}` : `You live in ${PLACE_NAME[lives]}`}, so a company there is a natural place to start.`;
   } else {
-    place = "usa"; why = "You work online for customers in several countries, so no rule forces one choice. Many online businesses start with a US LLC to invoice in dollars.";
+    place = "usa"; why = `${many ? "You named several markets, so no rule forces one choice." : "Nothing you told us points to one country yet."} A US LLC is one way to start: it can be owned from abroad and invoices in dollars.`;
     also = { place: "uk", why: "A UK limited company also works without living there. Its accounts are filed on a public register." };
     checks.push("This one is a matter of preference. A consultant can compare the US and the UK with you.");
   }
   if (!also && base && buyers && buyers !== base) also = { place: buyers, why: `If sales in ${PLACE_NAME[buyers]} grow, a second company there can follow.` };
+  if (!also && has && has !== place) also = { place: has, why: `You also told us you have customers in ${PLACE_NAME[has]}. A company there can follow if they ask for one.` };
   if (kind === "finance" || kind === "health") checks.push("This field has its own regulator. We check which licence it needs before anything is filed.");
   if (home && place !== "uae" && SANCTIONS[place].includes(home)) checks.push(`Sanctions rules and bank policies can limit owners who live in ${home}. We check this before you pay.`);
   if (!kind) checks.push("A consultant agrees the exact activity with you.");
-  if ((["base", "customers", "home"] as const).some((k) => c[k] && !c[k]!.key)) checks.push("We pass on your own words, and a consultant confirms what they change.");
+  if ((["base", "customers", "market", "home"] as const).some((k) => c[k] && !c[k]!.key)) checks.push("We pass on your own words, and a consultant confirms what they change.");
 
   const state = place === "usa" ? readState(c.base?.text ?? "") : null, uncovered = place === "usa" && !!base && !US_COVERED.includes(state ?? "");
   const [price, priceNote] = place === "uae"
@@ -116,7 +127,7 @@ export function advise(c: Choices, within: Place[] = PLACES): Advice {
   return { place, why, checks, also, price, priceNote, needs: needs[place], read: `Official pages last checked ${dates.find(Boolean)}` };
 }
 
-const QUESTION: Record<ChooseId, string> = { idea: "Business", base: "Office, staff or stock", visa: "Wants to live in the UAE", customers: "Customers", home: "Lives in" };
+const QUESTION: Record<ChooseId, string> = { idea: "Business", base: "Office, staff or stock", visa: "Wants to live in the UAE", customers: "Existing customers", market: "Target market", home: "Lives in" };
 export function chooseLines(c: Choices, a: Advice): [string, string][] {
   return [...(Object.keys(QUESTION) as ChooseId[]).flatMap((k): [string, string][] => (c[k]?.text ? [[QUESTION[k], c[k]!.text]] : [])), ["Country suggested", `${PLACE_NAME[a.place].replace("the ", "")}${a.checks.length ? " (to be confirmed)" : ""}`], ["Price shown", `${a.price}. ${a.priceNote}`]];
 }

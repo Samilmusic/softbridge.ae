@@ -17,10 +17,11 @@ const W = 2048,
   K = Math.sqrt(DIST * DIST - 1),
   ROLL = 6;
 export const HOME = { lon: -10, lat: 2 };
+/** Inland points of each country, so that the whole dot stands on land. The same numbers as earth.py. */
 export const SPOTS: Record<Place, [number, number]> = {
-  usa: [-74.5, 40.2],
-  uk: [-1.2, 52.4],
-  uae: [54.4, 24.3],
+  usa: [-79, 39.4],
+  uk: [-0.9, 51.9],
+  uae: [55.3, 24.1],
 };
 const ROUTES: [Place, Place, number][] = [
   ["uae", "usa", 0.13],
@@ -116,7 +117,7 @@ const settle = () =>
       : setTimeout(r, 200),
   );
 async function picture(src: string) {
-  const b = await (await fetch(src)).blob();
+  const b = await (await fetch(src, { priority: "low" })).blob();
   return createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" });
 }
 

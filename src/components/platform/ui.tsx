@@ -5,19 +5,19 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingActions } from "@/components/site/FloatingActions";
 import { SITE } from "@/lib/site";
-import { useToldWhatsApp } from "@/lib/told";
+import { useToldLinks } from "@/lib/told";
 import { DATA_REVIEWED } from "@/data";
 import { Photo, type PhotoInfo } from "@/components/platform/Photo";
 
 /** Every public page: sky gradient at the top, then white panels. `home` gives the gradient more height. */
-export function PageShell({ children, home = false, desk = false }: { children: React.ReactNode; home?: boolean; desk?: boolean }) {
-  useToldWhatsApp();
+export function PageShell({ children, home = false, about }: { children: React.ReactNode; home?: boolean; /** What this page offers, for WhatsApp and booking links: "IFZA company formation". */ about?: string }) {
+  useToldLinks(about);
   return (
     <div className="sb-page flex min-h-screen flex-col" data-home={home ? "" : undefined}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white">
         Skip to content
       </a>
-      <Header overMap={home} desk={desk} />
+      <Header overMap={home} />
       <main id="main" className={home ? "flex-1" : "flex-1 pt-[68px] lg:pt-[80px]"}>{children}</main>
       <Footer />
       <FloatingActions />

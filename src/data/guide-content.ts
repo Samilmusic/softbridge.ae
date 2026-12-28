@@ -626,7 +626,7 @@ export const GUIDE_CONTENT: Record<string, GuideContent> = {
         p("We file your LLC within one working day of having your payment and papers. We send the bank application within one working day of your company papers. The EIN usually takes about two weeks with us."),
         p("The IRS publishes about four business days by fax and four weeks by post for applicants in the United States. It gives no time for applicants abroad.")),
       s("ein", "Getting an EIN without a Social Security number",
-        p("The online form needs a US taxpayer number and a main place of business in the United States. If your business is abroad, you apply with Form SS-4 by phone, fax or post. The EIN itself is free. You pay us for preparing and following the application, which is part of the package.")),
+        p("The online form needs a US taxpayer number and a main place of business in the United States. If your business is abroad, you apply with Form SS-4 by fax or post. The EIN itself is free. You pay us for preparing and following the application, which is part of the package.")),
       s("documents", "What you send",
         ul("Passport copy of every owner", "Proof of home address", "Two or three company names", "A short description of the business and its customers", "Each owner's share")),
       s("tax", "Tax: what a foreign owner must know",

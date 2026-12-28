@@ -1,10 +1,9 @@
-# The crystal Earth of the homepage
+# The Earth of the homepage
 
-The design was approved in Figma ("Soft Bridge homepage hero"). The pictures are renders, not photographs or generated images.
+The picture starts as a render of satellite imagery, so the geography is real, and an image model gives it the look of a photograph.
 
-1. Map: `npm pack world-atlas@2`, unpack it, then `python3 bake_land.py <package folder> earth.webp` (numpy, scipy, Pillow).
-2. Globe: in an environment with `bpy` (Blender 5.3), run `globe.py` with `px=1000 spp=72 n=2000` three times: `ior=1.448 out=FR.png`, `ior=1.47 out=FG.png`, `ior=1.498 out=FB.png`. One colour channel is taken from each, which gives the light dispersion. Then `globe=0 out=F0.png`. About four minutes each on four cores.
-3. Countries: `country.py uae 320 64 1 I_uae.png <countries-50m.json>`, the same for `usa` and `uk`, then once with `0` and `I_0.png`.
-4. `finish.py` writes the WebP files for `public/media/desk/`.
+1. `npm pack three-globe`, unpack it, then `python earth.py package base.png` (numpy, scipy, Pillow). The package carries NASA's Blue Marble, a relief map and a cloud map.
+2. Give `base.png` to an image editing model (Higgsfield, Seedream 5.5, 4K, 16:9; 2.5 credits) and ask for a real photograph from orbit that keeps the globe's size and position and every coastline. Lay the result over `base.png` to check that nothing moved.
+3. `python finish.py earth-4k.png <repository>` cuts out the Earth and writes `public/media/desk/`, with the three city crops.
 
-`project.py` prints where the markers and routes fall. Its angle must match `lon` and `lat` in `globe.py`; the numbers in `src/components/desk/Globe.tsx` come from it.
+`python earth.py` without arguments prints the markers and routes of `src/components/desk/Globe.tsx`. If the angle changes, run every step again.

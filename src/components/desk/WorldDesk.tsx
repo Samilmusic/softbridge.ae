@@ -1,5 +1,5 @@
-// The opening of the homepage, built from the approved Figma design: a crystal Earth, one field for the business idea and
-// three destinations. The sentence decides the goal; when it does not say, that is the first question. Then comes a
+// The opening of the homepage: one field for the business idea, the Earth on the horizon and the three destinations, each
+// beside its own place on the map. The sentence decides the goal; when it does not say, that is the first question. Then comes a
 // recommendation with the confirmed price.
 import * as React from "react";
 import { useRouter } from "@tanstack/react-router";
@@ -82,10 +82,10 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
           {!asked && (
             <div className="wd-to">
               {GROUPS.map((g) => (
-                <div key={g.title} className="wd-group"><h2>{g.title}</h2>
+                <div key={g.title} className="wd-group"><h2 className="sr-only">{g.title}</h2>
                   <ul>{g.places.map((p) => { const o = OFFERS[p]; return (
-                    <li key={p}><a href={HREF[p]} onPointerEnter={() => near(p)} onFocus={() => near(p)} onClick={(e) => { if (plain(e)) { e.preventDefault(); open(p); } }}>
-                      <img src={`${import.meta.env.BASE_URL}media/desk/${p}.webp`} width={240} height={240} alt="" decoding="async" />
+                    <li key={p} data-place={p}><a href={HREF[p]} onPointerEnter={() => near(p)} onFocus={() => near(p)} onClick={(e) => { if (plain(e)) { e.preventDefault(); open(p); } }}>
+                      <img src={`${import.meta.env.BASE_URL}media/desk/${p}.webp`} width={264} height={288} alt="" decoding="async" />
                       <strong><span className="wd-long">{o.name}</span><span className="wd-short">{p.toUpperCase()}</span></strong>
                       <b>{o.from && <small>From </small>}{o.price}</b><em>{o.what}</em><ArrowRight aria-hidden />
                     </a></li>); })}</ul></div>

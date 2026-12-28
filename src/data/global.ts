@@ -11,6 +11,9 @@ export const PRICE: Record<CountryId, { amount: number; currency: "USD" | "GBP";
   uk: { amount: 799, currency: "GBP", text: "£799" },
 };
 
+/** The owner confirmed on 28 December 2026 that the US price covers these states only. Filing fees differ, so others are quoted. */
+export const US_COVERED = ["Wyoming", "Delaware"];
+
 /** The day each dated page was opened and compared with our wording. Undated pages could not be opened. */
 const READ = "28 December 2026";
 export const SOURCES = {
@@ -38,13 +41,13 @@ export const PACKAGE: Record<CountryId, { name: string; items: Included[]; later
     name: "US LLC package",
     items: [
       { t: "US LLC formation", d: "We prepare and file the formation document with the state." },
-      { t: "State filing fee", d: "Paid to the state for you, inside the price." },
+      { t: "State filing fee", d: "Paid for you, inside the price, for an LLC in Wyoming or Delaware. Other states are quoted separately." },
       { t: "Registered agent", d: "The address in the state that every LLC must have. First year." },
       { t: "Federal EIN application", d: "We prepare Form SS-4 and apply to the IRS." },
       { t: "Bank account opening assistance", d: "We prepare your file and help you apply. The bank decides." },
     ],
     later: ["Registered agent renewal", "The state's yearly report or tax"],
-    apart: ["US tax returns and Form 5472", "Bookkeeping", "Sales tax registration", "Licences for regulated work"],
+    apart: ["An LLC in any other state", "US tax returns and Form 5472", "Bookkeeping", "Sales tax registration", "Licences for regulated work"],
   },
   uk: {
     name: "Full Company Formation Package",

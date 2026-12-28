@@ -24,7 +24,7 @@ export function CountryHero({ country, title, lead, img, alt, points, position }
       <div className="sb-container gb-hero-in">
         <div><h1>{title}</h1><p className="gb-hero-lead">{lead}</p></div>
         <div className="gb-offer gb-glass">
-          <p><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}<br />First year, all inclusive</span></p>
+          <p><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}<br />First year, all inclusive{country === "usa" && <><br />Wyoming or Delaware</>}</span></p>
           <ul>{points.map((p) => <li key={p}><Check aria-hidden />{p}</li>)}</ul>
           <a href="#start" className="gb-cta">Start my company<ArrowRight aria-hidden /></a>
         </div>
@@ -60,7 +60,7 @@ export function PackageDetail({ country }: { country: CountryId }) {
 export function CompareCountries({ here }: { here: CountryId }) {
   const cols = [["uae", "UAE"], ["usa", "USA"], ["uk", "UK"]] as const;
   const rows: [string, Record<"uae" | "usa" | "uk", string>][] = [
-    ["Price", { uae: `From ${aed(LICENCE_FROM)}, licence only. Mainland from ${aed(MAINLAND_FROM)}`, usa: `${PRICE.usa.text}, first year all inclusive`, uk: `${PRICE.uk.text}, first year all inclusive` }],
+    ["Price", { uae: `From ${aed(LICENCE_FROM)}, licence only. Mainland from ${aed(MAINLAND_FROM)}`, usa: `${PRICE.usa.text}, first year all inclusive, in Wyoming or Delaware`, uk: `${PRICE.uk.text}, first year all inclusive` }],
     ["Company", { uae: "Free zone or mainland company", usa: "Limited liability company (LLC)", uk: "Private limited company (Ltd)" }],
     ["Registered with", { uae: "A free zone or an emirate", usa: "One of the 50 states", uk: "Companies House" }],
     ["Often chosen for", { uae: "Living and working in the Gulf", usa: "American customers and platforms", uk: "British customers and suppliers" }],
@@ -119,7 +119,7 @@ export function QuoteBand({ country, title }: { country: CountryId; title: strin
               <a href={`/book-consultation?mode=online&topic=${encodeURIComponent(`${country === "usa" ? "USA" : "UK"} company formation`)}`} className="sb-btn-light !bg-white">Book a consultation</a>
             </div>
           </div>
-          <div className="text-foreground"><EnquiryForm country={country} interest={`${country === "usa" ? "USA" : "UK"} company formation, ${PRICE[country].text}`} title="Start my company" submitLabel="Send my request" messageLabel="Anything else we should know? (optional)" /></div>
+          <div className="text-foreground"><EnquiryForm country={country} interest={`${country === "usa" ? "USA" : "UK"} company formation, ${PRICE[country].text}${country === "usa" ? " in Wyoming or Delaware" : ""}`} title="Start my company" submitLabel="Send my request" messageLabel="Anything else we should know? (optional)" /></div>
         </div>
       </div>
     </section>

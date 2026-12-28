@@ -9,7 +9,7 @@ import "./global.css";
 
 const PLACES = [
   { id: "uae", name: "United Arab Emirates", line: "Free zone or mainland, with residence visas", price: aed(LICENCE_FROM), from: true, note: "licence only", href: "#main", cta: "Build it in the UAE", img: "ae-dubai-pane", alt: "Downtown Dubai and the Burj Khalifa at sunrise" },
-  { id: "usa", name: "United States", line: "An American LLC, with its EIN and help with the bank", price: PRICE.usa.text, from: false, note: "first year, all inclusive", href: PATH.usa, cta: "Start in the USA", img: "us-bridge-tall", alt: "Lower Manhattan seen from the Brooklyn Bridge at sunset" },
+  { id: "usa", name: "United States", line: "An American LLC, with its EIN and help with the bank", price: PRICE.usa.text, from: false, note: "first year, in Wyoming or Delaware", href: PATH.usa, cta: "Start in the USA", img: "us-bridge-tall", alt: "Lower Manhattan seen from the Brooklyn Bridge at sunset" },
   { id: "uk", name: "United Kingdom", line: "A British limited company, registered at Companies House", price: PRICE.uk.text, from: false, note: "first year, all inclusive", href: PATH.uk, cta: "Start in the UK", img: "uk-shard-tall", alt: "The Shard and Tower Bridge at dusk" },
 ];
 export const PageTransition = () => <style>{"@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }"}</style>;

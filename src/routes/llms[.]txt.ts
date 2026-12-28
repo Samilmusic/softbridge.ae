@@ -22,7 +22,7 @@ function build(): string {
     "Soft Bridge is not a government authority or a free zone. Authorities and banks make their own decisions.", "",
     "## Prices", "", ...price, link("Mainland", "/mainland", `from ${aed(MAINLAND_FROM)}, depending on the activity`), "", PRICE_CONDITIONS, "",
     "## Companies outside the UAE", "", "Prices cover the first year only. Banks and payment companies make their own decisions.", "",
-    ...(["usa", "uk"] as const).map((c) => link(PACKAGE[c].name, PATH[c], `${PRICE[c].text}. ${PACKAGE[c].items.map((i) => i.t).join(", ")}`)), "",
+    ...(["usa", "uk"] as const).map((c) => link(PACKAGE[c].name, PATH[c], `${PRICE[c].text}${c === "usa" ? " in Wyoming or Delaware, other states quoted separately" : ""}. ${PACKAGE[c].items.map((i) => i.t).join(", ")}`)), "",
     "## Main pages", "",
     link("Pricing", "/pricing"), link("Free zone directory", "/free-zones", `${FREE_ZONES.length} free zones and registries`), link("Setup finder", "/calculator"),
     link("Official activity search", "/activities"), link("Industries", "/industries"), link("Remote company setup", "/remote-company-setup"),

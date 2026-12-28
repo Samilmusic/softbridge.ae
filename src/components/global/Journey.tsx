@@ -2,9 +2,9 @@
 // scene travels through the country. The answers go to the quotation form, WhatsApp and the booking page (src/lib/brief.ts).
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
-import { PACKAGE, PRICE, SOURCES, type CountryId } from "@/data/global";
+import { SOURCES, type CountryId } from "@/data/global";
 import { loadTrip, saveTrip, toldBooking, toldTrip, toldWhatsApp } from "@/lib/told";
-import { asks, countAsks, stages, understand, type AskId, type Replies } from "@/lib/global";
+import { asks, countAsks, planPrice, stages, understand, type AskId, type Replies } from "@/lib/global";
 import { Scenes, preloadScene } from "./Scenes";
 
 const EXAMPLES: Record<CountryId, [string, string][]> = {
@@ -73,7 +73,7 @@ export function Journey({ country, title, lead }: { country: CountryId; title: s
           <div className="gb-dock gb-plan gb-glass">
             <div className="gb-dock-top"><p>Your {country === "usa" ? "American" : "British"} company plan</p><button type="button" onClick={again} className="gb-again"><RotateCcw aria-hidden />Start again</button></div>
             <h3 ref={heading} tabIndex={-1}>{plan[0].value}</h3>
-            <p className="gb-plan-price"><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}, first year all inclusive</span></p>
+            <p className="gb-plan-price"><b>{planPrice(country, r).text}</b><span>{planPrice(country, r).note}</span></p>
             <div className="gb-plan-go"><a href="#quote" className="gb-cta">Start my company</a><a href={toldBooking(told!)} className="gb-cta gb-cta-2">Meet a consultant</a></div>
             <ol className="gb-steps">
               {plan.map((s) => { const e = EDIT[s.id], can = e && r[e]; return (

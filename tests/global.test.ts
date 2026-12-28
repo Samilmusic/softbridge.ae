@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { PACKAGE, PRICE, SOURCES } from "@/data/global";
-import { adviseState, asks, readCountry, readKind, readOwners, readState, stages, tripLines, ukName, understand, type AskId, type Replies } from "@/lib/global";
+import { adviseState, asks, planPrice, readCountry, readKind, readOwners, readState, stages, tripLines, ukName, understand, type AskId, type Replies } from "@/lib/global";
 
 /** Answer every question as given; anything not listed is left in the visitor's own unreadable words. */
 function walk(country: "usa" | "uk", said: Partial<Record<AskId, string>>) {
@@ -27,6 +27,12 @@ describe("USA journey", () => {
     expect(plan.map((s) => s.id)).toEqual(["idea", "owners", "state", "formation", "ein", "bank"]); expect(lines.Package).toContain("$699"); expect(plan.find((s) => s.id === "bank")!.status).toBe("confirm");
   });
   test("premises decide the state", () => { const w = walk("usa", { idea: "Restaurant", owners: "me and my wife", home: "India", state: "Houston", pay: "cards" }); expect(w.seen).not.toContain("place"); expect(adviseState(w.r).state).toBe("Texas"); });
+  test("the package price is only shown for the states it covers", () => {
+    const at = (state: string) => planPrice("usa", walk("usa", { idea: "Software company", owners: "Just me", home: "Oman", place: "Online, from outside the US", state }).r);
+    expect([at("Recommend one").text, at("Delaware").text, at("Texas").text]).toEqual(["$699", "$699", "On quotation"]); expect(at("Texas").note).toContain("written price for Texas");
+    const w = walk("usa", { idea: "Restaurant", owners: "Just me", home: "India", state: "Houston" }); expect(w.lines.Package).toContain("On quotation");
+    expect(planPrice("usa", walk("usa", {}).r).note).toContain("Other states are quoted separately");
+  });
   test("a warehouse in an unknown state is not guessed", () => { const w = walk("usa", { idea: "online store", owners: "Just me", home: "Oman", place: "In a US warehouse or Amazon", state: "Not decided yet", pay: "Through a marketplace" }); expect(adviseState(w.r)).toMatchObject({ state: null, status: "confirm" }); });
   test("unreadable answers finish the journey and stay open", () => { const w = walk("usa", {}); expect(w.seen).toContain("more"); expect(w.plan.slice(0, 3).every((s) => s.status === "confirm")).toBe(true); expect(w.lines.Business).toBe("zzz qqq"); });
   test("sanctions check comes first", () => { const w = walk("usa", { idea: "Software", owners: "Just me", home: "Iran" }); expect(w.plan[1].status).toBe("confirm"); expect(w.plan[1].text).toContain("Sanctions"); });

@@ -1,6 +1,6 @@
 // The US and UK setup journeys: what to ask next, how to read answers given in the visitor's own words, and what follows
 // from them. Rule based. Anything the rules cannot read is passed on as written and marked for a consultant to confirm.
-import { COUNTRIES, PACKAGE, PRICE, SIC, US_STATES, type CountryId, type KindId, type SourceId } from "@/data/global";
+import { COUNTRIES, PACKAGE, PRICE, SIC, US_COVERED, US_STATES, type CountryId, type KindId, type SourceId } from "@/data/global";
 
 export type AskId = "idea" | "more" | "owners" | "home" | "place" | "state" | "pay" | "clients" | "name";
 /** `text` is always what the visitor chose or typed; `key` is set when we understood it. */
@@ -136,6 +136,13 @@ export function adviseState(r: Replies): { state: string | null; why: string; st
   if (r.state?.key === "recommend") return { state: "Wyoming", why: "You have no office, staff or stock in the US, so you can choose. Wyoming keeps yearly upkeep simple: one annual report, with a tax based on assets located in Wyoming.", status: "ready" };
   return { state: null, why: "A consultant confirms the state with you.", status: "confirm" };
 }
+/** The price for this plan. A US state outside the package gets a quotation instead of the package price. */
+export function planPrice(country: CountryId, r: Replies): { text: string; note: string } {
+  const p = PRICE[country].text, name = PACKAGE[country].name, state = country === "usa" ? adviseState(r).state : null;
+  if (country === "uk" || (state && US_COVERED.includes(state))) return { text: p, note: `${name}, first year all inclusive` };
+  const covers = `The ${p} package covers ${US_COVERED.join(" and ")}.`;
+  return state ? { text: "On quotation", note: `${covers} We send you a written price for ${state}.` } : { text: p, note: `${name}, first year all inclusive, for ${US_COVERED.join(" or ")}. Other states are quoted separately.` };
+}
 const PEOPLE: Record<string, string> = { one: "One owner", many: "Two or more owners", company: "Owned by a company" };
 
 export function stages(country: CountryId, r: Replies): Stage[] {
@@ -177,6 +184,6 @@ export function tripLines(t: Trip): [string, string][] {
   return [["Company", t.country === "usa" ? "US LLC" : "UK private limited company"], ...said,
     ...(state ? [["State suggested", state.state ? `${state.state}${state.status === "confirm" ? " (to be confirmed)" : ""}` : "To be confirmed"] as [string, string]] : []),
     ...(sic && /^\d/.test(sic.value) ? [["SIC code suggested", `${sic.value} (to be confirmed)`] as [string, string]] : []),
-    ["Package", `${PACKAGE[t.country].name}, ${PRICE[t.country].text}, first year`]];
+    ["Package", done ? `${planPrice(t.country, t.replies).text}. ${planPrice(t.country, t.replies).note}` : `${PACKAGE[t.country].name}, ${PRICE[t.country].text}, first year`]];
 }
 export const tripTopic = (t: Trip) => `${countryName[t.country]} company formation${t.replies.idea ? `: ${label(t.replies)}` : ""}`.slice(0, 120);

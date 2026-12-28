@@ -5,6 +5,7 @@ import { Journey } from "@/components/global/Journey";
 import { PATH } from "@/data/global";
 
 const FAQS = [
+  { q: "Which states does the $699 price cover?", a: "Wyoming and Delaware. State filing fees differ, so an LLC in any other state is quoted separately. You get that price in writing before you pay." },
   { q: "Can I own a US LLC if I live outside the United States?", a: "Yes, in most cases. A US LLC does not need an owner who is a US citizen or resident, and the formation can be done without travelling. Sanctions rules and bank policies can limit some countries and people, so we check your case first." },
   { q: "Is a US LLC tax free?", a: "No. What you owe depends on where the work is done, who owns the company, where your customers are and where you live. Even an LLC with no US tax to pay can have forms to file every year." },
   { q: "Do I have to report the owners to FinCEN?", a: "Not for a company formed in the United States. FinCEN has removed beneficial ownership reporting for companies formed in the US and for US persons. Companies formed abroad and registered to do business in a US state can still have to report." },
@@ -16,7 +17,7 @@ const FAQS = [
 
 export const Route = createFileRoute("/usa-company-formation")({
   head: () => {
-    const h = seo({ title: "US LLC formation for non-residents, $699 | Soft Bridge", description: "Start your American business from abroad: US LLC formation, federal EIN application and bank account assistance for $699, first year all inclusive.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
+    const h = seo({ title: "US LLC formation for non-residents, $699 | Soft Bridge", description: "Start your American business from abroad: US LLC formation, federal EIN application and bank account assistance for $699 in Wyoming or Delaware, first year included.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
     return { ...h, meta: [...h.meta, { property: "og:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }, { name: "twitter:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }] };
   },
   component: Page,
@@ -45,6 +46,7 @@ function Page() {
           <thead><tr><td /><th scope="col">Wyoming</th><th scope="col">Delaware</th><th scope="col">The state you work in</th></tr></thead>
           <tbody>
             <tr><th scope="row">Often fits</th><td data-label="Wyoming">Owners abroad with no US office, staff or stock</td><td data-label="Delaware">Companies planning to raise US investment</td><td data-label="Your state">Shops, warehouses, offices and local services</td></tr>
+            <tr><th scope="row">Our price</th><td data-label="Wyoming">$699, first year</td><td data-label="Delaware">$699, first year</td><td data-label="Your state">Quoted separately in writing</td></tr>
             <tr><th scope="row">Registered agent</th><td data-label="Wyoming">Required, with a physical Wyoming address</td><td data-label="Delaware">Required, in Delaware</td><td data-label="Your state">Required in that state</td></tr>
             <tr><th scope="row">Every year</th><td data-label="Wyoming">Annual report, due on the first day of the month you formed. The tax is based on assets in Wyoming, with a minimum</td><td data-label="Delaware">Yearly LLC tax due by 1 June. No annual report for LLCs</td><td data-label="Your state">Set by the state. Some charge more than others</td></tr>
             <tr><th scope="row">Official page</th><td data-label="Wyoming"><Src id="wyo">Secretary of State</Src></td><td data-label="Delaware"><Src id="de">Division of Corporations</Src></td><td data-label="Your state"><Src id="sba">SBA guide</Src></td></tr>

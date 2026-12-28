@@ -13,5 +13,5 @@ out = Image.fromarray((np.dstack([c, a * 255]) + 0.5).clip(0, 255).astype(np.uin
 for name, w in (("earth", 3000), ("earth-m", 1700), ("earth-s", 1000)):
     out.resize((w, round(w * H / W)), Image.LANCZOS).save(f"{media}desk/{name}.webp", quality=76, method=6, alpha_quality=85)
 # The three offers: crops of photographs the site already uses
-for name, photo, centre in (("uae", "ae-dubai-pane", (0.5, 0.55)), ("usa", "us-wtc", (0.62, 0.5)), ("uk", "uk-tower", (0.5, 0.5))):
+for name, photo, centre in (("dubai", "ae-dubai-pane", (0.5, 0.55)), ("new-york", "us-wtc", (0.62, 0.5)), ("london", "uk-tower", (0.5, 0.5))):
     ImageOps.fit(Image.open(f"{media}global/{photo}.webp").convert("RGB"), (264, 288), Image.LANCZOS, centering=centre).save(f"{media}desk/{name}.webp", quality=82, method=6)

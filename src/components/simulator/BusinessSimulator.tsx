@@ -16,6 +16,7 @@ import type { Scene, Stage } from "./stage";
 import { Illustration } from "./Illustration";
 import { Logo } from "./Logo";
 import "./simulator.css";
+import "./first.css";
 
 const EXAMPLES: [string, string, typeof Truck][] = [["Restaurant", "Restaurant", UtensilsCrossed], ["Shop", "Clothing shop", ShoppingBag], ["Salon", "Beauty salon", Scissors], ["Software", "Software development company", Cpu], ["Trading", "Trading company", Truck]];
 const BASE = import.meta.env.BASE_URL, CHEAPEST = ZONE_PRICES.find((z) => z.licence === LICENCE_FROM)!;

@@ -6,7 +6,7 @@
 .sim-ground { position: absolute; inset: 0 0 auto; z-index: -1; height: 100svh; min-height: 620px; }
 /* A shade for the words at the top. The menu brings its own dark ground (src/styles.css). */
 .sim-ground::after { content: ""; position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgb(12 14 30 / 0.5), rgb(12 14 30 / 0)); pointer-events: none; }
-.sim[data-phase="open"] .sim-ground::after { height: 64%; background: linear-gradient(rgb(12 14 30 / 0.62), rgb(12 14 30 / 0.46) 50%, rgb(12 14 30 / 0)); }
+.sim[data-phase="open"] .sim-ground::after { height: 58%; background: linear-gradient(rgb(12 26 58 / 0.60), rgb(14 30 62 / 0.44) 52%, rgb(14 30 62 / 0)); }
 .sim-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; opacity: 0; transition: opacity 1.1s ease; }
 .sim[data-live] .sim-canvas { opacity: 1; cursor: grab; }
 .sim[data-live] .sim-canvas:active { cursor: grabbing; }

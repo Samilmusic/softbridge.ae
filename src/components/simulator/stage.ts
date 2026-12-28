@@ -19,9 +19,9 @@ export interface Stage { set: (s: Scene) => void; safe: (r: Rect) => void; dispo
 const FOV = 29, io = (t: number) => t * t * (3 - 2 * t), clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 /** Aim x, y, z; the side and height the camera looks from; half width and height that must be seen; door x, z. */
 interface Shot { x: number; y: number; z: number; az: number; el: number; hw: number; hh: number }
-const HOME: Shot = { x: 6, y: 7, z: -18, az: -0.42, el: 0.082, hw: 46, hh: 20 }, HOME_SMALL: Shot = { x: -4, y: 8, z: -18, az: -0.46, el: 0.10, hw: 25, hh: 31 };
+const HOME: Shot = { x: 6, y: 12.5, z: -18, az: -0.42, el: 0.072, hw: 46, hh: 20 }, HOME_SMALL: Shot = { x: -4, y: 11.5, z: -18, az: -0.46, el: 0.10, hw: 25, hh: 31 };
 const SHOT: Record<Family, Shot> = {
-  restaurant: { x: -22.8, y: 3.7, z: -5, az: -0.52, el: 0.10, hw: 14.2, hh: 6.6 }, shop: { x: 18.6, y: 4.3, z: -3, az: -0.42, el: 0.092, hw: 10.4, hh: 6.2 }, salon: { x: 33.4, y: 4.3, z: -3, az: 0.36, el: 0.092, hw: 10.4, hh: 6.2 },
+  restaurant: { x: -22.8, y: 3.7, z: -5, az: -0.52, el: 0.10, hw: 14.2, hh: 6.6 }, shop: { x: 18.6, y: 4.3, z: -3, az: -0.62, el: 0.092, hw: 10.4, hh: 6.2 }, salon: { x: 33.4, y: 4.3, z: -3, az: 0.36, el: 0.092, hw: 10.4, hh: 6.2 },
   office: { x: -21.5, y: 20.5, z: -50, az: 0.42, el: 0.04, hw: 17, hh: 21 }, logistics: { x: 43, y: 4.6, z: -47, az: 0.3, el: 0.15, hw: 24, hh: 10.5 },
 };
 const DOOR: Record<Family, [x: number, y: number, z: number, wide: number]> = { restaurant: [-24.7, 0.3, 2.2, 5], shop: [18.8, 0.17, 1.4, 5], salon: [33.8, 0.17, 1.4, 5], office: [-22.5, 0.17, -40.4, 9], logistics: [44, 0.03, -42.5, 7] };

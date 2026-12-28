@@ -60,7 +60,7 @@ export function materials(u: Shared) {
       side: THREE.BackSide, depthWrite: false,
       vertexShader: "varying vec3 vP; varying vec3 vW; void main() { vP = position; vW = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p.xyww; }",
       fragmentShader: `uniform sampler2D tDay; varying vec3 vP; ${FRAG} void main() { vec3 d = normalize(vP); vec2 u = vec2(atan(d.x, -d.z) / 6.2831853 + 0.5, clamp((degrees(asin(d.y)) + 10.0) / 60.0, 0.004, 0.996));
-        vec3 c = dec(texture2D(tDay, u).rgb); float up = smoothstep(-0.02, 0.45, d.y); vec3 dusk = mix(vec3(0.34, 0.19, 0.19), vec3(0.035, 0.055, 0.16), pow(up, 0.42)); c = mix(c, dusk + c * vec3(0.10, 0.07, 0.08), uLamp); gl_FragColor = vec4(mix(c, c * 0.84, uDim), 1.0); }`,
+        vec3 c = dec(texture2D(tDay, u).rgb); vec3 dusk = mix(mix(vec3(0.42, 0.215, 0.115), vec3(0.105, 0.115, 0.185), smoothstep(-0.02, 0.17, d.y)), vec3(0.022, 0.042, 0.125), smoothstep(0.08, 0.42, d.y)); c = mix(c, dusk + c * vec3(0.10, 0.07, 0.08), uLamp); gl_FragColor = vec4(mix(c, c * 0.84, uDim), 1.0); }`,
     }, { tDay: { value: day } }),
     /** Landmarks and landscape of one emirate, on a wall around the north of the district. The picture's fourth value is what covers the sky. */
     horizon: (black: THREE.Texture) => make({

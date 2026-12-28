@@ -24,7 +24,7 @@ export const OFFICE_LABEL: Record<string, string> = { none: "No office", flexi: 
 const ASKED: Record<string, string> = { nature: "What it does", kind: "What it does, more exactly", emirate: "Place, as described", market: "Customers, as described", detail: "Products or field, as described", office: "Workspace, as described", visas: "People, as described", remote: "Where they are now", extra: "Also mentioned" };
 function ownWords(a: Answers): [string, string][] {
   const said = Object.entries(a.own ?? {}).filter(([, v]) => v).map(([k, v]) => [ASKED[k] ?? "Also mentioned", v!] as [string, string]);
-  return [...(a.extra && a.extra !== "own" ? [["Also asked", a.extra] as [string, string]] : []), ...said, ...(a.notes?.length ? [["Remarks", a.notes.join(" / ")] as [string, string]] : [])];
+  return [...(a.extra && a.extra !== "own" ? [["Details", a.extra] as [string, string]] : []), ...said, ...(a.notes?.length ? [["Remarks", a.notes.join(" / ")] as [string, string]] : [])];
 }
 export function briefFrom(i: Intent, answers: Answers = {}, more: { options?: string[]; activity?: string; price?: string; brand?: Brand } = {}): Brief {
   return {

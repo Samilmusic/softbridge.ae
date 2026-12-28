@@ -56,7 +56,9 @@ def denoise(rgb, albedo):
 
 def bake(objs, kind, target, samples, margin=3, passes=None):
     s = bpy.context.scene; world.cycles(samples, False); s.cycles.use_adaptive_sampling = False; s.render.bake.margin = margin; s.render.bake.view_from = "ACTIVE_CAMERA"; s.render.bake.target = target
-    for o in bpy.context.view_layer.objects: o.select_set(False)
+    bpy.context.view_layer.update()
+    for o in bpy.context.view_layer.objects:
+        if o: o.select_set(False)
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]; k = dict(type=kind, target=target, margin=margin, use_clear=True)
     if passes: k["pass_filter"] = passes

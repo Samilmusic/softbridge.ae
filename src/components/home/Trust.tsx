@@ -3,6 +3,7 @@
 import { OFFICE_PHOTOS } from "@/data/proof";
 import { CONSULTATION_LANGUAGES, TEAM } from "@/data/team";
 import { OFFICE, SITE, TRACK_RECORD } from "@/lib/site";
+import "./sections.css";
 
 export function Trust() {
   const photo = OFFICE_PHOTOS[0];
@@ -16,12 +17,14 @@ export function Trust() {
             {TRACK_RECORD.headline}, most often with {TRACK_RECORD.most.map((m, k) => <span key={m.name}>{k === 0 ? "" : k === last ? " and " : ", "}<a href={m.to} className="sb-link whitespace-nowrap">{m.name}</a></span>)}.
           </p>
         </div>
-        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:mt-14 lg:grid-cols-4 lg:gap-x-10">
+        <ul className="hs-team">
           {TEAM.map((p) => (
             <li key={p.name}>
-              <img src={p.photo} alt={`${p.name}, ${p.role}`} loading="lazy" width={800} height={800} className="aspect-square h-auto w-full rounded-full object-cover" />
-              <h3 className="mt-5 text-center text-[22px] leading-tight lg:text-[25px]">{p.name}</h3>
-              <p className="mt-0.5 text-center text-[16px] text-muted-foreground">{p.role}</p>
+              <div className="hs-window"><img src={p.portrait} alt={`${p.name}, ${p.role}`} loading="lazy" width={720} height={932} /></div>
+              <h3>{p.name}</h3>
+              <p className="hs-role">{p.role}</p>
+              <p className="hs-does">{p.text}</p>
+              {p.meets && <a href="/book-consultation" className="sb-link">Book a meeting<span className="sr-only"> with {p.name}</span></a>}
             </li>
           ))}
         </ul>

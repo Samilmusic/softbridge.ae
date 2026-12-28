@@ -249,7 +249,7 @@ function Steps({ facts, at, onPick, change, children }: { facts: PlanFacts; at: 
               <p className="sim-fact"><strong>{x.value}</strong>{x.note && <span>{x.note}</span>}</p>
               {more.length > 0 && <ul>{more.slice(0, id === "cost" ? 9 : 4).map((m, n) => <li key={m} data-tick={(id === "cost" && n < facts.cost.includes.length) || undefined}>{id === "cost" && n < facts.cost.includes.length && <Check aria-hidden />}{id === "launch" && <i aria-hidden>{n + 1}</i>}{m}</li>)}</ul>}
               {x.source && <p className="sim-source">Read from <a href={x.source.href} target="_blank" rel="noopener noreferrer nofollow">{x.source.label}</a>, checked on {day(x.source.read)}</p>}
-              {!x.source && x.ask && x.basis === "confirm" && id !== "jurisdiction" && <p className="sim-source">Confirmed by <a href={x.ask.href} target="_blank" rel="noopener noreferrer nofollow">{x.ask.label}</a></p>}
+              {!x.source && x.ask && x.basis === "confirm" && id !== "jurisdiction" && <p className="sim-source">To be confirmed with <a href={x.ask.href} target="_blank" rel="noopener noreferrer nofollow">{x.ask.label}</a></p>}
               {id === "launch" && children}
               {again && <button type="button" onClick={again} className="sim-change">Change<span className="sr-only"> {t.toLowerCase()}</span></button>}
             </div>

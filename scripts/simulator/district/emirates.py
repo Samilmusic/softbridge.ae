@@ -82,11 +82,11 @@ def tower(rng, x, y, w, d, h, style, mat, turn=0.0):
     with at(x, y, 0, turn):
         box_(-w * .8, w * .8, -d * .85, d * .8, 0, 14, "sky_stone" if mat != "sky_stone" else "sky_blue"); flat(-w * .8, w * .8, -d * .85, d * .8, 14.05, "far_roof", **K)
         if style == "slab":
-            box_(-w / 2, w / 2, -d / 2, d / 2, 0, h, mat); [box_(s * w / 2 - .7, s * w / 2 + .7, -d / 2 - .8, d / 2 + .8, 0, h + 5, "low_plain") for s in (-1, 1)]; box_(-w * .3, w * .3, -d * .3, d * .3, h, h + 7, "low_plain")
+            box_(-w / 2, w / 2, -d / 2, d / 2, 0, h, mat); [(box_(s * w / 2 - .7, s * w / 2 + .7, min(q * d * .34, q * (d / 2 + .8)), max(q * d * .34, q * (d / 2 + .8)), 0, h + 5, "low_plain"), box_(s * w / 2 - .7, s * w / 2 + .7, -d * .34, d * .34, h - 6, h + 5, "low_plain")) for s in (-1, 1) for q in (-1, 1)]; box_(-w * .3, w * .3, -d * .3, d * .3, h, h + 7, "low_plain")
         elif style == "set":
             for a, b, s in ((0, .62, 1), (.62, .82, .8), (.82, .95, .58), (.95, 1, .34)): box_(-w / 2 * s, w / 2 * s, -d / 2 * s, d / 2 * s, h * a, h * b, mat); flat(-w / 2 * s, w / 2 * s, -d / 2 * s, d / 2 * s, h * b + .05, "far_roof", **K)
             tube(0, 0, h, h * 1.13, 1.1, .2, "steel", 6, **K)
-        elif style == "slant": prism(0, 0, plan(w, d), 0, h, mat, top=lambda a, b: (a / w + .5) * h * .13); box_(-w / 2 - .5, -w / 2 + 1.6, -d / 2 - .5, d / 2 + .5, 0, h + 4, "low_plain")
+        elif style == "slant": prism(0, 0, plan(w, d), 0, h, mat, top=lambda a, b: (a / w + .5) * h * .13); [box_(-w / 2 - .5, -w / 2 + 1.6, min(q * d * .3, q * (d / 2 + .5)), max(q * d * .3, q * (d / 2 + .5)), 0, h + 4, "low_plain") for q in (-1, 1)]; box_(-w / 2 - .5, -w / 2 + 1.6, -d * .3, d * .3, h - 4, h + 4, "low_plain")
         elif style == "round": prism(0, 0, plan(w, d, w * .45, 8), 0, h, mat, rows=1); tube(0, 0, h, h + 6, w * .3, w * .3, "steel", 20, **K); prism(0, 0, plan(w * 1.03, d * 1.03, w * .46, 8), h - 3, h + 1.6, "low_plain")
         elif style == "twist": prism(0, 0, plan(w, d, w * .12, 3), 0, h, mat, twist=70, rows=44)
         elif style == "arc": prism(0, 0, plan(w, d, w * .2, 5), 0, h, mat, top=lambda a, b: h * .22 * max(0, a / w + .5) ** 2, rows=1)

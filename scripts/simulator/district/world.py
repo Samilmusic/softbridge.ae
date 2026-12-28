@@ -6,6 +6,11 @@ import kit, scene, emirates
 SUN = dict(el=15.0, az=244.0)  # degrees; azimuth clockwise from north: the sun stands in the south-west
 
 
+def along(N, L, geo, xyz, op):
+    """Runs along a wall whichever way it faces, so that every side of a tower has its windows."""
+    n = N.new("ShaderNodeSeparateXYZ"); L.new(geo.outputs["True Normal"], n.inputs[0]); back = op("LESS_THAN", op("ABSOLUTE", op("SUBTRACT", n.outputs[0], n.outputs[1]), 0), .6); return op("ADD", xyz.outputs[0], op("MULTIPLY", xyz.outputs[1], op("SUBTRACT", 1, op("MULTIPLY", back, 2))))
+
+
 def tower_material(name, wall, pitch, bay, fill, tint, lit=.06, haze=0):
     """Facades of the neighbours: windows in a wall, some of them lit."""
     m, t, out = kit._nodes(name); N, L = t.nodes, t.links; g = N.new("ShaderNodeNewGeometry"); s = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Position"], s.inputs[0])
@@ -15,7 +20,7 @@ def tower_material(name, wall, pitch, bay, fill, tint, lit=.06, haze=0):
             if v is None: continue
             (setattr(q.inputs[i], "default_value", v) if isinstance(v, (int, float)) else L.new(v, q.inputs[i]))
         return q.outputs[0]
-    across = math_("ADD", s.outputs[0], s.outputs[1]); u, v = math_("DIVIDE", across, bay), math_("DIVIDE", s.outputs[2], pitch); fu, fv = math_("FRACT", u), math_("FRACT", v)
+    across = along(N, L, g, s, math_); u, v = math_("DIVIDE", across, bay), math_("DIVIDE", s.outputs[2], pitch); fu, fv = math_("FRACT", u), math_("FRACT", v)
     inside = math_("MULTIPLY", math_("LESS_THAN", math_("ABSOLUTE", math_("SUBTRACT", fu, .5)), fill[0] / 2), math_("LESS_THAN", math_("ABSOLUTE", math_("SUBTRACT", fv, .5)), fill[1] / 2))
     c = N.new("ShaderNodeCombineXYZ"); L.new(math_("FLOOR", u), c.inputs[0]); L.new(math_("FLOOR", v), c.inputs[1]); wn = N.new("ShaderNodeTexWhiteNoise"); L.new(c.outputs[0], wn.inputs["Vector"])
     w = N.new("ShaderNodeBsdfPrincipled"); w.inputs["Base Color"].default_value = kit.lin(wall); w.inputs["Roughness"].default_value = .7
@@ -65,7 +70,7 @@ def ribs(name, wall, glass_, pitch, fin, rough=.12, band=None, haze=0):
     """A curtain wall seen from far: fine vertical fins, floor lines, glass that mirrors the sky."""
     m, t, out = kit._nodes(name); N, L = t.nodes, t.links; g = N.new("ShaderNodeNewGeometry"); s = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Position"], s.inputs[0])
     def op(k, a, b): q = N.new("ShaderNodeMath"); q.operation = k; [setattr(q.inputs[i], "default_value", v) if isinstance(v, (int, float)) else L.new(v, q.inputs[i]) for i, v in enumerate((a, b))]; return q.outputs[0]
-    across = op("ADD", s.outputs[0], op("MULTIPLY", s.outputs[1], .83)); fu, fv = op("FRACT", op("DIVIDE", across, fin), 0), op("FRACT", op("DIVIDE", s.outputs[2], pitch), 0); solid = op("MAXIMUM", op("LESS_THAN", fu, .24), op("LESS_THAN", fv, .22)); c = N.new("ShaderNodeCombineXYZ"); L.new(op("FLOOR", op("DIVIDE", across, fin * 2), 0), c.inputs[0]); L.new(op("FLOOR", op("DIVIDE", s.outputs[2], pitch), 0), c.inputs[1]); w = N.new("ShaderNodeTexWhiteNoise"); L.new(c.outputs[0], w.inputs["Vector"])
+    across = along(N, L, g, s, op); fu, fv = op("FRACT", op("DIVIDE", across, fin), 0), op("FRACT", op("DIVIDE", s.outputs[2], pitch), 0); solid = op("MAXIMUM", op("LESS_THAN", fu, .24), op("LESS_THAN", fv, .22)); c = N.new("ShaderNodeCombineXYZ"); L.new(op("FLOOR", op("DIVIDE", across, fin * 2), 0), c.inputs[0]); L.new(op("FLOOR", op("DIVIDE", s.outputs[2], pitch), 0), c.inputs[1]); w = N.new("ShaderNodeTexWhiteNoise"); L.new(c.outputs[0], w.inputs["Vector"])
     a, b = N.new("ShaderNodeBsdfPrincipled"), N.new("ShaderNodeBsdfPrincipled"); a.inputs["Base Color"].default_value = kit.lin(wall); a.inputs["Metallic"].default_value = .7; a.inputs["Roughness"].default_value = .32; b.inputs["Base Color"].default_value = kit.lin(glass_); b.inputs["Metallic"].default_value = .6; b.inputs["Roughness"].default_value = rough; e = N.new("ShaderNodeEmission"); e.inputs[0].default_value = kit.lin("#ffd9a8"); e.inputs[1].default_value = .1; m["day"], m["night"] = .1, 2.2; x = N.new("ShaderNodeMixShader"); L.new(op("MULTIPLY", op("LESS_THAN", w.outputs[0], .16), .7), x.inputs[0]); L.new(b.outputs[0], x.inputs[1]); L.new(e.outputs[0], x.inputs[2])
     o = N.new("ShaderNodeMixShader"); L.new(solid, o.inputs[0]); L.new(x.outputs[0], o.inputs[1]); L.new(a.outputs[0], o.inputs[2]); L.new(hazy(t, o.outputs[0], haze) if haze else o.outputs[0], out.inputs[0])
 

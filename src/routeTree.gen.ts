@@ -22,6 +22,7 @@ import { Route as RakCompanyFormationRouteImport } from './routes/rak-company-fo
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PaymentReceivedRouteImport } from './routes/payment-received'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as InsightsRouteImport } from './routes/insights'
@@ -64,6 +65,7 @@ import { Route as DigitalSolutionsSlugRouteImport } from './routes/digital-solut
 import { Route as BookingManageRouteImport } from './routes/booking.manage'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe.webhook'
 import { Route as ApiCronRemindersRouteImport } from './routes/api/cron.reminders'
 import { Route as ApiAdvisorChatRouteImport } from './routes/api/advisor.chat'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin_.dashboard'
@@ -134,6 +136,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentReceivedRoute = PaymentReceivedRouteImport.update({
+  id: '/payment-received',
+  path: '/payment-received',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -352,6 +359,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCronRemindersRoute = ApiCronRemindersRouteImport.update({
   id: '/api/cron/reminders',
   path: '/api/cron/reminders',
@@ -406,6 +418,7 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRouteWithChildren
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/payment-received': typeof PaymentReceivedRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
@@ -447,6 +460,7 @@ export interface FileRoutesByFullPath {
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
   '/api/cron/reminders': typeof ApiCronRemindersRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -467,6 +481,7 @@ export interface FileRoutesByTo {
   '/fujairah-company-formation': typeof FujairahCompanyFormationRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/payment-received': typeof PaymentReceivedRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
@@ -508,6 +523,7 @@ export interface FileRoutesByTo {
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
   '/api/cron/reminders': typeof ApiCronRemindersRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -531,6 +547,7 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRouteWithChildren
   '/llms.txt': typeof LlmsDottxtRoute
   '/login': typeof LoginRoute
+  '/payment-received': typeof PaymentReceivedRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/quote': typeof QuoteRoute
@@ -572,6 +589,7 @@ export interface FileRoutesById {
   '/_authenticated/admin_/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/api/advisor/chat': typeof ApiAdvisorChatRoute
   '/api/cron/reminders': typeof ApiCronRemindersRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -595,6 +613,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/llms.txt'
     | '/login'
+    | '/payment-received'
     | '/pricing'
     | '/privacy-policy'
     | '/quote'
@@ -636,6 +655,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/api/advisor/chat'
     | '/api/cron/reminders'
+    | '/api/stripe/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -656,6 +676,7 @@ export interface FileRouteTypes {
     | '/fujairah-company-formation'
     | '/llms.txt'
     | '/login'
+    | '/payment-received'
     | '/pricing'
     | '/privacy-policy'
     | '/quote'
@@ -697,6 +718,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/api/advisor/chat'
     | '/api/cron/reminders'
+    | '/api/stripe/webhook'
   id:
     | '__root__'
     | '/'
@@ -719,6 +741,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/llms.txt'
     | '/login'
+    | '/payment-received'
     | '/pricing'
     | '/privacy-policy'
     | '/quote'
@@ -760,6 +783,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin_/dashboard'
     | '/api/advisor/chat'
     | '/api/cron/reminders'
+    | '/api/stripe/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -783,6 +807,7 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRouteWithChildren
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   LoginRoute: typeof LoginRoute
+  PaymentReceivedRoute: typeof PaymentReceivedRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   QuoteRoute: typeof QuoteRoute
@@ -816,6 +841,7 @@ export interface RootRouteChildren {
   ServicesIndexRoute: typeof ServicesIndexRoute
   ApiAdvisorChatRoute: typeof ApiAdvisorChatRoute
   ApiCronRemindersRoute: typeof ApiCronRemindersRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -909,6 +935,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payment-received': {
+      id: '/payment-received'
+      path: '/payment-received'
+      fullPath: '/payment-received'
+      preLoaderRoute: typeof PaymentReceivedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1205,6 +1238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/cron/reminders': {
       id: '/api/cron/reminders'
       path: '/api/cron/reminders'
@@ -1307,6 +1347,7 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRouteWithChildren,
   LlmsDottxtRoute: LlmsDottxtRoute,
   LoginRoute: LoginRoute,
+  PaymentReceivedRoute: PaymentReceivedRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   QuoteRoute: QuoteRoute,
@@ -1341,6 +1382,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesIndexRoute: ServicesIndexRoute,
   ApiAdvisorChatRoute: ApiAdvisorChatRoute,
   ApiCronRemindersRoute: ApiCronRemindersRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

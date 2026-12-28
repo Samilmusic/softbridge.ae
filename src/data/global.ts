@@ -63,6 +63,33 @@ export const PACKAGE: Record<CountryId, { name: string; items: Included[]; later
   },
 };
 
+/** Our own working times, given by the owner on 28 December 2026. The clock starts when we have the payment and the papers. */
+export const DELIVERY: Record<CountryId, { time: string; t: string; d: string }[]> = {
+  usa: [
+    { time: "1 working day", t: "US LLC", d: "We file your company with Wyoming or Delaware. The day starts once we have your payment and papers." },
+    { time: "1 working day", t: "Bank application", d: "We send your application within one working day of your company papers. If the bank asks for the EIN first, we send it when the EIN arrives. The bank decides." },
+    { time: "About 2 weeks", t: "EIN", d: "The federal tax number. This is our usual time. The IRS issues it and publishes no time for owners abroad." },
+  ],
+  uk: [
+    { time: "About 1 week", t: "UK limited company", d: "From your papers to your certificate, with identity verification. Companies House registers most online applications within 24 hours of filing." },
+    { time: "By post", t: "Tax reference (UTR)", d: "HMRC sends it to the registered office. If it has not come 15 working days after registration, we help you request it online." },
+    { time: "Provider decides", t: "Bank account", d: "We prepare your file and help you apply. The bank or payment company sets its own review time." },
+  ],
+};
+/** What happens after somebody orders. */
+export const NEXT_STEPS: Record<CountryId, { t: string; d: string }[]> = {
+  usa: [
+    { t: "Send your papers", d: "A consultant asks for your passport copy, proof of address and company names." },
+    { t: "We file your LLC", d: "One working day after we have everything." },
+    { t: "Bank and EIN", d: "We apply for both. The EIN usually takes about two weeks." },
+  ],
+  uk: [
+    { t: "Send your papers", d: "A consultant asks for your passport copy, proof of address and company name, and helps you verify your identity." },
+    { t: "We register your company", d: "Usually about one week in total." },
+    { t: "Bank and tax", d: "You receive your certificate, and we help with the bank application." },
+  ],
+};
+
 /** Codes from the condensed SIC list that Companies House accepts. Always a suggestion until a consultant confirms it. */
 export type KindId = "software" | "agency" | "consulting" | "ecommerce" | "trade" | "design" | "content" | "education" | "travel" | "restaurant" | "shop" | "beauty" | "property" | "construction" | "health" | "transport" | "finance";
 export const SIC: Partial<Record<KindId, [code: string, name: string]>> = {

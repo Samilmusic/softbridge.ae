@@ -88,8 +88,15 @@ open(WEB + "geometry.bin", "wb").write(blob); json.dump(parts, open(WEB + "parts
 
 
 def picture(a, name, w, q): im = Image.fromarray(enc(a)); im = im if im.width == w else im.resize((w, round(w * im.height / im.width)), Image.LANCZOS); im.save(WEB + name, quality=q, method=6); print(name, os.path.getsize(WEB + name) // 1024, "kB")
+def cover(g):
+    """Ground that lies hidden under a path or a kerb is black in the light. It gets the light beside it, or it would bleed out along the edge."""
+    from scipy.ndimage import distance_transform_edt
+    a = np.load(OUT + g + "_day.npy").astype(np.float32); dark = a.max(-1) < .02; d, (y, x) = distance_transform_edt(dark, return_indices=True); out = {}
+    for t in ("day", "night"):
+        b = np.load(OUT + f"{g}_{t}.npy").astype(np.float32); k = a.shape[0] // b.shape[0]; m = dark[::k, ::k]; b[m] = b[np.minimum(y[::k, ::k][m] // k, b.shape[0] - 1), np.minimum(x[::k, ::k][m] // k, b.shape[1] - 1)]; out[t] = b
+    return out
 if "nopics" not in sys.argv:
     for g in GROUPS:
-        a = np.load(OUT + g + "_day.npy")[::-1]; big = a.shape[1]; picture(a, g + "-day.webp", big, 72 if g == "ground" else 80); picture(a, g + "-day-s.webp", big // 2, 74); a = np.load(OUT + g + "_night.npy")[::-1]; picture(a, g + "-night.webp", a.shape[1], 70); picture(a, g + "-night-s.webp", a.shape[1] // 2, 66)
+        P = cover(g) if g in ("ground", "around") else {t: np.load(OUT + f"{g}_{t}.npy") for t in ("day", "night")}; a = P["day"][::-1]; big = a.shape[1]; picture(a, g + "-day.webp", big, 72 if g == "ground" else 80); picture(a, g + "-day-s.webp", big // 2, 74); a = P["night"][::-1]; picture(a, g + "-night.webp", a.shape[1], 70); picture(a, g + "-night-s.webp", a.shape[1] // 2, 66)
     a = np.load(OUT + "sky_day.npy")[::-1]; h = a.shape[0]; a = a[int(h * (90 - 50) / 180):int(h * (90 + 10) / 180)]; picture(a, "sky-day.webp", a.shape[1], 82); picture(a, "sky-day-s.webp", 2048, 76)
     for t in ("day", "night"): picture(np.load(OUT + f"reflect_{t}.npy")[::-1], f"reflect-{t}.webp", 1024, 78)

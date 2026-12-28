@@ -43,7 +43,7 @@ export function materials(u: Shared) {
     /** Things drawn many times. aLit: sun, sky, moment of the step, 1 while walking. */
     prop: () => make({
       vertexShader: `attribute vec4 color; attribute vec4 color_1; attribute vec4 color_2; attribute vec4 aLit; varying vec3 vW; varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; uniform float uNear;
-        void main() { vNear = smoothstep(uNear * 0.94, uNear, distance(cameraPosition, instanceMatrix[3].xyz + vec3(0.0, 2.0, 0.0))); vSun = color; vSky = color_2.rgb; vNight = color_1.rgb; vL = aLit.xy; vec3 p = position;
+        void main() { vNear = clamp(smoothstep(uNear * 0.94, uNear, distance(cameraPosition, instanceMatrix[3].xyz + vec3(0.0, 2.0, 0.0))) * 1.1 - 0.05, 0.0, 1.0); vSun = color; vSky = color_2.rgb; vNight = color_1.rgb; vL = aLit.xy; vec3 p = position;
           if (aLit.w > 0.5) { float low = step(p.y, 1.42) * max(step(0.2, abs(p.x)), step(p.y, 0.9)); p.z *= mix(1.0, cos(aLit.z), low); p.y += 0.022 * abs(sin(aLit.z)); }
           vec4 w = modelMatrix * instanceMatrix * vec4(p, 1.0); vW = w.xyz; vNor = mat3(instanceMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; ${FRAG} void main() { if (vNear < 0.999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))) >= vNear) discard; vec3 sky = dec(vSky), c = (dec(vSun.rgb) * vL.x + sky * vL.y) * uDay + sky * vec3(2.4, 1.75, 1.15) * (1.0 - smoothstep(0.05, 0.5, vL.y)) * (0.55 + 0.75 * uLamp) + sky * vec3(1.5, 1.05, 0.7) * uLamp * 0.42 + dec(vNight) * uLamp * 0.5;
@@ -72,7 +72,7 @@ export function materials(u: Shared) {
     line: () => make({
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       vertexShader: "attribute vec2 aAt; varying vec2 vA; varying vec3 vW; void main() { vA = aAt; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
-      fragmentShader: "uniform float uDraw; uniform float uTime; varying vec2 vA; varying vec3 vW; void main() { float on = smoothstep(uDraw + 0.002, uDraw - 0.02, vA.x) * min(1.0, uDraw * 6.0), head = exp(-abs(vA.x - uDraw) * 60.0) * step(uDraw, 0.995), up = vA.y; vec3 c = mix(vec3(0.46, 0.33, 1.0), vec3(1.0), 0.35) * (up < 0.0 ? 2.6 : pow(1.0 - up, 3.0) * 0.42) * (on + head * 2.0); gl_FragColor = vec4(c, 1.0); }",
+      fragmentShader: "uniform float uDraw; uniform float uTime; varying vec2 vA; varying vec3 vW; void main() { float on = smoothstep(uDraw + 0.002, uDraw - 0.02, vA.x) * min(1.0, uDraw * 6.0), head = exp(-abs(vA.x - uDraw) * 60.0) * step(uDraw, 0.995), up = vA.y; vec3 c = mix(vec3(0.46, 0.33, 1.0), vec3(1.0), 0.35) * (up < 0.0 ? 2.6 : pow(1.0 - up, 4.0) * 0.15) * (on + head * 2.0); gl_FragColor = vec4(c, 1.0); }",
     }, { uDraw: { value: 0 } }),
     /** Soft shadow under what moves. */
     shade: () => make({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,

@@ -326,7 +326,7 @@ def around():
     """The ground up to the horizon picture: streets that lead on, lawns and trees. What stands behind them belongs to the emirate (emirates.py)."""
     r = np.random.default_rng(21)
     with group("around"):
-        flat(-250, 250, 98, 260, -.02, "grass_dry"); flat(-250, -78, -80, 98, -.02, "grass_dry"); flat(104, 250, -80, 98, -.02, "grass_dry"); flat(-78, 104, -84, -46, -.01, "grass"); flat(-420, 430, -330, -84, -.03, "sand"); [flat(x, x + 3, -84, -46, .0, "paving") for x in (-44, 0, 52)]; flat(-78, 104, -66, -63, .005, "paving")
+        flat(-250, 250, 98, 260, -.02, "grass_dry"); flat(-250, -78, -80, 98, -.02, "grass_dry"); flat(104, 250, -80, 98, -.02, "grass_dry"); flat(-78, 104, -84, -46, -.01, "grass"); flat(-420, 430, -330, -84, -.03, "sand"); [flat(x, x + 3, -84, -46, .03, "paving") for x in (-44, 0, 52)]; flat(-78, 104, -66, -63, .035, "paving")
         for x0, x1, y0, y1 in ((-250, -78, -26, -12), (104, 250, -26, -12), (-250, -78, 26, 35), (104, 250, 26, 35), (-6, 8, 98, 260), (-250, 250, 150, 162)): flat(x0, x1, y0, y1, 0, "asphalt")
         for x0, x1, y0, y1 in ((-250, 250, 146, 149.6), (-250, 250, 162.4, 166), (-10, -6.4, 98, 146), (8.4, 12, 98, 146)): flat(x0, x1, y0, y1, .02, "paving")
     for k in range(150):

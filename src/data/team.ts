@@ -20,4 +20,4 @@ export const TEAM: TeamMember[] = [
   { photo: mahiImg, portrait: mahiPortrait, cutout: mahiCutout, name: "Mahi", role: "Documents processing", text: "Manages documents, applications and processing.", does: ["Document checks", "Applications"] },
 ];
 /** Who holds consultations in each language (the booking calendar uses the same people). */
-export const CONSULTATION_LANGUAGES = [["English", "Samil"], ["Filipino", "Junji"], ["Urdu", "Ali"]] as const;
+export const CONSULTATION_LANGUAGES = [["English", "Samil"], ["Filipino", "Chai"], ["Urdu", "Ali"]] as const;

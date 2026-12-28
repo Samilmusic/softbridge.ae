@@ -22,12 +22,12 @@ const LIVE = "https://softbridge.ae";
 function useLiveLinks() { React.useEffect(() => { const f = (e: MouseEvent) => { const a = (e.target as Element).closest?.("a"); const h = a?.getAttribute("href"); if (a && h?.startsWith("/")) { a.href = LIVE + h; a.target = "_blank"; a.rel = "noopener"; } }; document.addEventListener("click", f, true); return () => document.removeEventListener("click", f, true); }, []); }
 
 function Preview() {
-  useLiveLinks(); const b = useBrief(), nav = ["Services", "Free zones", "Mainland", "Pricing"];
+  useLiveLinks(); const b = useBrief(), nav = [["Global Company Formation", "/usa-company-formation"], ["Services", "/services"], ["Free zones", "/free-zones"], ["Mainland", "/mainland"], ["Pricing", "/pricing"]];
   return (
     <div className="sb-page" data-home="">
       <div className="absolute inset-x-0 top-0 z-50" data-over-map=""><header><div className="sb-container flex h-[68px] items-center justify-between gap-4 lg:h-[80px]">
         <span className="flex items-center gap-2.5"><img src={`${import.meta.env.BASE_URL}logo-sb.png`} alt="" width={46} height={46} style={{ filter: "brightness(0) invert(1)" }} /><span className="text-[23px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span></span>
-        <nav className="hidden items-center lg:flex">{nav.map((n) => <a key={n} href={`/${n.toLowerCase().replace(" ", "-")}`} className="px-3.5 py-2.5 text-[16px]">{n}</a>)}</nav>
+        <nav className="hidden items-center lg:flex">{nav.map(([n, to]) => <a key={to} href={to} className="px-3.5 py-2.5 text-[16px]">{n}</a>)}</nav>
         <span className="flex gap-2"><a href="/contact" aria-label="Contact" className="sb-btn-light !min-h-[46px] !px-4"><Phone className="h-[18px] w-[18px]" /></a><a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a><span className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden"><Menu className="h-5 w-5" /></span></span>
       </div></header></div>
       <main><BusinessSimulator />

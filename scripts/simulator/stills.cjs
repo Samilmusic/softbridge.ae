@@ -11,7 +11,7 @@ async function shoot(w, h, tag, frame, list) {
   await p.goto(url); await p.waitForFunction(() => window.__stage, null, { timeout: 30000 }); await p.evaluate(() => window.__stage.step(0.05, false)); await p.waitForSelector("[data-live]", { timeout: 60000 }); await p.addStyleTag({ content: HIDE });
   await p.evaluate(() => { document.querySelectorAll("[data-glass]").forEach((e) => e.removeAttribute("data-glass")); document.querySelector(".sim").append(document.createElement("i")); }); await p.waitForLoadState("networkidle"); await p.waitForTimeout(900);
   for (const [name, business, at] of list) {
-    await p.evaluate(([business, at, f]) => { const s = window.__stage; s.set({ business, at, map: false, emirate: null, pins: [], team: 0, brand: null, plan: at === "launch" }); s.safe({ x: innerWidth * f[0], y: innerHeight * f[1], w: innerWidth * f[2], h: innerHeight * f[3] }); for (let i = 0; i < 40; i++) s.step(0.2, false); s.step(0.05, true); s.step(0.05, true); }, [business, at, frame]);
+    await p.evaluate(([business, at, f]) => { const s = window.__stage; s.set({ business, at, map: false, arrival: false, where: "dubai", emirate: null, pins: [], team: 0, brand: null, plan: at === "launch" }); const r = document.querySelector(".sim-room").getBoundingClientRect(); s.safe(at ? { x: innerWidth * f[0], y: innerHeight * f[1], w: innerWidth * f[2], h: innerHeight * f[3] } : { x: r.x, y: r.y, w: r.width, h: r.height }); for (let i = 0; i < 40; i++) s.step(0.2, false); s.step(0.05, true); s.step(0.05, true); }, [business, at, frame]);
     await p.waitForTimeout(200); await sharp(await p.screenshot({ timeout: 60000 })).webp({ quality: 74 }).toFile(path.join(OUT, `still-${name}${tag}.webp`));
   }
   await b.close();

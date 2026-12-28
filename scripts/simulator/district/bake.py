@@ -1,5 +1,6 @@
 """bake.py <group> <size> <samples> [night]: path-traced light for one group, written as linear float arrays to $OUT (default /tmp/bl/out).
-Groups: ground restaurant shop office logistics around (texture and corner colours), props (corner colours in sun and in sky light), sky (the surrounding picture)."""
+Groups: ground restaurant shop office logistics around (texture and corner colours), props (corner colours in sun and in sky light), sky (the surrounding picture),
+view:<emirate> (the horizon of one emirate: 200 degrees around north, 3 below to 17 above, seen from the middle of the district)."""
 import math, os, subprocess, sys, time
 import bpy, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -55,7 +56,9 @@ def denoise(rgb, albedo):
 
 def bake(objs, kind, target, samples, margin=3, passes=None):
     s = bpy.context.scene; world.cycles(samples, False); s.cycles.use_adaptive_sampling = False; s.render.bake.margin = margin; s.render.bake.view_from = "ACTIVE_CAMERA"; s.render.bake.target = target
-    for o in bpy.context.view_layer.objects: o.select_set(False)
+    bpy.context.view_layer.update()
+    for o in bpy.context.view_layer.objects:
+        if o: o.select_set(False)
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]; k = dict(type=kind, target=target, margin=margin, use_clear=True)
     if passes: k["pass_filter"] = passes
@@ -74,7 +77,7 @@ def say(*a): print(f"[{GROUP} {tag} {time.time() - t0:.0f}s]", *a, flush=True)
 
 
 def main():
-    w = world.make(night=night, live=False); world.camera(EYE, AIM, 50); made = w["made"]; say("built")
+    w = world.make(night=night, live=False, emirate=GROUP[5:] if GROUP.startswith("view:") else None); world.camera(EYE, AIM, 50); made = w["made"]; say("built")
     if GROUP == "props":
         res = {}; s = bpy.context.scene
         for o in list(s.collection.objects):
@@ -84,7 +87,7 @@ def main():
             for k in ("vertex", "atlas"):
                 o = made.get(("prop:" + n, k))
                 if o: o.location = (i * 22, 0, 0); s.collection.objects.link(o); corners(o); objs.append((n, k, o))
-                if o and n.split("_")[0] in ("palm", "tree"):  # leaves let light through: they are lit from both sides
+                if o and n.split("_")[0] in ("palm", "tree", "planting"):  # leaves let light through: they are lit from both sides
                     b = world.mesh("back" + n + k, [(f[0][::-1], f[1], f[2]) for f in kit.FACES["prop:" + n] if f[2] == k]); b.location = (i * 22, 60, 0); s.collection.objects.link(b); corners(b); objs.append((n, k + "~", b))
         for part in (("night",) if night else ("sun", "sky")):
             for l in bpy.data.objects:
@@ -98,6 +101,11 @@ def main():
                 res[f"{n}|{k}|{part}"] = a
             say(part)
         np.savez_compressed(OUT + f"props_{tag}.npz", **res); return
+    if GROUP.startswith("view:"):
+        for o in list(bpy.context.scene.collection.objects):
+            if o.type == "MESH" and not o.name.startswith("far"): o.hide_render = True
+        s = bpy.context.scene; c = s.camera; c.location = (0, -20, 9); c.rotation_euler = (math.pi / 2, 0, 0); d = c.data; d.type = "PANO"; d.panorama_type = "EQUIRECTANGULAR"; d.longitude_min, d.longitude_max, d.latitude_min, d.latitude_max = (math.radians(q) for q in (-100, 100, -3, 17))
+        world.cycles(samples); s.render.film_transparent = True; s.render.image_settings.color_mode = "RGBA"; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = size, size // 10, 100; s.render.image_settings.file_format = "OPEN_EXR"; s.render.image_settings.color_depth = "32"; n = f"view_{GROUP[5:]}_{tag}"; s.render.filepath = OUT + n + ".exr"; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(OUT + n + ".exr"); im.colorspace_settings.name = "Non-Color"; np.save(OUT + n + ".npy", pixels(im).astype(np.float16)); say("drawn"); return  # the fourth value is what covers the sky
     if GROUP == "sky":
         for o in list(bpy.context.scene.collection.objects):
             if o.type == "MESH" and not o.name.startswith("far"): o.hide_render = "reflect" not in sys.argv

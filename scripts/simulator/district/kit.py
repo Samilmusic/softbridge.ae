@@ -103,6 +103,16 @@ def window_side(y0, y1, z0, z1, x, cols=1, rows=1, frame=0.06, depth=0.12, mat="
     for i in range(rows + 1): z = z0 + (z1 - z0) * i / rows; box(a, b, y0, y1, z - frame / 2, z + frame / 2, mat)
 
 
+def normals(faces, crease=.62):
+    """One normal per corner: shared across a curved surface, kept apart at edges."""
+    n = []; pts = np.concatenate([f[0] for f in faces])
+    for f in faces: q = f[0]; k = np.cross(q[1] - q[0], q[2] - q[0]) + (np.cross(q[2] - q[0], q[3] - q[0]) if len(q) > 3 else 0); n += [k] * len(q)
+    n = np.array(n); u = n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12); out = u.copy(); _, key = np.unique(np.round(pts, 3), axis=0, return_inverse=True); key = key.ravel(); order = np.argsort(key, kind="stable")
+    for g in np.split(order, np.flatnonzero(np.diff(key[order])) + 1):
+        if 1 < len(g) < 80: w = (u[g] @ u[g].T > crease).astype(float) @ n[g]; out[g] = w / (np.linalg.norm(w, axis=1, keepdims=True) + 1e-12)
+    return out
+
+
 # ---- materials ------------------------------------------------------------------------------------------------------
 MATS = {}
 
@@ -167,7 +177,7 @@ def materials():
     surface("paving_dark", "#7d7873", "#6b6661", 0.68, scale=0.6, detail=10, joints=(0.6, 0.6, 0.007, "#4a4642", 0), vary=0.16, bevel=0)
     surface("plaza", "#d6cdbf", "#c9bda9", 0.5, scale=0.35, detail=10, joints=(1.5, 1.5, 0.007, "#8d8374", 0), vary=0.07, bevel=0)
     surface("yard", "#a9a59d", "#96928b", 0.8, scale=0.25, detail=12, joints=(6, 6, 0.03, "#5c5954", 0), vary=0.06, bevel=0)
-    surface("grass", "#55703a", "#3f5a2c", 0.95, scale=3.5, detail=12, bump=0.9, bevel=0); surface("soil", "#6a5239", "#4f3c29", 0.95, scale=6, bevel=0); surface("sand", "#cdb48c", "#bfa57c", 0.95, scale=0.2, detail=12, bevel=0)
+    surface("grass", "#55703a", "#3f5a2c", 0.95, scale=3.5, detail=12, bump=0.9, bevel=0); surface("grass_dry", "#7c7a4c", "#94885c", 0.95, scale=.35, detail=14, bump=0.6, bevel=0); surface("soil", "#6a5239", "#4f3c29", 0.95, scale=6, bevel=0); surface("sand", "#cdb48c", "#bfa57c", 0.95, scale=0.2, detail=12, bevel=0)
     surface("limestone", "#ddd0ba", "#cdbda2", 0.72, scale=0.8, detail=12, joints=(1.35, 0.68, 0.006, "#8f8169", 0.5), vary=0.08, bump=0.12)
     surface("travertine", "#d9c6a8", "#c4ab86", 0.6, scale=0.9, detail=12, stretch=(0.4, 0.4, 5), joints=(1.5, 0.75, 0.005, "#8e795a", 0), vary=0.07, bump=0.15)
     surface("render", "#ece6db", "#e1d9cb", 0.85, scale=1.2, detail=10, bump=0.12); surface("white", "#eeeeec", "#e4e4e1", 0.45, scale=0.6); surface("concrete", "#aaa59d", "#908b83", 0.8, scale=0.5, detail=14, bump=0.15, joints=(2.4, 1.2, 0.007, "#6b665f", 0))
@@ -177,12 +187,12 @@ def materials():
     surface("wood", "#9a6c43", "#7a5230", 0.5, scale=1.1, detail=8, stretch=(1, 1, 9), bump=0.05); surface("deck", "#a57e57", "#86623f", 0.62, scale=0.9, detail=8, stretch=(0.5, 6, 1), joints=(3, 0.14, 0.008, "#3f2e1e", 0.4), vary=0.2, bevel=0); surface("oak", "#b48d62", "#99734a", 0.42, scale=0.8, detail=8, stretch=(0.5, 6, 1), joints=(1.8, 0.16, 0.003, "#5a4229", 0.4), vary=0.16, bevel=0)
     surface("marble", "#ece9e4", "#c9c5c0", 0.18, scale=0.9, detail=14, stretch=(1, 0.4, 1)); surface("terrazzo", "#d8d3ca", "#c5bfb4", 0.25, scale=7, detail=3, joints=(1.2, 1.2, 0.004, "#9a9387", 0), bevel=0); surface("tile_green", "#2f5a4a", "#24483b", 0.16, scale=2, joints=(0.3, 0.1, 0.006, "#c7c4ba", 0.5), vary=0.25)
     surface("carpet", "#6f7480", "#5f646f", 0.95, scale=6, bevel=0); surface("fabric", "#e9e2d3", "#ddd4c2", 0.95, scale=3); surface("leather", "#9a5f38", "#7f4a29", 0.45, scale=5); surface("linen_blue", "#5f6f86", "#51607a", 0.9, scale=5); surface("rose", "#c79a8b", "#b58677", 0.8, scale=4); surface("mirror", "#e8eaec", None, 0.03, 1.0, bevel=0)
-    surface("leaf", "#4f7034", "#2f4a1f", 0.6, scale=1.4, bevel=0); surface("leaf_olive", "#7b8a62", "#56663f", 0.6, scale=1.4, bevel=0); surface("palm", "#66803a", "#3f5a26", 0.5, scale=0.9, bevel=0); surface("trunk", "#8b7152", "#5f4a34", 0.95, scale=2.5, stretch=(1, 1, 5), bump=0.6, bevel=0)
+    surface("leaf", "#4f7034", "#2f4a1f", 0.6, scale=1.4, bevel=0); surface("leaf_olive", "#7b8a62", "#56663f", 0.6, scale=1.4, bevel=0); surface("palm", "#66803a", "#3f5a26", 0.5, scale=0.9, bevel=0); surface("trunk", "#83705a", "#574a3b", 0.95, scale=2.5, stretch=(1, 1, 5), bump=0.6, bevel=0)
     surface("violet", "#5b45c9", "#4f3ab8", 0.4, scale=1); surface("carton", "#b98f5f", "#a67c4d", 0.85, scale=2, bevel=0.01); surface("pallet", "#c49d6a", "#a68050", 0.85, scale=3); surface("shrinkwrap", "#dfe4e8", "#cdd4da", 0.25, scale=2)
     for n, c in (("box_blue", "#2f5877"), ("box_rust", "#9c4a2c"), ("box_grey", "#c4c6c4"), ("box_green", "#3e6b56"), ("box_sand", "#c8a56b")): ribbed(n, c, 0.28, 0.5, 0.2)
     surface("solar", "#14223a", "#101b30", 0.12, 0.2, 0.3, joints=(0.55, 0.55, 0.012, "#8a98ac", 0)); surface("rubber", "#1b1b1c", None, 0.85); surface("hivis", "#e88b22", "#d97c18", 0.8)
     for n, c, r in (("car_white", "#e9eaec", 0.3), ("car_silver", "#9aa0a6", 0.25), ("car_black", "#15171b", 0.2), ("car_blue", "#24395c", 0.25), ("car_sand", "#b39f82", 0.28), ("car_red", "#7c1f22", 0.28)): surface(n, c, None, r, 0.15 if n != "car_silver" else 0.6, coat=1.0, bevel=0)
     surface("car_glass", "#0f1418", None, 0.05, bevel=0, spec=0.8); surface("tail", "#8a1016", None, 0.2, bevel=0); surface("head", "#eef2f6", None, 0.1, bevel=0)
     for n, c in (("skin_a", "#c08a63"), ("skin_b", "#8a5a3c"), ("skin_c", "#d9ac86"), ("robe", "#f1f0ec"), ("abaya", "#17171a"), ("navy", "#232d44"), ("grey_cloth", "#7e838c"), ("sand_cloth", "#c5b08d"), ("teal_cloth", "#2f6464"), ("hair", "#1d1713"), ("wine", "#6d2b38")): surface(n, c, None, 0.85, bevel=0)
-    lamp("lamp_warm", "#ffc98c", 22, 26); lamp("lamp_cool", "#ffe9cf", 26, 24); lamp("lamp_soft", "#ffd6a6", 12, 14); lamp("screen", "#9db4ff", 1.6, 3.0); lamp("sign", "#fff4e6", 4, 9); lamp("street", "#ffd9a8", 4, 160); lamp("window_lit", "#ffdcae", 1.4, 3)
+    lamp("lamp_warm", "#ffc98c", 22, 26); lamp("lamp_cool", "#ffe9cf", 26, 24); lamp("lamp_soft", "#ffd6a6", 12, 14); lamp("screen", "#9db4ff", 1.6, 3.0); lamp("sign", "#fff4e6", 4, 9); lamp("street", "#ffd9a8", 4, 160); lamp("road_lamp", "#ffcf8f", 0, 90); lamp("window_lit", "#ffdcae", 1.4, 3)
     glass("glass"); glass("glass_tower", "#a9c0c4", 0.16)

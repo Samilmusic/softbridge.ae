@@ -6,33 +6,33 @@ import * as THREE from "three";
 const MAX = 9;
 const FRAG = `
 precision highp float;
-uniform sampler2D uScene; uniform highp sampler2D uDepth; uniform vec2 uRes; uniform float uDpr; uniform int uCount; uniform vec2 uClip; uniform vec3 uFocus; uniform float uVeil; uniform float uDusk; uniform float uSharp;
+uniform sampler2D uScene; uniform sampler2D uLast; uniform float uMix; uniform highp sampler2D uDepth; uniform vec2 uRes; uniform float uDpr; uniform int uCount; uniform vec2 uClip; uniform vec3 uFocus; uniform float uDusk; uniform float uSharp;
 uniform vec4 uRect[${MAX}]; uniform vec4 uGlass[${MAX}]; // rect: centre, half size in px. glass: radius, blur, tint, presence
 varying vec2 vUv;
 float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 float dist(vec2 uv) { float z = texture2D(uDepth, uv).r * 2.0 - 1.0; return 2.0 * uClip.x * uClip.y / (uClip.y + uClip.x - z * (uClip.y - uClip.x)); }
+// While one place turns into another, the last picture of the old one stays until the new one has come through.
+vec3 pic(vec2 uv, float lod) { vec3 c = textureLod(uScene, uv, lod).rgb; return uMix < 0.999 ? mix(textureLod(uLast, uv, lod).rgb, c, uMix) : c; }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 vec3 soft(vec2 uv, float lod) {
-  if (lod < 0.05) return texture2D(uScene, uv).rgb;
+  if (lod < 0.05) return pic(uv, 0.0);
   vec3 c = vec3(0.0); vec2 r = exp2(lod) * 0.85 / uRes;
-  for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, k = sqrt((float(i) + 0.5) / 12.0); c += min(textureLod(uScene, clamp(uv + vec2(cos(a), sin(a)) * k * r * 1.6, 0.001, 0.999), lod).rgb, vec3(3.0)); }
+  for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, k = sqrt((float(i) + 0.5) / 12.0); c += min(pic(clamp(uv + vec2(cos(a), sin(a)) * k * r * 1.6, 0.001, 0.999), lod), vec3(3.0)); }
   return c / 12.0;
 }
 // Out of focus: gather only from points that are themselves out of focus, so the subject keeps a clean edge.
 vec3 lens(vec2 uv) {
   float d = dist(uv), coc = smoothstep(uFocus.x, uFocus.y, d) * uFocus.z * uDpr;
-  if (coc < 0.6 || uSharp > 0.5) return texture2D(uScene, uv).rgb;
-  vec3 c = texture2D(uScene, uv).rgb; float w = 1.0, turn = hash(uv * uRes) * 6.283;
-  for (int i = 0; i < 18; i++) { float a = float(i) * 2.39996 + turn, k = sqrt((float(i) + 0.5) / 18.0); vec2 q = uv + vec2(cos(a), sin(a)) * k * coc / uRes; float m = smoothstep(uFocus.x, uFocus.y, dist(q)); c += min(textureLod(uScene, q, log2(max(1.0, coc * 0.22))).rgb, vec3(4.0)) * m; w += m; }
+  if (coc < 0.6 || uSharp > 0.5) return pic(uv, 0.0);
+  vec3 c = pic(uv, 0.0); float w = 1.0, turn = hash(uv * uRes) * 6.283;
+  for (int i = 0; i < 18; i++) { float a = float(i) * 2.39996 + turn, k = sqrt((float(i) + 0.5) / 18.0); vec2 q = uv + vec2(cos(a), sin(a)) * k * coc / uRes; float m = smoothstep(uFocus.x, uFocus.y, dist(q)); c += min(pic(q, log2(max(1.0, coc * 0.22))), vec3(4.0)) * m; w += m; }
   return c / w;
 }
 void main() {
   vec2 px = vUv * uRes;
   vec3 col = lens(vUv);
-  vec3 bloom = max(textureLod(uScene, vUv, 3.0).rgb - 0.9, 0.0) * 0.10 + max(textureLod(uScene, vUv, 5.0).rgb - 0.75, 0.0) * 0.16 + max(textureLod(uScene, vUv, 6.6).rgb - 0.6, 0.0) * 0.14;
+  vec3 bloom = max(pic(vUv, 3.0) - 0.9, 0.0) * 0.10 + max(pic(vUv, 5.0) - 0.75, 0.0) * 0.16 + max(pic(vUv, 6.6) - 0.6, 0.0) * 0.14;
   col += min(bloom, vec3(0.6));
-  // Haze between the street and the map: soft banks of it, never a flat colour.
-  if (uVeil > 0.001) { vec2 q = vUv * vec2(uRes.x / uRes.y, 1.0) * 2.2; float n = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { n += a * (sin(q.x * 1.7 + sin(q.y * 1.3 + float(i))) * sin(q.y * 1.9 + sin(q.x * 1.1 - float(i))) * 0.5 + 0.5); q = q * 1.9 + 3.1; a *= 0.5; } float k = smoothstep(0.0, 1.0, uVeil * 1.7 - n * 0.7); col = mix(col, mix(vec3(0.62, 0.60, 0.62), vec3(0.80, 0.74, 0.70), n), k); }
   for (int i = 0; i < ${MAX}; i++) {
     if (i >= uCount) break;
     vec2 c = uRect[i].xy, b = uRect[i].zw, p = px - c; float r = min(uGlass[i].x, min(b.x, b.y)), on = uGlass[i].w;
@@ -69,13 +69,13 @@ export class Lens {
   private born = new WeakMap<Element, number>(); private seen: Element[] = []; private mo: MutationObserver;
   /** Distances where the blur starts and is complete, and its size in px. */
   focus = new THREE.Vector3(40, 80, 7);
-  /** Haze over everything, 0 to 1; evening, 0 to 1; no blur by distance. */
-  veil = 0; dusk = 0; sharp = false;
+  /** How much of the new picture shows over the one that was held; evening, 0 to 1; no blur by distance. */
+  mix = 1; dusk = 0; sharp = false;
 
   constructor(private renderer: THREE.WebGLRenderer, private canvas: HTMLCanvasElement, private root: HTMLElement, changed: () => void, samples = 4) {
     this.rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) });
     this.mat = new THREE.ShaderMaterial({
-      uniforms: { uScene: { value: this.rt.texture }, uDepth: { value: this.rt.depthTexture }, uRes: { value: new THREE.Vector2(4, 4) }, uDpr: { value: 1 }, uCount: { value: 0 }, uClip: { value: new THREE.Vector2(1, 100) }, uFocus: { value: this.focus }, uVeil: { value: 0 }, uDusk: { value: 0 }, uSharp: { value: 0 },
+      uniforms: { uScene: { value: this.rt.texture }, uDepth: { value: this.rt.depthTexture }, uRes: { value: new THREE.Vector2(4, 4) }, uDpr: { value: 1 }, uCount: { value: 0 }, uClip: { value: new THREE.Vector2(1, 100) }, uFocus: { value: this.focus }, uLast: { value: null as THREE.Texture | null }, uMix: { value: 1 }, uDusk: { value: 0 }, uSharp: { value: 0 },
         uRect: { value: Array.from({ length: MAX }, () => new THREE.Vector4()) }, uGlass: { value: Array.from({ length: MAX }, () => new THREE.Vector4()) } },
       vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: FRAG, depthTest: false, depthWrite: false,
     });
@@ -84,6 +84,13 @@ export class Lens {
     this.mo.observe(root, { childList: true, subtree: true }); this.find();
   }
   private find() { const now = [...this.root.querySelectorAll("[data-glass]")]; for (const el of this.seen) if (!now.includes(el)) el.removeAttribute("data-lens"); this.seen = now; }
+  private last: THREE.WebGLRenderTarget | null = null; private drawn = false;
+  /** Keeps the picture that is on the screen now, so that the next one can come through it. */
+  hold() {
+    if (!this.drawn) return; const u = this.mat.uniforms, { x, y } = u.uRes.value as THREE.Vector2; const was = this.last; if (!was || was.width !== x || was.height !== y) { was?.dispose(); this.last = new THREE.WebGLRenderTarget(x, y, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }); }
+    this.copy.uniforms.t.value = this.rt.texture; this.quad.material = this.copy; this.renderer.setRenderTarget(this.last); this.renderer.render(this.scene, this.cam); this.renderer.setRenderTarget(null); this.quad.material = this.mat; u.uLast.value = this.last!.texture; this.mix = 0;
+  }
+  private copy = new THREE.ShaderMaterial({ uniforms: { t: { value: null as THREE.Texture | null } }, vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: "uniform sampler2D t; varying vec2 vUv; void main() { gl_FragColor = texture2D(t, vUv); }", depthTest: false, depthWrite: false, toneMapped: false });
   resize(w: number, h: number, dpr: number) { const W = Math.round(w * dpr), H = Math.round(h * dpr); this.rt.setSize(W, H); this.mat.uniforms.uRes.value.set(W, H); this.mat.uniforms.uDpr.value = dpr; }
   render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, now: number) {
     const u = this.mat.uniforms, dpr = u.uDpr.value as number, H = u.uRes.value.y as number, c = this.canvas.getBoundingClientRect(); let n = 0;
@@ -98,8 +105,8 @@ export class Lens {
       (u.uRect.value as THREE.Vector4[])[n].set((r.left - c.left + r.width / 2) * dpr, H - (r.top - c.top + r.height / 2) * dpr, (r.width / 2) * dpr, (r.height / 2) * dpr);
       (u.uGlass.value as THREE.Vector4[])[n].set(parseFloat(getComputedStyle(el).borderTopLeftRadius) * dpr, blur + Math.log2(dpr), tint, on); n++;
     }
-    u.uCount.value = n; u.uVeil.value = this.veil; u.uDusk.value = this.dusk; u.uSharp.value = this.sharp ? 1 : 0; u.uClip.value.set(camera.near, camera.far);
-    this.renderer.setRenderTarget(this.rt); this.renderer.render(scene, camera); this.renderer.setRenderTarget(null); this.renderer.render(this.scene, this.cam);
+    u.uCount.value = n; u.uMix.value = this.last ? this.mix : 1; u.uDusk.value = this.dusk; u.uSharp.value = this.sharp ? 1 : 0; u.uClip.value.set(camera.near, camera.far);
+    this.drawn = true; this.renderer.setRenderTarget(this.rt); this.renderer.render(scene, camera); this.renderer.setRenderTarget(null); this.renderer.render(this.scene, this.cam);
   }
-  dispose() { for (const el of this.seen) el.removeAttribute("data-lens"); this.mo.disconnect(); this.rt.depthTexture?.dispose(); this.rt.dispose(); this.mat.dispose(); this.quad.geometry.dispose(); }
+  dispose() { for (const el of this.seen) el.removeAttribute("data-lens"); this.mo.disconnect(); this.rt.depthTexture?.dispose(); this.rt.dispose(); this.last?.dispose(); this.copy.dispose(); this.mat.dispose(); this.quad.geometry.dispose(); }
 }

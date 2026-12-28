@@ -12,6 +12,8 @@
 .sim[data-live] .sim-canvas:active { cursor: grabbing; }
 .sim-still { position: absolute; inset: 0; overflow: hidden; }
 .sim-still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A landmark stands a little higher than in the middle, clear of the questions. */
+.sim-still [data-far] img { top: auto; bottom: 0; height: 118%; max-width: none; }
 .sim-shot { opacity: 0; transition: opacity 0.9s ease; } .sim-shot[data-on] { opacity: 1; }
 .sim-atlasflat { position: absolute; inset: 0; animation: sim-in 0.9s ease; }
 .sim-flatmap { position: absolute; inset: 160px 12px 46%; width: calc(100% - 24px); height: calc(54% - 160px); overflow: visible; }
@@ -72,7 +74,7 @@
 .sim-own-field { display: grid; grid-template-columns: 1fr auto; margin-top: 6px; padding: 4px; border-radius: 999px; background: rgb(8 10 22 / 0.46); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); } .sim-own-field:focus-within { box-shadow: inset 0 0 0 2px #fff; }
 .sim .sim-own-field input { min-width: 0; height: 44px; padding: 0 6px 0 15px; background: none; color: #fff; font-size: 16px; outline: none; text-overflow: ellipsis; } .sim-own-field input::placeholder { color: rgb(255 255 255 / 0.74); opacity: 1; }
 .sim-own-field button { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #fff; color: var(--night); transition: opacity 0.2s, background 0.2s; } .sim-own-field button svg { width: 20px; height: 20px; } .sim-own-field button:disabled { background: rgb(255 255 255 / 0.18); color: #fff; }
-.sim-heard { margin-top: 8px; font-size: 14.5px; line-height: 1.35; color: rgb(255 255 255 / 0.92); overflow-wrap: anywhere; } .sim-heard strong { font-weight: 600; }
+.sim-heard { margin-top: 8px; font-size: 14.5px; line-height: 1.35; color: rgb(255 255 255 / 0.92); overflow-wrap: anywhere; } .sim-heard strong { font-weight: 600; } .sim-heard a { text-decoration: underline; text-underline-offset: 3px; }
 .sim-said { display: grid; gap: 9px; margin: 14px 0 0; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 0.2); font-size: 15px; } .sim-said div { display: grid; grid-template-columns: 118px 1fr; gap: 10px; line-height: 1.35; } .sim-said dt { color: rgb(255 255 255 / 0.86); } .sim-said dd { margin: 0; overflow-wrap: anywhere; }
 
 /* The plan */

@@ -29,7 +29,7 @@ const slowNet = () => {
 };
 interface Journey { text: string; answers: Answers; past: { id: StepId; answers: Answers }[] }
 /** What was made of the last typed answer; `heard` is null when the words are only passed on. */
-interface Echo { said: string; heard: string | null }
+interface Echo { said: string; heard: string | null; link?: { label: string; href: string } }
 const NEW: Journey = { text: "", answers: {}, past: [] }, NO_BRAND: Brand = { name: "", style: 0, color: 0 };
 /** Where the camera stands while a question is open. */
 const STAGE_OF: Record<StepId, StageId> = { nature: "activity", extra: "activity", kind: "activity", detail: "activity", emirate: "jurisdiction", market: "jurisdiction", office: "licence", visas: "visas", remote: "cost" };
@@ -79,7 +79,7 @@ export function BusinessSimulator() {
   };
   const begin = (t: string) => { const text = t.trim(); if (text.length < 2) return; input.current?.blur(); setPlaceKey(null); setDraft(text); setNaming(false); setEcho(null); setJ({ text, answers: {}, past: [] }); travel(null, {}, text); };
   const answer = (id: StepId, a: Answers, e: Echo | null = null) => { setEcho(e); const next = { ...j.answers, ...a }; setPlaceKey(null); setJ({ ...j, answers: next, past: [...j.past, { id, answers: j.answers }] }); travel(j.answers, next, j.text); };
-  const tell = (id: StepId, words: string) => { const w = words.trim(); if (!w) return; const x = readOwn(id, w, j.text, j.answers); answer(id, x.set, { said: w, heard: x.heard }); };
+  const tell = (id: StepId, words: string) => { const w = words.trim(); if (!w) return; const x = readOwn(id, w, j.text, j.answers); answer(id, x.set, { said: w, heard: x.heard, link: x.link }); };
   const remark = (words: string) => { const w = words.trim(); if (!w) return; const x = readRemark(w, j.answers); setEcho({ said: w, heard: x.heard }); if (x.set.emirate) setPlaceKey(null); setJ({ ...j, answers: { ...j.answers, ...x.set } }); };
   const back = () => { halt(); setPicked(null); setEcho(null); if (j.past.length) setJ({ ...j, answers: j.past[j.past.length - 1].answers, past: j.past.slice(0, -1) }); else again(true); };
   const again = (keep = false) => { halt(); setPicked(null); setEcho(null); setNaming(false); saveBrief(null); setJ(NEW); setPlaceKey(null); if (!keep) { setDraft(""); setBrand(NO_BRAND); } requestAnimationFrame(() => input.current?.focus({ preventScroll: true })); };
@@ -152,7 +152,7 @@ export function BusinessSimulator() {
         )}
 
         {phase === "ask" && (
-          <div className="sim-dock sim-ask sim-glass" data-glass="3.8,0.60">
+          <div className="sim-dock sim-ask sim-glass" data-glass="3.8,0.76">
             <div className="sim-ask-top">
               <button type="button" onClick={back} className="sim-round" aria-label="Back"><ArrowLeft aria-hidden /></button>
               <p>{family ? <>Forming your <strong>{label}</strong></> : <>“{label}”</>}</p>
@@ -167,7 +167,7 @@ export function BusinessSimulator() {
         )}
 
         {phase === "plan" && brief && (
-          <div className="sim-plan sim-glass" data-glass="4,0.62" data-short={!facts || undefined}>
+          <div className="sim-plan sim-glass" data-glass="4,0.76" data-short={!facts || undefined}>
             <div className="sim-plan-head"><p>{!facts ? "A consultant checks this first" : "Your company formation plan"}</p><button type="button" onClick={() => again()} className="sim-again"><RotateCcw aria-hidden />Start again</button></div>
             <h2 ref={heading} tabIndex={-1}>{reserved ? i.reserved : !facts ? "Your business, in your words" : `${label} in ${facts.where.value}`}</h2>
             {reserved && <p className="sim-lead">This field has its own regulator. We do not name a jurisdiction or a price until a consultant has checked your exact activity with it.</p>}
@@ -198,7 +198,7 @@ function Rail({ at, known, sure, open, onPick }: { at: StageId; known: Record<St
   const row = React.useRef<HTMLOListElement>(null), n = index(at);
   React.useEffect(() => { const el = row.current, on = el?.children[n] as HTMLElement | undefined; if (el && on) el.scrollTo({ left: on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2, behavior: calm() ? "auto" : "smooth" }); }, [n]);
   return (
-    <nav className="sim-rail sim-glass" data-glass="3.2,0.52" aria-label="Steps of the company formation">
+    <nav className="sim-rail sim-glass" data-glass="3.2,0.66" aria-label="Steps of the company formation">
       <ol ref={row}>{STAGES.map(([id, t], k) => { const v = known[id], held = open && !!v && !sure(id), done = !!v && k !== n && sure(id), inside = <><i aria-hidden>{done ? <Check /> : k + 1}</i><span>{t}</span><b>{held ? (id === "cost" ? "To be quoted" : "To confirm") : v ?? (id === "launch" ? (open ? "Next steps" : "") : k === n ? "Now" : "")}</b></>;
         return <li key={id} data-on={k === n || undefined} data-done={done || undefined} data-held={held || undefined} aria-current={k === n ? "step" : undefined}>{open ? <button type="button" onClick={() => onPick(id)}>{inside}</button> : <div>{inside}</div>}</li>; })}</ol>
     </nav>
@@ -209,7 +209,7 @@ const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en
 const NEXT = ["You send your passport copy and sign the papers.", "We file, follow every approval and collect the licence.", "Visas, tax registration and the bank file follow."];
 /** What we made of the last typed answer. */
 function Heard({ echo }: { echo: Echo | null }) {
-  return echo ? <p className="sim-heard" role="status">{echo.heard ? <>We read “{echo.said}” as <strong>{echo.heard}</strong>.</> : <>“{echo.said}” goes to your consultant exactly as you wrote it.</>}</p> : null;
+  return echo ? <p className="sim-heard" role="status">{echo.heard ? <>We read “{echo.said}” as <strong>{echo.heard}</strong>.</> : <>“{echo.said}” goes to your consultant exactly as you wrote it.</>}{echo.link && <> <a href={echo.link.href}>{echo.link.label}</a></>}</p> : null;
 }
 /** Every question can be answered in the visitor's own words. */
 function OwnWords({ step, onTell }: { step: Step; onTell: (words: string) => void }) {

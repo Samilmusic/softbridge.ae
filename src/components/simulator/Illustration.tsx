@@ -20,7 +20,7 @@ function Blend({ shot }: { shot: Shot }) {
   React.useEffect(() => { setOn(false); }, [shot.src]);
   React.useEffect(() => { if (!on || !next) return; const t = window.setTimeout(() => { setBelow(next); setOn(false); }, 950); return () => clearTimeout(t); }, [on, next?.src]); // eslint-disable-line react-hooks/exhaustive-deps
   const show = (im: HTMLImageElement) => { const src = shot.src; (im.decode?.() ?? Promise.resolve()).catch(() => {}).then(() => { if (src === shot.src) setOn(true); }); };
-  const pic = (x: Shot, top: boolean) => <picture key={x.src} className={top ? "sim-shot" : undefined} data-on={(top && on) || undefined}><source media={x.at} srcSet={x.tall} /><img src={x.src} alt="" fetchPriority="high" onLoad={top ? (e) => show(e.currentTarget) : undefined} /></picture>;
+  const pic = (x: Shot, top: boolean) => <picture key={x.src} className={top ? "sim-shot" : undefined} data-far={x.src.includes("still-arrival") || undefined} data-on={(top && on) || undefined}><source media={x.at} srcSet={x.tall} /><img src={x.src} alt="" fetchPriority="high" onLoad={top ? (e) => show(e.currentTarget) : undefined} /></picture>;
   return <>{pic(below, false)}{next && pic(next, true)}</>;
 }
 

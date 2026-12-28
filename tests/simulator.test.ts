@@ -50,6 +50,7 @@ describe("own words", () => {
     expect(tell("Consultancy", { emirate: ["JLT"] }).i.zone).toBe("dmcc"); expect(tell("Consultancy", { detail: ["tax"] }).i.reserved).toBeTruthy();
     expect(tell("Trading company", { detail: ["dates and coffee"], office: ["storage for pallets"], market: ["Germany"] }).i).toMatchObject({ detail: "food", office: "warehouse", market: "international" });
   });
+  test("a place outside the UAE leads to the division that covers it", () => { expect(readOwn("emirate", "London", "Restaurant", {}).link?.href).toBe("/uk-company-formation"); expect(readOwn("emirate", "Delaware", "Restaurant", {}).link?.href).toBe("/usa-company-formation"); expect(readOwn("emirate", "somewhere by the sea", "Restaurant", {}).link).toBeUndefined(); });
   test("people are counted, a family is not", () => { for (const [t, n] of [["me and my wife and two kids", 1], ["me, my partner and 4 staff", 6], ["5 to 7 people", 7], ["just me", 1], ["no visas", 0], ["not sure", null]] as [string, number | null][]) expect(peopleIn(t)).toBe(n); });
   test("a remark changes the plan and is kept", () => { const r = readRemark("4 visas and we open in Fujairah in May", {}); expect(r.set).toMatchObject({ visas: 4, emirate: "Fujairah", notes: ["4 visas and we open in Fujairah in May"] }); expect(readRemark("we like blue", {}).heard).toBeNull(); });
 });

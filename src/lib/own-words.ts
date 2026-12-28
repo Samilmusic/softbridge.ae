@@ -7,7 +7,8 @@ import { FIELDS, GOODS } from "@/lib/kinds";
 import { natureIn, type StepId } from "@/lib/simulator";
 
 /** `heard` repeats in plain words what we made of it; null when the words are only passed on. */
-export interface Reading { set: Answers; heard: string | null }
+export interface Reading { set: Answers; heard: string | null; /** Another division of ours that fits the words better. */ link?: { label: string; href: string } }
+const ELSEWHERE: [RegExp, { label: string; href: string }][] = [[/\b(uk|united kingdom|england|scotland|wales|britain|london|manchester)\b/, { label: "See UK company formation", href: "/uk-company-formation" }], [/\b(usa|united states|america|delaware|wyoming|new york|florida|texas|california)\b/, { label: "See USA company formation", href: "/usa-company-formation" }]];
 
 const NUMBER: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, couple: 2 };
 const count = (w: string) => (/^\d+$/.test(w) ? parseInt(w, 10) : NUMBER[w]);
@@ -57,7 +58,7 @@ export function readOwn(id: StepId, words: string, text: string, answers: Answer
       const all = emiratesIn(said), i = readIntent(`company in ${said}`, {});
       if (all.length > 1) return { set: { ...keep, between: all.slice(0, 4) }, heard: all.slice(0, 4).join(" or ") };
       if (i.emirate) return { set: { ...besides(said, { ...answers, emirate: i.emirate }), ...keep, emirate: i.emirate, between: undefined, ...(i.zone ? { zone: i.zone } : {}) }, heard: i.area && i.area !== i.emirate ? `${i.area}, ${i.emirate}` : i.emirate };
-      return { set: { ...keep, emirate: "any", between: undefined }, heard: OPEN.test(t) ? "not decided yet" : null };
+      return { set: { ...keep, emirate: "any", between: undefined }, heard: OPEN.test(t) ? "not decided yet" : null, link: ELSEWHERE.find(([re]) => re.test(t))?.[1] };
     }
     case "detail": {
       const slug = readIntent(text, answers).kind;

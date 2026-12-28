@@ -206,8 +206,8 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   const draw = () => {
     if (!ready) return; place(); const up = view === "map"; lens.dusk = io(eve); lens.sharp = view !== "city";
     if (view === "arrival") { // the picture covers the window, drifts closer, and leaves the free part of the page its middle
-      const t = viewMat.uniforms.t.value as THREE.Texture, im = t.image as { width: number; height: number }, a = W / H, b = im.width / im.height, z = 1.03 + 0.075 * (1 - Math.exp(-stay / 9)), kx = (a > b ? 1 : a / b) / z, ky = (a > b ? b / a : 1) / z, dx = ((safeR.x + safeR.w / 2) / W - 0.5) * kx, room = (1 - kx) / 2, roomY = (1 - ky) / 2;
-      (viewMat.uniforms.uK.value as THREE.Vector4).set(kx, ky, clamp(-dx + ptr.sx * 0.006, -room, room), clamp(-ptr.sy * 0.004 - roomY * 0.25, -roomY, roomY));
+      const t = viewMat.uniforms.t.value as THREE.Texture, im = t.image as { width: number; height: number }, a = W / H, b = im.width / im.height, high = (safeR.y + safeR.h / 2) / H < 0.46, z = (high ? (H > W ? 1.2 : 1.12) : 1.03) + 0.075 * (1 - Math.exp(-stay / 9)), kx = (a > b ? 1 : a / b) / z, ky = (a > b ? b / a : 1) / z, dx = ((safeR.x + safeR.w / 2) / W - 0.5) * kx, room = (1 - kx) / 2, roomY = (1 - ky) / 2;
+      (viewMat.uniforms.uK.value as THREE.Vector4).set(kx, ky, clamp(-dx + ptr.sx * 0.006, -room, room), clamp(-ptr.sy * 0.004 - roomY * (high ? 1 : 0.25), -roomY, roomY));
     }
     lens.render(view === "arrival" ? viewScene : up ? aerial.scene : scene, up ? mapCam : camera, now);
     const ls = o.labels(); ls.forEach((el, key) => {

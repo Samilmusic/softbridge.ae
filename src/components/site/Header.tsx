@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
-import { NAV_MAIN, NAV_MORE } from "@/components/site/nav";
+import { NAV_GLOBAL, NAV_MAIN, NAV_MORE } from "@/components/site/nav";
 import { WA_LINK, SITE } from "@/lib/site";
 
 /** `overMap`: white on the homepage map until the page is scrolled. */
 export function Header({ overMap = false }: { overMap?: boolean }) {
-  const [more, setMore] = useState(false);
+  const [open, setOpen] = useState<"" | "global" | "more">("");
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -22,8 +22,8 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setMore(false); setMobile((m) => { if (m) opener.current?.focus(); return false; }); } };
-    const onClick = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setMore(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(""); setMobile((m) => { if (m) opener.current?.focus(); return false; }); } };
+    const onClick = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(""); };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
@@ -33,7 +33,7 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
     return () => { document.body.style.overflow = ""; };
   }, [mobile]);
 
-  const link = "relative whitespace-nowrap px-3.5 py-2.5 text-[16px] transition-colors";
+  const link = "relative whitespace-nowrap px-2.5 py-2.5 xl:px-3.5 text-[16px] transition-colors";
   return (
     <div ref={ref} className="fixed inset-x-0 top-0 z-50" data-over-map={(overMap && !scrolled) || undefined}>
       <header className={scrolled ? "bg-white/95 shadow-[0_1px_0_rgb(16_22_43/0.08)]" : ""}>
@@ -43,14 +43,24 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
             <span className="text-[23px] font-medium leading-none tracking-[-0.035em]">Soft Bridge</span>
           </a>
           <nav aria-label="Main" className="hidden items-center lg:flex">
+            <div className="relative">
+              <button type="button" aria-expanded={open === "global"} aria-haspopup="true" onClick={() => setOpen(open === "global" ? "" : "global")} className={`${link} inline-flex items-center gap-1 ${NAV_GLOBAL.some((l) => isOn(l.href)) ? "text-foreground" : "text-foreground/70 hover:text-foreground"}`}>
+                Global <span className="hidden xl:inline">Company Formation</span><ChevronDown className={`h-4 w-4 transition-transform ${open === "global" ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+              {open === "global" && (
+                <ul className="sb-card absolute left-0 top-full mt-2 w-72 !rounded-[24px] p-2">
+                  {NAV_GLOBAL.map((l) => <li key={l.href}><a href={l.href} onClick={() => setOpen("")} className="block rounded-[16px] px-4 py-2.5 text-[17px] leading-snug hover:bg-[#F1F3F8]">{l.label}<span className="block text-[14.5px] text-muted-foreground">{l.hint}</span></a></li>)}
+                </ul>
+              )}
+            </div>
             {NAV_MAIN.map((l) => (
-              <a key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined} className={`${link} ${isOn(l.href) ? "text-foreground after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-foreground" : "text-foreground/70 hover:text-foreground"}`}>{l.label}</a>
+              <a key={l.href} href={l.href} aria-current={isOn(l.href) ? "page" : undefined} className={`${link} ${isOn(l.href) ? "text-foreground after:absolute after:inset-x-2.5 xl:after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-foreground" : "text-foreground/70 hover:text-foreground"}`}>{l.label}</a>
             ))}
             <div className="relative">
-              <button type="button" aria-expanded={more} aria-haspopup="true" onClick={() => setMore((v) => !v)} className={`${link} inline-flex items-center gap-1 text-foreground/70 hover:text-foreground`}>
-                More <ChevronDown className={`h-4 w-4 transition-transform ${more ? "rotate-180" : ""}`} aria-hidden />
+              <button type="button" aria-expanded={open === "more"} aria-haspopup="true" onClick={() => setOpen(open === "more" ? "" : "more")} className={`${link} inline-flex items-center gap-1 text-foreground/70 hover:text-foreground`}>
+                More <ChevronDown className={`h-4 w-4 transition-transform ${open === "more" ? "rotate-180" : ""}`} aria-hidden />
               </button>
-              {more && (
+              {open === "more" && (
                 <ul className="sb-card absolute right-0 top-full mt-2 w-60 !rounded-[24px] p-2">
                   {NAV_MORE.map((l) => <li key={l.href}><a href={l.href} className="block rounded-[16px] px-4 py-2.5 text-[16px] hover:bg-[#F1F3F8]">{l.label}</a></li>)}
                 </ul>
@@ -58,7 +68,7 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
             </div>
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} className="sb-btn-light !min-h-[46px] !px-4"><Phone className="h-[18px] w-[18px]" aria-hidden /><span className="hidden xl:inline">{SITE.phone}</span></a>
+            <a href={`tel:+${SITE.phoneRaw}`} aria-label={`Call ${SITE.phone}`} title={SITE.phone} className="sb-btn-light !min-h-[46px] !px-4"><Phone className="h-[18px] w-[18px]" aria-hidden /></a>
             <a href="/book-consultation" className="sb-btn hidden !min-h-[46px] !px-5 sm:inline-flex">Speak to a consultant</a>
             <button ref={opener} type="button" className="sb-btn-light !min-h-[46px] !px-3.5 lg:hidden" onClick={() => setMobile(true)} aria-label="Open menu"><Menu className="h-5 w-5" aria-hidden /></button>
           </div>
@@ -74,6 +84,9 @@ export function Header({ overMap = false }: { overMap?: boolean }) {
               <button type="button" autoFocus onClick={() => setMobile(false)} aria-label="Close menu" className="sb-btn-outline !min-h-[46px] !px-3.5"><X className="h-5 w-5" aria-hidden /></button>
             </div>
             <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-4">
+              <p className="pt-1 text-[15px] text-muted-foreground">Global Company Formation</p>
+              {NAV_GLOBAL.map((l) => <a key={l.href} href={l.href} onClick={() => setMobile(false)} className="flex items-baseline justify-between gap-3 py-2 text-[21px] font-medium leading-tight tracking-[-0.03em]">{l.label}</a>)}
+              <div className="my-3 border-t border-border" />
               {NAV_MAIN.map((l) => <a key={l.href} href={l.href} className="block py-2.5 text-[28px] font-medium leading-tight tracking-[-0.035em]">{l.label}</a>)}
               <div className="mt-4 grid grid-cols-2 gap-x-4 border-t border-border pt-3">
                 {NAV_MORE.map((l) => <a key={l.href} href={l.href} className="py-2.5 text-[16px] text-foreground/75">{l.label}</a>)}

@@ -9,7 +9,7 @@ import { getBookingOptions, getAvailability, bookConsultation } from "@/lib/cons
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { addDays, formatDubaiLong, formatInZone, LANGUAGES, officeHourSlots, type Lang } from "@/lib/slots";
 import { OFFICE, SITE, WA_LINK, waLink } from "@/lib/site";
-import { briefText, briefTopic, loadBrief } from "@/lib/brief";
+import { loadTold } from "@/lib/told";
 import { SERVICE_CATEGORIES } from "@/data/services";
 
 type Mode = "in_person" | "online";
@@ -87,10 +87,10 @@ function Page() {
 
   // Opened without a prefilled link: bring along what the visitor told us on other pages.
   React.useEffect(() => {
-    const b = search.details ? null : loadBrief();
+    const b = search.details ? null : loadTold();
     if (!b) return;
-    setF((x) => (x.requirements ? x : { ...x, requirements: briefText(b) }));
-    if (!search.topic) setTopic(briefTopic(b));
+    setF((x) => (x.requirements ? x : { ...x, requirements: b.text }));
+    if (!search.topic) setTopic(b.topic);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -285,7 +285,7 @@ function Page() {
                     {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
-                <div><label className="sb-label" htmlFor="br">{f.requirements.startsWith("Business:") ? "What you already told us" : "Anything we should know? (optional)"}</label><textarea id="br" className={`sb-input ${f.requirements.startsWith("Business:") ? "min-h-[190px]" : "min-h-[84px]"}`} maxLength={3400} value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
+                <div><label className="sb-label" htmlFor="br">{/^(Business|Company):/.test(f.requirements) ? "What you already told us" : "Anything we should know? (optional)"}</label><textarea id="br" className={`sb-input ${/^(Business|Company):/.test(f.requirements) ? "min-h-[190px]" : "min-h-[84px]"}`} maxLength={3400} value={f.requirements} onChange={(e) => setF({ ...f, requirements: e.target.value })} /></div>
                 <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => setF({ ...f, website: e.target.value })} /></label></div>
                 {error && <p role="alert" className="text-[15px] text-destructive">{error}</p>}
                 <button type="submit" className="sb-btn w-full" disabled={busy || !ready}>{busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}{asking ? "Request this time" : "Confirm booking"}</button>

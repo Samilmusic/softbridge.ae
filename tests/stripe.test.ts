@@ -10,8 +10,11 @@ mock.module("@/lib/platform.server", () => ({ db: () => ({ from: () => ({
 mock.module("@/lib/email/send.server", () => ({ sendEmail: async (to: string, t: { name: string }) => { mails.push({ to, name: t.name }); } }));
 process.env.STRIPE_SECRET_KEY = "sk_test_x"; process.env.STRIPE_WEBHOOK_SECRET = "whsec_x";
 const realFetch = globalThis.fetch;
-globalThis.fetch = (async (url: string, init: RequestInit) => { calls.push({ url, body: new URLSearchParams(String(init.body)) }); return Response.json({ id: "cs_test_1", url: "https://checkout.stripe.com/c/1" }); }) as unknown as typeof fetch;
-const { createCheckout, paidOrder, recordPaid, validSignature, cardsOn } = await import("@/lib/stripe.server");
+let listed: unknown[] = [];
+globalThis.fetch = (async (url: string, init: RequestInit) => {
+  if (url.includes("status=complete")) return Response.json({ data: listed, has_more: false });
+  calls.push({ url, body: new URLSearchParams(String(init.body)) }); return Response.json({ id: "cs_test_1", url: "https://checkout.stripe.com/c/1" }); }) as unknown as typeof fetch;
+const { createCheckout, findMissedPayments, paidOrder, recordPaid, validSignature, cardsOn } = await import("@/lib/stripe.server");
 afterAll(() => { globalThis.fetch = realFetch; delete process.env.STRIPE_SECRET_KEY; delete process.env.STRIPE_WEBHOOK_SECRET; });
 beforeEach(() => { rows.clear(); updates.length = mails.length = calls.length = 0; });
 
@@ -39,6 +42,11 @@ describe("card payment", () => {
     expect([await recordPaid(session), await recordPaid(session)]).toEqual([true, false]);
     expect(rows.size).toBe(1); expect([...rows.keys()][0]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(updates).toHaveLength(1); expect(mails.map((m) => m.name)).toEqual(["internal_lead_notice", "order_paid"]);
+  });
+  test("a payment the webhook missed is found once, and nothing else is touched", async () => {
+    listed = [session, { ...session, id: "cs_other", metadata: {} }];
+    expect([await findMissedPayments(), await findMissedPayments()]).toEqual([1, 0]); expect(rows.size).toBe(1); expect(mails).toHaveLength(2);
+    listed = [session]; rows.clear(); await recordPaid(session); expect(await findMissedPayments()).toBe(0);
   });
   test("nothing is offered until both secrets are set", () => { expect(cardsOn()).toBe(true); delete process.env.STRIPE_WEBHOOK_SECRET; expect(cardsOn()).toBe(false); process.env.STRIPE_WEBHOOK_SECRET = "whsec_x"; });
 });

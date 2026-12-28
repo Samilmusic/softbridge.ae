@@ -56,7 +56,8 @@ both secrets below are on the Worker. Until then the pages show the enquiry form
 
 Test and live mode have separate keys and separate webhooks; both secrets must come from
 the same mode. Prices are in `src/data/global.ts`. A paid order is noted on the lead, which
-becomes "won", and both the office and the customer get an email. Never put these values in
+becomes "won", and both the office and the customer get an email. If the webhook fails, the
+scheduled job finds the payment in Stripe within 15 minutes. Never put these values in
 the repository or in a chat.
 
 ## 4. After the deploy

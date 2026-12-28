@@ -4,7 +4,7 @@ import { z } from "zod";
 import { PACKAGE } from "@/data/global";
 import { orderCheck } from "./global";
 import { PublicError, captureLead, clientIp, db, rateLimit, requestOrigin } from "./platform.server";
-import { cardsOn, createCheckout, getCheckout, paidOrder } from "./stripe.server";
+import { cardsOn, createCheckout, getCheckout, paidOrder, recordPaid } from "./stripe.server";
 
 function fail(e: unknown): never {
   if (e instanceof PublicError) throw new Error(e.message);
@@ -49,7 +49,9 @@ export const paymentStatus = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     try {
       if (!cardsOn()) return { paid: false, country: null };
-      const country = paidOrder(await getCheckout(data.id));
+      const session = await getCheckout(data.id), country = paidOrder(session);
+      // Usually the webhook was first and this does nothing.
+      if (country) await recordPaid(session).catch((e) => console.error("[stripe] record on return", e));
       return { paid: !!country, country };
     } catch (e) { console.error(e); return { paid: false, country: null }; }
   });

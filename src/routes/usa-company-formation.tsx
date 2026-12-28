@@ -55,7 +55,7 @@ function Page() {
       <Lines id="timeline" title="How long it takes" lead="We only give times that an authority publishes. The rest depends on the state, the bank and how fast papers arrive." items={[
         { t: "Your quotation", d: "Within one working day after we have your answers." },
         { t: "State registration", d: "Each state sets its own processing time. We tell you the current one for your state before you pay." },
-        { t: "EIN from the IRS", d: <>Owners abroad cannot use the online form. The IRS says about four business days by fax and about four weeks by post. <Src id="ein">IRS</Src></> },
+        { t: "EIN from the IRS", d: <>A company whose main place of business is outside the US cannot use the online form. It applies by phone, fax or post. The IRS gives about four business days by fax and four weeks by post for applicants in the US, and publishes no time for applicants abroad. <Src id="ein">IRS</Src></> },
         { t: "Bank account", d: "No fixed time. The bank or payment company reviews your file and may ask for more." },
       ]} />
 
@@ -65,7 +65,7 @@ function Page() {
       <Lines id="tax" title="Tax and yearly filings" lead="A US LLC is not automatically tax free, and small companies have duties too. This is the short version." items={[
         { t: "Federal tax", d: <>The IRS normally ignores a one-owner LLC as a separate taxpayer and treats one with several owners as a partnership. An LLC can also choose to be taxed as a corporation. What you owe depends on your income and your connection to the US. <Src id="llc">IRS</Src></> },
         { t: "Form 5472 with Form 1120", d: <>If one foreign person or company owns the whole LLC, it must file Form 5472 with a short "pro forma" Form 1120 for each year with reportable transactions between the LLC and its owner or related parties. Missing or incomplete forms can bring a $25,000 penalty. <Src id="f5472">IRS</Src></> },
-        { t: "State tax", d: <>States set their own rules on income tax, yearly taxes and sales tax. Stock, staff or many sales in a state can create duties there. <Src id="sba">SBA</Src></> },
+        { t: "State tax", d: <>States set their own rules on income tax, sales tax and yearly fees. <Src id="sba">SBA</Src> Stock, staff or high sales in a state can create duties there.</> },
         { t: "Ownership reports (BOI)", d: <>Companies formed in the US are exempt from reporting their owners to FinCEN, and so are US persons. Companies formed abroad that register in a US state can still have to report. <Src id="boi">FinCEN</Src></> },
       ]}><p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">We tell you which of these apply. Tax returns are prepared by a US tax professional and quoted separately.</p></Lines>
 

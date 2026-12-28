@@ -8,7 +8,7 @@ const FAQS = [
   { q: "Can I be a director if I do not live in the UK?", a: "Yes. Directors do not have to live in the UK, but the company must have a registered office address in the UK. Every director must be at least 16 and must verify their identity for Companies House." },
   { q: "Can I own the company alone?", a: "Yes. One person can be the only director and the only shareholder." },
   { q: "What is identity verification?", a: "Companies House checks that directors and people with significant control are who they say they are. You can verify online with GOV.UK One Login or through an authorised agent, and you receive a personal code to use in filings." },
-  { q: "How much Corporation Tax will I pay?", a: "The main rate is 25% for profits over £250,000. The small profits rate is 19% for profits up to £50,000. Between the two, marginal relief reduces the main rate. These limits are shared if you have other associated companies." },
+  { q: "How much Corporation Tax will I pay?", a: "The main rate is 25% for profits over £250,000. The small profits rate is 19% for profits up to £50,000. Between the two, marginal relief reduces the main rate." },
   { q: "Do I have to register for VAT?", a: "A UK business must register when its taxable turnover goes over £90,000 in any 12 months. Businesses run from outside the UK can have to register from the first UK sale. We check which rule applies to you." },
   { q: "Will I get a UK bank account?", a: "We prepare the application and help you with it, but we cannot promise the result. Each provider checks the owners, the business and the countries involved, and makes its own decision." },
   { q: "Does a UK company give me a visa?", a: "No. Owning or directing a UK company gives no right to live or work in the UK." },
@@ -67,12 +67,12 @@ function Page() {
         { t: "Your quotation", d: "Within one working day after we have your answers." },
         { t: "Identity verification", d: "Depends on your documents. It has to be done before we file." },
         { t: "Incorporation", d: <>Online applications are usually registered within 24 hours of filing. <Src id="form">GOV.UK</Src></> },
-        { t: "Tax reference (UTR)", d: <>HMRC posts it to the registered office, normally within 14 days of registration. <Src id="ctreg">GOV.UK</Src></> },
+        { t: "Tax reference (UTR)", d: <>HMRC sends it to the registered office. If it has not arrived 15 working days after registration, it can be requested online. <Src id="form">GOV.UK</Src></> },
         { t: "Bank account", d: "No fixed time. The bank or payment company reviews your file and may ask for more." },
       ]} />
 
       <Lines id="after" title="After registration" lead="Dates for a normal small company. We put yours in writing once it is registered." items={[
-        { t: "Corporation Tax registration", d: <>Within three months of starting business. The rate is 19% on profits up to £50,000 and 25% over £250,000, with relief between the two. <Src id="ct">GOV.UK</Src></> },
+        { t: "Corporation Tax registration", d: <>Usually set up with HMRC when the company is registered, unless it is dormant. <Src id="ctreg">GOV.UK</Src> The rate is 19% on profits up to £50,000 and 25% over £250,000, with relief between the two. <Src id="ct">GOV.UK</Src></> },
         { t: "Confirmation statement", d: <>At least once every 12 months, to confirm the register is right. <Src id="cs">GOV.UK</Src></> },
         { t: "First accounts", d: <>With Companies House within 21 months of registration. Later accounts are due nine months after the financial year ends. <Src id="accounts">GOV.UK</Src></> },
         { t: "Corporation Tax payment and return", d: "Pay within nine months and one day of the end of the accounting period. Send the return within 12 months." },

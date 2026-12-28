@@ -11,22 +11,24 @@ export const PRICE: Record<CountryId, { amount: number; currency: "USD" | "GBP";
   uk: { amount: 799, currency: "GBP", text: "£799" },
 };
 
+/** The day each dated page was opened and compared with our wording. Undated pages could not be opened. */
+const READ = "28 December 2026";
 export const SOURCES = {
-  sba: { label: "SBA: register your business", href: "https://www.sba.gov/business-guide/launch-your-business/register-your-business" },
+  sba: { label: "SBA: register your business", href: "https://www.sba.gov/business-guide/launch-your-business/register-your-business", checked: READ },
   wyo: { label: "Wyoming Secretary of State: business questions", href: "https://sos.wyo.gov/FAQs.aspx?root=BUS" },
   de: { label: "Delaware Division of Corporations: questions", href: "https://corp.delaware.gov/faqs/" },
-  ein: { label: "IRS: employer identification number", href: "https://www.irs.gov/businesses/employer-identification-number" },
-  llc: { label: "IRS: limited liability company", href: "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" },
-  f5472: { label: "IRS: instructions for Form 5472", href: "https://www.irs.gov/instructions/i5472" },
-  boi: { label: "FinCEN: beneficial ownership information", href: "https://www.fincen.gov/boi" },
-  form: { label: "GOV.UK: set up a private limited company", href: "https://www.gov.uk/limited-company-formation" },
-  idv: { label: "GOV.UK: verify your identity for Companies House", href: "https://www.gov.uk/guidance/verifying-your-identity-for-companies-house" },
-  ct: { label: "GOV.UK: Corporation Tax rates", href: "https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax" },
-  ctreg: { label: "GOV.UK: register for Corporation Tax", href: "https://www.gov.uk/limited-company-formation/set-up-your-company-for-corporation-tax" },
-  accounts: { label: "GOV.UK: accounts and tax returns", href: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company" },
-  cs: { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/running-a-limited-company/confirmation-statement" },
-  vat: { label: "GOV.UK: when to register for VAT", href: "https://www.gov.uk/register-for-vat" },
-  sic: { label: "Companies House: SIC codes", href: "https://resources.companieshouse.gov.uk/sic/" },
+  ein: { label: "IRS: employer identification number", href: "https://www.irs.gov/businesses/employer-identification-number", checked: READ },
+  llc: { label: "IRS: limited liability company", href: "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc", checked: READ },
+  f5472: { label: "IRS: instructions for Form 5472", href: "https://www.irs.gov/instructions/i5472", checked: READ },
+  boi: { label: "FinCEN: beneficial ownership information", href: "https://www.fincen.gov/boi", checked: READ },
+  form: { label: "GOV.UK: set up a private limited company", href: "https://www.gov.uk/limited-company-formation", checked: READ },
+  idv: { label: "GOV.UK: verify your identity for Companies House", href: "https://www.gov.uk/guidance/verifying-your-identity-for-companies-house", checked: READ },
+  ct: { label: "GOV.UK: Corporation Tax rates", href: "https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax", checked: READ },
+  ctreg: { label: "GOV.UK: Corporation Tax", href: "https://www.gov.uk/corporation-tax", checked: READ },
+  accounts: { label: "GOV.UK: accounts and tax returns", href: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company", checked: READ },
+  cs: { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/running-a-limited-company/confirmation-statement", checked: READ },
+  vat: { label: "GOV.UK: when to register for VAT", href: "https://www.gov.uk/register-for-vat", checked: READ },
+  sic: { label: "GOV.UK: SIC codes", href: "https://www.gov.uk/government/publications/standard-industrial-classification-of-economic-activities-sic", checked: READ },
 } satisfies Record<string, Source>;
 export type SourceId = keyof typeof SOURCES;
 

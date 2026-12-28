@@ -127,12 +127,13 @@ export function QuoteBand({ country, title }: { country: CountryId; title: strin
 }
 
 export function SourceList({ ids }: { ids: SourceId[] }) {
-  const dates = [...new Set(ids.map((i) => (SOURCES[i] as { checked?: string }).checked).filter(Boolean))];
+  const read = (i: SourceId) => (SOURCES[i] as { checked?: string }).checked;
+  const same = ids.every((i) => read(i) && read(i) === read(ids[0]));
   return (
     <section className="pb-16 lg:pb-24"><div className="sb-container">
       <h2 className="text-[24px] lg:text-[28px]">Official sources</h2>
-      <p className="mt-2 max-w-[46em] text-[16px] leading-relaxed text-muted-foreground">Rules and government fees change. {dates.length === 1 ? `We last checked every page below on ${dates[0]}. ` : ""}Soft Bridge is an independent consultancy, not a government body, law firm or tax adviser. This page is general guidance.</p>
-      <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">{ids.map((i) => <li key={i} className="border-t border-foreground/10 py-3 text-[16px]"><Src id={i} />{dates.length > 1 && (SOURCES[i] as { checked?: string }).checked && <span className="block text-[14px] text-muted-foreground">Checked {(SOURCES[i] as { checked?: string }).checked}</span>}</li>)}</ul>
+      <p className="mt-2 max-w-[46em] text-[16px] leading-relaxed text-muted-foreground">Rules and government fees change. {same ? `We last checked every page below on ${read(ids[0])}. ` : ""}Soft Bridge is an independent consultancy, not a government body, law firm or tax adviser. This page is general guidance.</p>
+      <ul className="mt-5 grid gap-x-10 sm:grid-cols-2">{ids.map((i) => <li key={i} className="border-t border-foreground/10 py-3 text-[16px]"><Src id={i} />{!same && read(i) && <span className="block text-[14px] text-muted-foreground">Last checked {read(i)}</span>}</li>)}</ul>
     </div></section>
   );
 }

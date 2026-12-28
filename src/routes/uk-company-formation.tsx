@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, breadcrumbJsonLd, faqJsonLd, seo } from "@/components/platform/ui";
-import { CompareCountries, CountryHero, Lines, PackageDetail, QuoteBand, SourceList, Src, Two, countryServiceJsonLd } from "@/components/global/CountryPage";
+import { CompareCountries, CountryHero, Guides, Lines, PackageDetail, QuoteBand, SourceList, Src, Two, When, countryServiceJsonLd } from "@/components/global/CountryPage";
 import { Journey } from "@/components/global/Journey";
 import { PATH } from "@/data/global";
+import { cardPayments } from "@/lib/pay.functions";
 
 const FAQS = [
+  { q: "How long does it take to register a UK company?", a: "About one week with us, from your papers to your certificate. That includes your identity verification. Companies House itself registers most online applications within 24 hours of filing." },
   { q: "Can I be a director if I do not live in the UK?", a: "Yes. Directors do not have to live in the UK, but the company must have a registered office address in the UK. Every director must be at least 16 and must verify their identity for Companies House." },
   { q: "Can I own the company alone?", a: "Yes. One person can be the only director and the only shareholder." },
   { q: "What is identity verification?", a: "Companies House checks that directors and people with significant control are who they say they are. You can verify online with GOV.UK One Login or through an authorised agent, and you receive a personal code to use in filings." },
@@ -17,9 +19,10 @@ const FAQS = [
 
 export const Route = createFileRoute("/uk-company-formation")({
   head: () => {
-    const h = seo({ title: "UK limited company formation from abroad, £799 | Soft Bridge", description: "Start your British business: Companies House registration, registered office and UK banking support for £799, first year all inclusive. Directors can live abroad.", path: PATH.uk, extraScripts: [breadcrumbJsonLd([{ name: "UK company formation", path: PATH.uk }]), countryServiceJsonLd("uk", "UK limited company formation"), faqJsonLd(FAQS)] });
+    const h = seo({ title: "UK Company Formation for Non-Residents, £799 | Soft Bridge", description: "Register a UK limited company from abroad in about 1 week. £799 all inclusive for the first year: Companies House fee, UK address and banking support.", path: PATH.uk, extraScripts: [breadcrumbJsonLd([{ name: "UK company formation", path: PATH.uk }]), countryServiceJsonLd("uk", "UK limited company formation"), faqJsonLd(FAQS)] });
     return { ...h, meta: [...h.meta, { property: "og:image", content: "https://softbridge.ae/media/global/uk-shard-mid.webp" }, { name: "twitter:image", content: "https://softbridge.ae/media/global/uk-shard-mid.webp" }] };
   },
+  loader: () => cardPayments(),
   component: Page,
 });
 
@@ -34,10 +37,13 @@ const RECORD: [string, string][] = [
 ];
 
 function Page() {
+  const pay = Route.useLoaderData();
   return (
     <PageShell home>
-      <CountryHero country="uk" title="Start your British business" lead="A UK limited company with its own number, address and certificate. You can own and direct it from abroad." img="uk-shard" alt="The Shard and Tower Bridge in London at dusk" position="50% 6%" points={["Companies House registration and fee", "Registered office address", "UK banking support"]} />
-      <Journey country="uk" title="Plan your UK company" lead="From the idea to the certificate, and what comes after it. Answer in your own words." />
+      <CountryHero pay={pay} country="uk" title="Start your British business" lead="UK company formation for owners who live abroad. A limited company with its own number, address and certificate." img="uk-shard" alt="The Shard and Tower Bridge in London at dusk" position="50% 6%" points={["UK Ltd in about 1 week", "Companies House fee and UK address included", "UK banking support"]} />
+      <When country="uk">The week starts when we have your payment and papers. <Src id="form">GOV.UK page about registration</Src></When>
+      <div className="h-14 lg:h-20" />
+      <Journey pay={pay} country="uk" title="Plan your UK company" lead="From the idea to the certificate, and what comes after it. Answer in your own words." />
 
       <section id="record" className="scroll-mt-24 py-16 lg:py-24"><div className="sb-container grid gap-8 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16">
         <div>
@@ -55,7 +61,7 @@ function Page() {
         { t: "Direct it from abroad", d: "You do not have to live in the UK to be a director or a shareholder." },
       ]} />
 
-      <PackageDetail country="uk" />
+      <PackageDetail pay={pay} country="uk" />
 
       <Lines id="identity" title="Verify your identity first" lead={<>This became compulsory for new directors and owners on 18 November 2025. <Src id="idv">GOV.UK</Src></>} items={[
         { t: "Who", d: "Every director, and every person with significant control." },
@@ -63,13 +69,6 @@ function Page() {
         { t: "What you receive", d: "A personal code. It belongs to you, not to the company, and you use it in Companies House filings." },
       ]} />
 
-      <Lines id="timeline" title="How long it takes" lead="We only give times that an authority publishes. The rest depends on your papers and the bank." items={[
-        { t: "Your quotation", d: "Within one working day after we have your answers." },
-        { t: "Identity verification", d: "Depends on your documents. It has to be done before we file." },
-        { t: "Incorporation", d: <>Online applications are usually registered within 24 hours of filing. <Src id="form">GOV.UK</Src></> },
-        { t: "Tax reference (UTR)", d: <>HMRC sends it to the registered office. If it has not arrived 15 working days after registration, it can be requested online. <Src id="form">GOV.UK</Src></> },
-        { t: "Bank account", d: "No fixed time. The bank or payment company reviews your file and may ask for more." },
-      ]} />
 
       <Lines id="after" title="After registration" lead="Dates for a normal small company. We put yours in writing once it is registered." items={[
         { t: "Corporation Tax registration", d: <>Usually set up with HMRC when the company is registered, unless it is dormant. <Src id="ctreg">GOV.UK</Src> The rate is 19% on profits up to £50,000 and 25% over £250,000, with relief between the two. <Src id="ct">GOV.UK</Src></> },
@@ -83,7 +82,8 @@ function Page() {
         right={{ title: "What we ask you for", items: ["Passport copy of each director and owner", "Proof of home address", "The company name you want, and a second choice", "A short description of the business and its customers", "Each person's share", "The personal code from identity verification, once you have it"] }} />
 
       <CompareCountries here="uk" />
-      <QuoteBand country="uk" title="Start your British company" />
+      <QuoteBand pay={pay} country="uk" title="Start your British company" />
+      <Guides path={PATH.uk} />
       <section className="py-16 lg:py-24"><div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"><h2 className="sb-h2">Questions about UK companies</h2><FaqList items={FAQS} /></div></section>
       <SourceList ids={["form", "idv", "sic", "ctreg", "ct", "accounts", "cs", "vat"]} />
     </PageShell>

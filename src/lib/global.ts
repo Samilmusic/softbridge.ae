@@ -171,6 +171,14 @@ export function stages(country: CountryId, r: Replies): Stage[] {
     { id: "after", name: "After registration", value: "HMRC and bank", status: "next", source: "ctreg", text: `HMRC posts your tax reference (UTR) to the registered office. ${r.clients?.key === "abroad" ? "Sales to customers outside the UK can follow different VAT rules, so we check yours." : r.clients?.key ? "With UK customers, watch the VAT threshold from your first sale." : "We check whether VAT applies to you."} The bank account is the provider's decision.` },
   ];
 }
+/** Why somebody cannot pay straight away, or null. The server applies the same check before it opens a payment page. */
+export function orderCheck(o: { country: CountryId; home: string; state: string; business: string }): string | null {
+  const kind = readKind(o.business);
+  if (o.country === "usa" && !US_COVERED.includes(o.state)) return `Please choose ${US_COVERED.join(" or ")}. We quote other states separately.`;
+  if (!COUNTRIES.includes(o.home) || SANCTIONS[o.country].includes(o.home)) return "Please send us a question first. We have to check your country of residence before you pay.";
+  if (kind === "finance" || kind === "health") return "Please send us a question first. This field needs its own licence, so we check it before you pay.";
+  return null;
+}
 /** Adds the "Ltd" a private limited company needs. The rest stays exactly as typed. */
 export function ukName(s: string) { const n = s.trim().replace(/\s+/g, " ").slice(0, 80); return /\b(ltd|limited)\.?$/i.test(n) ? n : `${n} Ltd`; }
 

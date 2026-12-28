@@ -10,6 +10,7 @@ import {
   type OtpProps, type SetupReceivedProps, type InternalSetupProps,
   AppointmentEmail, InternalAppointmentNotice, InternalLeadNotice,
   type AppointmentProps, type InternalAppointmentProps, type InternalLeadProps,
+  OrderPaidEmail, type OrderPaidProps,
 } from "./templates";
 
 type Tpl =
@@ -25,7 +26,8 @@ type Tpl =
   | { name: "internal_setup_notice"; subject: string; props: InternalSetupProps }
   | { name: "appointment"; subject: string; props: AppointmentProps }
   | { name: "internal_appointment_notice"; subject: string; props: InternalAppointmentProps }
-  | { name: "internal_lead_notice"; subject: string; props: InternalLeadProps };
+  | { name: "internal_lead_notice"; subject: string; props: InternalLeadProps }
+  | { name: "order_paid"; subject: string; props: OrderPaidProps };
 
 function getServerEnv(key: string): string | undefined {
   return (
@@ -50,6 +52,7 @@ function renderTemplate(t: Tpl): React.ReactElement {
     case "appointment": return React.createElement(AppointmentEmail, t.props);
     case "internal_appointment_notice": return React.createElement(InternalAppointmentNotice, t.props);
     case "internal_lead_notice": return React.createElement(InternalLeadNotice, t.props);
+    case "order_paid": return React.createElement(OrderPaidEmail, t.props);
   }
 }
 

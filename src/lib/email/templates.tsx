@@ -1,3 +1,4 @@
+import { NEXT_STEPS } from "@/data/global";
 import * as React from "react";
 import {
   Body, Container, Head, Heading, Html, Img, Preview, Section, Text, Button, Hr, Link,
@@ -426,5 +427,16 @@ export const InternalLeadNotice = (a: InternalLeadProps) => (
     <Section style={{ textAlign: "center", marginTop: 16 }}>
       <Button href={a.adminUrl} style={btn}>Open CRM</Button>
     </Section>
+  </Shell>
+);
+
+// Customer: a US or UK package was paid online
+export interface OrderPaidProps { name: string; what: string; amount: string; country: "usa" | "uk"; company?: string }
+export const OrderPaidEmail = (o: OrderPaidProps) => (
+  <Shell preview={`Payment received: ${o.what}`}>
+    <Heading style={h1}>Thank you, {o.name}.</Heading>
+    <Text style={sub}>We received your payment of {o.amount} for the {o.what}{o.company ? `, for ${o.company}` : ""}. A consultant writes to you within one working day.</Text>
+    {NEXT_STEPS[o.country].map((s) => <span key={s.t} style={stat}><strong>{s.t}:</strong> {s.d}</span>)}
+    <Text style={p}>Reply to your consultant with a passport copy and proof of address. We never ask for your card number by email, phone or WhatsApp.</Text>
   </Shell>
 );

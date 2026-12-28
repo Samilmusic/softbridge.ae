@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, FaqList, breadcrumbJsonLd, faqJsonLd, seo } from "@/components/platform/ui";
-import { CompareCountries, CountryHero, Lines, PackageDetail, QuoteBand, SourceList, Src, Two, countryServiceJsonLd } from "@/components/global/CountryPage";
+import { CompareCountries, CountryHero, Guides, Lines, PackageDetail, QuoteBand, SourceList, Src, Two, When, countryServiceJsonLd } from "@/components/global/CountryPage";
 import { Journey } from "@/components/global/Journey";
 import { PATH } from "@/data/global";
+import { cardPayments } from "@/lib/pay.functions";
 
 const FAQS = [
   { q: "Which states does the $699 price cover?", a: "Wyoming and Delaware. State filing fees differ, so an LLC in any other state is quoted separately. You get that price in writing before you pay." },
+  { q: "How long does it take to form a US LLC?", a: "We file your LLC within one working day of having your payment and papers. The EIN usually takes about two weeks more, because the IRS issues it." },
   { q: "Can I own a US LLC if I live outside the United States?", a: "Yes, in most cases. A US LLC does not need an owner who is a US citizen or resident, and the formation can be done without travelling. Sanctions rules and bank policies can limit some countries and people, so we check your case first." },
   { q: "Is a US LLC tax free?", a: "No. What you owe depends on where the work is done, who owns the company, where your customers are and where you live. Even an LLC with no US tax to pay can have forms to file every year." },
   { q: "Do I have to report the owners to FinCEN?", a: "Not for a company formed in the United States. FinCEN has removed beneficial ownership reporting for companies formed in the US and for US persons. Companies formed abroad and registered to do business in a US state can still have to report." },
@@ -17,18 +19,22 @@ const FAQS = [
 
 export const Route = createFileRoute("/usa-company-formation")({
   head: () => {
-    const h = seo({ title: "US LLC formation for non-residents, $699 | Soft Bridge", description: "Start your American business from abroad: US LLC formation, federal EIN application and bank account assistance for $699 in Wyoming or Delaware, first year included.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
+    const h = seo({ title: "US LLC Formation for Non-Residents, $699 | Soft Bridge", description: "Open a US LLC from abroad in 1 working day. $699 all inclusive for the first year: Wyoming or Delaware, state fee, registered agent, EIN and bank help.", path: PATH.usa, extraScripts: [breadcrumbJsonLd([{ name: "USA company formation", path: PATH.usa }]), countryServiceJsonLd("usa", "US LLC formation"), faqJsonLd(FAQS)] });
     return { ...h, meta: [...h.meta, { property: "og:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }, { name: "twitter:image", content: "https://softbridge.ae/media/global/us-bridge-mid.webp" }] };
   },
+  loader: () => cardPayments(),
   component: Page,
 });
 
 function Page() {
+  const pay = Route.useLoaderData();
   return (
     <PageShell home>
-      <CountryHero country="usa" title="Start your American business" lead="A US company in your name, set up while you stay where you are. For online sellers, software companies, agencies and anyone with American customers." img="us-bridge" alt="Lower Manhattan seen from the Brooklyn Bridge at sunset" position="62% 50%" points={["US LLC formation", "Federal EIN application", "Business bank account opening assistance"]} />
-      <Journey country="usa" title="Plan your US company" lead="Describe the business in your own words. You see the state, the steps and what still has to be confirmed." />
-      <PackageDetail country="usa" />
+      <CountryHero pay={pay} country="usa" title="Start your American business" lead="US LLC formation for owners who live abroad. For online sellers, software companies, agencies and anyone with American customers." img="us-bridge" alt="Lower Manhattan seen from the Brooklyn Bridge at sunset" position="62% 50%" points={["US LLC in 1 working day", "Bank application in 1 working day", "EIN in about 2 weeks"]} />
+      <When country="usa">The first two times start when we have your payment and papers. <Src id="ein">IRS page about the EIN</Src></When>
+      <div className="h-14 lg:h-20" />
+      <Journey pay={pay} country="usa" title="Plan your US company" lead="Describe the business in your own words. You see the state, the steps and what still has to be confirmed." />
+      <PackageDetail pay={pay} country="usa" />
 
       <Lines title="Why entrepreneurs choose a US LLC" items={[
         { t: "Invoice clients worldwide", d: "Send invoices from a US company, in dollars, to clients who prefer an American supplier." },
@@ -54,12 +60,6 @@ function Page() {
         </table>
       </div></div></section>
 
-      <Lines id="timeline" title="How long it takes" lead="We only give times that an authority publishes. The rest depends on the state, the bank and how fast papers arrive." items={[
-        { t: "Your quotation", d: "Within one working day after we have your answers." },
-        { t: "State registration", d: "Each state sets its own processing time. We tell you the current one for your state before you pay." },
-        { t: "EIN from the IRS", d: <>A company whose main place of business is outside the US cannot use the online form. It applies by phone, fax or post. The IRS gives about four business days by fax and four weeks by post for applicants in the US, and publishes no time for applicants abroad. <Src id="ein">IRS</Src></> },
-        { t: "Bank account", d: "No fixed time. The bank or payment company reviews your file and may ask for more." },
-      ]} />
 
       <Two left={{ title: "Who it suits", items: ["Adults who can prove their identity and address", "Owners living in the US or abroad", "Single owners, partners and companies as owners", "Legal activities. Regulated work needs its own licence first", "Not available where sanctions rules prevent it. We check this at the start"] }}
         right={{ title: "What we ask you for", items: ["Passport copy of each owner", "Proof of home address", "Two or three company names", "A short description of the business and its customers", "Each owner's share", "For an owner that is a company: its registration papers"] }} />
@@ -72,7 +72,8 @@ function Page() {
       ]}><p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">We tell you which of these apply. Tax returns are prepared by a US tax professional and quoted separately.</p></Lines>
 
       <CompareCountries here="usa" />
-      <QuoteBand country="usa" title="Start your American company" />
+      <QuoteBand pay={pay} country="usa" title="Start your American company" />
+      <Guides path={PATH.usa} />
       <section className="py-16 lg:py-24"><div className="sb-container grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16"><h2 className="sb-h2">Questions about US companies</h2><FaqList items={FAQS} /></div></section>
       <SourceList ids={["sba", "wyo", "de", "ein", "llc", "f5472", "boi"]} />
     </PageShell>

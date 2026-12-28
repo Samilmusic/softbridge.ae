@@ -1,0 +1,75 @@
+/* The team stage (TeamStage.tsx). Every photograph is placed by its face, so heads keep one size and one eye line:
+   --fx and --fy are the middle of the face at the brow, as a share of the 1254 px picture, and --face is its width there.
+   A panel says where that point goes (--cx, --cy) and how wide the face is drawn (--w). */
+.ts { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: calc(100% - 24px); max-width: 1376px; margin: 28px auto 0; overflow: hidden; border-radius: 28px; background: #1B1147; isolation: isolate; }
+.ts li { --cx: 50%; --cy: 66px; --w: 62; position: relative; height: 200px; overflow: hidden; color: #fff; background: radial-gradient(90% 60% at 50% 36%, var(--lit), transparent 100%), var(--tone); }
+.ts [data-who="chai"] { --tone: #2A1580; --lit: #7A5BF0; --deep: #160B4A; --fx: 51.4%; --fy: 34.3%; --face: 335; }
+.ts [data-who="samil"] { --tone: #4318B8; --lit: #A98BFF; --deep: #1E0B5E; --fx: 55%; --fy: 26.3%; --face: 215; }
+.ts [data-who="ali"] { --tone: #1F2A7A; --lit: #6F8BF5; --deep: #0E1442; --fx: 51%; --fy: 36.7%; --face: 365; }
+.ts [data-who="mahi"] { --tone: #5A2FC4; --lit: #C3A6FF; --deep: #29115F; --fx: 49.8%; --fy: 32.7%; --face: 310; }
+.ts img { position: absolute; left: var(--cx); top: var(--cy); width: 1254px; max-width: none; height: auto; transform-origin: 0 0; transform: scale(calc(var(--w) / var(--face))) translate(calc(-1 * var(--fx)), calc(-1 * var(--fy))); }
+.ts li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--deep) 75%); pointer-events: none; }
+.ts-name { position: absolute; inset: auto 6px 14px 14px; z-index: 1; }
+.ts h3 { font-size: 23px; font-weight: 500; line-height: 1; letter-spacing: -0.045em; color: #fff; }
+.ts-name p { margin-top: 4px; font-size: 13.5px; line-height: 1.15; color: rgb(255 255 255 / 0.86); }
+.ts-more { display: none; }
+/* The whole panel is the button; its plus sits in the corner. */
+.ts button { position: absolute; inset: 0; z-index: 2; width: 100%; cursor: pointer; }
+.ts button svg { position: absolute; top: 9px; right: 9px; width: 24px; height: 24px; padding: 5px; border-radius: 50%; background: rgb(255 255 255 / 0.18); }
+.ts button:hover svg { background: #fff; color: #4318B8; }
+.ts button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 24px; }
+
+.ts li[data-on] { --cx: 50%; --cy: 165px; --w: 165; grid-column: 1 / -1; order: -1; height: 610px; background: radial-gradient(80% 50% at 55% 32%, var(--lit), transparent 100%), var(--tone); }
+.ts li[data-on][data-who="samil"] { --cx: 60%; --cy: 112px; --w: 102; }
+.ts li[data-on]::after { background: linear-gradient(180deg, transparent 52%, var(--tone) 66%); }
+.ts [data-on] button { display: none; }
+.ts [data-on] .ts-name { inset: auto 22px auto 22px; top: 374px; }
+.ts [data-on] h3 { font-size: 60px; letter-spacing: -0.06em; }
+.ts [data-on] .ts-name p { margin-top: 6px; font-size: 19px; color: #fff; }
+.ts [data-on] .ts-more { position: absolute; inset: 474px 22px auto; z-index: 1; display: block; }
+.ts[data-moved] [data-on] .ts-more { animation: ts-in 0.5s ease-out both; }
+.ts-more p { font-size: 17px; line-height: 1.5; color: rgb(255 255 255 / 0.9); text-wrap: pretty; }
+.ts-more a { display: inline-flex; min-height: 50px; align-items: center; margin-top: 16px; padding: 0 26px; border-radius: 999px; background: #fff; color: #3A1A9E; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; transition: background 0.2s; }
+.ts-more a:hover { background: #E9E3FD; }
+.ts a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ts-more:focus { outline: none; }
+@keyframes ts-in { from { opacity: 0; } }
+
+@media (min-width: 700px) {
+  .ts { width: calc(100% - 64px); margin-top: 48px; border-radius: 40px; }
+  .ts li { --cy: 100px; --w: 88; height: 290px; }
+  .ts-name { inset: auto 16px 22px 24px; }
+  .ts h3 { font-size: 30px; } .ts-name p { font-size: 16px; }
+  .ts button svg { top: 18px; right: 18px; width: 36px; height: 36px; padding: 8px; }
+  .ts li[data-on] { --cx: 72%; --cy: 250px; --w: 200; height: 600px; background: radial-gradient(46% 62% at 70% 38%, var(--lit), transparent 100%), var(--tone); }
+  .ts li[data-on][data-who="samil"] { --cx: 74%; --cy: 185px; --w: 142; }
+  .ts li[data-on]::after { background: linear-gradient(180deg, transparent 78%, color-mix(in oklab, var(--deep) 70%, transparent) 100%); }
+  /* The round originals cut these shoulders short; the dark suits fade into the floor instead. */
+  .ts li[data-on]:not([data-who="samil"])::after { background: linear-gradient(180deg, transparent 56%, color-mix(in oklab, var(--deep) 82%, transparent) 82%, var(--deep) 100%); }
+  .ts [data-on] .ts-name { inset: 46px auto auto 48px; }
+  .ts [data-on] h3 { font-size: 84px; } .ts [data-on] .ts-name p { margin-top: 10px; font-size: 21px; }
+  .ts [data-on] .ts-more { inset: 188px auto auto 48px; width: 262px; }
+  .ts-more p { font-size: 18px; } .ts-more a { min-height: 54px; margin-top: 24px; }
+}
+@media (min-width: 1180px) {
+  .ts { display: flex; height: 640px; margin-top: 56px; }
+  .ts li, .ts li[data-on] { order: 0; height: 100%; }
+  .ts li { --cy: 225px; --w: 128; flex: 1 1 0; min-width: 0; transition: flex-grow 0.6s cubic-bezier(0.3, 0.75, 0.15, 1); }
+  .ts li[data-on] { --cx: 70%; --cy: 270px; --w: 222; flex-grow: 2.75; }
+  .ts li[data-on][data-who="samil"] { --cx: 73%; --cy: 190px; --w: 150; }
+  .ts li:not([data-on])::after { background: linear-gradient(180deg, transparent 45%, var(--deep) 69%); }
+  .ts li[data-who="ali"]:not([data-on])::after { background: linear-gradient(180deg, transparent 43%, var(--deep) 64%); }
+  .ts img { transition: transform 0.6s cubic-bezier(0.3, 0.75, 0.15, 1), left 0.6s cubic-bezier(0.3, 0.75, 0.15, 1), top 0.6s cubic-bezier(0.3, 0.75, 0.15, 1); }
+  .ts-name { inset: auto 12px 30px 28px; white-space: nowrap; }
+  .ts h3 { font-size: 34px; } .ts-name p { margin-top: 8px; font-size: 17px; }
+  .ts button svg { top: 22px; right: 22px; width: 40px; height: 40px; padding: 10px; }
+  .ts[data-moved] [data-on] .ts-name { animation: ts-in 0.5s 0.15s ease-out both; }
+  .ts[data-moved] [data-on] .ts-more { animation-delay: 0.3s; }
+}
+@media (min-width: 1180px) and (max-width: 1379px) {
+  .ts-name { left: 18px; } .ts-name p { font-size: 15.5px; }
+  .ts li[data-on] { --cx: 74%; --cy: 300px; --w: 186; } .ts li[data-on][data-who="samil"] { --cx: 76%; --cy: 210px; --w: 138; }
+  .ts [data-on] .ts-name { left: 40px; } .ts [data-on] .ts-more { left: 40px; width: 220px; }
+}
+@media (max-width: 359px) { .ts li[data-on] { height: 640px; } }
+@media (prefers-reduced-motion: reduce) { .ts li, .ts img { transition: none !important; } .ts * { animation: none !important; } }

@@ -1,4 +1,5 @@
 // The four journeys of the homepage Business Simulator, and the promise that nothing on its panels is made up.
+import { existsSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { readIntent, type Answers } from "../src/lib/intent";
 import { estimateFor } from "../src/lib/estimate";
@@ -94,4 +95,16 @@ describe("company name", () => {
     expect(line(briefFrom(i, {}, { ...base, brand: { name: "", style: 0, color: 0 } }))).toBeUndefined(); expect(line(briefFrom(i, {}, base))).toBeUndefined();
   });
   test("initials", () => { expect(["Saffron & Sea", "thread", "Northwind Trading & Logistics", "النور", "بيت النور"].map(initials)).toEqual(["SS", "T", "NL", "ن", "ب"]); });
+});
+
+describe("pictures", () => {
+  test("every emirate and every business has all of its pictures", () => {
+    const dir = new URL("../public/media/district/", import.meta.url).pathname, need: string[] = [];
+    for (const s of ["dubai", "abu-dhabi", "sharjah", "ajman", "ras-al-khaimah", "fujairah", "umm-al-quwain"]) {
+      for (const t of ["", "-tall"]) need.push(`arrival-${s}${t}`, `still-arrival-${s}${t}`);
+      for (const l of ["day", "night"]) for (const t of ["", "-s"]) need.push(`view-${s}-${l}${t}`);
+    }
+    for (const t of ["", "-tall"]) { need.push(`still-open${t}`); for (const f of ["restaurant", "shop", "salon", "office", "logistics"]) need.push(`still-${f}${t}`, `still-${f}-evening${t}`); }
+    expect(need.filter((n) => !existsSync(`${dir}${n}.webp`))).toEqual([]);
+  });
 });

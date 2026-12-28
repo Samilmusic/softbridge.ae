@@ -41,15 +41,15 @@ export function materials(u: Shared) {
       vertexShader: "attribute vec4 color; attribute vec4 color_1; varying vec3 vW; varying vec4 vD; varying vec3 vN; void main() { vD = color; vN = color_1.rgb; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
       fragmentShader: `varying vec4 vD; varying vec3 vN; ${FRAG} void main() { vec3 c = dec(vD.rgb) * uDay + dec(vN) * uLamp; if (vD.a > 0.02) { vec3 n = facet(), v = normalize(cameraPosition - vW); c += env(reflect(-v, n)) * vD.a * (0.10 + 0.9 * fres(max(dot(n, v), 0.0))); } ${OUT} }`,
     }),
-    /** Things drawn many times. aLit: sun, sky, moment of the step, 1 while walking. */
-    prop: () => make({
-      vertexShader: `attribute vec4 color; attribute vec4 color_1; attribute vec4 color_2; attribute vec4 aLit; varying vec3 vW; varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; uniform float uNear;
-        void main() { vNear = clamp(smoothstep(uNear * 0.94, uNear, distance(cameraPosition, instanceMatrix[3].xyz + vec3(0.0, 2.0, 0.0))) * 1.1 - 0.05, 0.0, 1.0); vSun = color; vSky = color_2.rgb; vNight = color_1.rgb; vL = aLit.xy; vec3 p = position;
+    /** Things drawn many times. aLit: sun, sky, moment of the step, 1 while walking. aside: how readily they give way in front of the camera. */
+    prop: (aside = 1) => make({
+      vertexShader: `attribute vec4 color; attribute vec4 color_1; attribute vec4 color_2; attribute vec4 aLit; varying vec3 vW; varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; uniform float uNear; uniform float uAside;
+        void main() { vNear = clamp(smoothstep(uNear * uAside * 0.98, uNear * uAside, distance(cameraPosition, instanceMatrix[3].xyz + vec3(0.0, 2.0, 0.0))) * 1.1 - 0.05, 0.0, 1.0); vSun = color; vSky = color_2.rgb; vNight = color_1.rgb; vL = aLit.xy; vec3 p = position;
           if (aLit.w > 0.5) { float low = step(p.y, 1.42) * max(step(0.2, abs(p.x)), step(p.y, 0.9)); p.z *= mix(1.0, cos(aLit.z), low); p.y += 0.022 * abs(sin(aLit.z)); }
           vec4 w = modelMatrix * instanceMatrix * vec4(p, 1.0); vW = w.xyz; vNor = mat3(instanceMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `varying vec3 vNor; varying vec4 vSun; varying vec3 vSky; varying vec3 vNight; varying vec2 vL; varying float vNear; ${FRAG} void main() { if (vNear < 0.999 && fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584)))) >= vNear) discard; vec3 sky = dec(vSky), c = (dec(vSun.rgb) * vL.x + sky * vL.y) * uDay + sky * vec3(2.4, 1.75, 1.15) * (1.0 - smoothstep(0.05, 0.5, vL.y)) * (0.55 + 0.75 * uLamp) + sky * vec3(1.5, 1.05, 0.7) * uLamp * 0.42 + dec(vNight) * uLamp * 0.5;
         if (vSun.a > 0.02) { vec3 v = normalize(cameraPosition - vW), n = normalize(vNor); n = dot(n, v) < 0.0 ? -n : n; c += env(reflect(-v, n)) * vSun.a * (0.10 + 0.9 * fres(max(dot(n, v), 0.0))) * (0.35 + 0.65 * vL.y); } ${OUT} }`, side: THREE.DoubleSide,
-    }),
+    }, { uAside: { value: aside } }),
     /** Panes: clear from the front, a mirror of the city at an angle. */
     glass: (mirror: number) => make({
       transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide,

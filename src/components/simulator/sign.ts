@@ -7,7 +7,7 @@ import { drawLogo, LOGO_COLORS } from "./artwork";
 const LAYERS = 8;
 /** Where the letters stand: x, y, z of the middle of their foot, greatest width and height, depth, in metres. */
 const SPOT: Record<Family, [number, number, number, number, number, number]> = {
-  restaurant: [-23, 6.74, -3.05, 13, 1.25, 0.16], shop: [18.5, 4.88, 0.1, 9.5, 0.95, 0.14], salon: [33.5, 4.88, 0.1, 9.5, 0.95, 0.14], office: [-22.5, 37.05, -46.25, 16, 2.5, 0.3], logistics: [39, 8.85, -49.9, 24, 2.1, 0.2],
+  restaurant: [-23, 6.74, -3.05, 13, 1.25, 0.16], shop: [18.5, 4.88, 0.1, 9.5, 0.95, 0.14], salon: [33.5, 4.88, 0.1, 9.5, 0.95, 0.14], office: [-20, 37.05, -46.25, 10.5, 2.3, 0.3], logistics: [39, 8.85, -49.9, 24, 2.1, 0.2],
 };
 const WORD: Record<Family, string> = { restaurant: "Restaurant", shop: "Boutique", salon: "Beauty salon", office: "Technology", logistics: "Logistics" };
 

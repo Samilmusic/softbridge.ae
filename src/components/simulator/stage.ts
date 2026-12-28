@@ -53,11 +53,11 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), signs = createSigns(); scene.add(signs.group);
   const later: { name: string; mat: THREE.ShaderMaterial }[] = [], counts = new Map<string, { mesh: THREE.InstancedMesh; lit: THREE.InstancedBufferAttribute }[]>();
   interface Inst { inst: [string, number, number, number, number, number, number, number][]; plots: Record<Family, [number, number, number, number]> }
-  let data: Inst | null = null; const props = new Map<string, THREE.BufferGeometry>(), propMat = make.prop();
+  let data: Inst | null = null; const props = new Map<string, THREE.BufferGeometry>(), propMat = make.prop(), lowMat = make.prop(0.6);
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), Z = new THREE.Vector3();
   const pose = (x: number, y: number, z: number, turn: number, k: number) => M.compose(P.set(x, y, z), Q.setFromAxisAngle(UP, (turn * Math.PI) / 180), Z.setScalar(k));
   /** One draw call for all copies of a thing. */
-  const many = (name: string, n: number) => { const g = props.get(name); if (!g || !n) return null; const c = g.clone(), lit = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); c.setAttribute("aLit", lit); const m = new THREE.InstancedMesh(c, propMat, n); m.frustumCulled = false; own(c); own(m); scene.add(m); counts.set(name, [...(counts.get(name) ?? []), { mesh: m, lit }]); return { mesh: m, lit }; };
+  const many = (name: string, n: number) => { const g = props.get(name); if (!g || !n) return null; const c = g.clone(), lit = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); c.setAttribute("aLit", lit); const m = new THREE.InstancedMesh(c, /^(tree|palm|lamp|truck|van)/.test(name) ? propMat : lowMat /* people and cars hide nothing: they stay */, n); m.frustumCulled = false; own(c); own(m); scene.add(m); counts.set(name, [...(counts.get(name) ?? []), { mesh: m, lit }]); return { mesh: m, lit }; };
 
   const traffic = createTraffic(o.small), live: { of: ReturnType<typeof many>; k: number; m: Mover }[] = []; let shades: THREE.InstancedMesh | null = null;
   const team: { of: NonNullable<ReturnType<typeof many>>; k: number; i: number }[] = []; let spots: THREE.InstancedMesh | null = null;
@@ -147,7 +147,7 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
     const idle = o.calm ? 0 : Math.sin(now * 0.11) * (want.business ? 0.035 : 0.05), az = cam.az + drag.az + idle + ptr.sx * 0.035, el = Math.min(1.35, Math.max(0.03, cam.el + drag.el - ptr.sy * 0.012 + (1.25 - cam.el) * rise)), dist = Math.max(16, dist0) * (1 + 3.2 * rise * rise);
     camera.position.set(cam.x + Math.sin(az) * Math.cos(el) * dist, Math.max(2.2, cam.y + Math.sin(el) * dist), cam.z + Math.cos(az) * Math.cos(el) * dist); { // An architect's camera: it looks straight ahead and moves the picture instead, so that walls stay upright.
       const flatD = Math.hypot(camera.position.x - cam.x, camera.position.z - cam.z), drop = Math.atan2(camera.position.y - cam.y, flatD), pitch = drop * THREE.MathUtils.smoothstep(drop, 0.24, 0.62); camera.lookAt(cam.x, camera.position.y - Math.tan(pitch) * flatD, cam.z); shift = f * Math.tan(drop - pitch); }
-    u.uNear.value = want.business && mapT === 0 ? dist * (want.at === "launch" || want.at === "jurisdiction" ? (W < 760 ? 0.86 : 0.42) : W < 760 ? 0.89 : 0.82) : 0; camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 + shift - cam.oy, W, H); camera.updateMatrixWorld();
+    u.uNear.value = want.business && mapT === 0 ? dist * (want.business === "salon" ? 0.92 /* a palm stands right before its sign */ : want.at === "launch" || want.at === "jurisdiction" ? (W < 760 ? 0.86 : 0.5) : W < 760 ? 0.89 : 0.82) : 0; camera.near = Math.max(1.5, dist * 0.06); camera.far = 2400; camera.aspect = W / H; camera.setViewOffset(W, H, W / 2 - cam.ox, H / 2 + shift - cam.oy, W, H); camera.updateMatrixWorld();
     lens.focus.set(dist * 2 + 330, dist * 3 + 1200, 1.6); (u.uAir.value as THREE.Vector2).set(dist * 0.9 + 60, dist + 560);
     // The map: seen whole, or from just above the emirate while arriving and leaving.
     const k = io(clamp((mapT - 0.5) * 2)), r = safeR, aspect = r.w / r.h, narrow = W < 760, whole = narrow ? Math.max(54 / aspect, 38) : Math.max(40, 74 / aspect), d2 = whole * (0.20 + 0.80 * k), tilt = 0.98 - 0.14 * (1 - k);
@@ -245,6 +245,6 @@ export function createStage(cv: HTMLCanvasElement, root: HTMLElement, o: StageOp
     safe(r) { safeR = r; wake(); },
     step(dt, d = true) { manual = true; cancelAnimationFrame(raf); raf = 0; for (let t = 0; t < dt; t += 0.05) advance(0.05); if (d) draw(); },
     settled: () => ready && still,
-    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", see); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); signs.dispose(); line.geometry.dispose(); propMat.dispose(); owned.forEach((x) => x.dispose()); scene.traverse((q) => (q as THREE.Mesh).geometry?.dispose()); renderer.dispose(); },
+    dispose() { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io2.disconnect(); document.removeEventListener("visibilitychange", see); removeEventListener("pointermove", mv); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); cv.removeEventListener("pointerdown", down); cv.removeEventListener("webglcontextlost", lost); signs.dispose(); line.geometry.dispose(); propMat.dispose(); lowMat.dispose(); owned.forEach((x) => x.dispose()); scene.traverse((q) => (q as THREE.Mesh).geometry?.dispose()); renderer.dispose(); },
   };
 }

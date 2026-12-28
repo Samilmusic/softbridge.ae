@@ -9,9 +9,11 @@ import rakCover from "@/assets/blog/northern-emirates-satellite.webp";
 import sharjahCover from "@/assets/blog/sharjah-satellite.webp";
 import ifzaCover from "@/assets/blog/ifza-complete.png";
 import ifzaOrRakezCover from "@/assets/blog/ifzaorrakez.png";
+import usaCover from "@/assets/blog/us-bridge.webp";
+import ukCover from "@/assets/blog/uk-shard.webp";
 import costuaeCover from "@/assets/blog/costuae.webp";
 
-export const BLOG_CATEGORIES = ["Company formation", "Free zones", "Cost", "Tax and compliance", "Banking", "Residence visas"] as const;
+export const BLOG_CATEGORIES = ["Company formation", "USA and UK companies", "Free zones", "Cost", "Tax and compliance", "Banking", "Residence visas"] as const;
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 export interface GuideLink { label: string; to: string }
@@ -55,6 +57,8 @@ const P = {
   dubaiSouth: { label: "Dubai South", to: "/free-zones/dubai-south" },
   adgm: { label: "ADGM", to: "/free-zones/adgm" },
   difc: { label: "DIFC", to: "/free-zones/difc" },
+  usa: { label: "US LLC formation", to: "/usa-company-formation" },
+  uk: { label: "UK company formation", to: "/uk-company-formation" },
 } satisfies Record<string, GuideLink>;
 const service = (label: string, slug: string): GuideLink => ({ label, to: `/services/${slug}` });
 const industry = (label: string, slug: string): GuideLink => ({ label, to: `/industries/${slug}` });
@@ -257,6 +261,38 @@ export const ARTICLES: Article[] = [
     publishedAt: "2026-05-30", updatedAt: REVIEWED, cover: dubaiCover,
     pages: [P.remote, P.residency, service("Corporate tax registration", "corporate-tax-registration"), service("Holding companies", "holding-company-setup"), service("Market entry consulting", "market-entry-consulting")],
     seo: { title: "Moving a business from Europe to the UAE: tax facts | Soft Bridge", description: "Corporate tax in Germany, France, the Netherlands, the UK and the UAE compared, and why your own tax residence matters more than the licence." },
+  },
+  {
+    slug: "us-llc-for-non-residents",
+    title: "How to open a US LLC as a non-resident",
+    excerpt: "The steps from choosing a state to the EIN and the bank, what you need to send, and the forms a foreign owner files every year.",
+    category: "USA and UK companies", tags: ["US LLC", "non-resident", "EIN", "Wyoming", "Delaware"],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: usaCover, pages: [P.usa],
+    seo: { title: "How to open a US LLC as a non-resident (2027) | Soft Bridge", description: "Open a US LLC from abroad: choose a state, file, get an EIN without a US tax number, apply to a bank, and file Form 5472 on time." },
+  },
+  {
+    slug: "wyoming-or-delaware-llc-non-residents",
+    title: "Wyoming or Delaware LLC: which one for a non-resident?",
+    excerpt: "Wyoming suits most owners abroad. Delaware suits companies that plan to raise US investment. The differences that matter, in one table.",
+    category: "USA and UK companies", tags: ["US LLC", "Wyoming", "Delaware", "comparison", "non-resident"],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: usaCover, pages: [P.usa],
+    seo: { title: "Wyoming vs Delaware LLC for non-residents | Soft Bridge", description: "Wyoming or Delaware for your LLC? Compare the yearly report, state tax date, registered agent and investors, and see when neither state fits." },
+  },
+  {
+    slug: "uk-limited-company-non-residents",
+    title: "How to register a UK limited company from abroad",
+    excerpt: "Directors can live anywhere. What Companies House asks for, how identity verification works, and the dates to keep after registration.",
+    category: "USA and UK companies", tags: ["UK Ltd", "non-resident", "Companies House", "identity verification"],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.uk],
+    seo: { title: "Register a UK company as a non-resident | Soft Bridge", description: "Register a UK limited company from abroad: who can be a director, identity verification, registered office, time, tax dates and the bank." },
+  },
+  {
+    slug: "us-llc-or-uk-ltd-or-uae-company",
+    title: "US LLC, UK Ltd or UAE company: which one fits you?",
+    excerpt: "Start from where your customers are and where you want to live. The three compared on price, time, tax duties and visas.",
+    category: "USA and UK companies", tags: ["US LLC", "UK Ltd", "comparison", "non-resident", "free zone"],
+    publishedAt: "2026-12-28", updatedAt: "2026-12-28", cover: ukCover, pages: [P.usa, P.uk, P.pricing],
+    seo: { title: "US LLC vs UK Ltd vs UAE company compared | Soft Bridge", description: "Compare a US LLC, a UK limited company and a UAE company: price, time to set up, yearly filings, tax and whether you get a residence visa." },
   },
 ];
 

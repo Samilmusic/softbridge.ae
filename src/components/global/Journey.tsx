@@ -2,7 +2,7 @@
 // scene travels through the country. The answers go to the quotation form, WhatsApp and the booking page (src/lib/brief.ts).
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
-import { SOURCES, type CountryId } from "@/data/global";
+import { PRICE, SOURCES, type CountryId } from "@/data/global";
 import { loadTrip, saveTrip, toldBooking, toldTrip, toldWhatsApp } from "@/lib/told";
 import { asks, countAsks, planPrice, stages, understand, type AskId, type Replies } from "@/lib/global";
 import { Scenes, preloadScene } from "./Scenes";
@@ -22,7 +22,7 @@ const STATUS = { ready: "Ready", confirm: "To confirm", next: "We do this" };
 const AFTER: Partial<Record<AskId, AskId[]>> = { idea: ["more", "place", "state"], more: ["place", "state"], place: ["state"] };
 const EDIT: Record<string, AskId> = { idea: "idea", owners: "owners", state: "state", bank: "pay", sic: "idea", name: "name", after: "clients" };
 
-export function Journey({ country, title, lead }: { country: CountryId; title: string; lead: string }) {
+export function Journey({ country, title, lead, pay }: { country: CountryId; title: string; lead: string; pay: boolean }) {
   const [r, setR] = React.useState<Replies>({}), [past, setPast] = React.useState<Replies[]>([]), [draft, setDraft] = React.useState(""), [look, setLook] = React.useState<string | null>(null);
   const heading = React.useRef<HTMLHeadingElement>(null), moved = React.useRef(false), rail = React.useRef<HTMLOListElement>(null), id = React.useId();
   React.useEffect(() => { const t = loadTrip(country); if (t) setR(t.replies); }, [country]);
@@ -74,7 +74,7 @@ export function Journey({ country, title, lead }: { country: CountryId; title: s
             <div className="gb-dock-top"><p>Your {country === "usa" ? "American" : "British"} company plan</p><button type="button" onClick={again} className="gb-again"><RotateCcw aria-hidden />Start again</button></div>
             <h3 ref={heading} tabIndex={-1}>{plan[0].value}</h3>
             <p className="gb-plan-price"><b>{planPrice(country, r).text}</b><span>{planPrice(country, r).note}</span></p>
-            <div className="gb-plan-go"><a href="#quote" className="gb-cta">Start my company</a><a href={toldBooking(told!)} className="gb-cta gb-cta-2">Meet a consultant</a></div>
+            <div className="gb-plan-go"><a href="#quote" className="gb-cta">{pay && planPrice(country, r).text === PRICE[country].text ? `Order for ${PRICE[country].text}` : "Start my company"}</a><a href={toldBooking(told!)} className="gb-cta gb-cta-2">Meet a consultant</a></div>
             <ol className="gb-steps">
               {plan.map((s) => { const e = EDIT[s.id], can = e && r[e]; return (
                 <li key={s.id} data-on={look === s.id || undefined}>

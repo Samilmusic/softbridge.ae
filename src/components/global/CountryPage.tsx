@@ -1,19 +1,21 @@
 // Shared parts of the US and UK pages. Each route composes them in its own order with its own content.
 import * as React from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { PACKAGE, PRICE, SOURCES, type CountryId, type SourceId } from "@/data/global";
+import { DELIVERY, NEXT_STEPS, PACKAGE, PRICE, SOURCES, type CountryId, type SourceId } from "@/data/global";
 import { LICENCE_FROM, MAINLAND_FROM, aed } from "@/data/packages";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
+import { guidesFor } from "@/lib/blog";
 import { ORG_REF, jsonLd } from "@/lib/entity";
 import { PATH } from "@/data/global";
 import { SITE, waLink } from "@/lib/site";
 import { PageTransition } from "./Destinations";
+import { OrderForm } from "./OrderForm";
 import { media } from "./Scenes";
 import "./global.css";
 
 export const Src = ({ id, children }: { id: SourceId; children?: React.ReactNode }) => <a className="sb-link" href={SOURCES[id].href} target="_blank" rel="noopener noreferrer">{children ?? SOURCES[id].label}</a>;
 
-export function CountryHero({ country, title, lead, img, alt, points, position }: { country: CountryId; title: string; lead: string; img: string; alt: string; points: string[]; position: string }) {
+export function CountryHero({ country, title, lead, img, alt, points, position, pay }: { pay: boolean; country: CountryId; title: string; lead: string; img: string; alt: string; points: string[]; position: string }) {
   return (
     <section className="gb-hero" data-id={country}>
       <PageTransition />
@@ -26,14 +28,28 @@ export function CountryHero({ country, title, lead, img, alt, points, position }
         <div className="gb-offer gb-glass">
           <p><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}<br />First year, all inclusive{country === "usa" && <><br />Wyoming or Delaware</>}</span></p>
           <ul>{points.map((p) => <li key={p}><Check aria-hidden />{p}</li>)}</ul>
-          <a href="#start" className="gb-cta">Start my company<ArrowRight aria-hidden /></a>
+          <div className="gb-offer-go">
+            <a href={pay ? "#quote" : "#start"} className="gb-cta">{pay ? "Order now" : "Start my company"}<ArrowRight aria-hidden /></a>
+            <a href={pay ? "#start" : "#quote"} className="gb-cta gb-cta-2">{pay ? "Plan it first" : "Ask a question"}</a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function PackageDetail({ country }: { country: CountryId }) {
+/** Our delivery times, large enough to read at a glance. */
+export function When({ country, children }: { country: CountryId; children?: React.ReactNode }) {
+  return (
+    <section id="timeline" className="scroll-mt-24 pt-14 lg:pt-20"><div className="sb-container">
+      <h2 className="sb-h2">How long it takes</h2>
+      <ol className="gb-when">{DELIVERY[country].map((x) => <li key={x.t}><b>{x.time}</b><h3>{x.t}</h3><p>{x.d}</p></li>)}</ol>
+      {children && <p className="mt-6 text-[16px] leading-relaxed text-muted-foreground">{children}</p>}
+    </div></section>
+  );
+}
+
+export function PackageDetail({ country, pay }: { country: CountryId; pay: boolean }) {
   const p = PACKAGE[country];
   return (
     <section id="package" className="scroll-mt-24 py-16 lg:py-24">
@@ -49,7 +65,7 @@ export function PackageDetail({ country }: { country: CountryId }) {
           <ul className="mt-2 space-y-1.5 text-[16.5px] leading-snug text-[#434B62]">{p.later.map((x) => <li key={x}>{x}</li>)}</ul>
           <h3 className="mt-6 text-[18px]">Quoted separately if you need it</h3>
           <ul className="mt-2 space-y-1.5 text-[16.5px] leading-snug text-[#434B62]">{p.apart.map((x) => <li key={x}>{x}</li>)}</ul>
-          <a href="#start" className="sb-btn mt-8 w-full">Start my company</a>
+          <a href={pay ? "#quote" : "#start"} className="sb-btn mt-8 w-full">{pay ? `Order for ${PRICE[country].text}` : "Start my company"}</a>
         </div>
       </div>
     </section>
@@ -106,20 +122,22 @@ export function Two({ left, right }: { left: { title: string; items: React.React
   );
 }
 
-export function QuoteBand({ country, title }: { country: CountryId; title: string }) {
+export function QuoteBand({ country, title, pay }: { country: CountryId; title: string; pay: boolean }) {
+  const [asking, setAsking] = React.useState(false), order = pay && !asking;
   return (
     <section id="quote" className="scroll-mt-20 px-2 md:px-4">
       <div className="relative isolate overflow-hidden rounded-[32px] bg-[var(--night)] py-10 text-white md:rounded-[36px] lg:py-20">
         <div className="sb-container grid gap-9 lg:grid-cols-[1fr_minmax(0,540px)] lg:gap-14">
           <div>
             <h2 className="sb-h2 !text-white md:!text-[60px] md:!leading-none">{title}</h2>
-            <p className="mt-5 max-w-[26em] text-[19px] leading-relaxed lg:text-[21px]">Leave your name and one way to reach you. A consultant checks your answers and replies within one working day.</p>
+            <p className="mt-5 max-w-[26em] text-[19px] leading-relaxed lg:text-[21px]">{order ? "Order and pay in a few minutes. This is what happens next." : "Leave your name and one way to reach you. A consultant checks your answers and replies within one working day."}</p>
+            {order && <ol className="gb-next">{NEXT_STEPS[country].map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>}
             <div className="mt-7 flex flex-wrap gap-2.5">
               <a href={waLink(`Hello Soft Bridge, I would like to start a company in the ${country === "usa" ? "United States" : "United Kingdom"}.`)} target="_blank" rel="noopener noreferrer" className="sb-btn-light !bg-white">WhatsApp</a>
               <a href={`/book-consultation?mode=online&topic=${encodeURIComponent(`${country === "usa" ? "USA" : "UK"} company formation`)}`} className="sb-btn-light !bg-white">Book a consultation</a>
             </div>
           </div>
-          <div className="text-foreground"><EnquiryForm country={country} interest={`${country === "usa" ? "USA" : "UK"} company formation, ${PRICE[country].text}${country === "usa" ? " in Wyoming or Delaware" : ""}`} title="Start my company" submitLabel="Send my request" messageLabel="Anything else we should know? (optional)" /></div>
+          <div className="text-foreground">{order ? <OrderForm country={country} onAsk={() => setAsking(true)} /> : <><EnquiryForm country={country} interest={`${country === "usa" ? "USA" : "UK"} company formation, ${PRICE[country].text}${country === "usa" ? " in Wyoming or Delaware" : ""}`} title="Start my company" submitLabel="Send my request" messageLabel="Anything else we should know? (optional)" />{pay && <button type="button" onClick={() => setAsking(false)} className="mt-3 min-h-[44px] px-2 text-[16px] text-white underline underline-offset-4">Back to ordering</button>}</>}</div>
         </div>
       </div>
     </section>
@@ -139,5 +157,16 @@ export function SourceList({ ids }: { ids: SourceId[] }) {
 }
 
 export function countryServiceJsonLd(country: CountryId, name: string) {
-  return jsonLd({ "@type": "Service", name, serviceType: "Company formation", url: `${SITE.website}${PATH[country]}`, provider: ORG_REF, areaServed: { "@type": "Country", name: country === "usa" ? "United States" : "United Kingdom" }, offers: { "@type": "Offer", name: PACKAGE[country].name, price: PRICE[country].amount, priceCurrency: PRICE[country].currency } });
+  return jsonLd({ "@type": "Service", name, serviceType: "Company formation", description: `${PACKAGE[country].items.map((i) => i.t).join(", ")}. ${DELIVERY[country][0].t}: ${DELIVERY[country][0].time.toLowerCase()}.`, url: `${SITE.website}${PATH[country]}`, provider: ORG_REF, areaServed: { "@type": "Country", name: country === "usa" ? "United States" : "United Kingdom" }, offers: { "@type": "Offer", name: PACKAGE[country].name, price: PRICE[country].amount, priceCurrency: PRICE[country].currency, availability: "https://schema.org/InStock", url: `${SITE.website}${PATH[country]}` } });
+}
+
+/** Guides that explain the topic of this page in more depth. */
+export function Guides({ path }: { path: string }) {
+  const guides = guidesFor(path, [], 4);
+  return (
+    <section className="pt-16 lg:pt-24"><div className="sb-container">
+      <h2 className="sb-h2">Read before you decide</h2>
+      <ul className="mt-7 grid gap-x-12 lg:mt-10 lg:grid-cols-2">{guides.map((g) => <li key={g.slug} className="border-t border-foreground/12 py-5"><h3 className="text-[20px] leading-snug lg:text-[22px]"><a className="sb-link" href={`/insights/${g.slug}`}>{g.title}</a></h3><p className="mt-1.5 text-[16.5px] leading-relaxed text-[#434B62]">{g.excerpt}</p></li>)}</ul>
+    </div></section>
+  );
 }

@@ -43,6 +43,22 @@ Worker, Settings, Variables and Secrets, type **Secret**:
 account that one feature answers "AI gateway not configured" until it is moved to
 another provider.
 
+### Card payment for the US and UK packages (Stripe)
+
+The order forms on `/usa-company-formation` and `/uk-company-formation` appear only when
+both secrets below are on the Worker. Until then the pages show the enquiry form.
+
+- `STRIPE_WEBHOOK_SECRET`: Stripe, Developers, Webhooks, add an endpoint for
+  `https://softbridge.ae/api/stripe/webhook` with the events `checkout.session.completed`
+  and `checkout.session.async_payment_succeeded`, then copy its signing secret (`whsec_…`).
+- `STRIPE_SECRET_KEY`: Stripe, Developers, API keys. A restricted key with write access to
+  Checkout Sessions is enough.
+
+Test and live mode have separate keys and separate webhooks; both secrets must come from
+the same mode. Prices are in `src/data/global.ts`. A paid order is noted on the lead, which
+becomes "won", and both the office and the customer get an email. Never put these values in
+the repository or in a chat.
+
 ## 4. After the deploy
 
 Open `/`, `/pricing`, `/book-consultation`, `/calculator`, `/login` on

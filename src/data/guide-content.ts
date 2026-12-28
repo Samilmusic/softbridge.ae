@@ -4,6 +4,7 @@
 // - Links inside text are written [like this](/path).
 // - After a real change, update `updatedAt` for the guide in src/lib/blog.ts.
 import { MAINLAND_FROM, ZONE_PRICES, aed, zonePrice } from "@/data/packages";
+import { PRICE, SOURCES, type SourceId } from "@/data/global";
 
 export type GuideBlock =
   | { type: "h3"; text: string }
@@ -51,6 +52,9 @@ const SRC = {
   esr: { label: "Ministry of Finance: amendment to the economic substance rules", url: "https://mof.gov.ae/en/news/ministry-of-finance-announces-amendment-to-cabinet-decision-on-economic-substance-requirements/" },
   ubo: { label: "UAE Legislation: Cabinet Resolution 109 of 2023 on real beneficiaries", url: "https://uaelegislation.gov.ae/en/legislations/2176/download" },
 };
+
+const official = (...ids: SourceId[]) => ids.map((i) => ({ label: SOURCES[i].label, url: SOURCES[i].href }));
+const US = PRICE.usa.text, UK = PRICE.uk.text;
 
 const PRICE_TABLE = table("Soft Bridge prices in dirhams, by free zone",
   ["Free zone", "Emirate", "Licence only", "One person with a visa", "Two people with visas"],
@@ -611,5 +615,113 @@ export const GUIDE_CONTENT: Record<string, GuideContent> = {
       { q: "Does Soft Bridge give tax advice for Germany or France?", a: "No. We handle the UAE side. For your home country you need a licensed adviser there, and we can work alongside them." },
     ],
     sources: [SRC.pwcCt, SRC.qualifying, SRC.sbr],
+  },
+
+  "us-llc-for-non-residents": {
+    answer: { q: "Can a non-resident open a US LLC?", a: `Yes. Most states do not restrict who owns an LLC, and you do not need to visit the United States. You choose a state, appoint a registered agent, file the formation document, then apply for an EIN and a bank account. With Soft Bridge this costs ${US} in Wyoming or Delaware for the first year.` },
+    sections: [
+      s("steps", "The steps, in order",
+        ol("Choose the state. With no US office, staff or stock you are free to choose. See [Wyoming or Delaware](/insights/wyoming-or-delaware-llc-non-residents).", "Choose a name and a registered agent. The agent has an address in that state and receives official papers.", "File the articles of organization with the state.", "Sign an operating agreement that records who owns what.", "Apply for the EIN, the federal tax number.", "Apply for a bank or payment account.")),
+      s("time", "How long it takes",
+        p("We file your LLC within one working day of having your payment and papers. We send the bank application within one working day of your company papers. The EIN usually takes about two weeks with us."),
+        p("The IRS publishes about four business days by fax and four weeks by post for applicants in the United States. It gives no time for applicants abroad.")),
+      s("ein", "Getting an EIN without a Social Security number",
+        p("The online form needs a US taxpayer number and a main place of business in the United States. If your business is abroad, you apply with Form SS-4 by phone, fax or post. The EIN itself is free. You pay us for preparing and following the application, which is part of the package.")),
+      s("documents", "What you send",
+        ul("Passport copy of every owner", "Proof of home address", "Two or three company names", "A short description of the business and its customers", "Each owner's share")),
+      s("tax", "Tax: what a foreign owner must know",
+        p("A US LLC is not automatically tax free. The IRS normally ignores a one-owner LLC as a separate taxpayer and treats one with several owners as a partnership. What you owe depends on where the work is done and your connection to the United States."),
+        h3("Form 5472"),
+        p("If one foreign person or company owns the whole LLC, it files Form 5472 with a short Form 1120 for each year with reportable transactions between the LLC and its owner. Money you put in when you form the company counts. The penalty for not filing is $25,000."),
+        h3("Ownership reports"),
+        p("Companies formed in the United States no longer report their owners to FinCEN.")),
+      s("bank", "The bank account",
+        p("No one can promise it. Each bank or payment company checks the owners, the business and the countries involved. A clear business description, a working website and matching documents help. We prepare the file and help you apply.")),
+    ],
+    faqs: [
+      { q: "Do I need a US address?", a: "You need a registered agent with an address in your state. That is included in our package for the first year. A bank can ask for more." },
+      { q: "Does a US LLC give me a visa?", a: "No. Owning an LLC gives no right to live or work in the United States." },
+      { q: "Can one person own an LLC?", a: "Yes. Most states allow an LLC with a single owner." },
+    ],
+    sources: official("sba", "ein", "llc", "f5472", "boi"),
+  },
+
+  "wyoming-or-delaware-llc-non-residents": {
+    answer: { q: "Is Wyoming or Delaware better for a non-resident LLC?", a: `Choose Wyoming if you run a small online or service business from abroad and want simple yearly upkeep. Choose Delaware if you plan to raise money from US investors, who often know its law. If you will have an office, staff or stock in another state, start in that state instead.` },
+    sections: [
+      s("table", "Side by side",
+        table("Wyoming and Delaware LLC compared", ["", "Wyoming", "Delaware"],
+          ["Our price, first year", US, US],
+          ["Often fits", "Online shops, software and services run from abroad", "Companies that plan to raise US investment"],
+          ["Registered agent", "Required, in Wyoming", "Required, in Delaware"],
+          ["Every year", "Annual report, with a tax based on assets in Wyoming and a minimum", "LLC tax due by 1 June, no annual report"],
+          ["Federal rules", "The same", "The same"])),
+      s("same", "What the state does not change",
+        p("The EIN, federal tax and Form 5472 are the same in both states. So is the bank's decision. The state mostly changes your yearly filing and which law governs the company.")),
+      s("neither", "When neither is right",
+        p("If you open a shop, hire staff or keep stock in Texas, for example, an LLC from Wyoming would normally have to register in Texas as well. You then pay two states. In that case we quote the state where you work.")),
+      s("investors", "A note on investors",
+        p("Some US investors ask for a corporation, not an LLC. If you expect to raise money soon, tell us before we file, because changing later costs time.")),
+    ],
+    faqs: [
+      { q: "Is Wyoming tax free?", a: "Do not plan on that. Federal rules apply in every state, Wyoming charges a yearly report tax, and your home country can tax you too." },
+      { q: "Can I move my LLC to another state later?", a: "Sometimes, but it takes filings in both states. Choose carefully at the start." },
+      { q: "Which one do banks prefer?", a: "Banks look mainly at the owners and the business. We know of no rule that favours one of the two." },
+    ],
+    sources: official("wyo", "de", "sba", "f5472"),
+  },
+
+  "uk-limited-company-non-residents": {
+    answer: { q: "Can a non-resident register a UK limited company?", a: `Yes. Directors do not have to live in the UK, and one person can be the only director and shareholder. The company needs a registered office address in the UK, and every director must verify their identity. With Soft Bridge it takes about one week and costs ${UK} for the first year.` },
+    sections: [
+      s("need", "What you need",
+        ul("One director who is at least 16 years old", "One shareholder, who can be the same person", "A registered office: a real UK address, not a PO box", "A company name that is available", "An activity code (SIC)", "Identity verification for directors and for people with more than 25% of the shares or votes")),
+      s("identity", "Identity verification",
+        p("This became a legal requirement on 18 November 2025. You verify online with GOV.UK One Login, or through an agent authorised by Companies House. You then receive a personal code, which belongs to you and is used in the company's filings. Do this first, because we cannot file without it.")),
+      s("time", "How long it takes",
+        p("Plan about one week with us, from your papers to the certificate. Companies House registers most online applications within 24 hours of filing. The rest of the week goes to documents and identity verification.")),
+      s("after", "Dates after registration",
+        table("What is due, and when", ["Task", "When"],
+          ["Confirmation statement", "At least once every 12 months"],
+          ["First accounts to Companies House", "Within 21 months of registration"],
+          ["Later accounts", "Nine months after the financial year ends"],
+          ["Corporation Tax payment", "Nine months and one day after the accounting period ends"],
+          ["Company tax return", "12 months after the accounting period ends"],
+          ["VAT registration", "When taxable turnover goes over £90,000 in 12 months"]),
+        p("Corporation Tax is 19% on profits up to £50,000 and 25% over £250,000, with relief between the two. If your business is based outside the UK, VAT can apply earlier.")),
+      s("bank", "The bank account",
+        p("The bank or payment company decides, and it looks closely at owners who live abroad. We prepare the file and help you apply.")),
+    ],
+    faqs: [
+      { q: "Is my name public?", a: "Yes. Directors' names and some details are on the public register." },
+      { q: "Can I use my home address abroad?", a: "Not as the registered office. That must be a UK address, and it is included in our package for the first year." },
+      { q: "Does a UK company give me a visa?", a: "No. Owning or directing a UK company gives no right to live or work in the UK." },
+    ],
+    sources: official("form", "idv", "cs", "accounts", "ct", "vat"),
+  },
+
+  "us-llc-or-uk-ltd-or-uae-company": {
+    answer: { q: "Should I open a US LLC, a UK Ltd or a UAE company?", a: "Choose a US LLC if your customers or platforms are American. Choose a UK limited company if you sell to British customers or want a company anyone can look up. Choose a UAE company if you want to live in the UAE, because it is the only one of the three that can come with a residence visa." },
+    sections: [
+      s("table", "The three compared",
+        table("US LLC, UK limited company and UAE company", ["", "US LLC", "UK limited company", "UAE company"],
+          ["Our price", `${US}, first year`, `${UK}, first year`, `From ${aed(nuv.licence!)}, licence only`],
+          ["Time with us", "1 working day, then about 2 weeks for the EIN", "About 1 week", "Depends on the authority"],
+          ["Residence visa", "No", "No", "Yes, with a visa package"],
+          ["Yearly filings", "State report and federal forms", "Confirmation statement, accounts, tax return", "Licence renewal and tax filings"],
+          ["Company profit tax", "Depends on the owners and the work", "19% to 25%", "0% up to AED 375,000, then 9%"])),
+      s("customers", "Start with your customers",
+        ul("Mostly American: [US LLC](/usa-company-formation)", "Mostly British: [UK limited company](/uk-company-formation)", "In the UAE or the Gulf, or you want to live here: [UAE company](/insights/uae-mainland-vs-free-zone)")),
+      s("home", "Your own country still counts",
+        p("Where you live and where you do the work can create tax at home, whichever company you choose. Speak to a tax adviser in your country before you decide.")),
+      s("two", "Do you need two companies?",
+        p("Usually not at the start. Two companies mean two sets of filings and two banks. Begin with the one your customers need, and add another when there is a clear reason.")),
+    ],
+    faqs: [
+      { q: "Which is the fastest?", a: "With us, a US LLC: we file within one working day of having your payment and papers. A UK company takes about one week." },
+      { q: "Which is best for Stripe or PayPal?", a: "Each payment company sets its own rules on countries and owners, and decides for itself. No company type guarantees approval." },
+      { q: "Can I own one from the UAE?", a: "Yes. You can live in the UAE and own a US LLC or a UK limited company. Tell your accountant, because it can affect your UAE tax position." },
+    ],
+    sources: [...official("llc", "ct", "cs"), SRC.pwcCt],
   },
 };

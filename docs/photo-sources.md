@@ -14,7 +14,7 @@ Photographs in `public/media/` that are not the owner's own footage come from Un
 
 An earlier homepage opening was not a photograph: `atlas-evening.webp` and `atlas-evening-tall.webp` are stills of the site's own Business Atlas, made with `scripts/atlas/evening_stills.cjs`.
 
-## USA and UK pages (`public/media/global/`)
+## USA, UK and Singapore pages (`public/media/global/`)
 
 Also from Unsplash, under the same licence. Cropped and resized only.
 
@@ -34,6 +34,14 @@ Also from Unsplash, under the same licence. Cropped and resized only.
 | uk-tower | 1533929736458-ca588d08c8be | Tower Bridge |
 | uk-westminster | 1486299267070-83823f5448dd | Westminster Bridge |
 | uk-bigben | 1520986606214-8b456906c813 | Big Ben |
+| sg-marina-* | 1686455746257-7f063846e3cb | Marina Bay, Singapore |
+| sg-bay | 1525625293386-3f8f99389edd | Marina Bay, Singapore |
+| sg-street* | 1791297687741-ab848f346386 | Singapore street |
+| sg-cbd* | 1730130856448-7c59854335c6 | Singapore business district |
+| sg-port* | 1494412574643-ff11b0a5c1c3 | Port of Singapore |
+| sg-quay* | 1514623471391-d83c3ff44cd0 | Singapore waterfront |
+| sg-gardens* | 1546258608-68797ef96fc8 | Gardens by the Bay |
+| sg-dusk* | 1472148439583-1f4cf81b80e0 | Singapore at dusk |
 | ae-dubai-pane | 1512453979798-5ea266f8880c | Downtown Dubai |
 
 ## Homepage Earth (`src/assets/desk/`)

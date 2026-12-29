@@ -1,8 +1,10 @@
-// The three companies we open, side by side with the same facts in the same order. US and UK wording comes from
-// src/data/global.ts; a time or an inclusion that is not confirmed there does not belong here.
+// The four companies we open, side by side with the same facts in the same order. US and UK wording comes from
+// src/data/global.ts and Singapore's from src/data/singapore.ts; a time or an inclusion that is not confirmed there does not
+// belong here. Singapore has no approved price or delivery time of ours, so it shows a quotation and ACRA's own times.
 import { ArrowRight, Check } from "lucide-react";
 import { media } from "@/components/global/Scenes";
 import { DELIVERY, PACKAGE, PATH, PRICE, US_COVERED } from "@/data/global";
+import { ACRA_FEE, SG_QUOTE } from "@/data/singapore";
 import { LICENCE_FROM, VISA_FROM, aed } from "@/data/packages";
 import "./countries.css";
 
@@ -35,6 +37,15 @@ const COMPANIES: Company[] = [
     list: "Included in the price", items: PACKAGE.uk.items.map((i) => i.t),
     href: PATH.uk, go: "Start a UK Ltd",
   },
+  {
+    id: "singapore", name: "Singapore Pte. Ltd.", kind: "Singapore private limited company", photo: "sg-bay", alt: "The Singapore skyline around Marina Bay",
+    fit: "Choose it if you want to sell and grow across Asia.",
+    price: SG_QUOTE, covers: `Priced for your case. ACRA's own fees to register are ${ACRA_FEE}.`,
+    time: "Up to ACRA", timeNote: "Most are approved soon after payment. Some take 15 working days or longer.",
+    visa: "No visa. An Employment Pass is a separate application",
+    list: "What we can quote", items: ["Registration with ACRA", "Resident director support", "Company secretary and address", "Annual filings and accounts", "Bank account application"],
+    href: PATH.singapore, go: "Start in Singapore",
+  },
 ];
 
 export function Countries() {
@@ -43,7 +54,7 @@ export function Countries() {
       <div className="sb-container">
         <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
           <h2 className="sb-h2 lg:!text-[56px] lg:!leading-none">Which company do you need?</h2>
-          <p className="text-[18px] leading-relaxed text-[#2F374E] lg:text-[19px]">We do <a href="/uae-company-formation#dubai" className="sb-link">business setup in Dubai</a> and the other emirates, <a href={PATH.usa} className="sb-link">US LLC formation</a> and <a href={PATH.uk} className="sb-link">UK company formation</a>. Start from where you want to sell and where you want to live.</p>
+          <p className="text-[18px] leading-relaxed text-[#2F374E] lg:text-[19px]">We do <a href="/uae-company-formation#dubai" className="sb-link">business setup in Dubai</a> and the other emirates, <a href={PATH.usa} className="sb-link">US LLC formation</a>, <a href={PATH.uk} className="sb-link">UK company formation</a> and <a href={PATH.singapore} className="sb-link">Singapore company formation</a>. Start from where you want to sell and where you want to live.</p>
         </div>
         <nav aria-label="Jump to a company" className="hc-jump">{COMPANIES.map((c) => <a key={c.id} href={`#company-${c.id}`}><b>{c.name}</b>{c.from ? "from " : ""}{c.price}</a>)}</nav>
         <ul className="sb-panel hc">
@@ -52,7 +63,7 @@ export function Countries() {
               <img src={media(c.photo)} alt={c.alt} width={1100} height={982} loading="lazy" decoding="async" style={{ objectPosition: c.at }} />
               <div className="hc-name"><h3>{c.name}</h3><p>{c.kind}</p></div>
               <p className="hc-fit">{c.fit}</p>
-              <p className="hc-price">{c.from && <small>from </small>}<b>{c.price}</b><span>{c.covers}</span></p>
+              <p className="hc-price">{c.from && <small>from </small>}<b data-text={!/\d/.test(c.price) || undefined}>{c.price}</b><span>{c.covers}</span></p>
               <dl>
                 <div><dt>Time</dt><dd><b>{c.time}</b>{c.timeNote}</dd></div>
                 <div><dt>Residence visa</dt><dd>{c.visa}</dd></div>

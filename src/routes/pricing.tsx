@@ -91,6 +91,7 @@ function Page() {
             </article>
           ))}
         </div>
+        <p className="mt-5 text-[16px] leading-relaxed text-muted-foreground">Expanding into Asia? A <a className="sb-link" href={PATH.singapore}>Singapore company</a> has no fixed price. We quote it in writing for your case.</p>
       </Section>
 
       <Section className="!pt-0" title="What your quotation looks like" lead="Authority fees and our own charge never share a line, and every yearly cost is marked.">

@@ -1,12 +1,14 @@
-// Shared parts of the US and UK pages. Each route composes them in its own order with its own content.
+// Shared parts of the US, UK and Singapore pages. Each route composes them in its own order with its own content.
 import * as React from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { DELIVERY, NEXT_STEPS, PACKAGE, PRICE, SOURCES, type CountryId, type SourceId } from "@/data/global";
+import { DELIVERY, NEXT_STEPS, PACKAGE, PRICE, SOURCES, type CountryId, type SourceId, type TripId } from "@/data/global";
 import { LICENCE_FROM, MAINLAND_FROM, aed } from "@/data/packages";
 import { EnquiryForm } from "@/components/platform/EnquiryForm";
+import { SG_QUOTE } from "@/data/singapore";
 import { guidesFor } from "@/lib/blog";
 import { ORG_REF, jsonLd } from "@/lib/entity";
 import { PATH } from "@/data/global";
+import type { Place } from "@/lib/choose";
 import { SITE, waLink } from "@/lib/site";
 import { OrderForm } from "./OrderForm";
 import { media } from "./Scenes";
@@ -17,7 +19,9 @@ const PageTransition = () => <style>{"@media (prefers-reduced-motion: no-prefere
 
 export const Src = ({ id, children }: { id: SourceId; children?: React.ReactNode }) => <a className="sb-link" href={SOURCES[id].href} target="_blank" rel="noopener noreferrer">{children ?? SOURCES[id].label}</a>;
 
-export function CountryHero({ country, title, lead, img, alt, points, position, pay }: { pay: boolean; country: CountryId; title: string; lead: string; img: string; alt: string; points: string[]; position: string }) {
+interface Opening { title: string; lead: string; img: string; alt: string; position: string }
+/** The opening of a country page: its photograph, title and an offer on glass. */
+export function HeroFrame({ country, title, lead, img, alt, position, children }: Opening & { country: TripId; children: React.ReactNode }) {
   return (
     <section className="gb-hero" data-id={country}>
       <PageTransition />
@@ -27,16 +31,23 @@ export function CountryHero({ country, title, lead, img, alt, points, position, 
       </picture>
       <div className="sb-container gb-hero-in">
         <div><h1>{title}</h1><p className="gb-hero-lead">{lead}</p></div>
-        <div className="gb-offer gb-glass">
-          <p><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}<br />First year, all inclusive{country === "usa" && <><br />Wyoming or Delaware</>}</span></p>
-          <ul>{points.map((p) => <li key={p}><Check aria-hidden />{p}</li>)}</ul>
-          <div className="gb-offer-go">
-            <a href={pay ? "#quote" : "#start"} className="gb-cta">{pay ? "Order now" : "Start my company"}<ArrowRight aria-hidden /></a>
-            <a href={pay ? "#start" : "#quote"} className="gb-cta gb-cta-2">{pay ? "Plan it first" : "Ask a question"}</a>
-          </div>
-        </div>
+        <div className="gb-offer gb-glass">{children}</div>
       </div>
     </section>
+  );
+}
+export const Points = ({ items }: { items: string[] }) => <ul>{items.map((p) => <li key={p}><Check aria-hidden />{p}</li>)}</ul>;
+
+export function CountryHero({ country, points, pay, ...open }: Opening & { pay: boolean; country: CountryId; points: string[] }) {
+  return (
+    <HeroFrame country={country} {...open}>
+      <p><b>{PRICE[country].text}</b><span>{PACKAGE[country].name}<br />First year, all inclusive{country === "usa" && <><br />Wyoming or Delaware</>}</span></p>
+      <Points items={points} />
+      <div className="gb-offer-go">
+        <a href={pay ? "#quote" : "#start"} className="gb-cta">{pay ? "Order now" : "Start my company"}<ArrowRight aria-hidden /></a>
+        <a href={pay ? "#start" : "#quote"} className="gb-cta gb-cta-2">{pay ? "Plan it first" : "Ask a question"}</a>
+      </div>
+    </HeroFrame>
   );
 }
 
@@ -75,26 +86,26 @@ export function PackageDetail({ country, pay }: { country: CountryId; pay: boole
   );
 }
 
-/** The three countries in one table. Each price stays in its own currency. */
-export function CompareCountries({ here }: { here: CountryId }) {
-  const cols = [["uae", "UAE"], ["usa", "USA"], ["uk", "UK"]] as const;
-  const rows: [string, Record<"uae" | "usa" | "uk", string>][] = [
-    ["Price", { uae: `From ${aed(LICENCE_FROM)}, licence only. Mainland from ${aed(MAINLAND_FROM)}`, usa: `${PRICE.usa.text}, first year all inclusive, in Wyoming or Delaware`, uk: `${PRICE.uk.text}, first year all inclusive` }],
-    ["Company", { uae: "Free zone or mainland company", usa: "Limited liability company (LLC)", uk: "Private limited company (Ltd)" }],
-    ["Registered with", { uae: "A free zone or an emirate", usa: "One of the 50 states", uk: "Companies House" }],
-    ["Often chosen for", { uae: "Living and working in the Gulf", usa: "American customers and platforms", uk: "British customers and suppliers" }],
-    ["Residence visa", { uae: "Available with a visa package", usa: "None. A company gives no right to live there", uk: "None. A company gives no right to live there" }],
-    ["Every year", { uae: "Licence renewal and tax filings", usa: "State report, registered agent, federal forms", uk: "Confirmation statement, accounts, tax return" }],
+/** The countries in one table: three on the US and UK pages, four on the Singapore page. Each price stays in its own currency. */
+export function CompareCountries({ here }: { here: TripId }) {
+  const four = here === "singapore", cols: [Place, string][] = [["uae", "UAE"], ["usa", "USA"], ["uk", "UK"], ...(four ? [["singapore", "Singapore"] as [Place, string]] : [])];
+  const rows: [string, Record<Place, string>][] = [
+    ["Price", { uae: `From ${aed(LICENCE_FROM)}, licence only. Mainland from ${aed(MAINLAND_FROM)}`, usa: `${PRICE.usa.text}, first year all inclusive, in Wyoming or Delaware`, uk: `${PRICE.uk.text}, first year all inclusive`, singapore: SG_QUOTE }],
+    ["Company", { uae: "Free zone or mainland company", usa: "Limited liability company (LLC)", uk: "Private limited company (Ltd)", singapore: "Private limited company (Pte. Ltd.)" }],
+    ["Registered with", { uae: "A free zone or an emirate", usa: "One of the 50 states", uk: "Companies House", singapore: "ACRA, through a registered provider" }],
+    ["Often chosen for", { uae: "Living and working in the Gulf", usa: "American customers and platforms", uk: "British customers and suppliers", singapore: "Customers and partners across Asia" }],
+    ["Residence visa", { uae: "Available with a visa package", usa: "None. A company gives no right to live there", uk: "None. A company gives no right to live there", singapore: "None. An Employment Pass is a separate application" }],
+    ["Every year", { uae: "Licence renewal and tax filings", usa: "State report, registered agent, federal forms", uk: "Confirmation statement, accounts, tax return", singapore: "Resident director, secretary, annual return, accounts, tax return" }],
   ];
   return (
     <section className="pb-16 lg:pb-24">
       <div className="sb-container"><div className="sb-panel p-6 sm:p-9 lg:p-14">
-        <h2 className="sb-h2">Compare the three countries</h2>
-        <table className="gb-table mt-8 lg:mt-11">
+        <h2 className="sb-h2">Compare the {four ? "four" : "three"} countries</h2>
+        <table className="gb-table mt-8 lg:mt-11" data-four={four || undefined}>
           <thead><tr><td /><>{cols.map(([k, t]) => <th key={k} scope="col">{t}</th>)}</></tr></thead>
           <tbody>{rows.map(([t, v]) => <tr key={t}><th scope="row">{t}</th>{cols.map(([k, n]) => <td key={k} data-label={n} data-here={k === here ? "" : undefined}>{v[k]}</td>)}</tr>)}</tbody>
         </table>
-        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/uae-company-formation">the UAE</a>. <a className="sb-link" href="/pricing">All prices</a></p>
+        <p className="mt-6 text-[16px] text-muted-foreground">Prices are not converted: each country is charged in its own currency. {four ? <><a className="sb-link" href={PATH.usa}>See the US LLC</a>, <a className="sb-link" href={PATH.uk}>the UK company</a></> : here === "usa" ? <a className="sb-link" href={PATH.uk}>See the UK company</a> : <a className="sb-link" href={PATH.usa}>See the US LLC</a>} or <a className="sb-link" href="/uae-company-formation">the UAE</a>. <a className="sb-link" href="/pricing">All prices</a></p>
       </div></div>
     </section>
   );
@@ -159,6 +170,10 @@ export function SourceList({ ids }: { ids: SourceId[] }) {
   );
 }
 
+/** Singapore: a service without an offer, because no price has been approved. */
+export function singaporeServiceJsonLd() {
+  return jsonLd({ "@type": "Service", name: "Singapore company formation", serviceType: "Company formation", description: "Formation of a Singapore private limited company (Pte. Ltd.) for owners in the UAE, the Gulf and abroad. Quoted in writing.", url: `${SITE.website}${PATH.singapore}`, provider: ORG_REF, areaServed: { "@type": "Country", name: "Singapore" } });
+}
 export function countryServiceJsonLd(country: CountryId, name: string) {
   return jsonLd({ "@type": "Service", name, serviceType: "Company formation", description: `${PACKAGE[country].items.map((i) => i.t).join(", ")}. ${DELIVERY[country][0].t}: ${DELIVERY[country][0].time.toLowerCase()}.`, url: `${SITE.website}${PATH[country]}`, provider: ORG_REF, areaServed: { "@type": "Country", name: country === "usa" ? "United States" : "United Kingdom" }, offers: { "@type": "Offer", name: PACKAGE[country].name, price: PRICE[country].amount, priceCurrency: PRICE[country].currency, availability: "https://schema.org/InStock", url: `${SITE.website}${PATH[country]}` } });
 }

@@ -22,7 +22,7 @@ describe("the World Desk", () => {
     expect(no.seen).toEqual(["visa"]); expect([no.s.place, no.s.price]).toEqual(["uae", `From ${aed(LICENCE_FROM)}`]); expect(yes.s.price).toBe(`From ${aed(VISA_FROM)}`);
   });
   test("a UAE company that expands is never sent back to the UAE", () => {
-    for (const [market, place] of [["USA", "usa"], ["UK", "uk"], ["Both, or other countries", "usa"]] as const) {
+    for (const [market, place] of [["USA", "usa"], ["UK", "uk"], ["Several, or other countries", "usa"]] as const) {
       const { s, seen } = walk({ idea: "We run an online store in Dubai", goal: "expand", place: null }, { market, home: "United Arab Emirates" });
       expect(seen).toEqual(["market", "home"]); expect(s.place).toBe(place); expect(s.price).toBe(PRICE[place].text);
     }
@@ -116,5 +116,19 @@ describe("the note a consultant receives", () => {
   test("a long description ends at a whole word", () => {
     const d: Desk = { idea: "I live in Dubai and make jewellery, I want to expand to America", goal: "expand", place: "usa", said: {} };
     expect(setup(d).heard[0]).toBe("I live in Dubai and make jewellery, I want to expand to…");
+  });
+});
+
+describe("Singapore on the homepage", () => {
+  test("a Gulf company that expands into Asia is sent to Singapore, without a price", () => {
+    const { s } = walk({ idea: "We run a software company in Dubai", goal: "expand", place: null }, { market: "Singapore and Asia", home: "United Arab Emirates" });
+    expect(s.place).toBe("singapore"); expect(s.price).not.toMatch(/\d/);
+  });
+  test("choosing Singapore only asks what is still open", () => {
+    const { s } = walk({ idea: "AI tools for companies in Asia", goal: "expand", place: "singapore" }, { home: "Kuwait" });
+    expect(s.place).toBe("singapore");
+  });
+  test("buying from Singapore is not selling there", () => {
+    expect(key("I import electronics from Singapore and sell them in Dubai").market).not.toBe("singapore");
   });
 });

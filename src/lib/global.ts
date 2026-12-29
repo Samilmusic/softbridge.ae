@@ -1,8 +1,9 @@
-// The US and UK setup journeys: what to ask next, how to read answers given in the visitor's own words, and what follows
+// The US, UK and Singapore setup journeys: what to ask next, how to read answers given in the visitor's own words, and what follows
 // from them. Rule based. Anything the rules cannot read is passed on as written and marked for a consultant to confirm.
-import { COUNTRIES, PACKAGE, PRICE, SIC, US_COVERED, US_STATES, type CountryId, type KindId, type SourceId } from "@/data/global";
+import { COUNTRIES, PACKAGE, PRICE, SIC, US_COVERED, US_STATES, type CountryId, type KindId, type SourceId, type TripId } from "@/data/global";
+import { ACRA_FEE, SG_QUOTE, SG_SERVICES, type SgService } from "@/data/singapore";
 
-export type AskId = "idea" | "more" | "owners" | "home" | "place" | "state" | "pay" | "clients" | "name";
+export type AskId = "idea" | "more" | "owners" | "home" | "place" | "state" | "pay" | "clients" | "name" | "shares" | "nation" | "markets" | "turnover" | "bank" | "move";
 /** `text` is always what the visitor chose or typed; `key` is set when we understood it. */
 export interface Reply { text: string; key?: string }
 export type Replies = Partial<Record<AskId, Reply>>;
@@ -10,7 +11,7 @@ export interface Ask { id: AskId; ask: string; why: string; options: { label: st
 /** `ready`: settled by the answers. `confirm`: a person still has to check it. `next`: work that starts after the visitor orders. */
 export type Status = "ready" | "confirm" | "next";
 export interface Stage { id: string; name: string; value: string; status: Status; text: string; source?: SourceId }
-export interface Trip { country: CountryId; replies: Replies }
+export interface Trip { country: TripId; replies: Replies }
 
 const low = (s: string) => ` ${s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9$£%]+/g, " ").trim()} `;
 
@@ -61,8 +62,14 @@ export function readCountry(text: string): string | null {
   const t = low(text), hit = COUNTRIES.filter((c) => t.includes(` ${c.toLowerCase()} `)).sort((a, b) => b.length - a.length)[0];
   return hit ?? Object.entries(ALIAS).find(([k]) => t.includes(` ${k} `))?.[1] ?? null;
 }
-/** Places where US or UK sanctions, or bank rules built on them, need a person to look first. */
-export const SANCTIONS: Record<CountryId, string[]> = { usa: ["Iran", "Cuba", "North Korea", "Syria", "Russia", "Belarus"], uk: ["Iran", "North Korea", "Syria", "Russia", "Belarus", "Myanmar"] };
+const CITIZEN: Record<string, string> = { emirati: "United Arab Emirates", saudi: "Saudi Arabia", kuwaiti: "Kuwait", qatari: "Qatar", omani: "Oman", bahraini: "Bahrain", indian: "India", pakistani: "Pakistan", bangladeshi: "Bangladesh", iranian: "Iran", iraqi: "Iraq", egyptian: "Egypt", jordanian: "Jordan", lebanese: "Lebanon", syrian: "Syria", turkish: "Turkey", british: "United Kingdom", american: "United States", canadian: "Canada", australian: "Australia", french: "France", german: "Germany", italian: "Italy", russian: "Russia", chinese: "China", filipino: "Philippines", filipina: "Philippines", indonesian: "Indonesia", malaysian: "Malaysia", singaporean: "Singapore", nigerian: "Nigeria" };
+/** A passport: "Indian" and "India" are the same answer. Two different ones are left to a person. */
+export function readNation(text: string): string | null {
+  const t = low(text), named = new Set([...COUNTRIES.filter((c) => t.includes(` ${c.toLowerCase()} `)), ...Object.entries({ ...ALIAS, ...CITIZEN }).filter(([k]) => t.includes(` ${k} `)).map(([, c]) => c)]);
+  return named.size === 1 ? [...named][0] : null;
+}
+/** Places where US, UK or Singapore sanctions, or bank rules built on them, need a person to look first. */
+export const SANCTIONS: Record<TripId, string[]> = { usa: ["Iran", "Cuba", "North Korea", "Syria", "Russia", "Belarus"], uk: ["Iran", "North Korea", "Syria", "Russia", "Belarus", "Myanmar"], singapore: ["Iran", "North Korea", "Syria", "Russia", "Belarus", "Myanmar"] };
 
 function readPlace(text: string): "abroad" | "local" | "stock" | null {
   const t = low(text);
@@ -86,9 +93,36 @@ function readPay(text: string): string | null {
   if (/ (bank|wire|transfers?|invoices?|ach) /.test(t)) return "transfer";
   return null;
 }
+function readMarkets(text: string): "sg" | "sea" | "asia" | "world" | null {
+  const t = low(text);
+  if (/ (worldwide|world|global|globally|international|everywhere|europe|usa|america|gulf|gcc|uae|dubai) /.test(t)) return "world";
+  if (/ (southeast asia|south east asia|asean|malaysia|indonesia|thailand|vietnam|philippines|cambodia) /.test(t)) return "sea";
+  if (/ (asia|asian|china|hong kong|japan|korea|south korea|india|taiwan) /.test(t)) return "asia";
+  return / (singapore|singaporean|singaporeans) /.test(t) ? "sg" : null;
+}
+const GST_LINE = 1_000_000;
+/** Only an amount in Singapore dollars can be held against the GST threshold. Currencies are never converted. */
+function readTurnover(text: string): "under" | "over" | null {
+  const t = text.toLowerCase().replace(/,/g, ""), sums = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(k|thousand|m|mn|million)?\b/g)].map((m) => parseFloat(m[1]) * (/^k|^t/.test(m[2] ?? "") ? 1e3 : m[2] ? 1e6 : 1));
+  if (!/sgd|s\$|singapore dollar/.test(t) || !sums.length) return null;
+  const top = Math.max(...sums);
+  return top > GST_LINE ? "over" : top < GST_LINE ? "under" : null;
+}
+function readBank(text: string): "account" | "cards" | "both" | "none" | null {
+  const t = low(text), cards = / (cards?|online|stripe|paypal|checkout|gateway) /.test(t), account = / (accounts?|bank|transfers?|currency|currencies|multi|trade|letters?) /.test(t);
+  if (/ (no|not|none|already|without) /.test(t)) return / already /.test(t) ? "none" : null;
+  return cards && account ? "both" : cards ? "cards" : account ? "account" : null;
+}
+function readMove(text: string): "yes" | "no" | "maybe" | null {
+  const t = low(text);
+  if (/ (maybe|later|not sure|unsure|perhaps|not decided|do not know|don t know) /.test(t)) return "maybe";
+  if (/ (no|not|stay|remain|nobody) /.test(t)) return "no";
+  return / (yes|move|moving|relocate|relocating|live|me|family|wife|husband|partner|manager) /.test(t) ? "yes" : null;
+}
+const readShares = (t: string) => (/ (equal|equally|same|50 50) /.test(low(t)) ? "equal" : null);
 /** Read a typed answer. Undefined means a consultant has to confirm it. */
 export function understand(id: AskId, text: string): string | undefined {
-  const read: Partial<Record<AskId, (t: string) => string | null>> = { idea: readKind, more: readKind, owners: readOwners, home: readCountry, place: readPlace, state: readState, clients: readClients, pay: readPay, name: (t) => t.trim() || null };
+  const read: Partial<Record<AskId, (t: string) => string | null>> = { idea: readKind, more: readKind, owners: readOwners, home: readCountry, place: readPlace, state: readState, clients: readClients, pay: readPay, name: (t) => t.trim() || null, shares: readShares, nation: readNation, markets: readMarkets, turnover: readTurnover, bank: readBank, move: readMove };
   return read[id]?.(text) ?? undefined;
 }
 
@@ -101,11 +135,29 @@ const MORE: Omit<Ask, "ask"> = { id: "more", why: "One more sentence helps us pl
 const OWNERS = [{ label: "Just me", key: "one" }, { label: "Two or more people", key: "many" }, { label: "A company will own it", key: "company" }];
 const HOME = ["United Arab Emirates", "Saudi Arabia", "India", "Pakistan", "United Kingdom"].map((c) => ({ label: c, key: c }));
 
+const LATER = "Not decided yet";
+function singaporeAsks(r: Replies, add: (a: Ask) => void) {
+  const own = r.owners?.key;
+  add({ id: "owners", ask: "Who will own the company?", why: "Shareholders can be people or companies, in Singapore or abroad.", options: OWNERS, field: "Or describe it: my UAE company and I" });
+  if (r.owners && own !== "one") add(own === "company"
+    ? { id: "shares", ask: "Tell us about the company that will own it", why: "The checks follow the ownership up to the real people behind it.", options: [{ label: "A UAE company", key: "corporate" }, { label: "A company in another Gulf country", key: "corporate" }], field: "Its name, country and main owners" }
+    : { id: "shares", ask: "How will the shares be divided?", why: "Everyone who really owns or controls the company has to be named.", options: [{ label: "Equal shares", key: "equal" }, { label: LATER, key: "" }], field: "For example: me 60%, my brother 40%" });
+  add({ id: "nation", ask: own === "one" ? "What is your nationality?" : "What is the main owner's nationality?", why: "The registered provider and the bank both check it. A work pass depends on it as well.", options: ["United Arab Emirates", "Saudi Arabia", "India", "Pakistan", "United Kingdom"].map((c) => ({ label: c, key: c })), field: "Or type the country of the passport", list: COUNTRIES });
+  add({ id: "home", ask: own === "one" ? "Which country do you live in?" : "Which country does the main owner live in?", why: "Owners can live abroad. The company still needs one director who lives in Singapore.", options: HOME, field: "Or type the country", list: COUNTRIES });
+  add({ id: "markets", ask: "Where will you sell?", why: "It decides which tax rules to check, and banks ask it first.", options: [{ label: "In Singapore", key: "sg" }, { label: "Across Southeast Asia", key: "sea" }, { label: "Across Asia", key: "asia" }, { label: "Worldwide", key: "world" }], field: "Or name the countries" });
+  add({ id: "turnover", ask: "What sales do you expect in the first year?", why: "Above SGD 1 million of taxable sales, GST registration is normally compulsory.", options: [{ label: "Under SGD 200,000", key: "under" }, { label: "SGD 200,000 to 1 million", key: "under" }, { label: "Over SGD 1 million", key: "over" }, { label: "Hard to say yet", key: "" }], field: "Or an amount, with the currency" });
+  add({ id: "bank", ask: "What do you need from a bank?", why: "We prepare your file around this. The bank makes its own decision.", options: [{ label: "An account in several currencies", key: "account" }, { label: "Card payments online", key: "cards" }, { label: "An account and card payments", key: "both" }], field: "Or describe it: trade finance, payroll" });
+  add({ id: "move", ask: "Will anyone move to Singapore?", why: "Owning a company gives no right to live there. A work pass is a separate application.", options: [{ label: "Yes, I plan to move", key: "yes" }, { label: "No, we run it from abroad", key: "no" }, { label: "Maybe later", key: "maybe" }], field: "Or say who, and when" });
+}
+/** The service that fits the answers. A company run from abroad needs a resident director, a secretary and an address all year. */
+export function sgService(r: Replies): SgService { return SG_SERVICES.find((s) => s.id === (r.move?.key === "yes" ? "relocation" : "year"))!; }
+
 /** Every question that still applies, in order. Later questions depend on earlier answers. */
-export function asks(country: CountryId, r: Replies): Ask[] {
+export function asks(country: TripId, r: Replies): Ask[] {
   const k = kindOf(r), out: Ask[] = [], add = (a: Ask) => { if (!r[a.id]) out.push(a); };
   if (!r.idea) return [{ id: "idea", ask: "What will your company do?", why: "Write it the way you would tell a friend.", options: [], field: "For example: I sell handmade bags online" }];
   if (!r.idea.key) add({ ...MORE, ask: "Tell us a little more about the work" });
+  if (country === "singapore") { singaporeAsks(r, add); return out; }
   add({ id: "owners", ask: country === "usa" ? "Who will own the LLC?" : "Who will run and own the company?", why: country === "usa" ? "The number and type of owners decide which federal forms apply." : "Every director and every main owner has to verify their identity.", options: OWNERS, field: "Or describe it: me and my brother, 60/40" });
   add({ id: "home", ask: "Which country do you live in?", why: country === "usa" ? "You do not need to live in the US. Your country affects the EIN application and the bank." : "Directors do not have to live in the UK. Your country affects the identity check and the bank.", options: HOME.filter((o) => country === "usa" || o.key !== "United Kingdom"), field: "Or type your country", list: COUNTRIES });
   if (country === "usa") {
@@ -127,7 +179,7 @@ export function asks(country: CountryId, r: Replies): Ask[] {
   return out;
 }
 /** Roughly how many questions a visitor will see, for the progress text. */
-export function countAsks(country: CountryId, r: Replies) { const left = asks(country, r); return Object.keys(r).length + left.length + (left.some((a) => a.id === "place") ? 1 : 0); }
+export function countAsks(country: TripId, r: Replies) { const left = asks(country, r); return Object.keys(r).length + left.length + (left.some((a) => a.id === "place") ? 1 : 0); }
 
 /** The state we would start from, and why. Null when somebody has to look at it. */
 export function adviseState(r: Replies): { state: string | null; why: string; status: Status } {
@@ -140,7 +192,8 @@ export function adviseState(r: Replies): { state: string | null; why: string; st
   return { state: null, why: "A consultant confirms the state with you.", status: "confirm" };
 }
 /** The price for this plan. A US state outside the package gets a quotation instead of the package price. */
-export function planPrice(country: CountryId, r: Replies): { text: string; note: string } {
+export function planPrice(country: TripId, r: Replies): { text: string; note: string } {
+  if (country === "singapore") return { text: SG_QUOTE, note: `We suggest: ${sgService(r).name}. ACRA's own fees to register are ${ACRA_FEE}.` };
   const p = PRICE[country].text, name = PACKAGE[country].name, state = country === "usa" ? adviseState(r).state : null;
   if (country === "uk" || (state && US_COVERED.includes(state))) return { text: p, note: `${name}, first year all inclusive` };
   const covers = `The ${p} package covers ${US_COVERED.join(" and ")}.`;
@@ -148,11 +201,22 @@ export function planPrice(country: CountryId, r: Replies): { text: string; note:
 }
 const PEOPLE: Record<string, string> = { one: "One owner", many: "Two or more owners", company: "Owned by a company" };
 
-export function stages(country: CountryId, r: Replies): Stage[] {
-  const k = kindOf(r), regulated = k === "finance" || k === "health", home = r.home?.key ?? null, check = !!home && SANCTIONS[country].includes(home), own = r.owners?.key;
+export function stages(country: TripId, r: Replies): Stage[] {
+  const k = kindOf(r), regulated = k === "finance" || k === "health", home = r.home?.key ?? null, limited = [home, r.nation?.key].find((c) => !!c && SANCTIONS[country].includes(c)), check = !!limited, own = r.owners?.key;
   const who = [own ? PEOPLE[own] : r.owners?.text, home ?? r.home?.text].filter(Boolean).join(", ");
   const idea: Stage = { id: "idea", name: country === "usa" ? "Your business" : "Business idea", value: label(r), status: k && !regulated ? "ready" : "confirm", text: regulated ? "This field has its own regulator. A consultant checks which licence it needs before we file anything." : k ? "This is how we read your description. Correct us if it is not right." : "We pass on your own words. A consultant agrees the exact activity with you." };
   const eligible = check ? `Sanctions rules and bank policies can limit owners who live in ${home}. We check this before anything is filed.` : null;
+  if (country === "singapore") {
+    const nation = r.nation?.key, m = r.markets?.key, over = r.turnover?.key === "over", under = r.turnover?.key === "under", move = r.move?.key;
+    return [
+      idea,
+      { id: "owners", name: "Ownership", value: who, status: own && home && nation && !check && (own !== "company" || !!r.shares) ? "ready" : "confirm", source: "acradir", text: check ? `Sanctions rules and the policies of banks and registered providers can limit owners connected to ${limited}. We check this before you pay anything.` : own === "company" ? "A company can hold the shares. The checks go up to the real people who own and control it." : "Owners can live abroad and be of any nationality, subject to the provider's checks. The company also needs one director who lives in Singapore." },
+      { id: "markets", name: "Markets and GST", value: r.markets?.text ?? "", status: m && under ? "ready" : "confirm", source: "irasgst", text: over ? "GST registration is compulsory above SGD 1 million of taxable turnover. We check which of your sales count." : under ? "Below SGD 1 million of taxable turnover, GST registration is normally voluntary. Exports of goods and international services can be zero-rated." : "We estimate your taxable turnover with you to see whether GST registration applies." },
+      { id: "bank", name: "Bank account", value: r.bank?.text ?? "", status: "confirm", text: "We prepare the file and help you apply. The bank or payment company checks the owners, the business and the countries, and decides." },
+      { id: "move", name: "Relocation", value: move === "no" ? "Run from abroad" : r.move?.text ?? "", status: move === "no" ? "ready" : "confirm", source: move === "no" ? "irasres" : "mom", text: move === "no" ? "A Singapore company managed from abroad may not count as tax resident there. That can rule out the start-up tax exemption, so we look at where decisions are made." : "An Employment Pass is a separate application with its own salary level and points test. The Ministry of Manpower decides. The company needs another resident director until then." },
+      { id: "register", name: "Registration", value: "Pte. Ltd. with ACRA", status: "next", source: "acrabiz", text: `A registered corporate service provider files for founders abroad. ACRA's fees are ${ACRA_FEE}, including the name.` },
+    ];
+  }
   if (country === "usa") {
     const st = adviseState(r), us = home === "United States", foreign = !!home && !us;
     return [
@@ -185,12 +249,13 @@ export function orderCheck(o: { country: CountryId; home: string; state: string;
 /** Adds the "Ltd" a private limited company needs. The rest stays exactly as typed. */
 export function ukName(s: string) { const n = s.trim().replace(/\s+/g, " ").slice(0, 80); return /\b(ltd|limited)\.?$/i.test(n) ? n : `${n} Ltd`; }
 
-const QUESTION: Record<AskId, string> = { idea: "Business", more: "More about it", owners: "Owners", home: "Lives in", place: "Work or stock", state: "State preference", pay: "Customers pay", clients: "Customers", name: "Company name" };
-export const countryName: Record<CountryId, string> = { usa: "USA", uk: "UK" };
+const QUESTION: Record<AskId, string> = { idea: "Business", more: "More about it", owners: "Owners", home: "Lives in", place: "Work or stock", state: "State preference", pay: "Customers pay", clients: "Customers", name: "Company name", shares: "Shareholders", nation: "Nationality", markets: "Target markets", turnover: "First-year sales", bank: "Banking needs", move: "Relocation" };
+export const countryName: Record<TripId, string> = { usa: "USA", uk: "UK", singapore: "Singapore" };
 /** What the consultant receives: the visitor's words first, then our reading of them. */
 export function tripLines(t: Trip): [string, string][] {
-  const order: AskId[] = ["idea", "more", "owners", "home", "place", "state", "pay", "clients", "name"], done = asks(t.country, t.replies).length === 0;
+  const order: AskId[] = ["idea", "more", "owners", "shares", "nation", "home", "place", "state", "pay", "clients", "name", "markets", "turnover", "bank", "move"], done = asks(t.country, t.replies).length === 0;
   const said = order.flatMap((id): [string, string][] => (t.replies[id]?.text ? [[QUESTION[id], t.replies[id]!.text]] : []));
+  if (t.country === "singapore") return [["Destination", "Singapore"], ["Company", "Private limited company (Pte. Ltd.)"], ...said, ...(done ? [["Service suggested", sgService(t.replies).name] as [string, string]] : []), ["Price", "Quoted in writing"]];
   const state = t.country === "usa" && done ? adviseState(t.replies) : null, sic = t.country === "uk" && done ? stages("uk", t.replies)[2] : null;
   return [["Destination", countryName[t.country]], ["Company", t.country === "usa" ? "US LLC" : "UK private limited company"], ...said,
     ...(state ? [["State suggested", state.state ? `${state.state}${state.status === "confirm" ? " (to be confirmed)" : ""}` : "To be confirmed"] as [string, string]] : []),

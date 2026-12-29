@@ -55,3 +55,10 @@ test("windows light up while answering, and answers travel on", () => {
   expect(leaning({ idea: { text: "x" }, base: { text: "UK", key: "uk" } })).toBe("uk");
   expect(tripReplies({ idea: { text: "online store" }, home: { text: "India", key: "India" } })).toEqual({ idea: { text: "online store", key: "ecommerce" }, home: { text: "India", key: "India" } });
 });
+
+describe("Singapore", () => {
+  test("customers in Asia lead there, quoted in writing", () => {
+    const { a } = walk({ idea: "Software company", base: "Nowhere, I work online", visa: "No", market: "Singapore and Malaysia", home: "Saudi Arabia" });
+    expect(a.place).toBe("singapore"); expect(a.price).toBe("Written quote"); expect(a.price).not.toMatch(/\d/);
+  });
+});

@@ -17,15 +17,19 @@ const W = 2048,
   K = Math.sqrt(DIST * DIST - 1),
   ROLL = 6;
 export const HOME = { lon: -10, lat: 2 };
+/** Singapore lies behind the horizon of the first view, so the Earth turns to this one to show it, with the UAE still in sight. */
+const EAST = { lon: 74, lat: -26 };
 /** Inland points of each country, so that the whole dot stands on land. The same numbers as earth.py. */
 export const SPOTS: Record<Place, [number, number]> = {
   usa: [-79, 39.4],
   uk: [-0.9, 51.9],
   uae: [55.3, 24.1],
+  singapore: [103.8, 1.35],
 };
 const ROUTES: [Place, Place, number][] = [
   ["uae", "usa", 0.13],
   ["uae", "uk", 0.07],
+  ["uae", "singapore", 0.08],
 ];
 type V = [number, number, number];
 const rad = Math.PI / 180,
@@ -127,7 +131,11 @@ export type Spot = {
   y: number;
   /** 0 behind the horizon, 1 in full view. */ show: number;
 };
-type Live = { /** Turns back to the first view. */ home: () => void; stop: () => void };
+type Live = {
+  /** Turns to the view that shows this place, or back to the first view. */
+  look: (at: Place | null) => void;
+  stop: () => void;
+};
 
 /** Resolves to null when this device should keep the still picture. */
 export async function startEarth(
@@ -208,7 +216,8 @@ export async function startEarth(
     slow = 0,
     back: { t: number; lon: number; lat: number } | null = null,
     wait = 0,
-    dead = false;
+    dead = false,
+    goal = HOME;
 
   const draw = () => {
     const full = Math.min(devicePixelRatio, 2) * scale,
@@ -254,8 +263,8 @@ export async function startEarth(
     if (back) {
       const t = Math.min(1, (now - back.t) / 1300),
         e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-      lon = back.lon + (HOME.lon - back.lon) * e;
-      lat = back.lat + (HOME.lat - back.lat) * e;
+      lon = back.lon + (goal.lon - back.lon) * e;
+      lat = back.lat + (goal.lat - back.lat) * e;
       if (t === 1) back = null;
     } else if (held === null && moving) {
       lon += vx * dt;
@@ -280,13 +289,17 @@ export async function startEarth(
   const home = () => {
     clearTimeout(wait);
     vx = vy = 0;
-    lon = ((((lon - HOME.lon + 180) % 360) + 360) % 360) - 180 + HOME.lon;
-    if (Math.abs(lon - HOME.lon) + Math.abs(lat - HOME.lat) < 0.01) return;
+    lon = ((((lon - goal.lon + 180) % 360) + 360) % 360) - 180 + goal.lon;
+    if (Math.abs(lon - goal.lon) + Math.abs(lat - goal.lat) < 0.01) return;
     if (calm.matches) {
-      lon = HOME.lon;
-      lat = HOME.lat;
+      lon = goal.lon;
+      lat = goal.lat;
     } else back = { t: performance.now(), lon, lat };
     wake();
+  };
+  const look = (at: Place | null) => {
+    goal = at === "singapore" ? EAST : HOME;
+    if (held === null) home();
   };
   /** The prices come back into view by themselves once the visitor has let go for a while. */
   const rest = () => {
@@ -364,5 +377,5 @@ export async function startEarth(
   draw();
   on.ready();
   size.observe(box);
-  return { home, stop };
+  return { look, stop };
 }

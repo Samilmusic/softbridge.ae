@@ -1,5 +1,5 @@
-// The opening of the homepage: one field for the business idea, the Earth on the horizon and the three destinations, each
-// beside its own place on the map. The sentence decides the goal; when it does not say, that is the first question. Then comes a
+// The opening of the homepage: one field for the business idea, the Earth on the horizon and the four destinations. Three stand
+// beside their place on the map; Singapore stands above the eastern horizon, and the Earth turns to show it. The sentence decides the goal; when it does not say, that is the first question. Then comes a
 // recommendation with the confirmed price.
 import * as React from "react";
 import { useRouter } from "@tanstack/react-router";
@@ -15,8 +15,10 @@ import {
 import dubai from "@/assets/desk/dubai.webp";
 import london from "@/assets/desk/london.webp";
 import newYork from "@/assets/desk/new-york.webp";
+import singapore from "@/assets/desk/singapore.webp";
 import { PATH, PRICE, SOURCES } from "@/data/global";
 import { LICENCE_FROM, aed } from "@/data/packages";
+import { SG_QUOTE } from "@/data/singapore";
 import { briefFrom, saveBrief } from "@/lib/brief";
 import { PLACE_NAME, readChoice, tripReplies, type ChooseId, type Place } from "@/lib/choose";
 import { GOALS, deskAsks, deskLines, goalLabel, readGoal, setup, type Desk, type Goal } from "@/lib/desk";
@@ -29,6 +31,7 @@ export const HREF: Record<Place, string> = {
   uae: "/uae-company-formation",
   usa: PATH.usa,
   uk: PATH.uk,
+  singapore: PATH.singapore,
 };
 const OFFERS: Record<
   Place,
@@ -53,16 +56,23 @@ const OFFERS: Record<
     price: PRICE.uk.text,
     what: "Company formation package",
   },
+  singapore: {
+    name: "Singapore",
+    photo: singapore,
+    price: SG_QUOTE,
+    what: "Pte. Ltd. formation for Asia",
+  },
 };
-const NAME: Record<Place, string> = { uae: "UAE", usa: "USA", uk: "UK" };
+const NAME: Record<Place, string> = { uae: "UAE", usa: "USA", uk: "UK", singapore: "Singapore" };
 const SAYS: Record<Place, string> = {
   uae: `UAE: start a company, licence from ${aed(LICENCE_FROM)}`,
   usa: `USA: form an LLC, ${PRICE.usa.text}`,
   uk: `UK: form a limited company, ${PRICE.uk.text}`,
+  singapore: "Singapore: form a private limited company, quoted in writing",
 };
 const GROUPS: { title: string; places: Place[] }[] = [
   { title: "Start in the UAE", places: ["uae"] },
-  { title: "Expand from the UAE and GCC", places: ["usa", "uk"] },
+  { title: "Expand from the UAE and GCC", places: ["usa", "uk", "singapore"] },
 ];
 const KEEP = "sb-desk";
 const EMPTY: Desk = { idea: "", goal: "start", place: null, said: {} };
@@ -78,7 +88,8 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
     [past, setPast] = React.useState<Desk[]>([]),
     [miss, setMiss] = React.useState(false);
   /** Set by "Plan my expansion": the visitor has said what they want before writing. */
-  const [abroad, setAbroad] = React.useState(false);
+  const [abroad, setAbroad] = React.useState(false),
+    [toward, setToward] = React.useState<Place | null>(null);
   const field = React.useRef<HTMLTextAreaElement>(null),
     id = React.useId();
   // Coming back from a country page finds the panel as it was left.
@@ -187,7 +198,7 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
       const v = s.choices.visa?.key,
         a = v === "yes" ? { visas: 1 } : v === "no" ? { visas: 0 } : {};
       if (p === "uae") saveBrief(briefFrom(readIntent(d.idea, a), a));
-      else saveTrip(p, { country: p, replies: tripReplies(s.choices) });
+      else saveTrip(p, { country: p, replies: tripReplies(s.choices, p) });
     }
     open(p, p === "uae" ? HREF.uae : `${HREF[p]}#start`);
   };
@@ -220,14 +231,14 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
         data-stage={asked ? "step" : "open"}
       >
         <div className="wd-in">
-          <Globe on={s?.place ?? null} href={HREF} says={SAYS} onOpen={open} onNear={near} />
+          <Globe on={s?.place ?? null} toward={asked ? null : toward} href={HREF} says={SAYS} onOpen={open} onNear={near} />
           <div className="wd-words">
             <h1>
               Build locally. <span>Expand globally.</span>
             </h1>
             <p>
-              Company formation in Dubai and across the UAE, US LLC formation and UK company
-              formation. Start here, or take your UAE or GCC company to America and Britain.
+              Company formation in Dubai and across the UAE, US LLC, UK and Singapore company
+              formation. Start here, or take your UAE or GCC company to America, Britain and Asia.
             </p>
           </div>
           {!asked && (
@@ -281,8 +292,16 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
                           <a
                             href={HREF[p]}
                             draggable={false}
-                            onPointerEnter={() => near(p)}
-                            onFocus={() => near(p)}
+                            onPointerEnter={(e) => {
+                              near(p);
+                              if (e.pointerType === "mouse") setToward(p);
+                            }}
+                            onPointerLeave={() => setToward(null)}
+                            onFocus={() => {
+                              near(p);
+                              setToward(p);
+                            }}
+                            onBlur={() => setToward(null)}
                             onClick={(e) => {
                               if (plain(e)) {
                                 e.preventDefault();
@@ -293,9 +312,9 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
                             <img src={o.photo} width={264} height={288} alt="" decoding="async" />
                             <strong>
                               <span className="wd-long">{o.name}</span>
-                              <span className="wd-short">{p.toUpperCase()}</span>
+                              <span className="wd-short">{NAME[p]}</span>
                             </strong>
-                            <b>
+                            <b data-text={!/\d/.test(o.price) || undefined}>
                               {o.from && <small>From </small>}
                               {o.price}
                             </b>
@@ -340,12 +359,12 @@ export function WorldDesk({ onGo }: { onGo?: Go }) {
                 [
                   FileText,
                   "International invoicing",
-                  "Bill clients in dollars or pounds from a US or UK company.",
+                  "Bill clients abroad from a US, UK or Singapore company.",
                 ],
                 [
                   Globe2,
                   "New markets",
-                  "Reach American and British customers through a company in their country.",
+                  "Reach American, British and Asian customers through a company in their region.",
                 ],
                 [
                   Building2,

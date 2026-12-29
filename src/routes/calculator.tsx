@@ -19,6 +19,7 @@ function Next() {
     ["All prices", "/pricing", "What each first-year price covers in the UAE, USA and UK."],
     ["US LLC formation", "/usa-company-formation", "If you want to sell to American customers from the UAE."],
     ["UK company formation", "/uk-company-formation", "If you want to sell to British customers from the UAE."],
+    ["Singapore company formation", "/singapore-company-formation", "If you want to grow from the UAE into Asia."],
   ];
   return (
     <>

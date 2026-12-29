@@ -1,5 +1,6 @@
-// The Earth on the horizon, with its three markers. A still photograph shows from the first paint; on devices that can draw
-// it, the same Earth then takes its place in 3D (live.ts) and turns when dragged. The markers are ordinary links laid over it.
+// The Earth on the horizon, with its four markers. A still photograph shows from the first paint; on devices that can draw it,
+// the same Earth then takes its place in 3D (live.ts) and turns when dragged. Singapore's marker comes into view when the
+// Earth turns east. The markers are ordinary links laid over it.
 import * as React from "react";
 import { MoveHorizontal } from "lucide-react";
 import earth from "@/assets/desk/earth.webp";
@@ -12,23 +13,28 @@ const PINS: { id: Place; x: number; y: number; side: "left" | "right" }[] = [
   { id: "usa", x: 13.63, y: 41.72, side: "right" },
   { id: "uk", x: 50.82, y: 21.22, side: "left" },
   { id: "uae", x: 86.7, y: 46.89, side: "left" },
+  { id: "singapore", x: 89.7, y: 76.44, side: "left" },
 ];
 const ROUTES = [
   "M1775 540C1764 521 1732 463 1705 426C1677 389 1644 353 1608 320C1572 286 1532 254 1488 227C1444 199 1396 174 1346 153C1297 133 1243 116 1190 104C1136 93 1080 86 1025 84C970 82 914 85 860 92C807 100 753 113 704 129C655 146 607 167 564 191C520 216 480 244 444 275C409 305 377 339 349 373C322 407 291 463 279 481",
   "M1775 540C1771 531 1757 505 1745 488C1734 471 1722 453 1708 437C1694 421 1680 405 1664 389C1647 374 1630 359 1612 346C1593 332 1573 319 1552 308C1532 296 1510 286 1487 277C1464 267 1441 259 1417 253C1393 246 1368 241 1343 237C1318 233 1292 230 1267 228C1241 227 1215 227 1190 227C1165 228 1139 230 1114 233C1090 236 1053 243 1041 244",
+  "M1775.7 540.2C1805.8 545.2 1834.4 551.6 1860.9 559.5C1885.2 569 1906.7 580 1925.3 592.7C1940.7 607 1952.6 622.8 1961 640.1C1965.7 658.7 1966.7 678.5 1964 699.3C1957.9 720.9 1948.4 743.2 1935.9 765.9L1928.5 777.4",
 ];
+const PIN_NAME: Record<Place, string> = { usa: "USA", uk: "UK", uae: "UAE", singapore: "Singapore" };
 /** An ordinary click, which the site may handle itself. Anything else belongs to the browser. */
 export const plain = (e: React.MouseEvent) =>
   !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
 
 export function Globe({
   on,
+  toward,
   href,
   says,
   onOpen,
   onNear,
 }: {
   /** The recommended country. */ on: Place | null;
+  /** The country whose offer the visitor is looking at. */ toward: Place | null;
   href: Record<Place, string>;
   says: Record<Place, string>;
   onOpen: (id: Place) => void;
@@ -39,7 +45,7 @@ export function Globe({
     lines = React.useRef<SVGSVGElement>(null),
     [live, setLive] = React.useState(false),
     [turned, setTurned] = React.useState(false),
-    back = React.useRef<() => void>(undefined);
+    look = React.useRef<(at: Place | null) => void>(undefined);
   React.useEffect(() => {
     const el = box.current!,
       all = el.parentElement!,
@@ -88,7 +94,8 @@ export function Globe({
           if (gone) e.stop();
           else {
             end = e.stop;
-            back.current = e.home;
+            look.current = e.look;
+            if (seen.current) e.look(seen.current);
           }
         })
         .catch(() => {
@@ -112,10 +119,14 @@ export function Globe({
       clear();
     };
   }, []);
-  // A recommendation shows its country from the front view.
+  // A recommendation, or an offer the visitor points at, shows its country.
+  const at = on ?? toward,
+    seen = React.useRef(at);
   React.useEffect(() => {
-    if (on) back.current?.();
-  }, [on]);
+    if (seen.current === at && !at) return;
+    seen.current = at;
+    look.current?.(at);
+  }, [at]);
   return (
     <div ref={box} className="wd-globe" data-live={live || undefined}>
       <img
@@ -160,7 +171,7 @@ export function Globe({
           }}
         >
           <i aria-hidden />
-          <span>{p.id.toUpperCase()}</span>
+          <span>{PIN_NAME[p.id]}</span>
         </a>
       ))}
       {live && (
